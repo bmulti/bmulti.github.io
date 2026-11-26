@@ -1,0 +1,68 @@
+source_file = cpc_image_thumb_maker.py
+source_modified = 2026-11-19 17:37:55
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+attach(parent, context=None)    324
+format_file_size(size)    201
+lower_output_name(source, fmt, used)    232
+main()    329
+    start()    334
+open_in_explorer(path, select_file=False)    218
+render_thumbnail(source, size, mode, fmt)    245
+same_file(a, b)    209
+save_thumbnail(img, dest, fmt, quality, meta_text)    285
+class ThumbMaker    352-1384
+    __init__(self, master, embedded=False, host_context=None)    378
+    _add_to_list(self, which, path)    494
+    _apply_ui_choices(self)    501
+    _base_title(self)    534
+    _build_config_tab(self)    538
+    _build_dir_bar(self, parent, which)    585
+    _build_full_image_tab(self)    600
+    _build_images_tab(self)    624
+    _build_plan(self, sources, out_dir, fmt, overwrite)    692
+    _build_ui(self)    709
+    _build_ui_choices_tab(self)    756
+    _dir_entered(self, which)    802
+    _ensure_full_loaded(self)    813
+    _external_directory_from_argv()  [@staticmethod]    832
+    _finish_process(self)    848
+    _full_tab_active(self)    869
+    _get_size(self)    876
+    _images_title_status(self)    882
+    _list_for(self, which)    889
+    _load_config(self)    892
+    _on_tab_changed(self, event=None)    902
+    _on_tree_double(self, which, event)    924
+    _on_tree_select(self, which)    932
+    _open_dir(self, path)    941
+    _options_changed(self, *_)    950
+    _poll_process(self)    954
+    _poll_scan(self)    982
+    _refresh_dir_lists(self)    1013
+    _resize_full_image(self, event=None)    1036
+    _safe_window_size_from_config(self)    1057
+    _schedule_scan_poll(self)    1070
+    _set_current_image(self, path, which, show_tab=False, count=1)    1074
+    _set_dir(self, which, path, scan=True)    1095
+    _set_process_running(self, running)    1104
+    _set_title_status(self, text='')    1110
+    _start_process(self, sources)    1119
+        worker()    1171
+    _update_side_status(self, which)    1192
+    browse_dir(self, which)    1197
+    close(self)    1205
+    copy_current_image_path(self)    1214
+    navigate_full_image(self, offset)    1221
+    open_current_image_in_explorer(self)    1238
+    open_dir_in_explorer(self, which)    1246
+    open_selected_list_dir(self, which)    1249
+    process_all(self)    1254
+    process_selected(self)    1258
+    refresh_side(self, which)    1267
+        worker()    1285
+    remove_selected_dirs(self, which)    1313
+    save_config(self)    1328
+    shutdown(self)    1373
+    stop_process(self)    1377
+    use_selected_dir(self, which)    1381

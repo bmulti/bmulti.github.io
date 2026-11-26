@@ -1,0 +1,76 @@
+Python Code Depth Lifter 4.7
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    X:\cc_lib\_pub\cpc_mongo_copy\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_mongo_generic_editor.py
+Modified    2026-11-19 17:39:38
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 20 of 28 imports do not name the source file at the call: from pathlib import Path, from datetime import datetime, from pathlib import Path, from tkinter import messagebox, from tkinter import ttk, from bson import ObjectId ...
+
+Statistics
+    Lines                         1641   (code 1430, comments 49, blank 162)
+    Classes                       1
+    Functions and methods         92   (module level 2, methods 89, nested 1, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 13.8   median 11   shortest 2 (_ordered_edit_fields)   longest 91 (__init__)
+    Longest functions             __init__ 91, _poll_ui_queue 50, _build_ui 44, _build_tree_fields_editor 37, _build_edit_fields_editor 37
+    Over 50 lines                 1   (__init__)
+    Parameters per function       average 0.8   most 6 (_worker_load_records)
+    With a docstring              0 of 92   (0%)   module docstring: no
+    With a return type            0 of 92   (0%)
+    Decorated                     8
+    Variables                     module 17, class 0, self attributes 69, in functions 190
+    Call sites                    896   (358 distinct callees)
+
+Imports
+    28 imports: 8 by module or alias, 20 by bare name, 0 star
+    The source file is named at the call for 28% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 104   used 2x
+    import copy                                    standard library               line 120   used 10x
+    import json                                    standard library               line 121   used 9x
+    import queue                                   standard library               line 122   used 2x
+    import sys                                     standard library               line 123   used 2x
+    import threading                               standard library               line 124   used 1x
+    import tkinter as tk                           standard library               line 125   used 32x
+    import cpc_notes                               third party or your own file   line 161   used 1x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 103   used 5x
+    from datetime import datetime                  standard library               line 126   used 3x
+    from pathlib import Path                       standard library               line 127   used 5x
+    from tkinter import messagebox                 standard library               line 128   used 5x
+    from tkinter import ttk                        standard library               line 128   used 78x
+    from bson import ObjectId                      third party or your own file   line 139   used 4x
+    from pymongo import MongoClient                third party or your own file   line 144   used 2x
+    from gateway_controller import GatewayController third party or your own file   line 148   used 1x
+    from cpc_ui_theme import apply_app_icon        third party or your own file   line 149   used 1x
+    from cpc_ui_theme import apply_theme           third party or your own file   line 149   used 2x
+    from cpc_ui_theme import density_names         third party or your own file   line 149   used 0x
+    from cpc_ui_theme import normalize_density_name third party or your own file   line 149   used 6x
+    from cpc_ui_theme import normalize_theme_name  third party or your own file   line 149   used 6x
+    from cpc_ui_theme import theme_names           third party or your own file   line 149   used 0x
+    from cpc_ui_theme import theme_palette         third party or your own file   line 149   used 2x
+    from cpc_ui_state import current_tab_text      third party or your own file   line 158   used 2x
+    from cpc_ui_state import select_tab_by_text    third party or your own file   line 158   used 4x
+    from cpc_treeviews import build_treeview       third party or your own file   line 159   used 4x
+    from cpc_treeviews import insert_row           third party or your own file   line 159   used 1x
+    from cpc_ui_choices import attach as attach_ui_choices third party or your own file   line 160   used 1x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    from cpc_ui_theme import density_names    line 149
+    from cpc_ui_theme import theme_names    line 149

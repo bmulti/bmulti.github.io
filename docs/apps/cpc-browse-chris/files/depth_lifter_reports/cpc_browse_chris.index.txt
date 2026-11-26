@@ -1,0 +1,138 @@
+source_file = cpc_browse_chris.py
+source_modified = 2026-11-25 08:06:43
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+apply_app_icon(master, file_path)    267
+apply_theme(master, name, density='Normal')    264
+attach(parent, context=None)    2592
+current_tab_text(notebook)    301
+density_names()    252
+load_json_dict(path, defaults=None)    278
+main()    2597
+normalize_density_name(value)    246
+normalize_theme_name(value)    243
+process()    2605
+save_json_dict(path, data)    290
+select_tab_by_text(notebook, text)    307
+theme_names()    249
+theme_palette(_name)    255
+class BrowseChris    348-2589
+    __init__(self, master, embedded=False, host_context=None)    441
+    _apply_scan(self, records, stats, excluded)    1638
+    _apply_ui_theme_choice(self, theme=None, density=None, _config=None)    2537
+    _attach_notes(self)    724
+    _build_browse_tab(self)    785
+        place_sash(event)    842
+    _build_config_tab(self)    2344
+        bind_wheel(widget)    2417
+        fit(event=None)    2364
+        wheel(event)    2413
+    _build_html_publish_panel(self, panel)    1920
+    _build_html_tab(self)    2236
+    _build_in(self, container)    672
+    _build_preview_tab(self)    892
+    _build_quick_preview(self, parent)    1949
+    _build_ui_choices_tab(self)    2456
+    _capture_current_window_size(self)    2530
+    _clear_preview_syntax_tags(self)    1131
+    _configure_preview_tags(self)    999
+    _configure_tree_tags(self)    1308
+    _decode_preview(raw)  [@staticmethod]    1045
+    _format_size(size)  [@staticmethod]    1404
+    _hex_luminance(value)  [@staticmethod]    947
+    _highlight_generic_code(self, text, suffix)    1278
+    _highlight_json(self, text)    1219
+    _highlight_markdown(self, text)    1249
+    _highlight_markup(self, text)    1234
+    _highlight_preview(self, path, text)    1150
+    _highlight_python(self, text)    1172
+    _highlight_script(self, text, suffix)    1261
+    _html_publisher(self)    1994
+    _initial_backup_directory(self)    567
+    _initial_directory(self)    561
+    _inspect_python_source(self, path)    1420
+    _iter_candidate_files(self, directory, include_subdirs=None)    1463
+    _load_config(self)    555
+    _load_gateway(self)    747
+    _load_ui_choices(self)    738
+    _log_status(self, message)    2580
+    _looks_textual(raw, suffix)  [@staticmethod]    1030
+    _matches_date(self, modified_ts, period=None)    1485
+    _matches_extension(self, path, selected=None)    1478
+    _normalise_extension(value)  [@staticmethod]    574
+    _normalise_time_period(self, value)    582
+    _on_tab_changed(self, _event=None)    760
+    _period_window(self)    1349
+    _preview_palette(self)    957
+    _preview_select_all(self, _event=None)    941
+    _publish_html_tree(self, update_index=False, open_index=False)    2015
+    _publish_selected_sources(self, update_index=False)    2190
+    _refresh_preview(self, force=False)    1061
+    _remember_directory(self, value)    1724
+    _remember_file(self, value)    1734
+    _restore_selection(self)    1688
+    _scan(self, settings)    1531
+    _scan_settings(self)    1520
+    _selected_path(self)    1720
+    _set_preview(self, path)    1056
+    _set_title_status(self, text='')    661
+    _sorted_records(self, records, column, descending)    1675
+        key(record)    1676
+    _source_publish_css()  [@staticmethod]    2049
+    _source_publish_definitions(source)  [@staticmethod]    2077
+        walk(node, depth=0)    2083
+    _source_publish_files(self)    2151
+    _source_publish_highlight(source)  [@staticmethod]    2094
+    _source_publish_paths(self)    2134
+    _source_publish_wrap(self, title, content)    2065
+    _source_rebuild_index(self, directory)    2178
+    _strip_empty_lines(text)  [@staticmethod]    1412
+    _tag_offsets(self, tag, text, start_offset, end_offset)    1210
+    _tag_span(self, tag, start, end)    1141
+    _tk_index(line, column)  [@staticmethod]    1147
+    _update_quick_preview(self, path)    1962
+    _validated_window_size(self)    586
+    backup_file(self, source)    1821
+    backup_now(self)    1855
+    backup_selected_file(self)    1841
+    browse_file_and_backup(self)    1847
+    choose_backup_directory(self)    2425
+    choose_directory(self)    1331
+    choose_html_publish_directory(self)    1984
+    clear_search(self)    1320
+    close(self)    652
+    download_selected(self)    1858
+    dual_drop(self, last_dir=None, last_file=None)    1902
+    export_html(self)    2434
+    go_up(self)    1340
+    launch_published_file(self)    2330
+    llabel(self, message)    2577
+    log(self, text)    2584
+    on_row_selected(self, _event=None)    1700
+    open_backup_dir(self)    1809
+    open_file_natively(self, path)    1745
+    open_html_publish_directory(self)    2228
+    open_html_tree_index(self)    2217
+    open_selected_folder(self)    1788
+    open_selected_natively(self)    1761
+    open_source_dir(self)    1799
+    pick_source_file(self)    1873
+        select_chosen()    1878
+    publish_html_tree_index(self)    2214
+    publish_html_tree_page(self)    2211
+    refresh(self, on_done=None)    1597
+        poll()    1618
+        work()    1607
+    refresh_managed_state(self)    2588
+    refresh_published_files(self)    2294
+    reset_filters(self)    1324
+    run_path(self)    1784
+    run_selected(self)    1764
+    save_config(self, *_args, **_kwargs)    628
+    save_config_from_button(self)    645
+    scan_files(self)    1590
+    shutdown(self)    642
+    split_file(self, file_path)    1897
+    sync_config_to_dict(self)    598
+    ui(self)    733
+    use_path(self, path=None)    1888

@@ -1,0 +1,78 @@
+source_file = cpc_mongo_generic_editor.py
+source_modified = 2026-11-19 17:39:38
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 103    CAUTION: source file not named at the call
+        Path    x5    called by (module level), GenericMongoEditor.__init__, GenericMongoEditor._build_ui_choices_tab, GenericMongoEditor._history_path, GenericMongoEditor._rotate_history_file
+import sys    standard library    line 104
+        sys.path.insert    x1    called by (module level)
+import copy    standard library    line 120
+        copy.deepcopy    x10    called by GenericMongoEditor.__init__, GenericMongoEditor._apply_loaded_record, GenericMongoEditor._load_config, GenericMongoEditor._publish_current_state, GenericMongoEditor._read_edit_form, GenericMongoEditor._record_tv_definition, GenericMongoEditor.copy_record, GenericMongoEditor.delete_record, GenericMongoEditor.update_record
+import json    standard library    line 121
+        json.dumps    x6    called by GenericMongoEditor._append_history, GenericMongoEditor._display_value, GenericMongoEditor._edit_text, GenericMongoEditor._history_selected, GenericMongoEditor._json_safe, GenericMongoEditor.save_config
+        json.loads    x3    called by GenericMongoEditor._coerce_value, GenericMongoEditor._load_config, GenericMongoEditor._load_history_view
+import queue    standard library    line 122
+        queue.Queue    x1    called by GenericMongoEditor.__init__
+import sys    standard library    line 123
+        sys.path.insert    x1    called by (module level)
+import threading    standard library    line 124
+        threading.Thread    x1    called by GenericMongoEditor._start_worker
+import tkinter as tk    standard library    line 125
+        tk.BooleanVar    x2    called by GenericMongoEditor.__init__
+        tk.StringVar    x22    called by GenericMongoEditor.__init__
+        tk.Text    x2    called by GenericMongoEditor._build_history_tab, GenericMongoEditor._rebuild_edit_form
+        tk.Tk    x1    called by main
+from datetime import datetime    standard library    line 126    CAUTION: source file not named at the call
+        datetime.now    x2    called by GenericMongoEditor._append_history, GenericMongoEditor._rotate_history_file
+from pathlib import Path    standard library    line 127    CAUTION: source file not named at the call
+        Path    x5    called by (module level), GenericMongoEditor.__init__, GenericMongoEditor._build_ui_choices_tab, GenericMongoEditor._history_path, GenericMongoEditor._rotate_history_file
+from tkinter import messagebox    standard library    line 128    CAUTION: source file not named at the call
+        messagebox.askyesno    x1    called by GenericMongoEditor.delete_record
+        messagebox.showerror    x3    called by GenericMongoEditor._poll_ui_queue, GenericMongoEditor.connect_and_refresh, GenericMongoEditor.save_config
+        messagebox.showwarning    x1    called by GenericMongoEditor.connect_and_refresh
+from tkinter import ttk    standard library    line 128    CAUTION: source file not named at the call
+        ttk.Button    x20    called by GenericMongoEditor._build_config_tab, GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_edit_tab, GenericMongoEditor._build_list_tab, GenericMongoEditor._build_tree_fields_editor
+        ttk.Checkbutton    x2    called by GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_tree_fields_editor
+        ttk.Combobox    x2    called by GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_tree_fields_editor
+        ttk.Entry    x10    called by GenericMongoEditor._build_config_tab, GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_list_tab, GenericMongoEditor._build_tree_fields_editor, GenericMongoEditor._rebuild_edit_form
+        ttk.Frame    x24    called by GenericMongoEditor._build_config_tab, GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_edit_tab, GenericMongoEditor._build_fields_tab, GenericMongoEditor._build_history_tab, GenericMongoEditor._build_list_tab, GenericMongoEditor._build_tree_fields_editor, GenericMongoEditor._build_ui, GenericMongoEditor._rebuild_record_tree
+        ttk.Label    x16    called by GenericMongoEditor._build_config_tab, GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_fields_tab, GenericMongoEditor._build_list_tab, GenericMongoEditor._build_tree_fields_editor, GenericMongoEditor._rebuild_edit_form
+        ttk.LabelFrame    x2    called by GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_tree_fields_editor
+        ttk.Notebook    x2    called by GenericMongoEditor._build_fields_tab, GenericMongoEditor._build_ui
+from bson import ObjectId    third party or your own file    line 139    CAUTION: source file not named at the call
+        ObjectId    x1    called by GenericMongoEditor._id_query
+from pymongo import MongoClient    third party or your own file    line 144    CAUTION: source file not named at the call
+        MongoClient    x1    called by GenericMongoEditor._worker_connect
+from gateway_controller import GatewayController    third party or your own file    line 148    CAUTION: source file not named at the call
+        GatewayController    x1    called by GenericMongoEditor._build_ui
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 149    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by GenericMongoEditor._apply_initial_theme
+from cpc_ui_theme import apply_theme    third party or your own file    line 149    CAUTION: source file not named at the call
+        apply_theme    x2    called by GenericMongoEditor._apply_initial_theme, GenericMongoEditor._apply_ui_choices
+from cpc_ui_theme import density_names    third party or your own file    line 149    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 149    CAUTION: source file not named at the call
+        normalize_density_name    x6    called by GenericMongoEditor.__init__, GenericMongoEditor._apply_initial_theme, GenericMongoEditor._apply_ui_choices, GenericMongoEditor._build_ui_choices_tab, GenericMongoEditor._shared_ui_applied, GenericMongoEditor.save_config
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 149    CAUTION: source file not named at the call
+        normalize_theme_name    x6    called by GenericMongoEditor.__init__, GenericMongoEditor._apply_initial_theme, GenericMongoEditor._apply_ui_choices, GenericMongoEditor._build_ui_choices_tab, GenericMongoEditor._shared_ui_applied, GenericMongoEditor.save_config
+from cpc_ui_theme import theme_names    third party or your own file    line 149    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_ui_theme import theme_palette    third party or your own file    line 149    CAUTION: source file not named at the call
+        theme_palette    x2    called by GenericMongoEditor._apply_initial_theme, GenericMongoEditor._shared_ui_applied
+from cpc_ui_state import current_tab_text    third party or your own file    line 158    CAUTION: source file not named at the call
+        current_tab_text    x2    called by GenericMongoEditor.save_config
+from cpc_ui_state import select_tab_by_text    third party or your own file    line 158    CAUTION: source file not named at the call
+        select_tab_by_text    x4    called by GenericMongoEditor._apply_loaded_record, GenericMongoEditor._build_fields_tab, GenericMongoEditor._build_ui, GenericMongoEditor._poll_ui_queue
+from cpc_treeviews import build_treeview    third party or your own file    line 159    CAUTION: source file not named at the call
+        build_treeview    x4    called by GenericMongoEditor._build_edit_fields_editor, GenericMongoEditor._build_history_tab, GenericMongoEditor._build_tree_fields_editor, GenericMongoEditor._rebuild_record_tree
+from cpc_treeviews import insert_row    third party or your own file    line 159    CAUTION: source file not named at the call
+        insert_row    x1    called by GenericMongoEditor._insert_standard_row
+from cpc_ui_choices import attach as attach_ui_choices    third party or your own file    line 160    CAUTION: source file not named at the call
+        attach_ui_choices    x1    called by GenericMongoEditor._build_ui_choices_tab
+import cpc_notes    third party or your own file    line 161
+        cpc_notes.attach    x1    called by GenericMongoEditor._build_ui
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        EV_MONGO_EDITOR.get    x1    called by GenericMongoEditor._rebuild_edit_form
+        function    x1    called by GenericMongoEditor._start_worker.runner

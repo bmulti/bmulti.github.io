@@ -1,0 +1,948 @@
+source_file = cpc_image_renamer2.py
+source_modified = 2026-11-19 17:58:24
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+_boot = json.loads((_boot_dir / CONFIG_FILE).read_text(en…    264
+_boot_dir = Path(sys.executable).resolve().parent if getattr(…    259
+_exts = {'.' + e.strip().lower().lstrip('.') for e in str…    269
+APP_TITLE = DEFAULT_APP_TITLE    252, 267
+CC_LIB_DIR = DEFAULT_CC_LIB_DIR    251, 266
+CONFIG_FILE = DEFAULT_CONFIG_FILE    253
+DEFAULT_APP_TITLE = 'Image Tag Renamer v5'    246
+DEFAULT_CC_LIB_DIR = '.'    245
+DEFAULT_CONFIG_FILE = 'image_renamer.json'    247
+DEFAULT_IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg'}    248
+DEFAULT_MARKER = '@'    249
+description = 'Rename and tag image files, review tag counts, a…    222
+file_name = 'image_renamer.py'    218
+GatewayController = None    288
+IMAGE_EXTENSIONS = set(DEFAULT_IMAGE_EXTENSIONS)    254, 275
+marker = DEFAULT_MARKER    255, 268
+MongoClient = None    292
+name = 'Image Renamer'    219
+named = 'Image renamer2'    216
+NO_TAG_LABEL = '(no tag)'    420
+notes = 'Updated to the common cc application rules, shar…    223
+NOTES_SECTIONS = [('Image File Management', 'File Browser', ['Note…    322
+NOTES_TARGET_ALIASES = {'File Browser': 'Files', 'List': 'Files', 'Thumb…    364
+PHOTO_CACHE_LIMIT = 8000    428
+project = 'image'    217
+shared_path = Path(__file__).resolve().parent.parent    212
+TAG_CONTROLS_WIDTH = 560    417
+THUMB_CARD_H = 166    430
+THUMB_CARD_W = 172    429
+THUMB_DRAFT = (304, 264)    432
+THUMB_SIZE = (152, 132)    431
+title = 'Image Tag Renamer'    220
+TV_FILES = {'title': 'image files', 'columns': ('number', 'f…    371
+TV_IMAGE_DB = {'title': 'image db', 'columns': ('filename', 'si…    404
+TV_SONGS_DATA = {'title': 'songs and data', 'columns': ('count', …    393
+TV_TAG_COUNTS = {'title': 'tag counts', 'columns': ('tag', 'tagge…    382
+ui_choices = None    306
+ui_state = None    302
+ui_theme = None    298
+UpdateOne = None    293
+version = '50'    221
+attach()
+    host_context
+process()
+    root
+thumb_cache_is_current()
+    cache
+thumb_cache_path()
+    digest
+    safe_stem
+    source_path
+thumb_decode()
+    cached
+    image
+thumb_ensure_cached_file()
+    cache_path
+    image
+    mtime
+    source
+    source_path
+    temp
+class BackgroundLoader    498-570
+    self._counter = itertools.count(1)    513
+    self._jobs = queue.Queue()    508
+    self._latest = {}    510
+    self._lock = threading.Lock()    512
+    self._name = name    507
+    self._pending = 0    511
+    self._poll_after = None    515, 549, 551, 554
+    self._results = queue.Queue()    509
+    self._thread = None    514, 525
+    self.root = root    506
+    _poll()
+        busy
+        deadline
+        done
+        error
+        result
+    _run()
+        done
+        error
+        key
+        latest_only
+        result
+        stale
+        token
+        work
+    submit()
+        token
+class ImageTagRenamer    573-4772
+    self._closing = False    607, 4714
+    self._embedded_bindings = []    588
+    self._file_scan_directory = ''    603, 2319, 2339, 2407
+    self._file_scan_generation = 0    601
+    self._file_tree_batch_generation = 0    605
+    self._files_tree_stale = False    614, 3232, 3242, 3254
+    self._imagedb_generation = 0    590
+    self._imagedb_loaded = False    595, 4521
+    self._imagedb_running = False    591, 4361, 4511
+    self._imagedb_search_job = None    589, 4270, 4273
+    self._initial_choose_job = None    596, 736, 814, 4731
+    self._loaded_directory = ''    608, 2408
+    self._notes_heading_font = heading_font    982
+    self._pending_bulk_selection = {new for _, new in renamed}    3413, 3434
+    self._prebuild_job = self.root.after(400, self._prebuild_files_tree)    3239, 3248
+    self._preview_cache = {}    611
+    self._preview_cache_order = []    612
+    self._preview_job = None    609, 2779, 2782
+    self._preview_token = 0    610
+    self._save_job = None    613, 2794, 2797
+    self._search_job = None    597, 3191, 3194
+    self._song_load_generation = 0    602
+    self._song_load_running = False    604, 3984, 4068
+    self._song_search_job = None    598, 4086, 4089
+    self._song_tree_batch_generation = 0    606
+    self._songs_loaded = False    594, 4070
+    self._tag_signature = signature    3055
+    self._thumbs_cache_created = 0    1055, 1351
+    self._thumbs_cache_done = 0    1053, 1349
+    self._thumbs_cache_failed = 0    1057, 1353
+    self._thumbs_cache_generation = 0    1047
+    self._thumbs_cache_hits = 0    1054, 1350
+    self._thumbs_cache_key = None    1051, 1186
+    self._thumbs_cache_paused = True    1049, 4550
+    self._thumbs_cache_poll_job = None    1050, 1375, 1378
+    self._thumbs_cache_queue = queue.Queue()    1048
+    self._thumbs_cache_small = 0    1056, 1352
+    self._thumbs_cache_total = 0    1052, 1348
+    self._thumbs_columns = 1    1039, 1216
+    self._thumbs_loader = BackgroundLoader(self.root, 'ThumbsLoader')    1046
+    self._thumbs_photo_cache = OrderedDict()    1042
+    self._thumbs_photo_generation = 0    1045
+    self._thumbs_photo_refs = {}    1044
+    self._thumbs_photo_state = {}    1043
+    self._thumbs_records = []    1036, 1170
+    self._thumbs_redraw_job = None    1041, 1227, 1230
+    self._thumbs_reflow_job = None    1040, 1210, 1213
+    self._thumbs_selected = set()    1037, 1454, 1555
+    self._thumbs_visible = set()    1038, 1241, 1259
+    self._worker_poll_job = None    600, 717, 2379, 2402, 4722
+    self._worker_results = queue.Queue()    599
+    self.app_title_var = tk.StringVar(value=str(self.config.get('app_title…    1592
+    self.bulk_status_var = tk.StringVar(value='')    2091
+    self.bulk_tag_combo = ttk.Combobox(bulk_frame, textvariable=self.bulk_t…    2078
+    self.bulk_tag_var = tk.StringVar()    2077
+    self.cc_lib_dir_var = tk.StringVar(value=str(self.config.get('cc_lib_di…    1591
+    self.colors = colors    784
+    self.config = {'directory': '', 'tags': [], 'last_image': '', '…    626
+    self.config_path = self.script_dir / CONFIG_FILE    625
+    self.config_tab = ttk.Frame(self.notebook)    919
+    self.counts_status_var = tk.StringVar(value='')    2183
+    self.counts_summary_var = tk.StringVar(value='')    2122
+    self.counts_tab = ttk.Frame(self.notebook)    915
+    self.counts_tree = build_treeview(tree_frame, TV_TAG_COUNTS, owner=s…    2168
+    self.current_numeric_tag = ''    667, 1547, 2456, 2567, 2658, 2751, 3405
+    self.current_path = None    665, 1543, 2322, 2450, 2565, 2655, 2745, 3401
+    self.current_tags = []    666, 1545, 2455, 2566, 2656, 2748, 3403
+    self.dark_colors = dict(self.host_context.get('colors') or theme_pal…    681, 691, 796, 806, 1700, 1707
+    self.density_var = tk.StringVar(value=self.config['ui_density'])    709, 1668
+    self.directory_var = tk.StringVar()    675
+    self.dirty = False    668, 2570, 2662, 2756, 3159, 3170, 3814
+    self.embedded = bool(embedded)    576
+    self.extra_tag_buttons = {}    672
+    self.filename_label = tk.Label(name_frame, textvariable=self.filename_v…    1800
+    self.filename_var = tk.StringVar()    1788
+    self.files_tab = ttk.Frame(self.notebook)    913
+    self.files_tree = build_treeview(tree_frame, TV_FILES, owner=self, …    2067
+    self.filtered_records = []    664, 2321, 3217
+    self.filtered_song_records = []    674, 4105
+    self.gateway_controller = None    944, 964, 966
+    self.gateway_tab = ttk.Frame(self.notebook)    918
+    self.host_context = host_context or {}    577
+    self.image_browser_path_var = tk.StringVar(value=self.config.get('image_browser…    712
+    self.image_collection_var = tk.StringVar(value=str(self.config.get('image_col…    1623
+    self.image_ext_var = tk.StringVar(value=str(self.config.get('image_ext…    1593
+    self.image_records = []    663, 2320, 2415
+    self.imagedb_docs = []    592, 4516, 4520
+    self.imagedb_search_var = tk.StringVar()    4180
+    self.imagedb_status_var = tk.StringVar(value='')    4209
+    self.imagedb_tab = ttk.Frame(self.notebook)    917
+    self.imagedb_tree = build_treeview(tree_frame, TV_IMAGE_DB, owner=sel…    4195
+    self.marker_var = tk.StringVar(value=str(self.config.get('marker', …    1594
+    self.mongo_database_var = tk.StringVar(value=str(self.config.get('mongo_dat…    1620
+    self.mongo_error = error    767
+    self.mongo_ok = None    593, 766
+    self.mongo_uri_var = tk.StringVar(value=str(self.config.get('mongo_uri…    1619
+    self.next_button = ttk.Button(nav, text='Next', command=self.next_im…    2019
+    self.notebook = ttk.Notebook(self.root)    908
+    self.notes_tab = ttk.Frame(self.notebook)    911
+    self.notes_text = text    1019
+    self.number_entry = ttk.Entry(add_frame, textvariable=self.number_var…    1849
+    self.number_var = tk.StringVar()    1848
+    self.position_var = tk.StringVar(value='No image loaded')    1776
+    self.poster_collection_var = tk.StringVar(value=str(self.config.get('poster_co…    1621
+    self.prev_button = ttk.Button(nav, text='Previous', command=self.pre…    1999
+    self.preview_label = tk.Label(preview_frame, text='Loading delay first…    1739
+    self.preview_photo = None    669, 2323, 2451, 2866, 2880, 4760
+    self.preview_resize_job = None    670, 2902, 4738
+    self.quick_tag_entry = ttk.Entry(add_frame, textvariable=self.quick_tag_…    1874
+    self.quick_tag_var = tk.StringVar()    1873
+    self.ref_number_var = tk.StringVar(value='')    2011
+    self.rename_entry = ttk.Entry(name_frame, textvariable=self.rename_st…    1818
+    self.rename_ext_var = tk.StringVar(value='')    1811
+    self.rename_file_button = ttk.Button(name_frame, text='Rename', command=sel…    1820
+    self.rename_stem_var = tk.StringVar(value='')    1812
+    self.rename_tag_entry = ttk.Entry(rename_frame, textvariable=self.rename_…    2134
+    self.rename_tag_var = tk.StringVar()    2133
+    self.root = root    575
+    self.script_dir = Path(sys.executable).resolve().parent    621, 623
+    self.search_var = tk.StringVar()    2043
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    578, 587, 967
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    582
+    self.song_collection_var = tk.StringVar(value=str(self.config.get('song_coll…    1622
+    self.song_edit_path_var = tk.StringVar(value=self.config.get('song_edit_pat…    713
+    self.song_records = []    673, 4069
+    self.song_search_var = tk.StringVar(value=self.config.get('song_search_t…    2195
+    self.song_status_var = tk.StringVar(value='Songs & Data not loaded')    2202
+    self.song_tree = build_treeview(tree_frame, TV_SONGS_DATA, owner=s…    2211
+    self.songs_data_tab = ttk.Frame(self.notebook)    916
+    self.tag_buttons = {}    671
+    self.tag_image_set_combo = ttk.Combobox(search_frame, textvariable=self.tag_…    2050
+    self.tag_image_set_var = tk.StringVar(value=str(self.config.get('tag_image…    1772
+    self.tag_tab = ttk.Frame(self.notebook)    912
+    self.tags_button_frame = tk.Frame(self.tags_canvas, bg=self.dark_colors['b…    1962
+    self.tags_canvas = tk.Canvas(tags_outer, bg=self.dark_colors['bg'], …    1935
+    self.tags_window = self.tags_canvas.create_window((0, 0), window=sel…    1967
+    self.theme_var = tk.StringVar(value=self.config['ui_theme_name'])    708, 1667
+    self.thumbs_bulk_combo = ttk.Combobox(bulk, textvariable=self.thumbs_bulk_…    1101
+    self.thumbs_bulk_status_var = tk.StringVar(value='')    1061
+    self.thumbs_bulk_var = tk.StringVar()    1060
+    self.thumbs_canvas = tk.Canvas(holder, background=self.dark_colors['bg…    1086
+    self.thumbs_info_var = tk.StringVar(value='')    1059
+    self.thumbs_jpg_button = ttk.Button(top, command=self._thumbs_toggle_jpg)    1066
+    self.thumbs_name_var = tk.StringVar(value='')    1058
+    self.thumbs_png_button = ttk.Button(top, command=self._thumbs_toggle_png)    1068
+    self.thumbs_sort_button = ttk.Button(top, command=self._thumbs_cycle_sort)    1070
+    self.thumbs_tab = ttk.Frame(self.notebook)    914
+    self.ui_choices_controller = None    943, 1656
+    self.ui_choices_tab = ttk.Frame(self.notebook)    920
+    self.window_height_var = tk.StringVar(value=str(h))    711, 1670
+    self.window_width_var = tk.StringVar(value=str(w))    710, 1669
+    self.xfer_dir_var = tk.StringVar()    2159
+    self.xfer_tag_combo = ttk.Combobox(xfer_frame, textvariable=self.xfer_t…    2152
+    self.xfer_tag_var = tk.StringVar()    2151
+    __init__()
+        h
+        selected_tab
+        w
+    _apply_filter_and_sort()
+        filtered
+        haystack
+        query
+        record
+        words
+    _apply_preview()
+        photo
+    _apply_selected_theme()
+        density
+        h
+        name
+        w
+    _apply_song_filter_and_sort()
+        filtered
+        haystack
+        query
+        record
+        words
+    _bind_events()
+        funcid
+        handler
+        sequence
+        top
+    _build_config_tab()
+        config_file_entry
+        label
+        offset
+        outer
+        tab
+        var
+    _build_counts_tab()
+        actions
+        export_frame
+        frame
+        rename_frame
+        top
+        tree_frame
+        xfer_frame
+    _build_files_tab()
+        area
+        bulk_frame
+        export_frame
+        search_entry
+        search_frame
+        tree_frame
+    _build_imagedb_tab()
+        clear_frame
+        export_frame
+        frame
+        tab
+        top
+        tree_frame
+    _build_notes_tab()
+        base_font
+        colors
+        frame
+        heading
+        heading_font
+        link_tag
+        number
+        paragraph
+        paragraphs
+        scroll
+        tab
+        tabs
+        tags
+        target
+        text
+    _build_songs_data_tab()
+        area
+        export_frame
+        search_frame
+        tree_frame
+    _build_tag_tab()
+        add_frame
+        controls
+        name_font
+        name_frame
+        name_height
+        nav
+        preview_frame
+        tag_scroll
+        tags_outer
+    _build_thumbs_tab()
+        bulk
+        holder
+        info
+        scroll
+        tab
+        top
+    _capture_current_size()
+        target
+    _check_mongo_async()
+        uri
+    _choose_app_path()
+        chosen
+        current
+        initial
+    _choose_cc_lib_dir()
+        chosen
+        initial
+    _clean_tag_name()
+        tag
+    _current_navigation_index()
+        index
+        record
+        records
+    _directory_is_valid()
+        path
+    _embedded_tab_is_active()
+        parent
+    _export_html()
+        page
+    _files_display_records()
+        ordered
+        tree
+    _finish_file_scan()
+        filenames
+        last_name
+        last_record
+        record
+        slug
+        target
+    _finish_mongo_check()
+        tab
+    _finish_song_load()
+        total_matches
+    _image_dimensions()
+        height
+        im
+        orientation
+        width
+    _image_names_under()
+        _folder
+        dirs
+        files
+        name
+        names
+    _imagedb_target_text()
+        collection
+        database
+    _imagedb_worker()
+        client
+        col
+        counts
+        d
+        doc
+        docs
+        existing
+        gone
+        height
+        location
+        missing
+        name
+        ops
+        present
+        r
+        removed
+        same
+        start
+        state
+        width
+    _load_config()
+        cleaned
+        data
+        seen
+        tag
+        tags
+    _load_songs_worker()
+        client
+        collection_name
+        database_name
+        document
+        error
+        fields
+        record
+        records
+        slug
+        tags
+        title
+        uri
+        versus_full
+        first_field()
+            field
+            value
+    _mongo_check_worker()
+        client
+    _move_thumb_cache()
+        new_cache
+        old_cache
+    _on_count_tag_selected()
+        selection
+        values
+    _on_number_change()
+        current
+    _on_preview_resize()
+        current_path
+    _on_wheel()
+        focused
+        pointer
+        steps
+        tab
+        widget
+    _only_copies_in_tag_dirs()
+        child
+        count
+        folder
+        keep
+        main_names
+        tag
+    _poll_worker_results()
+        kind
+        result
+    _populate_file_tree()
+        generation
+        item
+        job
+        records
+    _populate_file_tree_batch()
+        end
+        index
+        record
+    _populate_imagedb_tree()
+        doc
+        haystack
+        index
+        item
+        on_disk
+        shown
+        words
+    _populate_song_tree()
+        generation
+        item
+        records
+    _populate_song_tree_batch()
+        end
+        index
+        record
+    _prebuild_files_tree()
+        item
+    _preview_worker()
+        image
+        preview
+        result
+    _rebuild_tag_buttons()
+        button
+        child
+        column
+        columns
+        current
+        display_tags
+        existing
+        extras
+        index
+        managed_tags
+        row
+        signature
+        tag
+    _refresh_bulk_tag_values()
+        tags
+    _refresh_counts()
+        all_tags
+        dir_count
+        folder
+        item
+        managed_tags
+        non_numeric
+        numeric_tags
+        tag
+        tagged_count
+        tagged_files
+    _rescan_after_rename()
+        base_name
+        modified_ts
+        record
+        stat
+        tags
+        updated_record
+    _restore_bulk_selection()
+        iids
+        pending
+    _scan_files_worker()
+        base_name
+        directory
+        error
+        path
+        records
+        stat
+        tags
+    _select_current_in_tree()
+        iid
+        index
+        record
+    _selected_count_tags()
+        item
+        tags
+        values
+    _selected_file_records()
+        iid
+        records
+    _show_preview()
+        available_height
+        available_width
+        cached
+        key
+        mtime
+        path
+        token
+    _song_poster_count()
+        slug
+    _sort_tags_desc()
+        names
+        numbers
+        tags
+    _split_tags()
+        internal
+        listed
+    _start_imagedb()
+        collection
+        database
+        generation
+        internal
+        listed
+        r
+        records
+        uri
+    _step_image()
+        before
+        cur
+        files
+        n
+        old_idx
+    _style_tag_button()
+        active_bg
+        bg
+        border
+        fg
+    _sync_row_colors()
+        colors
+        name
+        tree
+    _tag_directory()
+        base
+    _tag_navigation_records()
+        mode
+    _text_widget_has_focus()
+        widget
+    _thumbs_build_list()
+        allowed
+        key
+        mode
+        name
+        records
+    _thumbs_cached_photo()
+        entry
+    _thumbs_click()
+        index
+        path
+        record
+    _thumbs_cycle_sort()
+        index
+        mode
+        modes
+    _thumbs_double_click()
+        index
+        path
+    _thumbs_index_from_event()
+        c
+        col
+        grid_width
+        index
+        x
+        y
+    _thumbs_min_bytes()
+        kb
+    _thumbs_move_cache()
+        old_cache
+    _thumbs_on_show()
+        key
+    _thumbs_photo_ready()
+        image
+        key
+        kind
+        payload
+    _thumbs_poll_cache()
+        error
+        generation
+        hit
+        processed
+        small
+    _thumbs_redraw()
+        bottom_y
+        c
+        col
+        colors
+        columns
+        first
+        first_row
+        grid_width
+        index
+        last
+        last_row
+        name
+        path
+        photo
+        record
+        records
+        row
+        selected
+        state
+        top_y
+        x0
+        x1
+        x_offset
+        y0
+        y1
+    _thumbs_reflow()
+        c
+        rows
+        width
+    _thumbs_refresh_bulk_values()
+        tags
+    _thumbs_request_photo()
+        generation
+        min_bytes
+        state
+        work()
+            _hit
+            _small
+            display
+            key
+    _thumbs_schedule_poll()
+        delay
+    _thumbs_start_cache()
+        generation
+        min_bytes
+        paths
+        worker()
+            _file
+            hit
+            path
+            small
+    _thumbs_update_buttons()
+        label
+        show_jpg
+        show_png
+    _thumbs_update_info()
+        selected
+        shown
+        state
+        total
+    _title_slug()
+        text
+    _transfer_records()
+        dest
+        done
+        failed
+        record
+        skipped
+        source
+        target
+    _transfer_report()
+        text
+    _update_bulk_status()
+        count
+    _update_file_row()
+        iid
+        index
+        values
+    _update_live_filename_preview()
+        _
+        base_name
+        final_tags
+        number_text
+        preview_name
+        seen
+        tag
+        tags
+    _update_position_text()
+        index
+        mode
+        record
+        records
+    _write_tree_html()
+        body
+        columns
+        display
+        esc
+        handle
+        head
+        headings
+        iid
+        order
+        page_html
+        position
+        rows
+        stamp
+        values
+    add_tag_to_selected()
+        _
+        base_name
+        cur_tags
+        failed
+        lookup
+        message
+        modified_ts
+        new_path
+        new_tags
+        numbers
+        numeric
+        old_path
+        record
+        records
+        renamed
+        skipped_has
+        stat
+        tag
+        tags
+        words
+    choose_directory()
+        chosen
+        initial
+    choose_xfer_dir()
+        chosen
+    clear_imagedb_missing()
+        directory
+    clear_selected_tag_dirs()
+        child
+        errors
+        folder
+        note
+        only
+        tag
+        tags
+    commit_current_image()
+        _
+        base_name
+        deduped
+        final_tags
+        new_name
+        new_norm
+        new_path
+        non_numeric_selected
+        normalized
+        number_text
+        old_norm
+        old_path
+        seen
+        tag
+    edit_selected_songs()
+        editor
+        item
+        selected
+        selection_file
+        title
+        titles
+        values
+    launch_selected_tag_dir()
+        browser
+        folder
+        tags
+    load_image()
+        _
+        numeric_tags
+        path
+        tags
+    make_filename()
+        clean_tags
+    move_selected_tag_dirs()
+        done
+        done_total
+        fail
+        failed
+        handled
+        records
+        skip
+        skipped
+        tag
+        tags
+    on_tab_changed()
+        focus_target
+        selected
+        selected_widget
+    on_tree_double_click()
+        filename
+        record
+        selection
+        values
+    on_tree_select()
+        record
+        selection
+    quick_add_tag()
+        tag
+        tags
+    refresh_files()
+        directory
+        directory_text
+        generation
+    refresh_songs_data()
+        db_args
+        filenames
+        generation
+    rename_current_file()
+        _
+        new_norm
+        new_path
+        new_stem
+        numeric
+        old_norm
+        old_path
+        suffix
+        tags
+        typed
+    rename_selected_tag()
+        current_name_after
+        deduped
+        index
+        managed_tags
+        new_name
+        new_tag
+        new_tags
+        old_tag
+        record
+        rename_jobs
+        seen
+        selection
+        source
+        source_norm
+        source_norms
+        tag
+        target
+        target_norm
+        target_norms
+        values
+    shutdown()
+        funcid
+        job
+        job_name
+        sequence
+        widget
+    split_filename()
+        base_name
+        parts
+        path
+        stem
+        tags
+    thumbs_add_tag_to_selected()
+        _
+        base_name
+        cur_tags
+        entry
+        failed
+        lookup
+        message
+        modified_ts
+        new_path
+        new_tags
+        numbers
+        numeric
+        old_path
+        record
+        records
+        renamed
+        skipped_has
+        stat
+        tag
+        tags
+        words
+    toggle_tag()
+        tag
+    transfer_files_by_tag()
+        choice
+        dest
+        dest_text
+        done
+        failed
+        past
+        records
+        same
+        skipped
+        verb
+        what
+    update_selected_tag_dirs()
+        at_risk
+        child
+        copied
+        errors
+        expected
+        folder
+        record
+        records
+        source
+        tag
+        tags
+        target

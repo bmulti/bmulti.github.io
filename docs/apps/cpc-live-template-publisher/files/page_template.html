@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Article | Mr Bmulti</title>
+<meta content="Educational article" name="description"/>
+<meta content="#0d2531" name="theme-color"/>
+<style>
+:root{color-scheme:light;--ink:#172733;--muted:#52616a;--paper:#fffaf1;--cream:#f4ebda;--line:#ded6c6;--deep:#0d1e2b;--gold:#d7a555;--sea:#317f83;--accent:#166c78}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:linear-gradient(120deg,#0a1a26,#163243 60%,#0a1a26);font-family:Georgia,'Times New Roman',serif;color:var(--ink);text-rendering:optimizeLegibility}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid #d7a555;outline-offset:4px}
+.progress{position:fixed;z-index:40;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#49bac5,#e5b86c)}
+.topbar{position:sticky;z-index:30;top:0;background:rgba(8,27,39,.97);border-bottom:1px solid rgba(222,197,145,.28);color:#fff;backdrop-filter:blur(12px)}
+.topbar-inner{max-width:1400px;margin:auto;min-height:65px;padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:43px;height:43px;object-fit:contain;border-radius:10px;border:1px solid #57616b}
+.brand-name{font:700 19px/1.06 system-ui,sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 10px/1.5 system-ui,sans-serif;color:#d3dfdf;text-transform:uppercase;letter-spacing:.21em;margin-top:4px}
+.top-links{display:flex;align-items:center;gap:25px;font:600 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.top-links a{text-decoration:none;color:#dae5e2}.top-links a:hover{color:#fff}
+.top-links .site-link{border:1px solid #a98d5d;border-radius:4px;padding:9px 14px;color:#f3d6a4}
+.hero{background:radial-gradient(ellipse at 85% 24%,rgba(65,144,162,.34),transparent 50%),linear-gradient(135deg,#092034 10%,#172e35 62%,#1d3d48);color:#fff;overflow:hidden;border-bottom:3px solid #b9935b}
+.hero-shell{max-width:1400px;margin:auto;padding:76px 48px 76px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.85fr);gap:clamp(28px,5vw,85px);align-items:center}
+.eyebrow{font:700 11px/1.6 system-ui,sans-serif;color:#b7e0de;text-transform:uppercase;letter-spacing:.27em;margin:0 0 24px}
+.hero h1{font-size:clamp(49px,6vw,85px);font-weight:600;letter-spacing:-.046em;line-height:1.07;margin:0 0 20px;text-wrap:balance;color:#fff7e9}
+.hero-sub{font-size:clamp(18px,2.3vw,27px);font-style:italic;line-height:1.44;color:#e8c891;max-width:650px;margin:0 0 32px}
+.hero-blurb{color:#e7eded;line-height:1.8;font-size:17px;max-width:660px}.hero-blurb p{margin:0 0 18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font:600 11px/1.45 system-ui,sans-serif;color:#cbdedb;letter-spacing:.1em;text-transform:uppercase}
+.hero-meta span{padding:8px 11px;border:1px solid rgba(201,224,218,.3);border-radius:3px}
+.hero-art{margin:0;position:relative;text-align:center}.hero-art:before{content:'';position:absolute;inset:5% -7% 0 4%;border:1px solid rgba(229,194,127,.32);transform:rotate(3deg);border-radius:5px;pointer-events:none}
+.hero-art img{position:relative;display:block;width:100%;max-width:480px;margin:auto;height:auto;max-height:650px;object-fit:contain;border:7px solid rgba(243,235,216,.13);box-shadow:0 28px 65px #07151cab;border-radius:5px}
+.hero-art figcaption{color:#c8d0d0;font:12px/1.5 system-ui,sans-serif;margin-top:14px;letter-spacing:.04em}
+.hero-art a{display:block}
+.page{max-width:1400px;margin:0 auto;background:var(--paper);box-shadow:0 20px 90px #0005;min-height:100vh}
+.page-layout{display:grid;grid-template-columns:minmax(195px,252px) minmax(0,1fr);gap:clamp(32px,4vw,70px);padding:60px clamp(28px,4vw,70px) 110px}
+.side{align-self:stretch}.toc-box{position:sticky;top:95px;max-height:calc(100vh - 120px);overflow:auto;padding:21px 18px;background:#f5ecdd;border-top:4px solid #bd9554;border-bottom:1px solid #d5c4aa;scrollbar-width:thin}
+.toc-title{margin:0 0 18px;font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#806c4a}
+.toc-box nav{display:flex;flex-direction:column;gap:3px}.toc-box nav a{display:grid;grid-template-columns:28px 1fr;gap:7px;text-decoration:none;padding:8px 5px;font:500 12px/1.48 system-ui,sans-serif;color:#33444a;border-bottom:1px solid #e3d7c5}
+.toc-box nav a:hover,.toc-box nav a:focus{color:#07657a;background:#e9dccb}.toc-n{color:#9e7d4c;font-weight:700}
+.toc-bottom{font:italic 14px/1.6 Georgia,serif;margin:21px 4px 0;color:#6c5d47}
+.mobile-index{display:none}
+.article{min-width:0;max-width:900px}.article-intro{padding-bottom:12px}.article-intro .preface-tag{display:block;font:700 11px system-ui,sans-serif;letter-spacing:.2em;color:#b17c43;text-transform:uppercase;margin-bottom:22px}
+.article-intro .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.8;color:#2c3b42}
+.chapter{padding-top:52px;margin-top:43px;clear:both;border-top:1px solid var(--line);display:flow-root}.chapter:first-of-type{margin-top:30px}
+.chapter-line{display:flex;align-items:center;gap:16px}.chapter-number{font:700 11px system-ui,sans-serif;letter-spacing:.16em;color:#a97940;white-space:nowrap}.chapter-rule{height:1px;background:linear-gradient(90deg,#d1b989,transparent);width:92px}
+h2{margin:19px 0 25px;font-size:clamp(33px,3.4vw,48px);line-height:1.19;letter-spacing:-.027em;max-width:820px;font-weight:600;color:#182b35;text-wrap:balance}
+.chapter-body p{font-size:18px;line-height:1.88;margin:0 0 21px;color:#26353d;hyphens:auto}
+.chapter-body p:first-child::first-letter{font-size:1em}
+.chapter-body strong{color:#1a4852;font-weight:700}.chapter-body em{font-style:italic}
+.chapter-body a{color:#056b75;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.illustration{margin:24px 0 28px;background:#e9dfcc;border:1px solid #d8cbb8;padding:10px;box-shadow:0 14px 30px #19252a1c;break-inside:avoid;max-width:100%}
+.illustration img{width:100%;height:auto;display:block;object-fit:contain;max-height:none}.illustration .image-link{display:block;cursor:zoom-in;overflow:hidden}.illustration .image-link img{transition:transform .25s ease}.illustration .image-link:hover img{transform:scale(1.015)}
+.illustration figcaption{font:12px/1.6 system-ui,sans-serif;color:#596367;padding:10px 6px 3px;border-top:1px solid #d4c6b2;margin-top:9px}
+.illustration.is-right{float:right;width:min(44%,360px);margin:7px 0 28px 30px}.illustration.is-left{float:left;width:min(44%,360px);margin:7px 30px 28px 0}
+.illustration.is-wide{clear:both;width:100%;margin:35px 0 36px}.illustration.is-wide img{max-height:710px;object-fit:contain}
+.illustration--portrait.is-right{width:min(42%,355px)}
+.illustration--poster.is-right,.illustration--poster.is-left{width:min(43%,370px)}
+.chapter:nth-of-type(odd) h2{color:#1e3e46}
+.closing-quote{margin:64px 0 20px;border-top:1px solid #c8aa77;border-bottom:1px solid #c8aa77;padding:33px 4%;text-align:center;color:#21474f;font:italic clamp(23px,2.5vw,32px)/1.52 Georgia,serif}
+.footer{background:#0d2531;color:#f2ecdf;text-align:center;padding:55px 25px 50px;border-top:5px solid #c09b62}
+.footer img{width:62px;height:62px;object-fit:contain;border-radius:10px;margin-bottom:18px}
+.footer h2{color:#fff1d4;font-size:27px;margin:0 auto 12px}.footer p{max-width:600px;margin:12px auto;font:15px/1.7 system-ui,sans-serif;color:#c8d4d3}
+.footer a{color:#f3d09c}.footer small{font:12px system-ui,sans-serif;color:#93a5aa;display:block;margin-top:24px}
+.back{display:inline-block;color:#bce1de;text-decoration:none;margin-top:17px;font:600 12px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+@media(max-width:1050px){.hero-shell{grid-template-columns:minmax(0,1fr) minmax(300px,.76fr);padding:56px 32px}.page-layout{grid-template-columns:210px minmax(0,1fr);gap:30px;padding:45px 27px 85px}.chapter-body p{font-size:17px}.illustration.is-left,.illustration.is-right{width:min(47%,310px)}}
+@media(max-width:760px){.topbar-inner{padding:8px 15px}.brand-name{font-size:17px}.top-links{gap:10px}.top-links a:not(.site-link){display:none}.top-links .site-link{padding:8px;font-size:10px}.hero-shell{display:flex;flex-direction:column;padding:44px 23px 55px;gap:23px}.hero h1{font-size:clamp(43px,9vw,65px)}.hero-sub{font-size:21px}.hero-blurb{font-size:16px}.hero-art{max-width:470px}.hero-art img{max-height:none}.page-layout{display:block;padding:34px 24px 75px}.side{display:none}.mobile-index{display:block;margin-bottom:35px}.mobile-index details{border:1px solid #d6be97;background:#f1e4cf;padding:13px 18px}.mobile-index summary{cursor:pointer;font:700 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.mobile-index nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:18px}.mobile-index nav a{text-decoration:none;font:13px/1.5 system-ui,sans-serif;color:#285660}.mobile-index .toc-n{margin-right:6px}.chapter{padding-top:35px;margin-top:36px}.chapter h2{font-size:clamp(30px,7vw,40px)}.chapter-body p{font-size:17px;line-height:1.84}.illustration.is-right,.illustration.is-left{float:none;width:100%;max-width:440px;margin:24px auto 28px}.illustration.is-wide{margin:27px 0}.closing-quote{font-size:24px}}
+@media(max-width:480px){.page-layout{padding:28px 18px 55px}.hero-shell{padding:30px 18px 44px}.hero h1{font-size:43px}.hero-sub{font-size:18px}.hero-blurb p{font-size:15px}.hero-meta span{font-size:9px}.top-links .site-link{letter-spacing:0}.mobile-index nav{grid-template-columns:1fr}.chapter-body p{font-size:16.4px;line-height:1.78}.chapter{padding-top:30px}.chapter h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.illustration .image-link img{transition:none}}
+@media print{.topbar,.side,.mobile-index,.progress,.back{display:none!important}.hero{background:#fff!important;color:#222!important}.hero h1,.hero-sub,.hero-blurb,.eyebrow{color:#222!important}.hero-shell{padding:20px;display:block}.hero-art{width:240px;float:right;margin:0 0 20px 25px}.hero-art img{max-height:300px}.page{box-shadow:none}.page-layout{display:block;padding:0 25px}.article{max-width:100%}.chapter{page-break-before:auto}.illustration,.chapter h2{break-inside:avoid}.illustration{box-shadow:none}.footer{background:#fff;color:#222}.footer p,.footer h2{color:#222}}
+
+/* Editorial supplements: external directory and an accessible ESOL learning dictionary */
+#external-links,#dictionary{scroll-margin-top:92px}
+.page-index-anchor{scroll-margin-top:88px}
+.toc-special{font-weight:750!important;color:#0c6872!important;border-top:1px solid #bdac90!important;margin-top:8px!important}
+.vocab-toc{margin:14px 0 0;border:1px solid #d9c8af;background:#faf5eb;padding:7px 8px 10px}
+.vocab-toc summary{cursor:pointer;font:700 11px/1.55 system-ui,sans-serif;color:#2e6973;letter-spacing:.055em}
+.vocab-toc-inner{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.vocab-toc-inner a{padding:3px 6px;font:11px/1.45 system-ui,sans-serif;text-decoration:none;color:#2b4b50;background:#fff;border:1px solid #e4d9c7;border-radius:2px}
+.vocab-toc-inner a:hover{background:#e2efef;color:#064d5a}
+.supplement{padding-top:60px;margin-top:72px;border-top:2px solid #b7a27f;clear:both;display:flow-root}
+.supplement h2{font-size:clamp(33px,4vw,48px);line-height:1.15;letter-spacing:-.035em;color:#203e46;margin:0 0 22px}
+.supplement-lead{font:18px/1.85 Georgia,serif;color:#354b54;margin:0 0 27px}
+.resource-grid{list-style:none;padding:0;margin:22px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.resource-card{border:1px solid #d5c7b2;border-radius:4px;background:linear-gradient(165deg,#fffdf8,#f5ecdf);padding:22px;box-shadow:0 10px 21px #28404912;min-width:0}
+.resource-type{font:750 10px/1.5 system-ui,sans-serif;color:#867049;letter-spacing:.15em;text-transform:uppercase}
+.resource-card h3{font:700 20px/1.35 Georgia,serif;margin:11px 0 10px}.resource-card h3 a{color:#0b5b6b;text-decoration-thickness:1px;text-underline-offset:4px}
+.resource-card h3 a:hover{color:#af7236}.resource-card p{font:14px/1.66 system-ui,sans-serif;color:#4a5d62;margin:0 0 15px}
+.resource-card code{font:11px/1.5 ui-monospace,monospace;color:#6f6960;overflow-wrap:anywhere}
+.dictionary-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0;background:#eef2ee;border:1px solid #cbd8cf;padding:15px 17px}
+.dictionary-controls label{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.03em;color:#31525a}
+.dictionary-controls input{flex:1;min-width:170px;min-height:42px;border-radius:3px;border:1px solid #adc4bd;padding:10px 12px;font:15px system-ui,sans-serif;background:#fff;color:#153544}
+.dictionary-controls input:focus{outline:3px solid #d3a95f;outline-offset:1px}
+#dictionary-count{white-space:nowrap;font:700 12px/1.3 system-ui,sans-serif;color:#2c6e71}
+.dictionary-jumps{margin:8px 0 22px;background:#f4eadb;border:1px solid #dfc9a7;padding:14px 17px}
+.dictionary-jumps summary{font:700 13px/1.5 system-ui,sans-serif;color:#22535d;cursor:pointer}.dictionary-jumps nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.dictionary-jumps nav a{font:13px/1.4 system-ui,sans-serif;text-decoration:none;background:#fff;border:1px solid #d7cbbb;padding:6px 10px;border-radius:2px;color:#235f65}
+.dictionary-jumps nav a:hover{background:#e0efed}
+.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.word-card{scroll-margin-top:95px;background:#fffdf7;border:1px solid #d9d2c4;border-left:4px solid #3c8d8f;padding:20px 21px;min-width:0;box-shadow:0 6px 17px #1b33380e}
+.word-card:target{outline:3px solid #b88946;outline-offset:3px;background:#fff7df}
+.word-card[hidden]{display:none}.word-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.word-head h3{font:700 23px/1.2 Georgia,serif;color:#154b55;margin:0;overflow-wrap:anywhere}
+.word-type{font:italic 12px/1.5 Georgia,serif;color:#846c4c}
+.word-card p{font:14px/1.63 system-ui,sans-serif;color:#344b51;margin:0 0 11px}
+.word-card p span{font:800 10px/1.4 system-ui,sans-serif;color:#876b44;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:3px}
+.word-card .word-example{font-style:italic;border-top:1px solid #e5ded0;padding-top:10px}
+.word-card .word-note{color:#446067}.word-up{font:700 10px/1.4 system-ui,sans-serif;color:#3a7478;text-decoration:none;letter-spacing:.02em}
+.word-no-results{font:16px/1.6 system-ui,sans-serif;color:#8c483c}
+.return-line{clear:both;margin:30px 0 0;text-align:right;font:700 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#226574}
+.return-line a{text-decoration:none}.return-line a:hover{text-decoration:underline}
+@media(max-width:920px){.resource-grid,.word-grid{grid-template-columns:1fr}.resource-card{padding:19px}}
+@media(max-width:760px){.vocab-toc{margin-top:14px}.vocab-toc-inner{gap:6px}.mobile-index nav a.toc-special{padding-top:7px}.supplement{padding-top:40px;margin-top:50px}.supplement h2{font-size:34px}.supplement-lead{font-size:16px}.resource-grid,.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dictionary-controls{align-items:stretch}.dictionary-controls label{width:100%}}
+@media(max-width:610px){.resource-grid,.word-grid{grid-template-columns:1fr}.dictionary-controls input{width:100%;flex-basis:100%}.dictionary-controls{gap:8px}.word-card{padding:17px}}
+@media print{.vocab-toc,.dictionary-controls,.dictionary-jumps,.word-up,.return-line{display:none!important}.word-grid{grid-template-columns:1fr 1fr}.resource-grid{grid-template-columns:1fr 1fr}.word-card{break-inside:avoid}.supplement{break-before:page}}
+.external-toc .vocab-toc-inner{display:flex;flex-direction:column;align-items:stretch}.external-toc .vocab-toc-inner a{display:block;overflow-wrap:anywhere}
+
+/* Mathematical content and self-contained visual elements */
+.brand-emblem{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;border:1px solid #8aabaf;background:#173c4a;color:#efd4a4;font:700 29px/1 Georgia,serif}
+.hero-art .equation-art{position:relative;max-width:480px;margin:auto;text-align:left;border:7px solid rgba(243,235,216,.13);background:linear-gradient(145deg,#102c38,#122936);border-radius:5px;padding:clamp(21px,3vw,38px);box-shadow:0 28px 65px #07151cab;color:#f7eddb}
+.equation-art .art-heading{font:700 11px/1.6 system-ui,sans-serif;color:#b7d3d4;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+.equation-art .art-row{display:grid;grid-template-columns:32px 1fr;gap:13px;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(245,222,178,.17)}
+.equation-art .art-row:last-child{border:0}
+.equation-art .art-n{color:#d3a05c;font:700 12px system-ui,sans-serif}
+.equation-art .art-eq{font:clamp(17px,2vw,23px)/1.5 Georgia,serif;letter-spacing:.006em;overflow-wrap:anywhere}
+.equation-art .art-foot{border-top:1px solid rgba(245,222,178,.2);padding-top:16px;margin-top:10px;font:12px/1.6 system-ui,sans-serif;color:#b7d3d4}
+.math-panel{clear:both;margin:25px 0 30px;padding:21px 26px;background:linear-gradient(135deg,#eef3ef,#f6f0e6);border-left:4px solid #3e8587;border-top:1px solid #d8dfd6;border-bottom:1px solid #d8dfd6;overflow-x:auto}
+.math-label{margin:0 0 12px;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#346a74}
+.math-row{font:clamp(17px,2vw,23px)/1.6 Georgia,serif;color:#1e4149;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+.math-row sub,.math-row sup{font-size:.68em}
+.math-note{margin:10px 0 0!important;color:#506469!important;font:13px/1.7 system-ui,sans-serif!important}
+.chapter-body strong.lead-key{color:#205e66}
+@media(max-width:760px){.hero-art .equation-art{padding:25px}.math-panel{padding:17px 17px}.math-row{font-size:18px}}
+@media print{.hero-art .equation-art{box-shadow:none;border-color:#ccc;background:#fff;color:#222}.equation-art .art-row,.equation-art .art-heading,.equation-art .art-n,.equation-art .art-eq,.equation-art .art-foot{color:#222!important}.math-panel{break-inside:avoid}}
+</style>
+</head><body id="top"><div aria-hidden="true" class="progress" id="progress"></div>
+<header class="topbar"><div class="topbar-inner">
+<a aria-label="Back to the beginning" class="brand" href="#top"><span aria-hidden="true" class="brand-emblem">Σ</span><span><span class="brand-name">Mr Bmulti</span><small>Mathematics · Nature · Learning</small></span></a>
+<div class="top-links"><a href="#article">Read the essay</a><a href="#chapter-06">The final concept</a><a class="site-link" href="https://mrbmulti.com" rel="noopener" target="_blank">MrBmulti.com</a></div>
+</div></header>
+<div class="page"><section aria-labelledby="page-title" class="hero">
+<div class="hero-shell">
+<div class="hero-copy"><div class="eyebrow"></div>
+<h1 id="page-title"></h1>
+<p class="hero-sub"></p>
+<div class="hero-blurb"></div>
+<div class="hero-meta"></div>
+</div>
+<figure class="hero-art"><div aria-label="Six connected mathematical concepts" class="equation-art" role="img">
+<div class="art-heading">Mathematical observations</div>
+
+
+
+
+
+
+<div class="art-foot">Each expression introduces a separate research question.</div>
+</div><figcaption>Mathematical observations and natural analogies</figcaption></figure>
+</div></section>
+<div class="page-layout">
+<aside class="side"><div class="toc-box"><p class="toc-title">Inside this essay</p><nav aria-label="Essay chapters and learning resources" id="page-index"></nav><details class="vocab-toc"><summary>ESOL word index</summary><div class="vocab-toc-inner"></div></details><details class="vocab-toc external-toc"><summary>External links · 8 sources</summary><div class="vocab-toc-inner"></div></details><p class="toc-bottom">Knowledge demands curiosity. Truth demands evidence. Wisdom demands humanity.</p></div></aside>
+<div class="article" id="article">
+<div class="mobile-index"><details id="mobile-page-index"><summary>Explore the chapters</summary><nav aria-label="Essay chapters and learning resources"></nav><details class="vocab-toc"><summary>ESOL word index</summary><div class="vocab-toc-inner"></div></details><details class="vocab-toc external-toc"><summary>External links · 8 sources</summary><div class="vocab-toc-inner"></div></details></details></div>
+<div class="article-intro"><span class="preface-tag"></span>
+
+</div>
+<section aria-labelledby="external-heading" class="supplement external-section" id="external-links">
+<div class="chapter-line"><span class="chapter-number">FURTHER EXPLORATION</span><span class="chapter-rule"></span></div>
+<h2 id="external-heading">External Learning Links</h2>
+<p class="supplement-lead">The resources below offer further exploration. External links require an internet connection.</p>
+<ul class="resource-grid"></ul>
+<p class="return-line"><a href="#page-index">Back to the page index ↑</a></p>
+</section>
+<section aria-labelledby="dictionary-heading" class="supplement dictionary-section" id="dictionary">
+<div class="chapter-line"><span class="chapter-number">ENGLISH FOR SPEAKERS OF OTHER LANGUAGES</span><span class="chapter-rule"></span></div>
+<h2 id="dictionary-heading">ESOL Dictionary</h2>
+<p class="supplement-lead">An alphabetical guide to the terms used in this article.</p>
+<div class="dictionary-controls"><label for="word-search">Search the dictionary</label><input aria-controls="word-grid" autocomplete="off" id="word-search" placeholder="Type a word or a meaning" type="search"/><span aria-live="polite" id="dictionary-count">0 terms</span></div>
+<details class="dictionary-jumps"><summary>Jump to a word · alphabetical index</summary><nav aria-label="Dictionary words"></nav></details>
+<div class="word-grid" id="word-grid"></div>
+<p class="word-no-results" hidden="" id="no-results">No matching words. Try a shorter search.</p>
+<p class="return-line"><a href="#page-index">Back to the page index ↑</a></p>
+</section>
+<div class="closing-quote"></div>
+</div>
+</div>
+<footer class="footer"><h2>Mr Bmulti</h2><p>An educational article from Mr Bmulti.</p>
+<p><a href="https://mrbmulti.com" rel="noopener" target="_blank">MrBmulti.com</a></p><a class="back" href="#top">Return to the beginning ↑</a>
+<small>Christopher Patrick Cotton · Mr Bmulti</small></footer></div>
+<script>(function(){const bar=document.getElementById('progress');let queued=false;function update(){const doc=document.documentElement;const full=doc.scrollHeight-innerHeight;bar.style.width=(full>0?Math.min(100,100*scrollY/full):0)+'%';queued=false}window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});window.addEventListener('resize',update);update()})();</script>
+<script>(function(){
+const search=document.getElementById('word-search');
+const cards=Array.from(document.querySelectorAll('.word-card'));
+const count=document.getElementById('dictionary-count');
+const noResults=document.getElementById('no-results');
+if(!search)return;
+search.addEventListener('input',function(){
+const q=this.value.trim().toLocaleLowerCase();let visible=0;
+for(const card of cards){const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)visible++}
+count.textContent=visible+' of '+cards.length+' terms';noResults.hidden=visible!==0;
+});
+for(const link of document.querySelectorAll('a[href^="#word-"]')){link.addEventListener('click',function(){
+if(search.value){search.value='';search.dispatchEvent(new Event('input'))}
+});}
+})();</script>
+<template id="tpl-chapter"><section class="chapter">
+<div class="chapter-line"><span class="chapter-number"></span><span class="chapter-rule"></span></div>
+<h2 id="heading-01"></h2>
+<div class="chapter-body"></div></section></template><template id="tpl-math-panel"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+
+<p class="math-note"></p></div></template><template id="tpl-math-row"><div class="math-row">P &gt; n</div></template><template id="tpl-art-row"><div class="art-row"><span class="art-n">01</span><span class="art-eq">P &gt; n</span></div></template><template id="tpl-resource"><li class="resource-card"><span class="resource-type">Deep learning</span><h3><a href="https://arxiv.org/abs/1912.02292" rel="noopener noreferrer" target="_blank">Deep Double Descent <span aria-hidden="true">↗</span></a></h3><p>Empirical study of a second decline in test error</p><code>arxiv.org</code></li></template><template id="tpl-word"><article class="word-card" data-definition="the ability to change successfully in new conditions" data-word="adaptability" id="word-adaptability">
+<div class="word-head"><h3>adaptability</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the ability to change successfully in new conditions</p>
+<p class="word-example"><span>Example</span>Biological redundancy may improve adaptability</p>
+<p class="word-note"><span>Why learn it</span>Use this word to discuss how living or learning systems respond to change</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article></template><template id="tpl-toc-row"><a href="#chapter-01"><span class="toc-n">01</span><span>Generalization Despite Overparameterization</span></a></template><template id="tpl-toc-special"><a class="toc-special" href="#external-links"><span class="toc-n">↗</span><span>External learning links</span></a></template><template id="tpl-external-link"><a href="https://arxiv.org/abs/1912.02292" rel="noopener noreferrer" target="_blank">Deep Double Descent ↗</a></template><template id="tpl-word-link"><a href="#word-adaptability">adaptability</a></template></body></html>

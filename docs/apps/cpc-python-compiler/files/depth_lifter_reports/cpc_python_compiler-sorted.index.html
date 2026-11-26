@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_python_compiler-sorted.index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_python_compiler-sorted.index.html</h1><pre class="report">source_file = cpc_python_compiler.py
+source_modified = 2026-11-22 16:42:17
+name(parameters) -&gt; return  [decorators]    first line   (classes: first-last)
+
+app_dir()    291
+attach(parent, context=None)    5522
+main()    5526
+class PythonCompiler    419-5519
+    __init__(self, master, embedded=False, host_context=None)    461
+    _active_job_apps(self)    3213
+    _add_common_menu_items(self, menu, source)    2322
+    _add_job_controls(self, parent)    2537
+    _app_details(app)  [@staticmethod]    3500
+    _app_icon_file(self, source)    5165
+    _app_output_paths(self, app)    3179
+    _append_log(self, lines)    3098
+    _apply_ui_theme_choice(self)    3005
+    _available_executable(row)  [@staticmethod]    3553
+    _browse_code_directory(self)    2009
+    _browse_common_code_dir(self)    2248
+    _browse_common_dir(self)    2264
+    _browse_default_directory(self)    2059
+    _browse_exe_directory(self)    3310
+    _browse_gateway_file(self)    969
+    _browse_output_directory(self)    3191
+    _browse_package_folder(self)    4167
+    _browse_python_exe(self)    3275
+    _browse_settings_folder(self)    861
+    _build_code_browser_tab(self)    1201
+    _build_compile_explorer_tab(self)    1441
+    _build_compiler_tab(self)    1111
+    _build_config_tab(self)    2730
+        bind_scrolling(widget)    2776
+        block(row, title)    2783
+        button(frame, row, column, text, command)    2812
+        exclusive_list_changed(edited, other)    2910
+        field(frame, row, label, variable, readonly=False, commit=None)    2796
+        note(frame, row, text)    2791
+        scroll_linux_down(_event)    2772
+        scroll_linux_up(_event)    2768
+        scroll_wheel(event)    2761
+    _build_gateway_tab(self)    2987
+    _build_in(self, container)    1025
+    _build_log_tab(self)    2550
+    _build_output_tab(self)    2592
+    _build_package_tab(self)    4204
+    _build_ui_choices_tab(self)    2949
+    _bundle_files(self, source)    4186
+    _cancel_everything(self, log=True)    5513
+    _capture_current_window_size(self)    2997
+    _clean_temp_build(self, job, paths)    3252
+    _clear_output_results(self)    3775
+    _clear_tree_holder(holder, export_bar)  [@staticmethod]    1165
+    _close_app_logs(self, job)    4777
+    _code_compile_alert(self, records)    4059
+    _code_directory_default(self)    2050
+    _code_directory_up(self)    2017
+    _code_filter_changed(self)    2112
+    _code_folder_entered(self)    2006
+    _code_name_clashes(self, records)    4042
+    _code_open_row(self, event=None)    2034
+    _code_python_records(self, iids)    4002
+    _code_right_click(self, event)    2202
+    _code_selected_records(self)    4075
+    _code_subdirs_only_view(self)    2025
+    _code_subdirs_toggled(self)    2029
+    _commit_gateway_field(self)    944
+        apply(text)    945
+    _commit_path_field(self, shown_var, current_text, apply)    931
+    _commit_registry_field(self)    961
+        apply(text)    962
+    _commit_settings_field(self)    952
+        apply(text)    953
+    _common_code_dir(self)    2241
+    _common_dir(self)    2257
+    _compile_apps(self, apps)    4682
+    _compiler_right_click(self, event)    2508
+    _copy_associated_files(self, job, source, target)    5183
+    _copy_common_files(self, job, target)    2273
+    _copy_selected_log(self)    3139
+    _copy_to_apps_folder(self, job, app, exe, layout, apps_folder)    5125
+    _default_temp_root(self)    3209
+    _delete_selected_from_gateway(self)    3455
+    _deploy_both_alert(self, items, missing, unfinished)    5102
+    _deploy_selected(self, kind)    5057
+    _edit_feedback_notes(self, source)    2301
+    _english_help_file(self, source)    5143
+    _ensure_local_gateway_copy(self)    1005
+    _ensure_worker(self, kind=&#x27;compile&#x27;)    4745
+    _exe_folder(self)    3285
+    _existing_file_conflicts(self, apps)    4615
+    _explorer_browse_directory(self)    1518
+    _explorer_choose_registry(self)    1349
+    _explorer_compile_outdated(self)    1829
+    _explorer_compile_records(self, records)    1791
+    _explorer_compile_selected(self)    1822
+    _explorer_default_registry(self)    1362
+    _explorer_delete_all(self)    1878
+    _explorer_delete_selected(self)    1862
+    _explorer_finish_scan(self, matches, errors, folder)    1630
+    _explorer_is_compiled_path(path, compiled_folder)  [@staticmethod]    1562
+    _explorer_load_registry(self)    1394
+    _explorer_open_editor(self)    1891
+    _explorer_populate(self)    1665
+    _explorer_record_compile(self, app)    1939
+    _explorer_registry_path(self)    1341
+    _explorer_remove_selected(self)    1841
+    _explorer_right_click(self, event)    1907
+    _explorer_save_registry(self)    1426
+    _explorer_scan_worker(self, folder, recursive, compiled_folder, excluded_subdirs, include_prefix)    1568
+        progress(force=False)    1576
+        visit(current, included)    1583
+    _explorer_search_new(self)    1528
+    _explorer_selected_records(self)    1711
+    _explorer_set_registry_path(self, path)    1365
+    _explorer_source_fields(path)  [@staticmethod]    1321
+    _explorer_status(self, record)    1655
+    _explorer_unhide_selected(self)    1852
+    _explorer_update_gateway_json(self)    1715
+        record_path(item)    1750
+    _explorer_visibility_changed(self)    1514
+    _format_size(num_bytes)  [@staticmethod]    2117
+    _format_time(timestamp)  [@staticmethod]    2126
+    _gateway_exe_path(self)    997
+    _gateway_path(self)    1001
+    _gateway_source_path(self)    984
+    _gateway_update(self, job, app, deployed)    5226
+    _go_to_code_directory(self, folder, subdir_parent=None)    1994
+    _has_runtime_hooks_module(app_path, common_code_dir=&#x27;&#x27;)  [@staticmethod]    4631
+    _host_tag()  [@staticmethod]    4145
+    _is_config_json(path)  [@staticmethod]    5178
+    _job_log(self, job, text)    4805
+    _kill_current_process(self)    5493
+    _kill_tree(self, proc)    4816
+    _load_config(self)    730
+    _log(self, text)    3091
+    _make_code_tree(self)    1293
+    _make_compiler_tree(self)    1178
+    _make_explorer_tree(self)    1497
+    _make_output_tree(self)    2619
+    _make_package_tree(self)    4231
+    _mark_published(self, app, tag)    3709
+    _move_settings_to(self, folder)    821
+    _norm_path(text)  [@staticmethod]    5043
+    _on_tab_changed(self, event=None)    1103
+    _open_app_logs(self, job, app, paths)    4784
+    _open_folder(self, folder)    4559
+    _open_source_editor(self, path)    2371
+    _other_language_help_files(self, source)    5151
+    _output_description_motion(self, event)    2685
+    _output_description_tip_hide(self, event=None)    2675
+    _output_right_click(self, event)    2644
+    _output_root(self)    3161
+    _output_slug(value)  [@staticmethod]    3157
+    _output_values(self, source, row)    3725
+    _package_app_files(self, source, exe)    4346
+    _package_deb(self, app, exe, slug, version, outdir)    4494
+    _package_dmg(self, app, exe, slug, base, outdir)    4537
+    _package_folder(self)    4160
+    _package_formats(self)    4150
+    _package_inno(self, app, exe, slug, base, version, outdir, start_folder)    4445
+    _package_one(self, item, content, fmt, outdir, start_folder)    4385
+    _package_right_click(self, event)    4261
+    _package_tree_files(root)  [@staticmethod]    4319
+    _package_worker(self, items, content, fmt, outdir, start_folder)    4366
+    _populate_code_tree(self)    2178
+    _prepare_app_metadata(self, app)    3485
+    _project_changed(self, event=None)    3916
+    _projects(app)  [@staticmethod]    3060
+    _pump(self)    5399
+    _pyinstaller_available(self, python)    4584
+    _python_exe(self)    3262
+    _read_json_file(self, path)    720
+    _rebuild_treeviews(self)    2717
+    _recent_add(self)    2083
+    _recent_open(self)    2105
+    _recent_remove(self)    2092
+    _record_output_result(self, app, executable, result)    3689
+    _record_test_result(self, app, kind, success, detail)    3560
+    _refresh_log_search(self)    3118
+    _refresh_output_results(self)    3760
+    _refresh_package_list(self)    4240
+    _refresh_recent_widgets(self)    1984
+    _refresh_source_fields(self, paths, gateway_save=False)    3387
+    _remember_directory(self, folder, save=True)    1966
+    _reset_exe_directory(self)    3320
+    _reset_gateway_file(self)    981
+    _restore_output_results(self)    3526
+    _root_app(source)  [@staticmethod]    4182
+    _run_compile_job(self, job)    4834
+        mark_rest_cancelled(from_index)    4845
+    _run_deploy_job(self, job)    5327
+    _run_source_python(self, paths)    2387
+    _same_path(a, b)  [@staticmethod]    717
+    _save_default_directory(self)    2075
+    _save_settings_clicked(self)    877
+    _select_tab_path(self, path)    1094
+    _selected_apps(self)    3954
+    _serialize_output_results(self)    3507
+    _set_gateway_file(self, path)    910
+    _set_status(self, text)    3079
+    _settings_to_default(self)    874
+    _settings_to_exe_folder(self)    870
+    _show_code_preview(self, path)    2405
+        _copy_all()    2483
+        _open_file()    2487
+        _yset(first, last)    2463
+        _yview(*args)    2459
+    _show_last_log(self, source)    2330
+    _show_output_log(self, source)    2672
+    _source_fields(path)  [@staticmethod]    3358
+    _source_folder(source)  [@staticmethod]    2297
+    _source_from_spec(folder, slug)  [@staticmethod]    3574
+    _source_package_files(self, source)    4326
+    _start_menu_add(self, job, app, deployed)    5274
+    _start_menu_dir(self)    3293
+    _start_pump(self)    5395
+    _stem_files_for_copy(self, source)    4598
+    _subdir_entry_script(folder)  [@staticmethod]    3979
+    _submit_job(self, kind, items, opts)    4713
+    _sync_output_row(self, source)    3747
+    _tab_path_current(self)    1089
+    _test_targets(self)    4105
+    _update_job_status(self)    5458
+    _use_current_as_default(self)    2070
+    _validated_window_size(self)    699
+    _worker_loop(self, job_queue=None)    4759
+    _write_runtime_hook(self, paths, app_path)    4638
+    add_start_menu_selected(self)    5050
+    cancel_all_jobs(self)    5509
+    cancel_job(self)    5498
+    clear_log(self)    3151
+    clear_temp_compile(self)    3223
+    close_app(self)    899
+    colors(self)  [@property]    457
+    compile_all_shown(self)    4130
+    compile_code_selected(self)    4081
+    compile_code_shown(self)    4094
+    compile_selected(self)    4119
+    load_gateway(self)    3832
+    open_exe_folder(self)    3324
+    open_output_root(self)    3340
+    open_package_folder(self)    4176
+    package_selected(self)    4285
+    rebuild_outputs(self)    3596
+    refresh_code_list(self)    2132
+    refresh_list(self)    3920
+    save_config(self)    801
+    shutdown(self)    888
+    sync_config_to_dict(self)    748
+    test_selected_executable(self)    3803
+    test_selected_python(self)    3787
+    update_gateway_and_start_menu_selected(self)    5053
+    update_gateway_selected(self)    5047
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

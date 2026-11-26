@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_image_renamer2 structure</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css">.structure-table{overflow-x:auto;margin-top:16px}.structure-table table{border-collapse:collapse;width:100%;font-size:13px}.structure-table th,.structure-table td{border:1px solid var(--border);padding:5px 9px;text-align:left;vertical-align:top}.structure-table th{background:var(--panel);white-space:nowrap}.structure-table tbody tr:nth-child(even){background:var(--panel)}</style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_image_renamer2 structure</h1><div class="structure-table"><table><thead><tr><th>Depth</th><th>Type</th><th>Name</th><th>Parameters</th><th>Returns</th><th>Decorators</th><th>Line</th><th>End</th><th>Parent</th></tr></thead><tbody><tr><td>1</td><td>def</td><td>__init__</td><td>self, root, name=&#x27;ImageRenamerLoader&#x27;</td><td></td><td></td><td>505</td><td>515</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>__init__</td><td>self, root, embedded=False, host_context=None</td><td></td><td></td><td>574</td><td>739</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_dark_theme</td><td>self</td><td></td><td></td><td>794</td><td>811</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_filter_and_sort</td><td>self</td><td></td><td></td><td>3199</td><td>3218</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_imagedb_search</td><td>self</td><td></td><td></td><td>4272</td><td>4274</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_preview</td><td>self, preview</td><td></td><td></td><td>2877</td><td>2884</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_search_change</td><td>self</td><td></td><td></td><td>3193</td><td>3197</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_selected_theme</td><td>self</td><td></td><td></td><td>1681</td><td>1715</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_song_filter_and_sort</td><td>self</td><td></td><td></td><td>4093</td><td>4106</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_song_search_change</td><td>self</td><td></td><td></td><td>4088</td><td>4091</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_bind_events</td><td>self</td><td></td><td></td><td>2227</td><td>2266</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_config_tab</td><td>self</td><td></td><td></td><td>1572</td><td>1635</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_counts_tab</td><td>self</td><td></td><td></td><td>2109</td><td>2184</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_files_tab</td><td>self</td><td></td><td></td><td>2034</td><td>2106</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_imagedb_tab</td><td>self</td><td></td><td></td><td>4166</td><td>4212</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_notes_tab</td><td>self</td><td></td><td></td><td>973</td><td>1019</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_songs_data_tab</td><td>self</td><td></td><td></td><td>2186</td><td>2225</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_tag_tab</td><td>self</td><td></td><td></td><td>1717</td><td>2029</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_thumbs_tab</td><td>self</td><td></td><td></td><td>1031</td><td>1110</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui</td><td>self</td><td></td><td></td><td>907</td><td>946</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui_choices_tab</td><td>self</td><td></td><td></td><td>1655</td><td>1670</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_capture_current_size</td><td>self</td><td></td><td></td><td>1672</td><td>1679</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_check_mongo_async</td><td>self</td><td></td><td></td><td>741</td><td>743</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_choose_app_path</td><td>self, variable, title</td><td></td><td></td><td>1645</td><td>1653</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_choose_cc_lib_dir</td><td>self</td><td></td><td></td><td>1637</td><td>1643</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_clean_stem</td><td>stem</td><td></td><td>@staticmethod</td><td>2593</td><td>2595</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_clean_tag_name</td><td>self, raw</td><td></td><td></td><td>3773</td><td>3793</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_current_navigation_index</td><td>self, records=None</td><td></td><td></td><td>2917</td><td>2924</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_directory_is_valid</td><td>self</td><td></td><td></td><td>2284</td><td>2286</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_dispatch_embedded_key</td><td>self, handler, event</td><td></td><td></td><td>2279</td><td>2282</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_embedded_tab_is_active</td><td>self</td><td></td><td></td><td>2268</td><td>2277</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_export_html</td><td>self, tree, title</td><td></td><td></td><td>4582</td><td>4588</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_files_display_records</td><td>self</td><td></td><td></td><td>2931</td><td>2947</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_finish_file_scan</td><td>self, generation, directory_text, load_last, records, error</td><td></td><td></td><td>2404</td><td>2470</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_finish_imagedb</td><td>self, generation, docs, counts, missing, error, location</td><td></td><td></td><td>4510</td><td>4534</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_finish_mongo_check</td><td>self, ok, error</td><td></td><td></td><td>763</td><td>777</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_finish_preview</td><td>self, token, key, preview, error</td><td></td><td></td><td>2855</td><td>2875</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_finish_song_load</td><td>self, generation, records, error, database_name, collection_name</td><td></td><td></td><td>4065</td><td>4077</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_fmt_ts</td><td>value</td><td></td><td>@staticmethod</td><td>4283</td><td>4287</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_focus_quietly</td><td>self, widget</td><td></td><td></td><td>4645</td><td>4649</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_image_dimensions</td><td>path</td><td></td><td>@staticmethod</td><td>4376</td><td>4389</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_image_names_under</td><td>directory</td><td></td><td>@staticmethod</td><td>4215</td><td>4228</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_imagedb_target_text</td><td>self</td><td></td><td></td><td>4230</td><td>4233</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_imagedb_worker</td><td>self, generation, uri, database, collection, records, sync, clear=None, directory=&#x27;&#x27;</td><td></td><td></td><td>4400</td><td>4508</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_initial_choose_directory</td><td>self</td><td></td><td></td><td>813</td><td>819</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_load_common_optional_tabs</td><td>self</td><td></td><td></td><td>949</td><td>971</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_load_config</td><td>self</td><td></td><td></td><td>821</td><td>847</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_load_songs_worker</td><td>self, generation, filenames, db_args</td><td></td><td></td><td>4000</td><td>4063</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_mongo_check_worker</td><td>self, uri</td><td></td><td></td><td>745</td><td>761</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_move_thumb_cache</td><td>old, new</td><td></td><td>@staticmethod</td><td>3543</td><td>3552</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_notes_jump</td><td>self, frame</td><td></td><td></td><td>1021</td><td>1025</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_count_tag_selected</td><td>self, event=None</td><td></td><td></td><td>3821</td><td>3830</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_f5</td><td>self, event=None</td><td></td><td></td><td>4683</td><td>4685</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_imagedb_search_change</td><td>self, *args</td><td></td><td></td><td>4264</td><td>4270</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_left_key</td><td>self, event=None</td><td></td><td></td><td>4695</td><td>4700</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_number_change</td><td>self, *args</td><td></td><td></td><td>3163</td><td>3172</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_preview_resize</td><td>self, event=None</td><td></td><td></td><td>2887</td><td>2905</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_right_key</td><td>self, event=None</td><td></td><td></td><td>4702</td><td>4707</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_search_change</td><td>self, *args</td><td></td><td></td><td>3184</td><td>3191</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_song_search_change</td><td>self, *args</td><td></td><td></td><td>4079</td><td>4086</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_tag_image_set_changed</td><td>self, event=None</td><td></td><td></td><td>2926</td><td>2929</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_on_wheel</td><td>self, event</td><td></td><td></td><td>4651</td><td>4681</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_only_copies_in_tag_dirs</td><td>self, tags, expected_by_tag=None</td><td></td><td></td><td>3510</td><td>3528</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_poll</td><td>self</td><td></td><td></td><td>553</td><td>570</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_poll_worker_results</td><td>self</td><td></td><td></td><td>2378</td><td>2402</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_file_tree</td><td>self</td><td></td><td></td><td>3220</td><td>3245</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_file_tree_batch</td><td>self, generation, records, start</td><td></td><td></td><td>3261</td><td>3278</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_imagedb_tree</td><td>self</td><td></td><td></td><td>4289</td><td>4324</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_song_tree</td><td>self</td><td></td><td></td><td>4108</td><td>4116</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_song_tree_batch</td><td>self, generation, records, start</td><td></td><td></td><td>4118</td><td>4132</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_prebuild_files_tree</td><td>self</td><td></td><td></td><td>3247</td><td>3259</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_preview_worker</td><td>self, token, key, path, width, height</td><td></td><td></td><td>2842</td><td>2853</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_rebuild_tag_buttons</td><td>self</td><td></td><td></td><td>3032</td><td>3107</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_bulk_tag_values</td><td>self</td><td></td><td></td><td>3308</td><td>3312</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_counts</td><td>self</td><td></td><td></td><td>3468</td><td>3500</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_xfer_tag_values</td><td>self</td><td></td><td></td><td>3530</td><td>3533</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_rescan_after_rename</td><td>self, old_path, new_path</td><td></td><td></td><td>2672</td><td>2704</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_resize_tag_button_frame</td><td>self, event</td><td></td><td></td><td>3177</td><td>3178</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_restore_bulk_selection</td><td>self</td><td></td><td></td><td>3430</td><td>3441</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_run</td><td>self</td><td></td><td></td><td>529</td><td>544</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_run_scheduled_preview</td><td>self, path</td><td></td><td></td><td>2781</td><td>2785</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_run_scheduled_save</td><td>self</td><td></td><td></td><td>2796</td><td>2799</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_scan_files_worker</td><td>self, generation, directory_text, load_last</td><td></td><td></td><td>2349</td><td>2376</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule</td><td>self</td><td></td><td></td><td>546</td><td>551</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule_preview</td><td>self, path</td><td></td><td></td><td>2772</td><td>2779</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule_save_config</td><td>self</td><td></td><td></td><td>2787</td><td>2794</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_select_current_in_tree</td><td>self</td><td></td><td></td><td>3280</td><td>3294</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_selected_count_tags</td><td>self</td><td></td><td></td><td>3502</td><td>3508</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_selected_file_records</td><td>self</td><td></td><td></td><td>3318</td><td>3325</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_shape_code</td><td>width, height</td><td></td><td>@staticmethod</td><td>4392</td><td>4398</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_show_preview</td><td>self, path</td><td></td><td></td><td>2801</td><td>2840</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_song_poster_count</td><td>self, title</td><td></td><td></td><td>3972</td><td>3976</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_sort_tags_desc</td><td>tags</td><td></td><td>@staticmethod</td><td>3025</td><td>3030</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_split_tags</td><td>tags</td><td></td><td>@staticmethod</td><td>4277</td><td>4280</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_start_imagedb</td><td>self, sync, clear=None</td><td></td><td></td><td>4337</td><td>4373</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_step_image</td><td>self, direction</td><td></td><td></td><td>2949</td><td>2973</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_style_tag_button</td><td>self, button, selected</td><td></td><td></td><td>3004</td><td>3022</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_sync_rename_entry</td><td>self</td><td></td><td></td><td>2576</td><td>2590</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_sync_row_colors</td><td>self</td><td></td><td></td><td>779</td><td>792</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_tab_visible</td><td>self, tab</td><td></td><td></td><td>2766</td><td>2770</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_tag_directory</td><td>self, tag</td><td></td><td></td><td>3461</td><td>3463</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_tag_navigation_records</td><td>self</td><td></td><td></td><td>2907</td><td>2915</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_tagged_records</td><td>self, tag</td><td></td><td></td><td>3465</td><td>3466</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_text_widget_has_focus</td><td>self</td><td></td><td></td><td>4687</td><td>4693</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_build_list</td><td>self</td><td></td><td></td><td>1150</td><td>1167</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_cached_photo</td><td>self, path</td><td></td><td></td><td>1295</td><td>1300</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_canvas_configured</td><td>self, event=None</td><td></td><td></td><td>1204</td><td>1210</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_clear_selection</td><td>self</td><td></td><td></td><td>1458</td><td>1461</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_click</td><td>self, event</td><td></td><td></td><td>1429</td><td>1442</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_cycle_sort</td><td>self</td><td></td><td></td><td>1134</td><td>1141</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_double_click</td><td>self, event</td><td></td><td></td><td>1444</td><td>1451</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_index_from_event</td><td>self, event</td><td></td><td></td><td>1413</td><td>1427</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_min_bytes</td><td>self</td><td></td><td></td><td>1143</td><td>1148</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_move_cache</td><td>old, new</td><td></td><td>@staticmethod</td><td>1403</td><td>1409</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_on_show</td><td>self</td><td></td><td></td><td>1182</td><td>1189</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_photo_ready</td><td>self, generation, path, result, error</td><td></td><td></td><td>1323</td><td>1340</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_poll_cache</td><td>self</td><td></td><td></td><td>1377</td><td>1400</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_redraw</td><td>self</td><td></td><td></td><td>1234</td><td>1291</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_redraw_fire</td><td>self</td><td></td><td></td><td>1229</td><td>1232</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_reflow</td><td>self</td><td></td><td></td><td>1212</td><td>1219</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_refresh</td><td>self</td><td></td><td></td><td>1169</td><td>1173</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_refresh_bulk_values</td><td>self</td><td></td><td></td><td>1465</td><td>1469</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_refresh_clicked</td><td>self</td><td></td><td></td><td>1175</td><td>1180</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_request_photo</td><td>self, path</td><td></td><td></td><td>1302</td><td>1321</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_schedule_poll</td><td>self</td><td></td><td></td><td>1372</td><td>1375</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_schedule_redraw</td><td>self</td><td></td><td></td><td>1225</td><td>1227</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_select_all</td><td>self</td><td></td><td></td><td>1453</td><td>1456</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_start_cache</td><td>self</td><td></td><td></td><td>1344</td><td>1370</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_toggle_jpg</td><td>self</td><td></td><td></td><td>1122</td><td>1126</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_toggle_png</td><td>self</td><td></td><td></td><td>1128</td><td>1132</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_update_buttons</td><td>self</td><td></td><td></td><td>1114</td><td>1120</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_update_info</td><td>self</td><td></td><td></td><td>1191</td><td>1200</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_yview</td><td>self, *args</td><td></td><td></td><td>1221</td><td>1223</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_title_slug</td><td>title</td><td></td><td>@staticmethod</td><td>3967</td><td>3970</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_transfer_records</td><td>self, records, dest, move</td><td></td><td></td><td>3554</td><td>3583</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_transfer_report</td><td>verb, done, skipped, failed</td><td></td><td>@staticmethod</td><td>3586</td><td>3594</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_update_bulk_status</td><td>self, event=None</td><td></td><td></td><td>3314</td><td>3316</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_update_file_row</td><td>self, record</td><td></td><td></td><td>2706</td><td>2728</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_update_live_filename_preview</td><td>self</td><td></td><td></td><td>3109</td><td>3146</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_update_position_text</td><td>self</td><td></td><td></td><td>2981</td><td>2997</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_update_tag_scrollregion</td><td>self, event=None</td><td></td><td></td><td>3174</td><td>3175</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>_write_tree_html</td><td>self, tree, title</td><td></td><td></td><td>4590</td><td>4643</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>add_tag_to_selected</td><td>self</td><td></td><td></td><td>3327</td><td>3428</td><td>ImageTagRenamer</td></tr>
+<tr><td>0</td><td>def</td><td>attach</td><td>parent, context=None, **kwargs</td><td></td><td></td><td>4775</td><td>4779</td><td></td></tr>
+<tr><td>0</td><td>class</td><td>BackgroundLoader</td><td></td><td></td><td></td><td>498</td><td>570</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>choose_directory</td><td>self</td><td></td><td></td><td>2288</td><td>2308</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>choose_xfer_dir</td><td>self</td><td></td><td></td><td>3535</td><td>3540</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>clear_imagedb_all</td><td>self</td><td></td><td></td><td>4235</td><td>4245</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>clear_imagedb_missing</td><td>self</td><td></td><td></td><td>4247</td><td>4262</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>clear_selected_tag_dirs</td><td>self</td><td></td><td></td><td>3679</td><td>3707</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>commit_current_image</td><td>self</td><td></td><td></td><td>2496</td><td>2574</td><td>ImageTagRenamer</td></tr>
+<tr><td>2</td><td>def</td><td>display_text</td><td>value</td><td></td><td></td><td>4024</td><td>4031</td><td>_load_songs_worker</td></tr>
+<tr><td>1</td><td>def</td><td>edit_selected_songs</td><td>self</td><td></td><td></td><td>4134</td><td>4156</td><td>ImageTagRenamer</td></tr>
+<tr><td>2</td><td>def</td><td>fail</td><td>message</td><td></td><td></td><td>2617</td><td>2622</td><td>rename_current_file</td></tr>
+<tr><td>2</td><td>def</td><td>first_field</td><td>*names</td><td></td><td></td><td>4033</td><td>4038</td><td>_load_songs_worker</td></tr>
+<tr><td>2</td><td>def</td><td>fmt</td><td>value</td><td></td><td></td><td>4406</td><td>4409</td><td>_imagedb_worker</td></tr>
+<tr><td>0</td><td>class</td><td>ImageDbClearRefused</td><td>Exception</td><td></td><td></td><td>423</td><td>424</td><td></td></tr>
+<tr><td>0</td><td>class</td><td>ImageTagRenamer</td><td></td><td></td><td></td><td>573</td><td>4772</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>launch_selected_tag_dir</td><td>self</td><td></td><td></td><td>3748</td><td>3766</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>load_image</td><td>self, path</td><td></td><td></td><td>2734</td><td>2762</td><td>ImageTagRenamer</td></tr>
+<tr><td>0</td><td>def</td><td>main</td><td></td><td></td><td></td><td>4789</td><td>4790</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>make_filename</td><td>base_name, tags, suffix</td><td></td><td>@staticmethod</td><td>2488</td><td>2494</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>move_selected_tag_dirs</td><td>self</td><td></td><td></td><td>3643</td><td>3677</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>next_image</td><td>self</td><td></td><td></td><td>2975</td><td>2976</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>on_close</td><td>self</td><td></td><td></td><td>4768</td><td>4772</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>on_tab_changed</td><td>self, event=None</td><td></td><td></td><td>4536</td><td>4580</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>on_tree_double_click</td><td>self, event=None</td><td></td><td></td><td>3443</td><td>3455</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>on_tree_select</td><td>self, event=None</td><td></td><td></td><td>3296</td><td>3306</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>previous_image</td><td>self</td><td></td><td></td><td>2978</td><td>2979</td><td>ImageTagRenamer</td></tr>
+<tr><td>0</td><td>def</td><td>process</td><td></td><td></td><td></td><td>4782</td><td>4786</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>quick_add_tag</td><td>self</td><td></td><td></td><td>3795</td><td>3819</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_files</td><td>self, load_last=False, force=False</td><td></td><td></td><td>2310</td><td>2347</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_imagedb</td><td>self</td><td></td><td></td><td>4326</td><td>4335</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_songs_data</td><td>self</td><td></td><td></td><td>3978</td><td>3998</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>rename_current_file</td><td>self</td><td></td><td></td><td>2597</td><td>2670</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>rename_selected_tag</td><td>self</td><td></td><td></td><td>3832</td><td>3960</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>save_config</td><td>self</td><td></td><td></td><td>849</td><td>901</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>shutdown</td><td>self</td><td></td><td></td><td>4710</td><td>4766</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>split_filename</td><td>filename</td><td></td><td>@staticmethod</td><td>2477</td><td>2485</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>submit</td><td>self, key, work, done, latest_only=True</td><td></td><td></td><td>517</td><td>527</td><td>BackgroundLoader</td></tr>
+<tr><td>0</td><td>def</td><td>thumb_cache_is_current</td><td>source_path</td><td></td><td></td><td>442</td><td>447</td><td></td></tr>
+<tr><td>0</td><td>def</td><td>thumb_cache_path</td><td>source_path</td><td></td><td></td><td>435</td><td>439</td><td></td></tr>
+<tr><td>0</td><td>def</td><td>thumb_decode</td><td>display_source</td><td></td><td></td><td>486</td><td>495</td><td></td></tr>
+<tr><td>0</td><td>def</td><td>thumb_ensure_cached_file</td><td>source_path, min_bytes=0</td><td></td><td></td><td>450</td><td>483</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>thumbs_add_tag_to_selected</td><td>self</td><td></td><td></td><td>1471</td><td>1570</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>toggle_tag</td><td>self, tag</td><td></td><td></td><td>3148</td><td>3161</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>transfer_files_by_tag</td><td>self, move</td><td></td><td></td><td>3596</td><td>3641</td><td>ImageTagRenamer</td></tr>
+<tr><td>1</td><td>def</td><td>update_selected_tag_dirs</td><td>self</td><td></td><td></td><td>3709</td><td>3746</td><td>ImageTagRenamer</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>1310</td><td>1315</td><td>_thumbs_request_photo</td></tr>
+<tr><td>2</td><td>def</td><td>worker</td><td></td><td></td><td></td><td>1356</td><td>1367</td><td>_thumbs_start_cache</td></tr></tbody></table></div></main><div id="bottom-nav" hidden></div><script></script></body></html>

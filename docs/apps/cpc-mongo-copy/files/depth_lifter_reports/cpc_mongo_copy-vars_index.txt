@@ -1,0 +1,680 @@
+source_file = cpc_mongo_copy.py
+source_modified = 2026-11-18 13:21:18
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_CONFIG_FILE = 'cc_mongocopydb.json'    260
+APP_TITLE = 'Mongo Copy Manager'    261
+build_treeview = None    230
+DEFAULT_APP_CONFIG = {'ui_theme_name': 'Dark Indigo', 'ui_density': 'C…    262
+description = 'Mong Copy Manager Stand Alone'    160
+further = '\nInserted Registry Header - c:/shared/code/cc_r…    161
+GatewayController = None    224
+named = 'Mongo Copy Manager'    159
+p = page    183
+page = os.path.splitext(os.path.basename(__file__))[0]    179
+project = 'Python'    158
+shared_path = Path(__file__).resolve().parent.parent    150
+site = 'mrbmlti.com/registry for Launchers Projects and …    164
+TV_EXPLORER_COLLECTIONS = {'title': 'Mongo Collections', 'columns': ('colle…    245
+TV_EXPLORER_DOCUMENTS = {'title': 'Mongo Documents', 'columns': ('key', '…    252
+TV_SUMMARY = {'title': 'Mongo Activity Summary', 'columns': ('…    236
+ui_choices = None    208
+version = '32'    165
+_load_app_config()
+    data
+    loaded
+    path
+_safe_window_size()
+    h
+    w
+_select_tab_by_text()
+    tid
+attach()
+    app
+    key
+    private_nb
+    source
+    value
+    vc
+    class EmbeddedVC    2760-2765
+        LAST_MONGO_URLS = list(MONGO_URLS)    2763
+        MONGO_URLS = ['DEFAULT_MONGO_URI', 'PRIMARY_MONGO_URI', 'SECON…    2762
+        Named = 'Copy Mongo DB'    2761
+        NAMED = 'URL Mongo'    2764
+        second_window = False    2765
+attach_tab()
+    app
+insert_row()
+    kwargs
+normalize_density_name()
+    value
+open_window()
+    app
+    host
+    nb
+    win
+process()
+    app
+    key
+    shell
+    vc
+    class VC    341-346
+        LAST_MONGO_URLS = list(MONGO_URLS)    344
+        MONGO_URLS = ['DEFAULT_MONGO_URI', 'PRIMARY_MONGO_URI', 'SECON…    343
+        Named = 'Copy Mongo DB'    342
+        NAMED = 'URL Mongo'    345
+        second_window = False    346
+class CopyMongoDB    362-2610
+    self._active_job_id = None    1235, 1330
+    self._job_editor_job = {}    1719, 1790, 1844
+    self._job_editor_widgets_built = False    1718, 1725
+    self._job_log_local = threading.local()    397
+    self._summary_entries = {}    1102, 1120
+    self._url_status = {}    404
+    self.AUTHOR = 'CP Cotton'    380
+    self.backup_before_var = tk.BooleanVar(value=False)    811
+    self.config = vc.app_config    375
+    self.db = self.config.get('db_Named', 'bmulti') or 'bmulti'    387
+    self.db_collection_Named = self.config.get('db_collection_Named', 'data') or…    388
+    self.db_collection_Unique = self.config.get('db_collection_Unique', 'ref') or…    389
+    self.destination_listbox = tk.Listbox(destination_frame, exportselection=0, …    771
+    self.explorer_dst = self._build_explorer_side(panes, 'Destination')    894
+    self.explorer_frame = ttk.Frame(self.mongo_tabs)    883
+    self.explorer_src = self._build_explorer_side(panes, 'Source')    893
+    self.guide_frame = ttk.Frame(self.mongo_tabs)    1145
+    self.help_text = "Copies a Mongo Collection or entire Database bet…    383
+    self.job_activity_text = ScrolledText(log_frame, wrap='word')    1233
+    self.job_activity_title = ttk.Label(log_toolbar, text='No job selected')    1229
+    self.job_dst_col_entry = add_entry('Destination Collection', 'dest_collect…    1764
+    self.job_edit_vars = {'name': tk.StringVar(), 'scope': tk.StringVar(va…    1730
+    self.job_editor_dst_combo = c    1760
+    self.job_editor_frame = ttk.Frame(self.mongo_tabs)    1716
+    self.job_editor_src_combo = c    1759
+    self.job_name_entry = add_entry('Job Name', 'name')    1748
+    self.job_sort_var = tk.StringVar(value='Name')    1198
+    self.job_src_col_entry = add_entry('Source Collection', 'source_collection…    1763
+    self.job_store = JobStore()    1237
+    self.jobs_canvas = tk.Canvas(canvas_container, highlightthickness=0)    1212
+    self.jobs_cards_frame = tk.Frame(self.jobs_canvas)    1215
+    self.jobs_frame = ttk.Frame(self.mongo_tabs)    1186
+    self.local_notebook = getattr(self.vc, 'notebook2', None) or self.vc.no…    392
+    self.log_queue = queue.Queue()    395
+    self.menubar = getattr(self.vc, 'menubar2', None) or getattr(sel…    393
+    self.mirror_activity_text = ScrolledText(activity, wrap='word', height=14)    1937
+    self.mirror_backup_var = tk.BooleanVar(value=False)    1923
+    self.mirror_dst_combo = ttk.Combobox(dst_frame, textvariable=self.mirror_…    1893
+    self.mirror_dst_var = tk.StringVar(value=url_entries[0] if url_entries …    1891
+    self.mirror_extra_var = tk.StringVar(value='leave')    1913
+    self.mirror_mode_var = tk.StringVar(value='overwrite')    1901
+    self.mirror_src_combo = ttk.Combobox(src_frame, textvariable=self.mirror_…    1883
+    self.mirror_src_var = tk.StringVar(value=url_entries[0] if url_entries …    1881
+    self.mode_var = tk.StringVar(value='overwrite')    801
+    self.mongo_tabs = self.local_notebook    738
+    self.mongo_url_names = list(self.config.get('MONGO_URLS') or ['DEFAULT_M…    376
+    self.Named = 'VC_CopyMongoDB'    382
+    self.new_coll_name_entry = tk.Entry(row6)    848
+    self.new_db_name_entry = tk.Entry(row2)    797
+    self.old_col_name_entry = tk.Entry(row4)    834
+    self.old_db_name_entry = tk.Entry(row0)    783
+    self.progress = []    399, 650, 704, 2389
+    self.progress_logged = None    403, 672, 725, 2394
+    self.progress_text = ''    398, 863
+    self.report_server_combo = ttk.Combobox(top, textvariable=self.report_server…    2086
+    self.report_server_var = tk.StringVar(value=url_entries[0] if url_entries …    2084
+    self.server_mirror_frame = ttk.Frame(self.mongo_tabs)    1862
+    self.server_mirror_subnotebook = ttk.Notebook(self.server_mirror_frame)    1866
+    self.server_report_text = ScrolledText(report_tab, wrap='word')    2094
+    self.simulate_var = tk.BooleanVar(value=False)    406
+    self.source_listbox = tk.Listbox(source_frame, exportselection=0, width…    763
+    self.summary_frame = ttk.Frame(self.mongo_tabs)    1083
+    self.summary_last_var = tk.StringVar(value='No completed action recorded')    1086
+    self.summary_log_text = ScrolledText(detail_frame, wrap='word', height=12)    1100
+    self.summary_tree = build_treeview(tree_frame, TV_SUMMARY, owner=self…    1092, 1094
+    SYSTEM_DBS = {'admin', 'local', 'config'}    1859
+    self.ui_queue = queue.Queue()    396
+    self.unique_col_key_entry = tk.Entry(row5)    841
+    self.unique_key_entry = tk.Entry(row1)    790
+    self.vc = vc    366
+    self.VERSION = '2.41'    381
+    __init__()
+        script_dir
+    _append_job_history()
+        entry
+        history
+    _build_explorer_side()
+        collection_box
+        collections
+        db
+        detail
+        docs_box
+        documents
+        frame
+        server
+        side
+        split
+        status_var
+        top
+    _build_job_editor()
+        buttons
+        c
+        ef
+        form
+        key
+        label
+        mf
+        r
+        sf
+        tab
+        text
+        url_names
+        value
+        add_entry()
+            e
+    _col_copy_worker()
+        sim_label
+        stats
+    _compare_collection()
+        added
+        changed
+        destination_only
+        diffs
+        dst_docs
+        dst_idx
+        dst_keys
+        dst_missing
+        k
+        key
+        src_docs
+        src_idx
+        src_keys
+        src_missing
+        unchanged
+        index_docs()
+            doc
+            missing
+            out
+    _compare_job_worker()
+        all_names
+        dest_url
+        dst_client
+        dst_count
+        dst_db
+        dst_exists
+        dst_name
+        dst_names
+        n
+        name
+        pairs
+        results
+        server_rows
+        source_url
+        src_client
+        src_count
+        src_db
+        src_exists
+        src_name
+        src_names
+        total_pairs
+    _connection_check_worker()
+        down
+        n
+        names
+        ok
+        total
+        up
+        url
+        url_name
+    _days_ago()
+        dt
+        now
+    _db_copy_worker()
+        sim_label
+        stats
+    _doc_changes()
+        a
+        b
+        changes
+        key
+        keys
+    _explorer_collection_selected()
+        collection
+        db_name
+        sel
+        url
+        values
+    _explorer_docs_worker()
+        client
+        docs
+    _explorer_document_selected()
+        doc
+        sel
+    _explorer_load()
+        db_name
+        url
+    _explorer_load_worker()
+        client
+        db
+        n
+        name
+        names
+        rows
+    _explorer_selected_url()
+        value
+    _explorer_set_endpoint()
+        choices
+        match
+        url
+    _explorer_show_collections()
+        count
+        name
+        tree
+    _explorer_show_docs()
+        doc
+        iid
+        key
+        n
+        preview
+        tree
+    _inspect_job_worker()
+        all_names
+        dest_url
+        dst_client
+        dst_count
+        dst_db
+        dst_docs
+        dst_name
+        dst_names
+        n
+        name
+        pairs
+        payload
+        server_rows
+        source_url
+        src_client
+        src_count
+        src_db
+        src_docs
+        src_name
+        src_names
+    _job_endpoints()
+        dest_url
+        source_url
+    _job_url_name_from_display()
+        name
+        value
+    _mongo_url_entries()
+        entries
+        marker
+        name
+        status
+        url
+    _populate_url_listbox()
+        entry
+    _record_action()
+        entry
+        history
+    _run_job_worker()
+        backup_before
+        dest_url
+        lines
+        msg
+        source_url
+        stats
+        status
+    _save_job_editor()
+        name
+        new_job
+        old
+    _save_local_config()
+        path
+        tmp
+    _server_mirror_worker()
+        sim_label
+        stats
+    _server_report_worker()
+        client
+        cname
+        collections
+        count
+        db
+        db_infos
+        db_no
+        dbinfo
+        dbname
+        idef
+        iname
+        index_info
+        info
+        now
+        report_lines
+        text
+    _show_compare_window()
+        diff
+        diffs
+        dlg
+        k
+        name
+        result
+        txt
+    _show_inspection_window()
+        by_name
+        combo
+        dlg
+        dst_txt
+        names
+        panes
+        selected
+        src_txt
+        top
+        render()
+            doc
+            dst_docs
+            dst_name
+            p
+            src_docs
+            src_name
+    _show_server_compare_window()
+        dlg
+        name
+        result
+        state
+        txt
+    _summary_rows()
+        entry
+        job
+        rows
+    _summary_selected()
+        entry
+        line
+        sel
+    _test_connection()
+        client
+    _toggle_job_editor_scope()
+        scope
+        state
+    build_job_card()
+        btns
+        card
+        dst
+        dst_server
+        info
+        scope
+        src
+        src_server
+    copy_col_data()
+        collection_name
+        dest_collection_name
+        dest_url
+        mode
+        new_name
+        selected_dest_index
+        selected_dest_string
+        selected_source_index
+        selected_source_string
+        simulate
+        source_url
+        unique_key
+    copy_db_data()
+        dest_url
+        mode
+        selected_dest_index
+        selected_dest_string
+        selected_source_index
+        selected_source_string
+        simulate
+        source_url
+        unique_key
+    core_copy_collection()
+        backup_name
+        collection_name
+        dest_client
+        dest_collection
+        dest_collection_name
+        dest_db
+        dest_exists
+        doc
+        docs
+        exists
+        inserted
+        mode_addnew
+        mode_overwrite
+        mode_update
+        query
+        ref_value
+        result
+        skipped
+        source_client
+        source_collection
+        source_db
+        total_records
+        unique_field
+        unique_key
+        updated
+    core_copy_db()
+        backup_name
+        collection_name
+        collections_processed
+        dest_client
+        dest_collection
+        dest_db
+        dest_exists
+        doc
+        docs
+        exists
+        inserted
+        mode_addnew
+        mode_overwrite
+        mode_update
+        query
+        ref_value
+        result
+        skipped
+        source_client
+        source_collection
+        source_collections
+        source_db
+        total_records
+        unique_field
+        unique_key
+        updated
+    core_copy_server()
+        dbname
+        dbs_processed
+        dest_client
+        dest_db_names
+        extra_dbs
+        source_client
+        source_db_names
+        stats
+        total_records
+    init_ui()
+        button_frame
+        button_frame2
+        check_frame
+        destination_frame
+        left_frame
+        main_frame
+        options_frame
+        options_frame2
+        right_frame
+        row0
+        row1
+        row2
+        row3
+        row3b
+        row4
+        row5
+        row6
+        source_frame
+    inspect_job()
+        dest_db
+        source_db
+    log_message()
+        capture
+        message
+        target
+    make_server_report()
+        sel
+        url
+    open_job_editor()
+        default
+        entries
+        key
+        names
+        value
+        values
+    poll_log_queue()
+        msg
+    poll_ui_queue()
+        args
+        fn
+        kwargs
+    refresh_summary()
+        d
+        entry
+        idx
+        iid
+        last_success
+        rows
+        word
+    refresh_url_displays()
+        entries
+        job_entries
+    render_job_cards()
+        job
+        jobs
+        sort_key
+        w
+    run_job()
+        mode
+    show_job_log()
+        entry
+        history
+        line
+    start_col_copy()
+        backup_before
+        collection_name
+        dest_collection_name
+        dest_url
+        mode
+        new_name
+        selected_dest_index
+        selected_source_index
+        source_url
+        unique_key
+    start_db_copy()
+        backup_before
+        dest_db_name
+        dest_url
+        mode
+        selected_dest_index
+        selected_source_index
+        source_db_name
+        source_url
+        unique_key
+    start_db_copy_old()
+        sim_label
+    start_server_mirror()
+        backup_before
+        dest_url
+        dst_sel
+        extra_db_mode
+        mode
+        source_url
+        src_sel
+    tab_explorer()
+        panes
+        toolbar
+    tab_guide()
+        guide
+        text
+    tab_jobs()
+        canvas_container
+        jobs_panes
+        jobs_scrollbar
+        log_frame
+        log_toolbar
+        sort_menu
+        sort_options
+        toolbar
+    tab_mirror_controls()
+        activity
+        backup_frame
+        btn_frame
+        dst_frame
+        extra_frame
+        mirror_tab
+        mode_frame
+        src_frame
+        url_entries
+    tab_server_report()
+        report_tab
+        top
+        url_entries
+    tab_summary()
+        body
+        col
+        detail_frame
+        label
+        top
+        tree_frame
+class JobStore    304-338
+    self.path = path or os.path.join(os.path.dirname(os.path.absp…    310
+    delete()
+        jobs
+    load()
+        f
+    save()
+        f
+    upsert()
+        existing
+        i
+        jobs
+class Tk_Root    2613-2733
+    self._save_after = None    2625, 2720, 2722
+    self._shell_tabs_added = False    2624, 2635
+    self.app = app    2629
+    self.config_tab = ttk.Frame(self.vc.notebook)    2623
+    self.config_vars = {}    2637
+    self.density_var = tk.StringVar(value=self.vc.app_config.get('ui_den…    2688, 2697
+    self.gateway_controller = GatewayController(self.gateway_tab, APP_TITLE, st…    2710
+    self.gateway_tab = ttk.Frame(self.vc.notebook)    2623
+    self.height_var = tk.StringVar(value=str(h))    2690, 2700
+    self.root = tk.Tk()    2616
+    self.theme_var = tk.StringVar(value=self.vc.app_config.get('ui_the…    2687, 2696
+    self.ui_choices_controller = ui_choices.attach(self.ui_choices_tab, window=sel…    2676, 2693
+    self.ui_choices_tab = ttk.Frame(self.vc.notebook)    2623
+    self.vc = vc    2615
+    self.width_var = tk.StringVar(value=str(w))    2689, 2699
+    __init__()
+        h
+        w
+    _build_config_tab()
+        current
+        fields
+        key
+        label
+        r
+        tab
+        v
+    _build_ui_choices_tab()
+        b
+        h
+        row
+        tab
+        value
+        w
+    _update_title()
+        outer
+    apply_ui_choices()
+        density
+        h
+        theme
+        w
+    save_operational_config()
+        app
+        key
+        value
+        var
+    save_state()
+        tmp

@@ -1,0 +1,141 @@
+source_file = cpc_mongo_copy.py
+source_modified = 2026-11-18 13:21:18
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+_current_tab_text(nb)    299
+_load_app_config(script_dir)    275
+_safe_window_size(config)    287
+_select_tab_by_text(nb, label)    292
+apply_app_icon(root, app_file)    214
+apply_theme(root, theme_name='Graphite', options=None, density='Normal')    213
+attach(parent, context=None)    2752
+    class EmbeddedVC    2760-2765
+attach_tab(vc, notebook=None)    2736
+density_names()    215
+insert_row(tv, values, iid=None, tags=())    231
+normalize_density_name(value)    216
+normalize_theme_name(value)    218
+open_window(vc)    2784
+    class WindowVC    2790-2791
+process()    340
+    class VC    341-346
+standalone()    2801
+theme_names()    219
+class CopyMongoDB    362-2610
+    __init__(self, vc)    363
+    _append_job_activity(self, job_id, message)    1336
+    _append_job_history(self, job, status, lines, simulate=False)    1371
+    _append_mirror_activity(self, message)    1940
+    _append_server_report(self, message)    2111
+    _build_explorer_side(self, parent, title)    898
+    _build_job_editor(self)    1722
+        add_entry(label, key)    1741
+    _clear_job_activity(self)    1325
+    _col_copy_worker(self, source_url, dest_url, collection_name, dest_collection_name, unique_key, mode, simulate, backup_before)    657
+    _compare_collection(self, src_col, dst_col, unique_key)    1576
+        index_docs(docs)    1580
+    _compare_job_worker(self, job)    1609
+    _connection_check_worker(self)    492
+    _days_ago(self, stamp)    1053
+    _db_copy_worker(self, source_url, dest_url, source_db_name, dest_db_name, unique_key, mode, simulate, backup_before)    711
+    _display_server_report(self, text)    2172
+    _doc_changes(src_doc, dst_doc)  [@staticmethod]    1564
+    _explorer_collection_selected(self, side)    988
+    _explorer_docs_worker(self, side, url, db_name, collection)    1000
+    _explorer_document_selected(self, side)    1032
+    _explorer_load(self, side)    947
+    _explorer_load_worker(self, side, url, db_name)    957
+    _explorer_selected_url(self, side)    943
+    _explorer_set_endpoint(self, side, url_name, db_name)    1045
+    _explorer_show_collections(self, side, rows)    980
+    _explorer_show_docs(self, side, collection, docs)    1018
+    _inspect_job_worker(self, job)    1489
+    _job_endpoints(self, job)    1470
+    _job_url_display_for_name(self, name)    531
+    _job_url_entries(self)    527
+    _job_url_name_from_display(self, value)    536
+    _make_client(self, url, timeout_ms=5000)    444
+    _mongo_url_entries(self)    515
+    _populate_url_listbox(self, listbox)    548
+    _record_action(self, name, action, status, details='', lines=None)    1066
+    _remember_job(self, job)    1344
+    _require_connection(self, client, role, url)    458
+    _resolved_server_label(self, name)    543
+    _run_job_worker(self, job, simulate)    1385
+    _save_job_editor(self)    1817
+    _save_local_config(self)    432
+    _select_job_activity(self, job, clear=False)    1329
+    _server_mirror_worker(self, source_url, dest_url, mode, extra_db_mode, simulate, backup_before)    1980
+    _server_report_worker(self, url)    2116
+    _show_compare_window(self, job, results)    1683
+    _show_error_threadsafe(self, title, message)    576
+    _show_inspection_window(self, job, payload)    1530
+        render(*_)    1545
+    _show_server_compare_window(self, job, results)    1666
+    _summary_rows(self)    1105
+    _summary_selected(self, event=None)    1134
+    _test_connection(self, url)    470
+    _toggle_job_editor_scope(self)    1783
+    build_job_card(self, parent, job)    1275
+    check_connections(self)    481
+    compare_job(self, job)    1557
+    copy_col_data(self)    2176
+    copy_db_data(self)    2396
+    core_copy_collection(self, source_url, dest_url, source_db_name, dest_db_name, source_col_name, dest_col_name, unique_key, mode, simulate, backup_before=False)    2212
+    core_copy_db(self, source_url, dest_url, source_db_name, dest_db_name, unique_key, mode, simulate, backup_before=False)    2427
+    core_copy_server(self, source_url, dest_url, mode, extra_db_mode, simulate, backup_before=False)    1999
+    del_log(self)    616
+    delete_job(self, job)    1354
+    explorer_refresh_both(self)    1041
+    get_progress(self)    613
+    init_ui(self)    736
+    inspect_job(self, job)    1477
+    log_message(self, message)    411
+    make_server_report(self)    2100
+    open_job_dialog(self, job=None)    1851
+    open_job_editor(self, job=None)    1789
+    poll_log_queue(self)    602
+    poll_ui_queue(self)    588
+    refresh_summary(self)    1117
+    refresh_url_displays(self)    553
+    render_job_cards(self)    1240
+        keyf(j)    1247
+    run_job(self, job, simulate)    1359
+    show_job_log(self, job)    1453
+    start(self)    727
+    start_col_copy(self, simulate)    619
+    start_db_copy(self, simulate)    674
+    start_db_copy_old(self, simulate)    2386
+    start_server_mirror(self, simulate)    1945
+    tab_explorer(self)    882
+    tab_guide(self)    1144
+    tab_job_editor(self)    1715
+    tab_jobs(self)    1185
+    tab_mirror_controls(self)    1872
+    tab_server_mirror(self)    1861
+    tab_server_report(self)    2072
+    tab_summary(self)    1082
+    ui_call(self, fn, *args, **kwargs)    584
+class JobStore    304-338
+    __init__(self, path=None)    309
+    delete(self, job_id)    336
+    load(self)    313
+    save(self, jobs)    322
+    upsert(self, job)    326
+class Tk_Root    2613-2733
+    __init__(self, vc)    2614
+    _build_config_tab(self)    2636
+    _build_gateway_tab(self)    2708
+    _build_ui_choices_tab(self)    2671
+    _gateway_status(self, text)    2711
+    _on_mongo_subtab_changed(self, event=None)    2713
+    _on_outer_tab_changed(self, event=None)    2712
+    _update_title(self)    2714
+    apply_ui_choices(self)    2703
+    attach_app(self, app)    2628
+    finish_startup(self)    2728
+    on_close(self)    2733
+    save_operational_config(self)    2648
+    save_state(self)    2721
+    schedule_save(self)    2716
+    use_current_size(self)    2702

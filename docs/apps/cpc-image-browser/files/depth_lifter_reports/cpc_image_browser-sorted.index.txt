@@ -1,0 +1,228 @@
+source_file = cpc_image_browser.py
+source_modified = 2026-11-22 15:21:06
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+attach(parent, context=None)    363
+main()    368
+class BackgroundLoader    376-450
+    __init__(self, root, name='ImageBrowserLoader')    385
+    _poll(self)    397
+    _run(self)    416
+    _schedule(self)    433
+    submit(self, key, work, done, latest_only=True)    440
+class ImageBrowser    453-4076
+    __init__(self, master, embedded=False, host_context=None)    474
+    _after_files_removed(self, removed)    682
+    _all_image_paths(self, directory=None)    701
+    _apply_rename_results(self, mapping)    707
+    _apply_settings(self)    758
+    _apply_ui_choices(self)    783
+    _attach_notes(self)    818
+    _browser_file_mouse_click(self, event=None)    829
+    _browser_preview_configured(self, event=None)    843
+    _build_browser_preview(self, frame)    853
+        wrap_details(event)    863
+    _build_config_tab(self)    894
+    _build_file_browser_tab(self)    947
+    _build_full_image_tab(self)    1054
+    _build_gateway_tab(self)    1121
+    _build_list_rows(self, current, mode, snapshot, terms, sort_mode, saved)    1126
+        cached_dims(path)    1140
+    _build_list_tab(self)    1163
+    _build_next_stage(self)    1199
+    _build_rename_bar(self, tab, row, mode_var, mode_setter, name_var, stared_cmd, selected_cmd)    1209
+    _build_tabs_staged(self)    1222
+    _build_thumbnails_tab(self)    1235
+    _build_ui(self)    1292
+    _build_ui_choices_tab(self)    1351
+    _cache_finished(self)    1405
+    _cache_is_current(self, source_path)    1408
+    _cached_photo(self, path)    1419
+    _capture_current_window_size(self)    1432
+    _chunked(self, items, step, finished, alive, progress=None, budget=0.025)    1436
+        run()    1444
+    _clean_name_chars(stem)  [@staticmethod]    1466
+    _clear_find_replace(self)    1473
+    _clear_list_search(self)    1477
+    _commit_browser_rename(self)    1480
+    _confirm_rename_dialog(self, plan)    1502
+        cancel()    1543
+        confirm()    1539
+    _cycle_sort_mode(self)    1556
+    _decode_thumbnail(display_source)  [@staticmethod]    1570
+    _directory_changed(self, start_cache=True)    1581
+    _directory_entered(self)    1600
+    _ensure_cached_thumbnail_file(self, source_path, min_bytes=None)    1609
+    _ensure_tab_built(self, frame)    1646
+    _external_directory_from_argv()  [@staticmethod]    1654
+    _fb_run_callbacks(self)    1670
+    _fb_scanned(self, generation, result, error)    1680
+        finished()    1701
+        progress(done, count)    1698
+    _fill_dims(self, generation, missing, meta)    1718
+        make(batch)    1727
+            done(result, error)    1734
+            work()    1728
+    _filtered_image_paths(self)    1759
+    _find_app_icon(self, app_path=None, start_dir=None)    1785
+    _folder_stats(folder)  [@staticmethod]    1833
+    _format_file_size(size)  [@staticmethod]    1853
+    _format_mtime(mtime, pattern='%Y-%m-%d %H:%M')  [@staticmethod]    1863
+    _full_canvas_configured(self, event=None)    1869
+    _full_image_motion(self, event)    1877
+    _full_image_paths(self)    1893
+    _heading_sort(self, tv, col)    1905
+    _hide_full_hover(self, event=None)    1910
+    _image_type_counts(self, directory=None)    1919
+    _insert_batched(self, jobs, finished, alive, progress=None)    1949
+        step(job)    1955
+    _invalid_name_message(what)  [@staticmethod]    1964
+    _is_stared(path)  [@staticmethod]    1970
+    _list_built(self, generation, keep, keep_scroll, top_fraction, on_done, result, error)    1973
+        finished()    1989
+        progress(done, total)    1986
+    _list_check(self)    2008
+        done(signature, error)    2021
+        work()    2018
+    _list_row_values(self, path, size, mtime, dims)    2031
+    _list_search_changed(self)    2043
+    _list_selection_changed(self, event=None)    2051
+    _list_watch_tick(self)    2059
+    _load_config(self)    2071
+    _load_full_image_if_visible(self)    2081
+        done(image, error)    2093
+        work()    2089
+    _load_window_icon(self)    2106
+    _make_tree(self, frame, definition, caller, selectmode='extended')    2128
+    _metadata_for_path(self, path)    2140
+    _move_cache(self, old, new)    2153
+    _on_tab_changed(self, event=None)    2162
+    _open_list_image(self, event=None)    2205
+    _open_selected_browser_directory(self, event=None)    2212
+    _open_selected_file_full(self, event=None)    2225
+    _paint_thumbnail_from_cache(self, path, cache_path=None)    2235
+    _parse_settings(title, suffixes, marker, invalid, limit)  [@staticmethod]    2243
+    _perform_renames(self, plan)    2271
+    _photo_ready(self, generation, path, result, error)    2290
+    _plan_renames(self, sources, new_base)    2309
+    _poll_cache_queue(self)    2329
+    _presort_rows(rows, columns, sorts, saved)  [@staticmethod]    2375
+        key(row)    2387
+    _read_dims_many(paths, meta, cache)  [@staticmethod]    2400
+    _reapply_sort(self, tv)    2419
+    _redraw_visible_thumbnails(self)    2428
+    _reflow_thumbnail_grid(self)    2517
+    _remember_selected_tree_image(self, event=None)    2529
+    _remove_brackets(stem)  [@staticmethod]    2550
+    _rename_current_star(self, star)    2555
+    _render_browser_preview(self)    2581
+    _replace_browser_rows(self, mapping)    2602
+    _request_photo(self, path)    2628
+        work()    2637
+    _reset_photo_cache(self)    2652
+    _resize_full_image(self, event=None)    2659
+    _restart_cache_if_running(self)    2694
+    _restore_last_image(self)    2701
+    _restyle_treeviews(self)    2713
+    _revert_browser_name(self)    2724
+    _rewrite_image_without_metadata(source, copyright_notice='')  [@staticmethod]    2729
+    _run_name_cleanup(self, transform, empty_message, label='Rename', tail_transform=None, suffix_transform=None, sanitize=True)    2770
+    _run_rename(self, sources, empty_message, name_var=None, ordered=False)    2812
+    _safe_window_size_from_config(self)    2837
+    _save_config_now(self)    2859
+    _save_config_soon(self, delay=600)    2863
+    _say(self, text)    2872
+    _scan_directory(self, current, sort_mode, saved_sort)    2883
+    _scan_images(self, directory)    2921
+    _scan_images_raw(directory)  [@staticmethod]    2929
+    _schedule_cache_poll(self)    2946
+    _schedule_thumb_redraw(self)    2951
+    _selected_tab_frame(self)    2958
+    _set_current_image(self, path, show_tab=False, force=False)    2965
+    _set_display_mode(self, mode)    2986
+    _set_list_display_mode(self, mode)    2997
+    _set_title_status(self, text='')    3011
+    _settings_to_fields(self, settings)    3023
+    _shape_of(width, height)  [@staticmethod]    3032
+    _show_browser_preview(self, path)    3039
+        done(result, error)    3073
+        work()    3061
+    _signature_of(current, raw)  [@staticmethod]    3083
+    _sort_button_text(self)    3087
+    _sort_paths(self, paths)    3095
+    _sorted_by_mode(paths, meta, mode)  [@staticmethod]    3106
+        info(p)    3108
+    _source_is_small_for_cache(self, source_path, min_bytes=None)    3119
+    _spaces_to_underscore(stem)  [@staticmethod]    3127
+    _split_stem(stem)  [@staticmethod]    3132
+    _start_cache_directory(self, directory)    3138
+        worker()    3154
+    _start_dir_stats(self, folders, generation)    3186
+        make(folder)    3193
+            done(result, error)    3199
+            work()    3194
+    _startup_load(self)    3216
+    _startup_loaded(self)    3219
+    _tab_is(self, text)    3228
+    _thumb_redraw_fire(self)    3234
+    _thumbnail_cache_min_bytes(self)    3239
+    _thumbnail_cache_path(self, source_path, size=None)    3247
+    _thumbnail_canvas_click(self, event)    3261
+    _thumbnail_canvas_configured(self, event=None)    3268
+    _thumbnail_canvas_double_click(self, event)    3278
+    _thumbnail_index_from_event(self, event)    3285
+    _thumbnail_mousewheel(self, event)    3304
+    _thumbnail_open_full(self, path)    3315
+    _thumbnail_selected_count(self)    3327
+    _thumbnail_toggle_selected(self, path)    3330
+    _thumbnail_yview(self, *args)    3339
+    _thumbnails_refresh_clicked(self)    3345
+    _thumbs_check(self)    3350
+        done(signature, error)    3363
+        work()    3360
+    _toggle_jpg(self)    3377
+    _toggle_png(self)    3383
+    _tree_select_all(event)  [@staticmethod]    3390
+    _unique_target(self, source, new_stem, taken=None, suffix=None)    3395
+    _update_full_image_info(self, path)    3418
+    _update_last_selected_info(self, path, selected_count=None)    3432
+    _update_list_status(self)    3454
+    _update_sort_buttons(self)    3467
+    _update_thumbnail_selection_display(self)    3476
+    _update_thumbnail_title(self, final=False)    3480
+    _update_type_toggle_buttons(self)    3494
+    _validated_new_base(self, name_var=None)    3500
+    browser_go_up(self)    3510
+    choose_browser_directory(self)    3522
+    choose_full_image_file(self)    3541
+    clean_selected_image_metadata(self, add_copyright=False)    3555
+        finish()    3605
+    close(self)    3624
+    colors(self)  [@property]    3634
+    copy_browser_image_to_clipboard(self)    3638
+    copy_current_image_path(self)    3670
+    copy_current_image_to_clipboard(self)    3677
+    delete_current_image(self)    3685
+    delete_selected_thumbnails(self)    3717
+    duplicate_current_image(self)    3770
+    lower_case_selected(self)    3792
+    navigate_full_image(self, offset)    3799
+    open_current_image_in_explorer(self)    3811
+    refresh_all(self, on_done=None)    3820
+        after_browser()    3824
+    refresh_file_browser(self, on_done=None)    3837
+    refresh_list(self, select=None, keep_scroll=False, on_done=None)    3872
+    refresh_thumbnails(self, force=False)    3905
+    remove_brackets_selected(self)    3951
+    rename_list_selected(self)    3954
+    rename_list_stared(self)    3962
+    rename_selected(self)    3970
+    rename_stared(self)    3973
+    replace_in_selected(self)    3977
+    reset_settings(self)    3996
+    save_config(self)    4000
+    save_settings(self)    4039
+    shutdown(self)    4057
+    spaces_to_underscore_selected(self)    4067
+    star_current_image(self)    4072
+    unstar_current_image(self)    4075

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_image_browser structure</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css">.structure-table{overflow-x:auto;margin-top:16px}.structure-table table{border-collapse:collapse;width:100%;font-size:13px}.structure-table th,.structure-table td{border:1px solid var(--border);padding:5px 9px;text-align:left;vertical-align:top}.structure-table th{background:var(--panel);white-space:nowrap}.structure-table tbody tr:nth-child(even){background:var(--panel)}</style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_image_browser structure</h1><div class="structure-table"><table><thead><tr><th>Depth</th><th>Type</th><th>Name</th><th>Parameters</th><th>Returns</th><th>Decorators</th><th>Line</th><th>End</th><th>Parent</th></tr></thead><tbody><tr><td>1</td><td>def</td><td>__init__</td><td>self, root, name=&#x27;ImageBrowserLoader&#x27;</td><td></td><td></td><td>372</td><td>382</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>__init__</td><td>self, master, embedded=False, host_context=None</td><td></td><td></td><td>461</td><td>667</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_after_files_removed</td><td>self, removed</td><td></td><td></td><td>3544</td><td>3561</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_all_image_paths</td><td>self, directory=None</td><td></td><td></td><td>2134</td><td>2138</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_rename_results</td><td>self, mapping</td><td></td><td></td><td>2564</td><td>2613</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_settings</td><td>self</td><td></td><td></td><td>3737</td><td>3760</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_ui_choices</td><td>self</td><td></td><td></td><td>3901</td><td>3934</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_attach_notes</td><td>self</td><td></td><td></td><td>1004</td><td>1013</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_browser_file_mouse_click</td><td>self, event=None</td><td></td><td></td><td>1479</td><td>1491</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_browser_preview_configured</td><td>self, event=None</td><td></td><td></td><td>1599</td><td>1605</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_browser_preview</td><td>self, frame</td><td></td><td></td><td>1515</td><td>1554</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_config_tab</td><td>self</td><td></td><td></td><td>3792</td><td>3841</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_file_browser_tab</td><td>self</td><td></td><td></td><td>1140</td><td>1243</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_full_image_tab</td><td>self</td><td></td><td></td><td>3313</td><td>3378</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_gateway_tab</td><td>self</td><td></td><td></td><td>1015</td><td>1018</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_list_rows</td><td>self, current, mode, snapshot, terms, sort_mode, saved</td><td></td><td></td><td>3117</td><td>3150</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_list_tab</td><td>self</td><td></td><td></td><td>2955</td><td>2989</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_next_stage</td><td>self</td><td></td><td></td><td>696</td><td>704</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_rename_bar</td><td>self, tab, row, mode_var, mode_setter, name_var, stared_cmd, selected_cmd</td><td></td><td></td><td>2940</td><td>2951</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_tabs_staged</td><td>self</td><td></td><td></td><td>685</td><td>694</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_thumbnails_tab</td><td>self</td><td></td><td></td><td>1698</td><td>1753</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui</td><td>self</td><td></td><td></td><td>945</td><td>1002</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui_choices_tab</td><td>self</td><td></td><td></td><td>3843</td><td>3895</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_cache_finished</td><td>self</td><td></td><td></td><td>2148</td><td>2149</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_cache_is_current</td><td>self, source_path</td><td></td><td></td><td>2170</td><td>2179</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_cached_photo</td><td>self, path</td><td></td><td></td><td>2439</td><td>2450</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_capture_current_window_size</td><td>self</td><td></td><td></td><td>3897</td><td>3899</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_chunked</td><td>self, items, step, finished, alive, progress=None, budget=0.025</td><td></td><td></td><td>737</td><td>764</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_clean_name_chars</td><td>stem</td><td></td><td>@staticmethod</td><td>2797</td><td>2802</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_clear_find_replace</td><td>self</td><td></td><td></td><td>2804</td><td>2806</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_clear_list_search</td><td>self</td><td></td><td></td><td>3066</td><td>3067</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_commit_browser_rename</td><td>self</td><td></td><td></td><td>1632</td><td>1652</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_confirm_rename_dialog</td><td>self, plan</td><td></td><td></td><td>2641</td><td>2693</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_cycle_sort_mode</td><td>self</td><td></td><td></td><td>1080</td><td>1091</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_decode_thumbnail</td><td>display_source</td><td></td><td>@staticmethod</td><td>2159</td><td>2168</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_directory_changed</td><td>self, start_cache=True</td><td></td><td></td><td>2218</td><td>2235</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_directory_entered</td><td>self</td><td></td><td></td><td>1255</td><td>1262</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_ensure_cached_thumbnail_file</td><td>self, source_path, min_bytes=None</td><td></td><td></td><td>2181</td><td>2216</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_ensure_tab_built</td><td>self, frame</td><td></td><td></td><td>678</td><td>683</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_external_directory_from_argv</td><td></td><td></td><td>@staticmethod</td><td>772</td><td>786</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_fb_run_callbacks</td><td>self</td><td></td><td></td><td>1396</td><td>1404</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_fb_scanned</td><td>self, generation, result, error</td><td></td><td></td><td>1441</td><td>1477</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_fill_dims</td><td>self, generation, missing, meta</td><td></td><td></td><td>3152</td><td>3191</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_filtered_image_paths</td><td>self</td><td></td><td></td><td>1917</td><td>1941</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_find_app_icon</td><td>self, app_path=None, start_dir=None</td><td></td><td></td><td>810</td><td>855</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_folder_stats</td><td>folder</td><td></td><td>@staticmethod</td><td>1309</td><td>1326</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_format_file_size</td><td>size</td><td></td><td>@staticmethod</td><td>1246</td><td>1253</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_format_mtime</td><td>mtime, pattern=&#x27;%Y-%m-%d %H:%M&#x27;</td><td></td><td>@staticmethod</td><td>1872</td><td>1876</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_full_canvas_configured</td><td>self, event=None</td><td></td><td></td><td>3452</td><td>3458</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_full_image_motion</td><td>self, event</td><td></td><td></td><td>3495</td><td>3509</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_full_image_paths</td><td>self</td><td></td><td></td><td>3520</td><td>3530</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_heading_sort</td><td>self, tv, col</td><td></td><td></td><td>2915</td><td>2918</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_hide_full_hover</td><td>self, event=None</td><td></td><td></td><td>3511</td><td>3518</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_image_type_counts</td><td>self, directory=None</td><td></td><td></td><td>2104</td><td>2132</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_insert_batched</td><td>self, jobs, finished, alive, progress=None</td><td></td><td></td><td>1903</td><td>1915</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_invalid_name_message</td><td>what</td><td></td><td>@staticmethod</td><td>2696</td><td>2697</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_is_stared</td><td>path</td><td></td><td>@staticmethod</td><td>2429</td><td>2430</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_built</td><td>self, generation, keep, keep_scroll, top_fraction, on_done, result, error</td><td></td><td></td><td>3226</td><td>3259</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_check</td><td>self</td><td></td><td></td><td>2996</td><td>3017</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_row_values</td><td>self, path, size, mtime, dims</td><td></td><td></td><td>3105</td><td>3115</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_search_changed</td><td>self</td><td></td><td></td><td>3069</td><td>3075</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_selection_changed</td><td>self, event=None</td><td></td><td></td><td>3058</td><td>3064</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_list_watch_tick</td><td>self</td><td></td><td></td><td>3046</td><td>3056</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_load_config</td><td>self</td><td></td><td></td><td>877</td><td>885</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_load_full_image_if_visible</td><td>self</td><td></td><td></td><td>3427</td><td>3450</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_load_window_icon</td><td>self</td><td></td><td></td><td>857</td><td>875</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_make_tree</td><td>self, frame, definition, caller, selectmode=&#x27;extended&#x27;</td><td></td><td></td><td>2897</td><td>2907</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_metadata_for_path</td><td>self, path</td><td></td><td></td><td>1093</td><td>1104</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_move_cache</td><td>self, old, new</td><td></td><td></td><td>2536</td><td>2543</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_on_tab_changed</td><td>self, event=None</td><td></td><td></td><td>1020</td><td>1061</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_open_list_image</td><td>self, event=None</td><td></td><td></td><td>3288</td><td>3293</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_open_selected_browser_directory</td><td>self, event=None</td><td></td><td></td><td>1295</td><td>1306</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_open_selected_file_full</td><td>self, event=None</td><td></td><td></td><td>1686</td><td>1694</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_paint_thumbnail_from_cache</td><td>self, path, cache_path=None</td><td></td><td></td><td>2354</td><td>2357</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_parse_settings</td><td>title, suffixes, marker, invalid, limit</td><td></td><td>@staticmethod</td><td>3709</td><td>3735</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_perform_renames</td><td>self, plan</td><td></td><td></td><td>2545</td><td>2562</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_photo_ready</td><td>self, generation, path, result, error</td><td></td><td></td><td>2476</td><td>2493</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_plan_renames</td><td>self, sources, new_base</td><td></td><td></td><td>2516</td><td>2534</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_poll</td><td>self</td><td></td><td></td><td>420</td><td>437</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_poll_cache_queue</td><td>self</td><td></td><td></td><td>2309</td><td>2352</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_presort_rows</td><td>rows, columns, sorts, saved</td><td></td><td>@staticmethod</td><td>1879</td><td>1901</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_read_dims_many</td><td>paths, meta, cache</td><td></td><td>@staticmethod</td><td>3086</td><td>3103</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_reapply_sort</td><td>self, tv</td><td></td><td></td><td>2920</td><td>2927</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_redraw_visible_thumbnails</td><td>self</td><td></td><td></td><td>1993</td><td>2080</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_reflow_thumbnail_grid</td><td>self</td><td></td><td></td><td>1981</td><td>1991</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_remember_selected_tree_image</td><td>self, event=None</td><td></td><td></td><td>1493</td><td>1511</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_remove_brackets</td><td>stem</td><td></td><td>@staticmethod</td><td>2870</td><td>2873</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_rename_current_star</td><td>self, star</td><td></td><td></td><td>2747</td><td>2771</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_render_browser_preview</td><td>self</td><td></td><td></td><td>1607</td><td>1626</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_replace_browser_rows</td><td>self, mapping</td><td></td><td></td><td>2615</td><td>2639</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_request_photo</td><td>self, path</td><td></td><td></td><td>2452</td><td>2474</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_reset_photo_cache</td><td>self</td><td></td><td></td><td>2237</td><td>2242</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_resize_full_image</td><td>self, event=None</td><td></td><td></td><td>3460</td><td>3493</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_restart_cache_if_running</td><td>self</td><td></td><td></td><td>2302</td><td>2307</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_restore_last_image</td><td>self</td><td></td><td></td><td>3694</td><td>3704</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_restyle_treeviews</td><td>self</td><td></td><td></td><td>2929</td><td>2938</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_revert_browser_name</td><td>self</td><td></td><td></td><td>1628</td><td>1630</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_rewrite_image_without_metadata</td><td>source, copyright_notice=&#x27;&#x27;</td><td></td><td>@staticmethod</td><td>4008</td><td>4047</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_run</td><td>self</td><td></td><td></td><td>396</td><td>411</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_run_name_cleanup</td><td>self, transform, empty_message, label=&#x27;Rename&#x27;, tail_transform=None, suffix_transform=None, sanitize=True</td><td></td><td></td><td>2827</td><td>2867</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_run_rename</td><td>self, sources, empty_message, name_var=None, ordered=False</td><td></td><td></td><td>2709</td><td>2732</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_safe_window_size_from_config</td><td>self</td><td></td><td></td><td>788</td><td>808</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_save_config_now</td><td>self</td><td></td><td></td><td>733</td><td>735</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_save_config_soon</td><td>self, delay=600</td><td></td><td></td><td>724</td><td>731</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_say</td><td>self, text</td><td></td><td></td><td>1943</td><td>1952</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_scan_directory</td><td>self, current, sort_mode, saved_sort</td><td></td><td></td><td>1358</td><td>1394</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_scan_images</td><td>self, directory</td><td></td><td></td><td>1850</td><td>1855</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_scan_images_raw</td><td>directory</td><td></td><td>@staticmethod</td><td>1833</td><td>1848</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule</td><td>self</td><td></td><td></td><td>413</td><td>418</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule_cache_poll</td><td>self</td><td></td><td></td><td>2297</td><td>2300</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_schedule_thumb_redraw</td><td>self</td><td></td><td></td><td>2495</td><td>2498</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_selected_tab_frame</td><td>self</td><td></td><td></td><td>671</td><td>676</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_set_current_image</td><td>self, path, show_tab=False, force=False</td><td></td><td></td><td>3406</td><td>3425</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_set_display_mode</td><td>self, mode</td><td></td><td></td><td>2505</td><td>2514</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_set_list_display_mode</td><td>self, mode</td><td></td><td></td><td>3274</td><td>3286</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_set_title_status</td><td>self, text=&#x27;&#x27;</td><td></td><td></td><td>1954</td><td>1964</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_settings_to_fields</td><td>self, settings</td><td></td><td></td><td>3762</td><td>3768</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_shape_of</td><td>width, height</td><td></td><td>@staticmethod</td><td>3078</td><td>3083</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_show_browser_preview</td><td>self, path</td><td></td><td></td><td>1556</td><td>1597</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_signature_of</td><td>current, raw</td><td></td><td>@staticmethod</td><td>2992</td><td>2994</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_sort_button_text</td><td>self</td><td></td><td></td><td>1063</td><td>1069</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_sort_paths</td><td>self, paths</td><td></td><td></td><td>1106</td><td>1114</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_sorted_by_mode</td><td>paths, meta, mode</td><td></td><td>@staticmethod</td><td>1858</td><td>1869</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_source_is_small_for_cache</td><td>self, source_path, min_bytes=None</td><td></td><td></td><td>2151</td><td>2156</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_spaces_to_underscore</td><td>stem</td><td></td><td>@staticmethod</td><td>2876</td><td>2878</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_split_stem</td><td>stem</td><td></td><td>@staticmethod</td><td>2433</td><td>2437</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_start_cache_directory</td><td>self, directory</td><td></td><td></td><td>2249</td><td>2295</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_start_dir_stats</td><td>self, folders, generation</td><td></td><td></td><td>1328</td><td>1356</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_startup_load</td><td>self</td><td></td><td></td><td>706</td><td>707</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_startup_loaded</td><td>self</td><td></td><td></td><td>709</td><td>716</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_tab_is</td><td>self, text</td><td></td><td></td><td>718</td><td>722</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumb_redraw_fire</td><td>self</td><td></td><td></td><td>2500</td><td>2503</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_cache_min_bytes</td><td>self</td><td></td><td></td><td>2140</td><td>2146</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_cache_path</td><td>self, source_path, size=None</td><td></td><td></td><td>1966</td><td>1978</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_canvas_click</td><td>self, event</td><td></td><td></td><td>1819</td><td>1824</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_canvas_configured</td><td>self, event=None</td><td></td><td></td><td>1773</td><td>1781</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_canvas_double_click</td><td>self, event</td><td></td><td></td><td>1826</td><td>1831</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_index_from_event</td><td>self, event</td><td></td><td></td><td>1800</td><td>1817</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_mousewheel</td><td>self, event</td><td></td><td></td><td>1789</td><td>1798</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_open_full</td><td>self, path</td><td></td><td></td><td>2414</td><td>2424</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_selected_count</td><td>self</td><td></td><td></td><td>2082</td><td>2083</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_toggle_selected</td><td>self, path</td><td></td><td></td><td>2405</td><td>2412</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnail_yview</td><td>self, *args</td><td></td><td></td><td>1783</td><td>1787</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbnails_refresh_clicked</td><td>self</td><td></td><td></td><td>2244</td><td>2247</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_thumbs_check</td><td>self</td><td></td><td></td><td>3019</td><td>3044</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_toggle_jpg</td><td>self</td><td></td><td></td><td>1755</td><td>1759</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_toggle_png</td><td>self</td><td></td><td></td><td>1761</td><td>1765</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_tree_select_all</td><td>event</td><td></td><td>@staticmethod</td><td>2910</td><td>2913</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_unique_target</td><td>self, source, new_stem, taken=None, suffix=None</td><td></td><td></td><td>2773</td><td>2794</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_full_image_info</td><td>self, path</td><td></td><td></td><td>3392</td><td>3404</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_last_selected_info</td><td>self, path, selected_count=None</td><td></td><td></td><td>1116</td><td>1136</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_list_status</td><td>self</td><td></td><td></td><td>3261</td><td>3272</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_sort_buttons</td><td>self</td><td></td><td></td><td>1071</td><td>1078</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_thumbnail_selection_display</td><td>self</td><td></td><td></td><td>2085</td><td>2087</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_thumbnail_title</td><td>self, final=False</td><td></td><td></td><td>2089</td><td>2101</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_update_type_toggle_buttons</td><td>self</td><td></td><td></td><td>1767</td><td>1771</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>_validated_new_base</td><td>self, name_var=None</td><td></td><td></td><td>2699</td><td>2707</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>after_browser</td><td></td><td></td><td></td><td>4053</td><td>4062</td><td>refresh_all</td></tr>
+<tr><td>0</td><td>def</td><td>attach</td><td>parent, context=None</td><td></td><td></td><td>4066</td><td>4068</td><td></td></tr>
+<tr><td>0</td><td>class</td><td>BackgroundLoader</td><td></td><td></td><td></td><td>363</td><td>437</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>browser_go_up</td><td>self</td><td></td><td></td><td>1283</td><td>1293</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>cached_dims</td><td>path</td><td></td><td></td><td>3131</td><td>3134</td><td>_build_list_rows</td></tr>
+<tr><td>2</td><td>def</td><td>cancel</td><td></td><td></td><td></td><td>2682</td><td>2683</td><td>_confirm_rename_dialog</td></tr>
+<tr><td>1</td><td>def</td><td>choose_browser_directory</td><td>self</td><td></td><td></td><td>1264</td><td>1281</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>choose_full_image_file</td><td>self</td><td></td><td></td><td>3380</td><td>3390</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>clean_selected_image_metadata</td><td>self, add_copyright=False</td><td></td><td></td><td>3938</td><td>4005</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>close</td><td>self</td><td></td><td></td><td>936</td><td>943</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>colors</td><td>self</td><td></td><td>@property</td><td>767</td><td>769</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>confirm</td><td></td><td></td><td></td><td>2678</td><td>2680</td><td>_confirm_rename_dialog</td></tr>
+<tr><td>1</td><td>def</td><td>copy_browser_image_to_clipboard</td><td>self</td><td></td><td></td><td>1654</td><td>1684</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>copy_current_image_path</td><td>self</td><td></td><td></td><td>3670</td><td>3675</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>copy_current_image_to_clipboard</td><td>self</td><td></td><td></td><td>3686</td><td>3692</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>delete_current_image</td><td>self</td><td></td><td></td><td>3616</td><td>3646</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>delete_selected_thumbnails</td><td>self</td><td></td><td></td><td>3563</td><td>3614</td><td>ImageBrowser</td></tr>
+<tr><td>3</td><td>def</td><td>done</td><td>result, error</td><td></td><td></td><td>1341</td><td>1350</td><td>make</td></tr>
+<tr><td>2</td><td>def</td><td>done</td><td>result, error</td><td></td><td></td><td>1590</td><td>1595</td><td>_show_browser_preview</td></tr>
+<tr><td>2</td><td>def</td><td>done</td><td>signature, error</td><td></td><td></td><td>3009</td><td>3015</td><td>_list_check</td></tr>
+<tr><td>2</td><td>def</td><td>done</td><td>signature, error</td><td></td><td></td><td>3032</td><td>3042</td><td>_thumbs_check</td></tr>
+<tr><td>3</td><td>def</td><td>done</td><td>result, error</td><td></td><td></td><td>3168</td><td>3185</td><td>make</td></tr>
+<tr><td>2</td><td>def</td><td>done</td><td>image, error</td><td></td><td></td><td>3439</td><td>3448</td><td>_load_full_image_if_visible</td></tr>
+<tr><td>1</td><td>def</td><td>duplicate_current_image</td><td>self</td><td></td><td></td><td>3648</td><td>3668</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>finish</td><td></td><td></td><td></td><td>3988</td><td>4002</td><td>clean_selected_image_metadata</td></tr>
+<tr><td>2</td><td>def</td><td>finished</td><td></td><td></td><td></td><td>1462</td><td>1475</td><td>_fb_scanned</td></tr>
+<tr><td>2</td><td>def</td><td>finished</td><td></td><td></td><td></td><td>3242</td><td>3257</td><td>_list_built</td></tr>
+<tr><td>0</td><td>class</td><td>ImageBrowser</td><td></td><td></td><td></td><td>440</td><td>4064</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>info</td><td>p</td><td></td><td></td><td>1860</td><td>1861</td><td>_sorted_by_mode</td></tr>
+<tr><td>2</td><td>def</td><td>key</td><td>row</td><td></td><td></td><td>1891</td><td>1899</td><td>_presort_rows</td></tr>
+<tr><td>1</td><td>def</td><td>lower_case_selected</td><td>self</td><td></td><td></td><td>2888</td><td>2893</td><td>ImageBrowser</td></tr>
+<tr><td>0</td><td>def</td><td>main</td><td></td><td></td><td></td><td>4071</td><td>4076</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>make</td><td>folder</td><td></td><td></td><td>1335</td><td>1352</td><td>_start_dir_stats</td></tr>
+<tr><td>2</td><td>def</td><td>make</td><td>batch</td><td></td><td></td><td>3161</td><td>3187</td><td>_fill_dims</td></tr>
+<tr><td>1</td><td>def</td><td>navigate_full_image</td><td>self, offset</td><td></td><td></td><td>3532</td><td>3542</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>open_current_image_in_explorer</td><td>self</td><td></td><td></td><td>3677</td><td>3684</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>progress</td><td>done, count</td><td></td><td></td><td>1459</td><td>1460</td><td>_fb_scanned</td></tr>
+<tr><td>2</td><td>def</td><td>progress</td><td>done, total</td><td></td><td></td><td>3239</td><td>3240</td><td>_list_built</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_all</td><td>self, on_done=None</td><td></td><td></td><td>4049</td><td>4064</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_file_browser</td><td>self, on_done=None</td><td></td><td></td><td>1406</td><td>1439</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_list</td><td>self, select=None, keep_scroll=False, on_done=None</td><td></td><td></td><td>3193</td><td>3224</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_thumbnails</td><td>self, force=False</td><td></td><td></td><td>2359</td><td>2403</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>remove_brackets_selected</td><td>self</td><td></td><td></td><td>2880</td><td>2881</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>rename_list_selected</td><td>self</td><td></td><td></td><td>3295</td><td>3301</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>rename_list_stared</td><td>self</td><td></td><td></td><td>3303</td><td>3309</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>rename_selected</td><td>self</td><td></td><td></td><td>2734</td><td>2735</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>rename_stared</td><td>self</td><td></td><td></td><td>2737</td><td>2739</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>replace_in_selected</td><td>self</td><td></td><td></td><td>2808</td><td>2825</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>reset_settings</td><td>self</td><td></td><td></td><td>3788</td><td>3790</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>run</td><td></td><td></td><td></td><td>745</td><td>762</td><td>_chunked</td></tr>
+<tr><td>1</td><td>def</td><td>save_config</td><td>self</td><td></td><td></td><td>887</td><td>924</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>save_settings</td><td>self</td><td></td><td></td><td>3770</td><td>3786</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>shutdown</td><td>self</td><td></td><td></td><td>926</td><td>934</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>spaces_to_underscore_selected</td><td>self</td><td></td><td></td><td>2883</td><td>2886</td><td>ImageBrowser</td></tr>
+<tr><td>1</td><td>def</td><td>star_current_image</td><td>self</td><td></td><td></td><td>2741</td><td>2742</td><td>ImageBrowser</td></tr>
+<tr><td>2</td><td>def</td><td>step</td><td>job</td><td></td><td></td><td>1909</td><td>1913</td><td>_insert_batched</td></tr>
+<tr><td>1</td><td>def</td><td>submit</td><td>self, key, work, done, latest_only=True</td><td></td><td></td><td>384</td><td>394</td><td>BackgroundLoader</td></tr>
+<tr><td>1</td><td>def</td><td>unstar_current_image</td><td>self</td><td></td><td></td><td>2744</td><td>2745</td><td>ImageBrowser</td></tr>
+<tr><td>3</td><td>def</td><td>work</td><td></td><td></td><td></td><td>1336</td><td>1339</td><td>make</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>1578</td><td>1588</td><td>_show_browser_preview</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>2461</td><td>2468</td><td>_request_photo</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>3006</td><td>3007</td><td>_list_check</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>3029</td><td>3030</td><td>_thumbs_check</td></tr>
+<tr><td>3</td><td>def</td><td>work</td><td></td><td></td><td></td><td>3162</td><td>3166</td><td>make</td></tr>
+<tr><td>2</td><td>def</td><td>work</td><td></td><td></td><td></td><td>3435</td><td>3437</td><td>_load_full_image_if_visible</td></tr>
+<tr><td>2</td><td>def</td><td>worker</td><td></td><td></td><td></td><td>2265</td><td>2291</td><td>_start_cache_directory</td></tr>
+<tr><td>2</td><td>def</td><td>wrap_details</td><td>event</td><td></td><td></td><td>1525</td><td>1533</td><td>_build_browser_preview</td></tr></tbody></table></div></main><div id="bottom-nav" hidden></div><script></script></body></html>

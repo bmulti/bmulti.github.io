@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test Server Live Template Publisher</title><style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--line:#d9dde5;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--fg:#e6e9ef;--card:#1d222b;--line:#323947;--accent:#6aa3ff}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}h1{margin:0 0 4px}
+.controls{max-width:1100px;margin:auto;padding:8px 20px;display:flex;gap:10px;flex-wrap:wrap}
+.controls input,.controls select{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+.controls input{flex:1;min-width:200px}
+main{max-width:1100px;margin:auto;padding:8px 20px 40px;display:grid;gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+article h2{margin:0 0 2px}.tag{font-size:.8em;color:var(--accent)}
+.shots{display:flex;gap:10px;overflow-x:auto;margin:10px 0}.shots img{max-height:240px;border-radius:6px;border:1px solid var(--line)}
+a{color:var(--accent)}ul{margin:.3em 0 .3em 1.2em;padding:0}
+</style></head><body><header><h1>Test Server Live Template Publisher</h1><p>1 applications</p></header><div class="controls"><input id="q" type="search" placeholder="Search" aria-label="Search"><select id="c" aria-label="Category"><option value="">All categories</option><option value="Mr Bmulti">Mr Bmulti</option></select></div><main><article data-cat="Mr Bmulti" data-s="test server live template publisher mr bmulti serves the text editor, html template, and live preview locally "><h2>Test Server Live Template Publisher</h2><span class="tag">Mr Bmulti · v1.0</span><div class="shots"><img src="data:image/webp;base64,UklGRuICAABXRUJQVlA4INYCAACQMQCdASqQAZABPm02mUkkIyKhIlVYAIANiWlu4XaxGxU/3bXSOxUTb0S/wDQAc8b6GN5Sp36hAAULqd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMurZMBhntRlq3kswiFDXywidxMBSjGd4rL5lkzmnavLJg+KzLxemd05zBM48czmB8UYzvFZl4d0u8mU1t3euBPMvF6Z3hYlStiDTS5FQsXpneKzLrJJmc07V5ZMHxWZeL0zunOYJnHjmcwPijGd4rMvDulkr5K2y+JORpy+cURPHTjyyYPisy8XpndKpjUDnIQdse0ctE/AmDdJAplKLH28dGuVypneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLxemd4rMvF6Z3isy8XpneKzLw4AA/v9f1zzYk4NIJ91jEDYeyAEdqKAAAAAAAHcWte2/3Jq0/nFqAz4u4mvTF8mKelZQjgxGKX4bjnv1LyqX+RdiaklzGP1eqtPat0QM/G48YYBpQgvP/EVtHqB6oRlHS+6UKR351406/L0u7q6YFmnEV/58od2uzDff7dtpSmk4x/WQRSwOfoNO6AKfUFFGJeRqJSiVUdbXalgUJfhk0whCvLeeW88t55zfIw8K0iBtnro5ihtgXMph4kH8H0BNNVJlELCm1+wlf5BUz+SSWp87DeejfzD+d7zyOQxepNyGqdLXoCdoTZxHKB5b0vcbw/j2M1YcFy8dPdG85AVGRv5Tg41cRrBQN/44nxN4dNpDm+YBg/ZiOlDX+Fdf1V4tAFcxeWq5TCDyNPpLFcCFUgE3OLxipuXBKDAAAAAAAAAAAAA=" alt="cpc_live_template_publisher_spash"></div><p>Serves the text editor, HTML template, and live preview locally</p><p><a href="https://github.com/bmulti/test-server-live-template-publisher">Repository</a> · <a href="https://bmulti.github.io/test-server-live-template-publisher/">Web page</a></p></article></main><script>
+const q=document.getElementById('q'),c=document.getElementById('c');
+function f(){const t=q.value.toLowerCase(),k=c.value;
+document.querySelectorAll('article').forEach(a=>{a.hidden=!((!k||a.dataset.cat===k)&&a.dataset.s.includes(t))})}
+q.oninput=c.onchange=f;
+</script></body></html>

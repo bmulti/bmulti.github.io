@@ -1,0 +1,1880 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_github_publisher-vars_index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_github_publisher-vars_index.html</h1><pre class="report">source_file = cpc_github_publisher.py
+source_modified = 2026-11-20 16:29:29
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+args = parser.parse_args()    4833
+BaseWindow = TkinterDnD.Tk    1284, 1287
+CONFIG_FILE = &#x27;github_publisher.json&#x27;    312
+CSS = &#x27;\n:root{font-family:system-ui,Segoe UI,Arial,san…    421
+DEFAULT_WORKSPACE = Path.home() / &#x27;CPC_GitHub_Publisher&#x27;    315, 4836
+description = &#x27;Put a repository to GitHub and add Portfolio&#x27;    11
+DND_FILES = None    1286
+Image = None    1280
+IMAGE_EXTENSIONS = {&#x27;.png&#x27;, &#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.gif&#x27;, &#x27;.webp&#x27;}    316
+ImageGrab = None    1280
+ImageTk = None    1280
+named = &#x27;GitHub Publish&#x27;    12
+NOTES_KEY = &#x27;cpc_github_publisher&#x27;    313
+parser = ArgumentParser(description=&#x27;CPC GitHub Publisher&#x27;)    4830
+project = &#x27;Site&#x27;    10
+PublisherApp = PublisherAppPartA    4825
+shared_path = &#x27;x:\\cc_lib&#x27;    294
+SKIP_DIRS = {&#x27;.git&#x27;, &#x27;.venv&#x27;, &#x27;venv&#x27;, &#x27;__pycache__&#x27;, &#x27;.mypy_c…    317
+TV_DIRECTORIES = {&#x27;title&#x27;: &#x27;Source directories&#x27;, &#x27;columns&#x27;: (&#x27;dire…    2979
+TV_EXTERNAL_MATCHES = {&#x27;title&#x27;: &#x27;Search matches&#x27;, &#x27;columns&#x27;: (&#x27;file&#x27;, &#x27;…    3023
+TV_FILE_MANAGER = {&#x27;title&#x27;: &#x27;Repository file manager&#x27;, &#x27;columns&#x27;: (…    3014
+TV_FILES = {&#x27;title&#x27;: &#x27;Publication Files&#x27;, &#x27;columns&#x27;: (&#x27;publi…    329
+TV_GITHUB_CONTROLS = {&#x27;title&#x27;: &#x27;GitHub control files&#x27;, &#x27;columns&#x27;: (&#x27;fi…    3032
+TV_MATCHES_A = {&#x27;title&#x27;: &#x27;Matched external files&#x27;, &#x27;columns&#x27;: (&#x27;…    3003
+TV_PAGES_FOLDERS = {&#x27;title&#x27;: &#x27;Portfolio members&#x27;, &#x27;columns&#x27;: (&#x27;check…    3049
+TV_PROJECTS = {&#x27;title&#x27;: &#x27;Enabled Repository Directories&#x27;, &#x27;colu…    321
+TV_REPOSITORIES_A = {&#x27;title&#x27;: &#x27;Active repositories&#x27;, &#x27;columns&#x27;: (&#x27;own…    2987
+TV_REPOSITORY_FILES_A = {&#x27;title&#x27;: &#x27;Repository file inventory&#x27;, &#x27;columns&#x27;:…    2995
+TV_SOURCE_APPS = {&#x27;title&#x27;: &#x27;Source Applications&#x27;, &#x27;columns&#x27;: (&#x27;nam…    337
+TV_UPLOAD_FOLDERS = {&#x27;title&#x27;: &#x27;Eligible upload folders&#x27;, &#x27;columns&#x27;: (…    3041
+TV_UPLOADED = {&#x27;title&#x27;: &#x27;Files uploaded to repository&#x27;, &#x27;column…    347
+version = &#x27;21&#x27;    13
+VERSION = &#x27;1.0.10&#x27;    311
+WORKSPACE_OVERRIDE = None    314, 4835
+add_repository_copies()
+    candidate
+    copied
+    existing
+    filename
+    folder
+    language
+    number
+    source
+    stem
+    suffix
+    tail
+check_tools()
+    owner
+    program
+clean_version()
+    result
+compiler_output_slug()
+    label
+control_file_paths()
+    folder
+    github
+    name
+    names
+    path
+    result
+copy_managed_files()
+    dest
+    generated
+    manifest_path
+    new
+    old
+    rel
+    repository
+    target
+copy_selected_files()
+    allowed
+    candidates
+    control
+    destination
+    folder
+    folder_name
+    kind
+    private_names
+    rel_string
+    relative
+    root_controls
+    source
+default_project()
+    ident
+enable_pages()
+    action
+    branch
+    full
+    probe
+ensure_repo()
+    current
+    exists
+    expected
+    local
+    normalized
+    remote
+file_image_size()
+    picture
+generate_portfolio()
+    base
+    docs
+    project
+    record
+    stage
+    target
+    to_show
+generate_project()
+    base
+    demo
+    docs
+    files
+    generated_repo
+    identifier
+    images
+    info
+    lang
+    langs
+    output_html
+    path
+    project
+    releases
+    settings
+    template
+    template_directory
+    template_name
+git_publish()
+    changes
+image_paths()
+    i
+    image_map
+    imgs
+    key
+    name
+    out
+    source
+    src
+load_uploads()
+    folder
+    loaded
+    path
+    project
+    result
+    root
+locate_compiler_executable()
+    candidates
+    directory
+    exe_folder
+    explicit
+    folder
+    key
+    keys
+    local_directory
+    matched
+    options
+    path
+    root
+    source
+    stems
+    unique
+make_release()
+    archive
+    digest_file
+    entries
+    exe_path
+    folder
+    folder_name
+    invalid
+    item
+    manifest
+    name
+    names
+    note
+    out
+    package
+    path
+    private_names
+    settings
+    version
+matching_associated_files()
+    candidate
+    candidate_name
+    canonical_stem
+    files
+    remainder
+    source
+metadata_from_python()
+    ending
+    equals
+    fields
+    handle
+    index
+    line
+    name
+    result
+    value
+notes_text()
+    root
+part_a_directories()
+    entry
+    files
+    folder
+    output
+    record
+    result
+    root
+part_a_file_inventory()
+    candidate
+    candidates
+    counts
+    discovered_name
+    entry
+    field
+    files
+    folder
+    key
+    meta
+    path
+    previous_auto
+    previous_name
+    source
+part_a_file_type()
+    ext
+part_a_language()
+    matched
+part_a_matched_files()
+    basename
+    candidate
+    candidates
+    current
+    directory
+    dirs
+    location
+    matched
+    names
+    needle
+    resolved
+    result
+    seen
+    source
+publish_application()
+    generated
+    location
+publish_portfolio()
+    card_markup
+    cards
+    generated
+    grid
+    location
+    rendered
+    source
+    template
+publish_release()
+    created
+    files
+    lookup
+    remote
+    tag
+render_application()
+    body
+    caption
+    code
+    demo_link
+    feature_lines
+    features_html
+    i
+    info
+    langlinks
+    langs
+    live
+    poster
+    poster_tag
+    release_link
+    repo
+    screenshots
+    shot
+    show_release
+    src
+    title
+    tr
+render_catalogue()
+    cards
+    categories
+    category
+    destination
+    live
+    name
+    options
+    p
+    pic
+    poster
+    poster_display
+    site
+    stage_imgs
+    url
+render_local_template()
+    contents
+    key
+    value
+    values
+render_readme()
+    main
+    repo
+    shots
+    shots_text
+repository_file_counts()
+    files
+    folder
+    item
+    languages
+    match
+repository_stem()
+    source
+run_cmd()
+    proc
+safe_managed_target()
+    candidate
+    component
+    current
+    rel
+    root
+    target
+safe_url()
+    parts
+    value
+scan_source_apps()
+    candidates
+    children
+    created
+    directory
+    found
+    meta
+    names
+    path
+    root
+    stat
+set_repository_enabled()
+    active
+    folder
+    inactive
+    initial
+    metadata
+    source
+sha256()
+    chunk
+    digest
+    fh
+slugify()
+    slug
+update_progress()
+    progress
+upload_folder()
+    folder
+    name
+uploaded_files()
+    files
+    managed_manifest
+    root
+verify_visibility()
+    actual
+    remote
+write_text()
+    path
+write_upload()
+    path
+    staged
+class PublisherApp    1290-2971
+    self.active_projects = self.state[&#x27;projects&#x27;]    2080
+    self.busy = False    1315, 1879, 1892, 1897, 1915
+    self.catalogue_text = scrolledtext.ScrolledText(frame, wrap=&#x27;word&#x27;, hei…    1628
+    self.cc_treeviews = None    1324, 1346
+    self.code_default_var = tk.StringVar(value=self.state.get(&#x27;code_default_d…    1674
+    self.compiler_output_var = tk.StringVar(value=self.state.get(&#x27;compiler_outpu…    1678
+    self.config_language_var = tk.StringVar(value=self.state.get(&#x27;language&#x27;, &#x27;en…    1677
+    self.config_owner_combo = ttk.Combobox(global_box, textvariable=self.owner_…    1708
+    self.config_project_name = tk.StringVar(value=&#x27;No repository selected&#x27;)    1728
+    self.config_recent_box = ttk.Combobox(global_box, textvariable=self.config…    1703
+    self.config_recent_var = tk.StringVar(value=&#x27;&#x27;)    1676
+    self.config_source_var = tk.StringVar(value=self.state.get(&#x27;source_dir&#x27;, &#x27;…    1675
+    self.current_id = None    1314, 2057, 2092, 2112, 2202
+    self.docs_text = scrolledtext.ScrolledText(frame, wrap=&#x27;word&#x27;, hei…    1615
+    self.events = queue.Queue()    1316
+    self.fields = {}    1439
+    self.file_tree = self.cc_treeviews.build_treeview(treehost, TV_FIL…    1523
+    self.locale_box = ttk.Combobox(top, textvariable=self.locale_var, s…    1582
+    self.locale_current = &#x27;en&#x27;    1320, 2742, 2756
+    self.locale_fields = {}    1321, 1590
+    self.locale_var = tk.StringVar(value=&#x27;en&#x27;)    1581
+    self.log_text = scrolledtext.ScrolledText(frame, wrap=&#x27;word&#x27;, hei…    1818
+    self.match_mode_var = tk.StringVar(value=self.state.get(&#x27;match_mode&#x27;, &#x27;…    1682
+    self.multiline = {}    1459
+    self.notebook = ttk.Notebook(self)    1366
+    self.owner_combo = ttk.Combobox(top, textvariable=self.owner_var, wi…    1356
+    self.owner_var = tk.StringVar(value=self.state.get(&#x27;owner&#x27;, &#x27;&#x27;))    1355
+    self.portfolio_target_combo = ttk.Combobox(global_box, textvariable=self.portfo…    1714
+    self.portfolio_target_var = tk.StringVar(value=self.state.get(&#x27;portfolio_targ…    1679
+    self.portfolio_var = tk.StringVar(value=self.state.get(&#x27;portfolio_repo…    1360
+    self.prepared_portfolio_path = prepared    2828
+    self.prepared_project_path = result    2814
+    self.preview_images = []    1317
+    self.project_compiled_var = tk.StringVar(value=&#x27;&#x27;)    1739
+    self.project_contents_text = scrolledtext.ScrolledText(preview_tab, height=13,…    1437
+    self.project_detail_tabs = ttk.Notebook(frame)    1423
+    self.project_edit_tab = edit_tab    1426
+    self.project_json_text = scrolledtext.ScrolledText(json_tab, height=13, wr…    1435
+    self.project_list = self.cc_treeviews.build_treeview(self.project_lis…    1419
+    self.project_list_holder = ttk.Frame(frame)    1417
+    self.project_owner_combo = ttk.Combobox(project_box, textvariable=self.proje…    1735
+    self.project_owner_var = tk.StringVar(value=&#x27;&#x27;)    1734
+    self.project_root_var = tk.StringVar(value=str(self.workspace))    1407
+    self.publish_flags = {}    1741
+    self.publish_info = scrolledtext.ScrolledText(frame, wrap=&#x27;word&#x27;, hei…    1644
+    self.publishing_id = p[&#x27;id&#x27;]    2922
+    self.publishing_stage = &#x27;starting&#x27;    2923, 2934, 2944, 2960
+    self.refresh_notes = None    1326, 1809
+    self.script_dir = app_dir()    1298
+    self.selected_shot = None    1318, 2113, 2674, 2718, 2727
+    self.shot_canvas = tk.Canvas(shell, bg=&#x27;#f1f5f9&#x27;, highlightthickness…    1546
+    self.shot_caption_var = tk.StringVar()    1563
+    self.shot_editor_lang = &#x27;en&#x27;    1319, 2114, 2690
+    self.shot_gallery = ttk.Frame(self.shot_canvas, padding=12)    1551
+    self.shot_lang = tk.StringVar(value=&#x27;en&#x27;)    1557
+    self.shot_lang_box = ttk.Combobox(edit, textvariable=self.shot_lang, s…    1559
+    self.shot_title_var = tk.StringVar()    1562
+    self.source_candidates = []    1322, 1835
+    self.source_dir_var = tk.StringVar(value=self.state.get(&#x27;source_dir&#x27;) o…    1475
+    self.source_filtered = []    1323
+    self.source_folder_combo = ttk.Combobox(bar, textvariable=self.source_dir_va…    1476
+    self.source_py_only_var = tk.BooleanVar(value=self.state.get(&#x27;source_py_onl…    1492
+    self.source_recursive_var = tk.BooleanVar(value=self.state.get(&#x27;source_recurs…    1495
+    self.source_route_vars = {key: tk.StringVar(value=self.state.get(&#x27;source_r…    1680
+    self.source_search_var = tk.StringVar(value=&#x27;&#x27;)    1489
+    self.source_tree = self.cc_treeviews.build_treeview(treehost, TV_SOU…    1500
+    self.state = default_state()    1300
+    self.state_file = self.script_dir / CONFIG_FILE    1299
+    self.status_var = tk.StringVar(value=&#x27;Ready — projects remain local…    1400
+    self.tabs = {}    1368
+    self.ui_choices = None    1325, 1347
+    self.ui_choices_panel = self.ui_choices.attach(self.tabs[&#x27;UI Choices&#x27;], w…    1384
+    self.upload_file_var = tk.StringVar(value=&#x27;&#x27;)    1753
+    self.upload_files_holder = ttk.Frame(project_box)    1759
+    self.upload_progress = tk.DoubleVar(value=0)    1757
+    self.upload_status_var = tk.StringVar(value=&#x27;&#x27;)    1754
+    self.uploaded_tree = self.cc_treeviews.build_treeview(self.upload_file…    1761
+    self.visibility_var = tk.StringVar(value=&#x27;public&#x27;)    1457
+    self.workspace = Path(WORKSPACE_OVERRIDE or self.state.get(&#x27;worksp…    1309, 2013, 2265
+    self.workspace_dir_var = tk.StringVar(value=str(self.workspace))    1673
+    __init__()
+        original
+    _config_browse()
+        folder
+    _remove_recent()
+        selected
+    add_files()
+        count
+        p
+        path
+        paths
+        present
+    add_folder()
+        children
+        directory
+        entry
+        folder
+        names
+        p
+        paths
+        paths_set
+        root_folder
+    add_language()
+        code
+        p
+    add_matching_files()
+        address
+        basename
+        box
+        candidates
+        folder
+        folders
+        found
+        item
+        match
+        path
+        project
+        seen
+        source
+        stem
+        win
+        commit()
+            selected
+    add_project()
+        n
+        name
+        original
+        project
+    add_screenshots()
+        filename
+        p
+        path
+        paths
+        present
+    apply_project_form()
+        field
+        key
+        p
+        var
+    browse_project_file()
+        filetypes
+        path
+    browse_repository_root()
+        folder
+    browse_source_directory()
+        folder
+    build_ui()
+        editor_controls
+        frame
+        key
+        last_tab
+        name
+        style
+        title
+        top
+    capture_screenshot()
+        capture
+        choice
+    change_file_target()
+        entry
+        n
+        name
+        p
+    change_repository_root()
+        path
+    check_github()
+        task()
+            owner
+    create_config_tab()
+        bar
+        canvas
+        config_toolbar
+        content
+        controls
+        fields
+        global_box
+        inner
+        key
+        label
+        project_box
+        row
+        scan_options
+        tab
+        title
+        variable
+    create_docs_tab()
+        bar
+        frame
+    create_files_tab()
+        bar
+        callback
+        frame
+        label
+        treehost
+    create_languages_tab()
+        edit
+        field
+        frame
+        height
+        idx
+        key
+        label
+        top
+    create_log_tab()
+        frame
+    create_portfolio_tab()
+        bar
+        frame
+    create_projects_tab()
+        actions
+        box
+        edit_tab
+        files_tab
+        frame
+        heading
+        height
+        i
+        ix
+        json_tab
+        key
+        label
+        preview_tab
+        row
+        rows
+        var
+    create_publish_tab()
+        action
+        bar
+        frame
+        label
+    create_shots_tab()
+        bar
+        callback
+        edit
+        frame
+        gal_id
+        label
+        shell
+        ybar
+    create_source_apps_tab()
+        bar
+        controls
+        frame
+        treehost
+    delete_project()
+        p
+    disable_repository()
+        project
+    drop_files()
+        files
+        paths
+    drop_screenshots()
+        paths
+    enable_repository()
+        candidates
+        choices
+        chosen
+        win
+    file_selection()
+        p
+        selection
+    import_python()
+        filename
+        meta
+        p
+    import_source_selected()
+        chosen
+        index
+        selected
+    load_project_form()
+        field
+        key
+        var
+    load_publish_flags()
+        file
+        key
+        progress
+        settings
+        var
+    load_shot_label()
+        info
+        lang
+        p
+        shot
+    load_translation()
+        field
+        info
+        key
+        p
+    move_screenshot()
+        index
+        other
+        p
+    on_project_selected()
+        chosen
+        p
+    open_notes()
+        folder
+    open_site()
+        owner
+        repo
+    open_upload_folder()
+        folder
+        project
+    paste_screenshot()
+        image
+    populate_source_apps()
+        candidate
+        count
+        i
+        needle
+    prepare_portfolio()
+        output
+        prepared
+    prepare_project()
+        owner
+        p
+        portfolio
+        result
+    preview_application()
+        target
+    preview_image()
+        img
+    preview_portfolio()
+        target
+    preview_selected_file()
+        handle
+        index
+        path
+        project
+        raw
+        result
+    process_events()
+        action
+        at
+        files
+        identifier
+        kind
+        message
+        percent
+        previous_release
+        published_at
+        stage
+        stamp
+        status
+        target
+        value
+    project_snapshot()
+        p
+        record
+    refresh_files()
+        address
+        entry
+        folder
+        i
+        item
+        p
+        path
+        present
+        status
+    refresh_languages()
+        options
+        p
+    refresh_project_json()
+        contents
+        path
+        project
+    refresh_projects()
+        counts
+        current
+        folder
+        progress
+        project
+    refresh_shots()
+        border
+        child
+        i
+        info
+        p
+        picture
+        preview
+        row
+        selected
+        shot
+        title
+    refresh_source_apps()
+        folder
+    remove_file()
+        n
+        p
+    remove_language()
+        lang
+        p
+    remove_screenshot()
+        p
+    save_captured_image()
+        dest
+        folder
+        now
+        p
+    save_config_only()
+        global_config
+        path
+        project
+        staged
+    save_shot_label()
+        code
+        p
+        shot
+    save_state()
+        owners
+        pair
+        target
+    save_translation()
+        data
+        p
+    select_window_capture()
+        _
+        callback_type
+        choices
+        handler
+        popup
+        title
+        user32
+        windows
+        capture_selected()
+            box
+            hwnd
+            rect
+            sel
+        each_window()
+            buf
+    set_poster()
+        p
+        selection
+        source
+    source_directory_default()
+        selected
+    source_directory_up()
+        current
+    start_publish()
+        all_projects
+        duplicate
+        owner
+        p
+        portfolio
+        portfolio_owner
+        settings
+        text
+        operation()
+            actual
+            assets
+            prepared
+            proj
+            timestamp
+    toggle_file()
+        entry
+        n
+        name
+        p
+        risky
+        to_publish
+class PublisherAppPartA    3280-4821
+    self._manager_photo = None    3985, 4197, 4203
+    self._unsaved_json = False    3312
+    self.cc_treeviews = treeviews    3325
+    self.config_language_var = tk.StringVar(value=self.state.get(&#x27;language&#x27;, &#x27;en…    3485
+    self.control_editor = scrolledtext.ScrolledText(tab, wrap=&#x27;none&#x27;, undo=…    4256
+    self.current_control_file = None    4258, 4280
+    self.current_github_combo = ttk.Combobox(pane, textvariable=self.current_gith…    3510
+    self.current_github_portfolio_combo = ttk.Combobox(pane, textvariable=self.current_gith…    3520
+    self.current_github_portfolio_var = tk.StringVar(value=self.state.get(&#x27;current_github…    3487
+    self.current_github_var = tk.StringVar(value=self.state.get(&#x27;current_github…    3486
+    self.current_id = None    3311, 3707, 3729, 3994, 4236
+    self.current_search_combo = ttk.Combobox(pane, textvariable=self.current_sear…    3499
+    self.current_search_directory_var = tk.StringVar(value=self.state.get(&#x27;current_search…    3484
+    self.directory_count = tk.StringVar(value=&#x27;&#x27;)    3372
+    self.directory_tree = self.cc_treeviews.build_treeview(holder, TV_DIREC…    3376
+    self.fields = {}    3432
+    self.file_tree = self.cc_treeviews.build_treeview(holder, TV_REPOS…    3464
+    self.gh_control_tab = ttk.Frame(self.gh_tabs, padding=6)    4219
+    self.gh_current_repo = tk.StringVar(value=&#x27;&#x27;)    4213
+    self.gh_pages_tab = ttk.Frame(self.gh_tabs, padding=6)    4222
+    self.gh_publish_tab = ttk.Frame(self.gh_tabs, padding=6)    4220
+    self.gh_repo_combo = ttk.Combobox(top, state=&#x27;readonly&#x27;, textvariable=…    4214
+    self.gh_tabs = ttk.Notebook(tab)    4217
+    self.gh_upload_tab = ttk.Frame(self.gh_tabs, padding=6)    4221
+    self.github_accounts_text = scrolledtext.ScrolledText(pane, height=4, wrap=&#x27;n…    3515
+    self.github_control_paths = []    4266, 4270
+    self.github_controls_tree = self.cc_treeviews.build_treeview(frame, TV_GITHUB…    4253
+    self.github_portfolios_text = scrolledtext.ScrolledText(pane, height=4, wrap=&#x27;n…    3525
+    self.log_box = scrolledtext.ScrolledText(self.tabs[&#x27;Log&#x27;], heigh…    3353
+    self.manager_matches = []    3975, 4162
+    self.manager_matches_tree = None    3980, 4054
+    self.manager_preview_image = ttk.Label(tab, text=&#x27;&#x27;, anchor=&#x27;center&#x27;)    3983
+    self.manager_preview_label = tk.StringVar(value=&#x27;Select a file to see its size…    3981
+    self.manager_recursive_var = tk.BooleanVar(value=False)    3977
+    self.manager_repo_combo = ttk.Combobox(bar, state=&#x27;readonly&#x27;, width=32, tex…    3952
+    self.manager_repo_var = tk.StringVar(value=&#x27;&#x27;)    3951
+    self.manager_search_mode_var = tk.StringVar(value=&#x27;starts_with&#x27;)    3976
+    self.manager_search_term_var = tk.StringVar(value=&#x27;&#x27;)    3978
+    self.manager_search_win = None    3979, 4036
+    self.manager_tree = self.cc_treeviews.build_treeview(holder, TV_FILE_…    3966
+    self.match_candidates = part_a_matched_files(p, self.state.get(&#x27;source_ro…    3906
+    self.meta_var = tk.StringVar(value=&#x27;Application metadata is read …    3451
+    self.notebook = ttk.Notebook(self)    3336
+    self.page_html_var = tk.BooleanVar(value=True)    4361
+    self.page_install_var = tk.BooleanVar(value=True)    4360
+    self.page_readme_var = tk.BooleanVar(value=True)    4359
+    self.pages_checked = set()    4577, 4673
+    self.pages_portfolio_combo = ttk.Combobox(tab, textvariable=self.pages_portfol…    4554
+    self.pages_portfolio_var = tk.StringVar(value=self.state.get(&#x27;current_github…    4553
+    self.pages_template_combo = ttk.Combobox(tab, state=&#x27;readonly&#x27;, textvariable=…    4560
+    self.pages_template_var = tk.StringVar(value=&#x27;&#x27;)    4559
+    self.pages_tree = self.cc_treeviews.build_treeview(holder, TV_PAGES…    4574
+    self.project_contents_text = scrolledtext.ScrolledText(contents_tab, height=9,…    3422
+    self.project_detail_tabs = ttk.Notebook(lower)    3405
+    self.project_edit_tab = ttk.Frame(self.project_detail_tabs, padding=9)    3407
+    self.project_json_text = scrolledtext.ScrolledText(json_tab, height=9, wra…    3419
+    self.project_list = self.cc_treeviews.build_treeview(upper, TV_REPOSI…    3402
+    self.project_root_var = tk.StringVar(value=str(self.workspace))    3363
+    self.publish_flags = {}    3441
+    self.recent_combo = ttk.Combobox(pane, textvariable=self.recent_edit_…    3534
+    self.recent_edit_var = tk.StringVar(value=&#x27;&#x27;)    3533
+    self.refresh_notes = None    3313, 3544
+    self.repo_panes = ttk.Panedwindow(tab, orient=&#x27;vertical&#x27;)    3396
+    self.repository_filter_combo = ttk.Combobox(header, textvariable=self.repository…    3387
+    self.repository_filter_var = tk.StringVar(value=&#x27;All&#x27;)    3386
+    self.repository_owner_combo = ttk.Combobox(tab, textvariable=self.fields[&#x27;owner…    3435
+    self.repository_root_text = tk.StringVar(value=str(self.workspace))    3394
+    self.script_dir = app_dir()    3285
+    self.search_directories_text = scrolledtext.ScrolledText(pane, height=5, wrap=&#x27;n…    3505
+    self.state = default_state()    3287
+    self.state_file = self.script_dir / CONFIG_FILE    3286
+    self.status_var = tk.StringVar(value=&#x27;Select a directory in Sources…    3355
+    self.tabs = {}    3338
+    self.template_choice_combo = ttk.Combobox(tab, textvariable=self.template_choi…    4357
+    self.template_choice_var = tk.StringVar(value=&#x27;&#x27;)    4356
+    self.template_dir_display = tk.StringVar(value=&#x27;&#x27;)    4353
+    self.templates_directory_var = tk.StringVar(value=self.state.get(&#x27;templates_dire…    3494
+    self.ui_choices = ui_choices    3326
+    self.ui_choices_panel = self.ui_choices.attach(self.tabs[&#x27;UI Choices&#x27;], w…    3349
+    self.upload_checked = set()    4450, 4477
+    self.upload_tree = self.cc_treeviews.build_treeview(holder, TV_UPLOA…    4447
+    self.workspace = Path(WORKSPACE_OVERRIDE or self.state.get(&#x27;worksp…    3308, 3584, 4771
+    self.workspace_dir_var = tk.StringVar(value=str(self.workspace))    3483
+    __init__()
+        last
+        legacy_search_dirs
+        saved_search_dirs
+        stored
+    _browse_manager_files()
+        paths
+    _build_config()
+        bar
+        canvas
+        inner
+        pane
+        row
+        tab
+        toolbar
+    _build_directories()
+        actions
+        holder
+        tab
+        top
+    _build_file_manager()
+        actions
+        bar
+        callback
+        holder
+        label
+        tab
+    _build_github()
+        frame
+        name
+        tab
+        top
+    _build_github_controls()
+        callback
+        frame
+        label
+        tab
+        toolbar
+    _build_github_pages()
+        actions
+        bar
+        callback
+        holder
+        label
+        tab
+    _build_github_publish()
+        bar
+        label
+        tab
+        var
+    _build_github_upload()
+        bar
+        callback
+        holder
+        label
+        tab
+    _build_part_a()
+        frame
+        label
+    _build_repo_edit()
+        choices
+        controls
+        i
+        key
+        label
+        tab
+        var
+    _build_repo_files()
+        holder
+        top
+    _build_repositories()
+        child
+        contents_tab
+        files_tab
+        header
+        json_actions
+        json_tab
+        label
+        lower
+        tab
+        upper
+    _config_browse()
+        folder
+    _copy_files()
+        copied
+        dest
+        item
+        p
+        source
+        target_dir
+    _file_choice()
+        p
+        selected
+    _filter_repositories()
+        account
+        chosen
+        counts
+        names
+        p
+        status
+    _load_page_settings()
+        p
+        settings
+    _load_pages_template()
+        p
+        saved
+        value
+    _load_project()
+        key
+        var
+    _manager_copy()
+        added
+        p
+    _manager_selected()
+        indices
+        p
+    _portfolio_selection()
+        owner
+        portfolio
+        value
+    _remember_directory()
+        recent
+        value
+    _selected_directory()
+        selected
+    _start_upload_worker()
+        events
+        do_upload()
+            generated
+            p
+        pump()
+            kind
+            value
+    add_files()
+        paths
+    add_manager_files()
+        bar
+        default_term
+        filters
+        holder
+        label
+        p
+        search
+        value
+        win
+    browse_repository_root()
+        folder
+    change_repository_root()
+        folder
+        value
+    copy_manager_matches()
+        indices
+    copy_matched()
+        selected
+    delete_manager_files()
+        folder
+        invalid
+        item
+        items
+        names
+        p
+        path
+        removed
+    disable_repository()
+        failures
+        name
+        selected
+    enable_repository()
+        failures
+        name
+        selected
+    explore_directory()
+        folder
+    explore_manager()
+        p
+    explore_repository()
+        p
+    find_manager_files()
+        current
+        directories
+        filename
+        i
+        locations
+        p
+        path
+    find_matches()
+        filename
+        i
+        p
+    load_github_control()
+        path
+        selection
+    log()
+        box
+    new_github_text()
+        destination
+        filename
+        p
+    on_project_selected()
+        selection
+    open_folder()
+        folder
+    preview_manager_file()
+        dimensions
+        items
+        original
+        p
+        path
+        sample
+        size
+    preview_pages()
+        cards
+        content
+        html_page
+        items
+        owner
+        portfolio
+        preview
+        template_name
+        template_path
+    preview_publish_page()
+        body
+        folder
+        p
+        page
+        path
+        preview
+        selected
+    preview_selected_file()
+        fh
+        p
+        path
+        raw
+        record
+        selected
+        snippet
+    preview_selected_uploads()
+        checked
+        generated
+        p
+    protect_local_json()
+        additions
+        current
+        p
+        path
+    refresh_directories()
+        dirs
+        name
+        row
+        selected
+    refresh_file_manager()
+        dimensions
+        exists
+        file_path
+        i
+        item
+        p
+        size
+    refresh_files()
+        entry
+        i
+        p
+        path
+        status
+    refresh_github_controls()
+        folder
+        i
+        p
+        path
+    refresh_pages_list()
+        available
+        eligible
+        p
+        status
+    refresh_portfolio_templates()
+        names
+        root
+    refresh_project_json()
+        p
+        path
+    refresh_repositories()
+        chosen
+        errors
+        item
+        p
+    refresh_template_list()
+        folder
+        names
+        root
+    refresh_upload_list()
+        p
+        valid
+    remove_recent()
+        value
+    rename_file()
+        folder
+        index
+        item
+        name
+        p
+        src
+        target
+    rename_manager_file()
+        dest
+        item
+        items
+        new_name
+        p
+        parent
+        src
+    save_config_only()
+        clean
+        old_workspace
+        staged
+        target
+        templates
+        unique_lines()
+            values
+    save_github_control()
+        p
+        path
+        root
+    save_page_settings()
+        chosen
+        p
+        root
+    save_portfolio_template()
+        chosen
+        ident
+        name
+        owner
+        portfolio
+        project
+        root
+    save_project_json()
+        p
+        parsed
+        path
+        staged
+    save_repository()
+        key
+        new_owner
+        new_repo
+        p
+        settings
+    select_github_repository()
+        name
+        p
+    select_manager_repository()
+        name
+    toggle_file()
+        index
+        item
+        new
+        p
+    toggle_pages_check()
+        ident
+        p
+    toggle_portfolio_membership()
+        ident
+        project
+        settings
+    toggle_upload_check()
+        ident
+        p
+    upload_checked_repositories()
+        checked
+    upload_portfolio_pages()
+        events
+        owner
+        portfolio
+        selected
+        template
+        template_name
+        template_root
+        pump()
+            kind
+            value
+    use_recent()
+        value
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

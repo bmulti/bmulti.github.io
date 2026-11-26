@@ -1,0 +1,348 @@
+source_file = cpc_image_thumb_maker.py
+source_modified = 2026-11-19 17:37:55
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_TITLE = 'Thumb Maker'    139
+CONFIG_FILE = 'thumb_maker.json'    140
+description = 'A folder of images into small web thumbnails.'    93
+file_name = __file__.replace('\\', '/').rsplit('/', 1)[-1]    96
+FORMATS = {'PNG': '.png', 'JPG': '.jpg', 'WEBP': '.webp'}    142
+GatewayController = None    126
+guide_file = 'thumb-maker.html'    98
+IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.webp', '.bmp', '.gif'…    141
+MAX_SIZE = (8, 2048)    149
+MIN_SIZE = (8, 2048)    149
+named = 'Thumb Maker'    94
+note = 'Batch image thumbnails for the web'    97
+project = 'Site'    92
+RESAMPLE = getattr(Image, 'Resampling', Image).LANCZOS    150
+RESIZE_MODES = (('fit', 'Keep aspect ratio'), ('crop', 'Square (…    143
+shared_path = Path(__file__).resolve().parent.parent    86, 110
+SIDE_KEYS = {'src': ('source_dirs', 'source_dir'), 'out': ('o…    152
+SIDE_NAMES = {'src': 'Source', 'out': 'Output'}    156
+SIZE_PRESETS = ('32', '48', '50', '64', '96', '100', '128', '150…    148
+TV_OUTPUT_DIRS = {'title': 'output folders', 'columns': ('path', '…    189
+TV_OUTPUT_IMAGES = {'title': 'output thumbnails', 'columns': ('name'…    169
+TV_SOURCE_DIRS = {'title': 'source folders', 'columns': ('path', '…    179
+TV_SOURCE_IMAGES = {'title': 'source images', 'columns': ('name', 's…    159
+ui_choices = None    130
+version = '14'    95
+format_file_size()
+    size
+    unit
+lower_output_name()
+    ext
+    n
+    name
+    stem
+main()
+    root
+    splash
+    state
+open_in_explorer()
+    path
+    target
+render_thumbnail()
+    canvas
+    flat
+    has_alpha
+    img
+    out
+save_thumbnail()
+    dest
+    exif
+    kwargs
+    pnginfo
+    text
+    tmp
+class ThumbMaker    325-1357
+    self._full_path = None    439, 1132, 1135
+    self._full_source_image = None    438, 1131, 1134
+    self._process_cancel = threading.Event()    453
+    self._process_dir = None    457, 1271
+    self._process_errors = []    455, 1269
+    self._process_gen = 0    451
+    self._process_poll_after = None    458, 1298, 1311, 1334
+    self._process_queue = queue.Queue()    450
+    self._process_stats = {}    454, 1268
+    self._process_thread = None    452, 1296
+    self._process_total = 0    456, 1270
+    self._scan_active = {'src': False, 'out': False}    446
+    self._scan_gen = {'src': 0, 'out': 0}    445
+    self._scan_poll_after = None    448, 1034, 1037
+    self._scan_queue = queue.Queue()    444
+    self._scan_totals = {'src': [0, 0], 'out': [0, 0]}    447
+    self._wired = False    442, 617
+    self.colors = self.dark_colors    386, 878
+    self.combos = {'src': None, 'out': None}    432
+    self.config = dict(self.DEFAULTS)    365, 518
+    self.config_path = self.script_dir / CONFIG_FILE    364
+    self.config_tab = None    426, 589
+    self.current_image_path = None    440, 1097
+    self.current_side = 'src'    441, 1098
+    self.dark_colors = dict(self.host_context.get('colors') or theme_pal…    379, 872, 877
+    DEFAULTS = {'source_dirs': [], 'source_dir': '', 'output_dir…    326
+    self.dir_trees = {'src': None, 'out': None}    431
+    self.dir_vars = {'src': tk.StringVar(master=master, value=str(sel…    396
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    353
+    self.format_var = tk.StringVar(master=master, value=fmt if fmt in F…    404
+    self.full_canvas = None    436, 755
+    self.full_image_ref = None    437, 1151
+    self.full_image_tab = None    426, 588
+    self.full_info_line1_var = tk.StringVar(master=master, value='No image selec…    417
+    self.full_info_line2_var = tk.StringVar(master=master, value='')    418
+    self.gateway_controller = None    428, 608, 612
+    self.gateway_tab = None    427, 591
+    self.host_context = host_context or {}    354
+    self.images_tab = None    426, 587
+    self.jpg_quality_var = tk.StringVar(master=master, value=str(self.config…    406
+    self.last_selected_line1_var = tk.StringVar(master=master, value='')    415
+    self.last_selected_line2_var = tk.StringVar(master=master, value='')    416
+    self.master = master    352
+    self.meta_text_var = tk.StringVar(master=master, value=str(self.config…    408
+    self.mode_var = tk.StringVar(master=master, value=mode if mode in…    402
+    self.notebook = None    425, 584
+    self.overwrite_var = tk.BooleanVar(master=master, value=bool(self.conf…    405
+    self.process_buttons = []    433, 681
+    self.process_status_var = tk.StringVar(master=master, value='Ready')    413
+    self.progress = None    435, 718
+    self.progress_var = tk.DoubleVar(master=master, value=0)    414
+    self.script_dir = Path(__file__).resolve().parent    363
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    355
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    359
+    self.size_var = tk.StringVar(master=master, value=str(self.config…    400
+    self.status_vars = {'src': tk.StringVar(master=master, value='No fol…    409
+    self.stop_button = None    434, 679
+    self.trees = {'src': None, 'out': None}    430
+    self.ui_choices_controller = None    429, 810, 827
+    self.ui_choices_tab = None    427, 590
+    self.ui_density = normalize_density_name(self.config.get('ui_densit…    378, 868
+    self.ui_density_var = tk.StringVar(master=master, value=self.ui_density)    420, 822
+    self.ui_theme_name = normalize_theme_name(self.config.get('ui_theme_na…    377, 867
+    self.ui_theme_var = tk.StringVar(master=master, value=self.ui_theme_n…    419, 821
+    self.webp_quality_var = tk.StringVar(master=master, value=str(self.config…    407
+    self.window_height_var = tk.StringVar(master=master, value=str(height))    422, 824
+    self.window_width_var = tk.StringVar(master=master, value=str(width))    421, 823
+    __init__()
+        external_dir
+        fmt
+        height
+        key
+        mode
+        raw
+        value
+        width
+    _add_to_list()
+        items
+        key
+        path
+    _apply_ui_choices()
+        height
+        width
+    _build_config_tab()
+        buttons
+        frame
+        holder
+        meta_frame
+        out_frame
+        row
+        tab
+        tv_def
+        which
+    _build_dir_bar()
+        bar
+        combo
+    _build_full_image_tab()
+        compact
+        info
+        tab
+        top
+    _build_images_tab()
+        b_all
+        b_sel
+        body
+        bottom
+        col
+        frame
+        holder
+        info
+        size_combo
+        tab
+        text
+        title
+        top
+        tv_def
+        value
+        which
+    _build_plan()
+        dest
+        overwrites
+        plan
+        src
+        used
+    _build_ui()
+        restored
+        selected
+        var
+    _build_ui_choices_tab()
+        actions
+        density_frame
+        size_frame
+        tab
+        theme_frame
+        value
+    _dir_entered()
+        text
+    _ensure_full_loaded()
+        path
+        source
+    _external_directory_from_argv()
+        args
+        candidate
+        path
+    _finish_process()
+        out_text
+        stats
+        stopped
+        text
+    _get_size()
+        size
+    _images_title_status()
+        s
+        selected
+    _load_config()
+        data
+    _on_tab_changed()
+        text
+    _on_tree_double()
+        iid
+        tree
+    _on_tree_select()
+        iid
+        selected
+        tree
+    _poll_process()
+        done_count
+        err
+        finished
+        gen
+        idx
+        kind
+        processed
+        src
+        status
+    _poll_scan()
+        gen
+        modified
+        mtime
+        path
+        processed
+        resolution
+        size
+        totals
+        tree
+        which
+    _refresh_dir_lists()
+        combo
+        count
+        item
+        items
+        p
+        path
+        status
+        tree
+        which
+    _resize_full_image()
+        height
+        image
+        source
+        width
+    _safe_window_size_from_config()
+        default_h
+        default_w
+        height
+        width
+    _set_current_image()
+        extra
+        modified
+        path
+        resolution
+        size_text
+        tree
+        values
+    _set_dir()
+        path
+    _set_process_running()
+        button
+    _set_title_status()
+        base
+    _start_process()
+        cancel
+        fmt
+        gen
+        meta_text
+        mode
+        out_dir
+        out_text
+        overwrite
+        overwrites
+        plan
+        quality
+        size
+        sources
+        worker()
+            action
+            dest
+            idx
+            src
+            thumb
+    _update_side_status()
+        count
+        scanning
+        total
+    browse_dir()
+        chosen
+        current
+    navigate_full_image()
+        iid
+        index
+        items
+        tree
+    open_selected_list_dir()
+        selected
+    process_all()
+        tree
+    process_selected()
+        selected
+        tree
+    refresh_side()
+        directory
+        gen
+        item
+        text
+        tree
+        worker()
+            img
+            mtime
+            path
+            paths
+            resolution
+            size
+            st
+    remove_selected_dirs()
+        current
+        items
+        remove_keys
+        selected
+        tree
+    save_config()
+        cur_key
+        default
+        h
+        key
+        list_key
+        var
+        w
+        which
+    use_selected_dir()
+        selected

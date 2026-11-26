@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_depth_lifter-vars_index.txt</title>
+<style id="cpc-code-css">:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+html[data-mode="projector"][data-theme="light"]{--page:#ffffff;--text:#000000;--muted:#2f3640;--border:#9aa4b2}
+html[data-mode="projector"][data-theme="dark"]{--page:#000000;--text:#ffffff;--panel:#0b0f14;--muted:#c9d1d9;--border:#586374}
+body{background:var(--page);color:var(--text);font:15px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;margin:0;padding:0 26px 48px;-webkit-font-smoothing:antialiased}
+html[data-mode="projector"] body{font-size:20px}
+#cpc-bar{position:sticky;top:0;z-index:5;margin:0 -26px;padding:9px 26px;background:var(--page);background:color-mix(in srgb,var(--page) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.cpc-bar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:var(--maxw);margin:0 auto}
+.cpc-logo{height:26px;width:auto;border-radius:5px;display:block}
+.cpc-home{color:var(--text);text-decoration:none;font-weight:600;padding:4px 2px}.cpc-home:hover{color:var(--link)}
+.cpc-grow{flex:1}
+.cpc-btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:5px 11px;font:inherit;font-size:13px;line-height:1.3;cursor:pointer;transition:background .12s,border-color .12s}
+.cpc-btn:hover{border-color:var(--accent)}
+.cpc-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.cpc-btn:focus-visible,.cpc-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cpc-seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cpc-seg .cpc-btn{border:0;border-radius:0;border-left:1px solid var(--border)}.cpc-seg .cpc-btn:first-child{border-left:0}
+main{max-width:var(--maxw);margin:22px auto}
+h1{font-size:1.6rem;letter-spacing:-.01em;margin:12px 0 6px}h2{font-size:1.1rem;margin:22px 0 8px}a{color:var(--link)}
+.meta{color:var(--muted);overflow-wrap:anywhere}
+.report{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;font-family:var(--code-font);font-size:calc(var(--code-size) + var(--code-delta,0px));line-height:var(--code-lh);tab-size:var(--tab)}
+.cpc-card{margin:14px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.cpc-card[hidden]{display:none}.cpc-card.code{margin-left:36px}
+.cpc-head{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 14px;border-bottom:1px solid var(--border);color:var(--muted);font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cpc-copy{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:6px;cursor:pointer}
+.cpc-copy:hover{color:var(--text);border-color:var(--border);background:var(--page)}.cpc-copy.done{color:var(--accent);border-color:var(--accent)}
+.cpc-card pre.source{margin:0;padding:10px 0;overflow:auto;background:transparent;border:0;font-family:var(--code-font);font-size:calc(var(--code-size) + var(--code-delta,0px));line-height:var(--code-lh);tab-size:var(--tab);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.cpc-card code{font:inherit}
+.source-line{display:block;white-space:pre;padding:0 16px 0 0;border-left:3px solid transparent;scroll-margin-top:96px}
+.source-line:target{background:color-mix(in srgb,var(--accent) 14%,transparent);border-left-color:var(--accent)}
+.line-number{display:inline-block;box-sizing:content-box;width:var(--gut,3ch);padding:0 10px 0 12px;margin-right:14px;text-align:right;border-right:1px solid var(--border);color:var(--muted);user-select:none;text-decoration:none;font-variant-numeric:tabular-nums}
+a.line-number:hover{color:var(--link)}
+html[data-lines="off"] .line-number{display:none}html[data-lines="off"] .source-line{padding-left:16px}
+html[data-wrap="on"] .source-line{white-space:pre-wrap;overflow-wrap:anywhere}
+.tok-keyword{color:var(--keyword);font-weight:600}.tok-builtin{color:var(--builtin)}.tok-string{color:var(--string)}.tok-comment{color:var(--comment);font-style:italic}.tok-number{color:var(--number)}.tok-operator{color:var(--operator)}.tok-definition{color:var(--definition);font-weight:600}.tok-decorator{color:var(--decorator)}
+.index-list{columns:2;column-width:270px;padding-left:22px}.index-list li{break-inside:avoid;margin:2px 0}.index-list a{overflow-wrap:anywhere}.index-list small{color:var(--muted)}
+html[data-mode="projector"] nav[aria-label="Definitions"]{display:none}
+#cpc-filter{box-sizing:border-box;width:100%;max-width:420px;margin:10px 0 4px;padding:8px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit}
+#cpc-filter:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+#nav,#bottom-nav{display:none}
+@media(max-width:650px){:root{--code-size:12px}body{padding:0 10px 32px}#cpc-bar{margin:0 -10px;padding:8px 10px}.index-list{columns:1}.cpc-card.code{margin-left:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{#cpc-bar{display:none}body{padding:0}.cpc-card{box-shadow:none}.cpc-copy{display:none}}
+</style>
+<script id="cpc-code-js">
+(function(){
+var C={"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},KEY=C.storage_key,root=document.documentElement;
+var S={theme:C.theme,mode:C.mode,delta:0,lines:C.line_numbers,wrap:C.wrap};
+function load(){try{var raw=localStorage.getItem(KEY);
+ if(raw){var o=JSON.parse(raw);for(var k in S){if(o&&o[k]!==undefined)S[k]=o[k];}}
+ else{var old=localStorage.getItem('depth_lifter_html_theme');if(old==='light'||old==='dark')S.theme=old;}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function apply(){
+ root.dataset.theme=S.theme==='dark'?'dark':'light';
+ root.dataset.mode=S.mode==='projector'?'projector':'normal';
+ root.dataset.lines=S.lines?'on':'off';root.dataset.wrap=S.wrap?'on':'off';
+ root.style.setProperty('--code-delta',S.delta+'px');
+ var P={'theme:light':S.theme!=='dark','theme:dark':S.theme==='dark','projector':S.mode==='projector','lines':!!S.lines,'wrap':!!S.wrap};
+ var bs=document.querySelectorAll('[data-cpc]');
+ for(var i=0;i<bs.length;i++){var k=bs[i].dataset.cpc;if(k in P)bs[i].setAttribute('aria-pressed',String(P[k]));}}
+function act(n){
+ if(n==='theme:light'||n==='theme:dark')S.theme=n.slice(6);
+ else if(n==='projector')S.mode=S.mode==='projector'?'normal':'projector';
+ else if(n==='lines')S.lines=!S.lines;
+ else if(n==='wrap')S.wrap=!S.wrap;
+ else if(n==='bigger')S.delta=Math.min(S.delta+1,20);
+ else if(n==='smaller')S.delta=Math.max(S.delta-1,-4);
+ else if(n==='reset'){S.theme=C.theme;S.mode=C.mode;S.delta=0;S.lines=C.line_numbers;S.wrap=C.wrap;
+  try{localStorage.removeItem(KEY);}catch(e){}apply();return;}
+ apply();save();}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function btn(label,name,title,parent){var b=el('button','cpc-btn',label);b.type='button';b.dataset.cpc=name;b.title=title||label;
+ b.addEventListener('click',function(){act(name);});parent.appendChild(b);return b;}
+function url(p){return C.host_address?C.host_address.replace(/\/+$/,'')+'/'+p.replace(/^\/+/,''):p;}
+function build(){
+ var bar=document.getElementById('cpc-bar');if(!bar)return;bar.textContent='';
+ var row=el('div','cpc-bar-in');
+ if(C.logo){var img=el('img','cpc-logo');img.alt='';img.src=url(C.logo);img.addEventListener('error',function(){img.remove();});
+  if(C.index_href){var la=el('a');la.href=url(C.index_href);la.appendChild(img);row.appendChild(la);}else row.appendChild(img);}
+ if(C.index_href){var h=el('a','cpc-home','\u2190 Index');h.href=url(C.index_href);row.appendChild(h);}
+ row.appendChild(el('span','cpc-grow'));
+ var seg=el('span','cpc-seg');btn('Light','theme:light','Light theme (t)',seg);btn('Dark','theme:dark','Dark theme (t)',seg);row.appendChild(seg);
+ btn('Projector','projector','Projector mode (p)',row);
+ var sz=el('span','cpc-seg');btn('A\u2212','smaller','Smaller code',sz);btn('A+','bigger','Larger code',sz);row.appendChild(sz);
+ if(document.querySelector('.source-line')){btn('# Lines','lines','Line numbers',row);btn('Wrap','wrap','Wrap long lines',row);}
+ btn('Reset','reset','Back to the page defaults',row);
+ bar.appendChild(row);apply();}
+function cardText(card){var pre=card.querySelector('pre');if(!pre)return card.textContent;
+ var rows=pre.querySelectorAll('.source-line');if(!rows.length)return pre.textContent;
+ return Array.prototype.map.call(rows,function(r){var c=r.cloneNode(true),n=c.querySelector('.line-number');if(n)n.remove();return c.textContent;}).join('\n');}
+function fallback(t,ok){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+ try{if(document.execCommand('copy'))ok();}catch(e){}document.body.removeChild(a);}
+function copyText(t,b){function ok(){b.classList.add('done');b.title='Copied';setTimeout(function(){b.classList.remove('done');b.title='Copy code';},1200);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){fallback(t,ok);});else fallback(t,ok);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cpc-copy');if(!b)return;
+ var card=b.closest('.cpc-card');if(card)copyText(cardText(card),b);});
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+ if(e.key==='t')act(S.theme==='dark'?'theme:light':'theme:dark');
+ else if(e.key==='p')act('projector');
+ else if(e.key==='/'){var f=document.getElementById('cpc-filter');if(f){e.preventDefault();f.focus();}}});
+window.chooseTheme=function(t){act('theme:'+(t==='dark'?'dark':'light'));};
+load();apply();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_depth_lifter-vars_index.txt</h1><pre class="report">source_file = cpc_depth_lifter.py
+source_modified = 2026-11-22 20:19:24
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+AI_CODE_LABELS = (&#x27;Original&#x27;, &#x27;Sorted&#x27;, &#x27;Indexed&#x27;, &#x27;Sorted Indexed…    415
+AI_SOURCES = ((&#x27;Original&#x27;, &#x27;original&#x27;, &#x27;{name}&#x27;), (&#x27;Sorted&#x27;, &#x27;…    404
+AI_SUFFIX = &#x27;.ai.txt&#x27;    402
+APP_DIR = _app_dir()    376
+APP_NAME = &#x27;CC Depth Lifter&#x27;    358
+BACKUP_DIR = APP_DIR / &#x27;backups&#x27;    378
+BUILTIN_NAMES = frozenset(dir(builtins))    978
+CODE_PAGE_CSS = &#x27;\nbody{font:14px/1.45 system-ui,Segoe UI,sans-se…    1423
+CODE_PAGE_JS = &quot;\nfunction setAll(open){document.querySelectorAl…    1449
+CODE_VIEW_CONFIG = {&#x27;font_size&#x27;: 13, &#x27;line_height&#x27;: 1.55, &#x27;tab_size&#x27;…    1357
+CONFIG_PATH = APP_DIR / &#x27;cc_depth_lifter.json&#x27;    377
+cpc_notes = None    342
+DEF_NODES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Class…    667
+DEFAULT_CONFIG = {&#x27;ui_theme_name&#x27;: &#x27;Graphite&#x27;, &#x27;ui_density&#x27;: &#x27;Norm…    432
+description = &#x27;Dissect a python file&#x27;    289
+EDIT_MARK = &#x27; *&#x27;    419
+ENCODING_LABELS = {&#x27;utf-8&#x27;: &#x27;UTF-8&#x27;, &#x27;utf-8-sig&#x27;: &#x27;UTF-8 with BOM&#x27;,…    416
+FILE_TABS = (&#x27;Original&#x27;, &#x27;Sorted&#x27;, &#x27;Indexed&#x27;, &#x27;Sorted Indexed…    397
+gateway_import_error = f&#x27;{type(exc).__name__}: {exc}&#x27;    336
+gwc = None    335
+ICON_SOURCE = sys.executable if getattr(sys, &#x27;frozen&#x27;, False) e…    380
+INDEX_BEGIN_TAG = &#x27;# &gt;&gt;&gt; DEPTH INDEX BEGIN&#x27;    428
+INDEX_END_TAG = &#x27;# &lt;&lt;&lt; DEPTH INDEX END&#x27;    429
+INDEX_HELP = &#x27;name(parameters) -&gt; return [decorators] first li…    782
+INDEX_VIEWS = ((&#x27;index&#x27;, &#x27;Index&#x27;, &#x27;indexed&#x27;, &#x27;&#x27;), (&#x27;sorted_inde…    391
+JUMP_RE = re.compile(&#x27;\\s{2,}(\\d+)(?:-\\d+)?(?:,\\s*\\d+)*…    420
+LEGACY_HEADER = &#x27;# Depth Summary:&#x27;    430
+LOG_PATH = APP_DIR / &#x27;depth_lifter.log&#x27;    379
+MAIN_TABS = (&#x27;Files&#x27;, &#x27;Parts&#x27;, &#x27;Ai&#x27;, &#x27;HTML Publish&#x27;, &#x27;Backups…    396
+named = &#x27;Python Code Depth Lifter&#x27;    286
+NEWLINE_LABELS = {&#x27;\r\n&#x27;: &#x27;CRLF (Windows)&#x27;, &#x27;\n&#x27;: &#x27;LF (Unix, GitHu…    417
+notes_import_error = &#x27;&#x27;    338, 343
+NOTES_KEY = &#x27;cpc_depth_lifter&#x27;    382
+PARENT_TAB = {**{label: &#x27;Files&#x27; for label in FILE_TABS}, **{la…    399
+PARTS_TABS = (&#x27;Index&#x27;, &#x27;Sorted Index&#x27;, &#x27;Vars&#x27;, &#x27;Calls&#x27;, &#x27;Exter…    398
+project = &#x27;Python&#x27;    288
+PROMPT_DIR = APP_DIR / &#x27;prompts&#x27;    400
+RECENT_DIRS_MAX = 12    418
+shared_path = Path(__file__).resolve().parent.parent    273
+SORT_STATE = {&#x27;ignore_underscore&#x27;: False}    669
+STDLIB_NAMES = getattr(sys, &#x27;stdlib_module_names&#x27;, frozenset())    977
+TV_AI_UPLOADS = {&#x27;title&#x27;: &#x27;ai uploads&#x27;, &#x27;columns&#x27;: (&#x27;file&#x27;, &#x27;size…    468
+TV_BACKUPS = {&#x27;title&#x27;: &#x27;backups&#x27;, &#x27;columns&#x27;: (&#x27;file&#x27;, &#x27;time&#x27;, …    457
+TV_PROMPTS = {&#x27;title&#x27;: &#x27;saved prompts&#x27;, &#x27;columns&#x27;: (&#x27;name&#x27;, &#x27;t…    479
+TV_REPORT_FILES = {&#x27;title&#x27;: &#x27;report files&#x27;, &#x27;columns&#x27;: (&#x27;file&#x27;, &#x27;mo…    490
+TV_STRUCTURE = {&#x27;title&#x27;: &#x27;depth_lifter_structure&#x27;, &#x27;columns&#x27;: (&#x27;…    446
+ui_choices = None    330
+uit = types.SimpleNamespace(apply_theme=None, apply_app…    348
+UPLOAD_DIR = PROMPT_DIR / &#x27;upload&#x27;    401
+VARS_HELP = &#x27;name: annotation = value line numbers (functions…    838
+version = &#x27;4.7&#x27;    287
+VERSION = version    359
+VERSIONS = ((&#x27;original&#x27;, &#x27;Original&#x27;, False, &#x27;&#x27;, &#x27;&#x27;), (&#x27;sorte…    384
+x_path = Path(&#x27;X:\\cc_lib&#x27;)    269
+_app_dir()
+    base
+    fallback
+    probe
+_body_start()
+    decorator
+    first
+    floor
+    start
+_code_view_config()
+    config
+_dotted()
+    base
+_header_floor()
+    floor
+    i
+    text
+_preview()
+    text
+_signature_parts()
+    decorators
+    keyword
+    params
+    parts
+    returns
+    value
+_sort_body()
+    blanks
+    body_lo
+    chunk
+    chunks
+    classes
+    cursor
+    decorator
+    first
+    first_lead
+    funcs
+    i
+    j
+    lead
+    ordered
+    out
+    position
+    previous
+    run
+    separator
+    stmt
+    tail
+_target_names()
+    item
+_vars_counts()
+    child
+    record
+ai_block()
+    lines
+attach()
+    host_context
+    initial
+backup_file()
+    counter
+    records
+    source
+    stamp
+    target
+    temporary
+build_index_block()
+    block
+    footer
+    header
+    pairs
+    size
+calls_count()
+    child
+    child_names
+    child_sites
+    names
+    sites
+calls_lines()
+    lines
+    callee_lines()
+        count
+        text
+        where
+    render()
+        child
+        children
+        indent
+calls_text()
+    head
+    help_line
+calls_tree()
+    bound
+    items
+    module_defs
+    root
+    star_modules
+    collect()
+        found
+        node
+        stack
+    defs_in()
+        found
+        node
+        stack
+    describe()
+        dotted
+        text
+    fill()
+        call
+        child
+        definition
+        methods
+    local_names_of()
+        extra
+        inner
+        names
+    make()
+        first
+    origin()
+        first
+        line
+        parts
+caution_lines()
+    hidden
+    items
+    lines
+    name
+    out
+    scope
+    where
+caution_summary()
+    doubles
+    hidden
+    items
+    parts
+code_page_html()
+    anchor
+    banner
+    body
+    first
+    formatted
+    id_attr
+    last
+    level
+    lines
+    notes
+    number
+    permalink
+    record
+    rows
+    theme
+    title
+    used_ids
+deep_merge()
+    key
+    result
+    value
+duplicate_defs()
+    found
+    exempt()
+        decorator
+        target
+    scan()
+        lines
+        name
+        node
+        seen
+externals_lines()
+    by_origin
+    flag
+    item
+    items
+    lines
+    origin
+    rows
+    shown
+    unknown
+    where
+    names_of()
+        count
+        rows
+        text
+        users
+    walk()
+        child
+        count
+        entry
+        text
+        where
+externals_text()
+    head
+find_insert_index()
+    first
+    floor
+    hit
+    index
+    lines
+    stmt
+format_size()
+    size
+    unit
+friendly_age()
+    name
+    number
+    parts
+    seconds
+    size
+html_page_shell()
+    theme
+    title_escaped
+import_info()
+    alias
+    items
+    module
+    node
+    star
+import_origin()
+    root
+import_text()
+    name
+imports_report()
+    bare
+    items
+    lines
+    modules
+    stars
+    unused
+    uses
+    row()
+        used
+index_block_range()
+    end
+    lines
+    start
+index_data()
+    keys
+index_entries()
+    level
+    lines
+    number
+    record
+    shift
+index_text()
+    head
+install_crash_log()
+    shown
+install_file_drop()
+    call_proc
+    client
+    GWLP_WNDPROC
+    handles
+    hwnd
+    keep
+    LRESULT
+    message
+    old
+    parent
+    previous
+    proc
+    set_proc
+    shell32
+    user32
+    WM_COPYGLOBALDATA
+    WM_DROPFILES
+    WNDPROC
+    make_proc()
+        wndproc()
+            buffer
+            count
+            length
+            number
+            paths
+lift_code()
+    actual
+    block
+    clean
+    insert_at
+    lead_blank
+    lines
+    new_code
+    pairs
+    records
+    tree
+line_number_from_index_line()
+    found
+list_backups()
+    entries
+    info
+    item
+    known
+    path
+load_config()
+    cfg
+    loaded
+log_message()
+    handle
+main()
+    app
+    args
+    root
+name_key()
+    base
+ordered_records()
+    children
+    ordered
+    record
+    visit()
+        members
+        record
+parse_args()
+    parser
+prompt_file_name()
+    name
+python_source_page_html()
+    entries
+    index_html
+    label
+    level
+    links
+    record
+read_backup_manifest()
+    data
+read_python_text()
+    counts
+    crlf
+    encoding
+    newline
+    raw
+    text
+remove_index_block()
+    end
+    index
+    lines
+    start
+save_config()
+    temporary
+signature_text()
+    text
+sorted_code_from_ast()
+    lines
+    new_code
+    tree
+statistics_lines()
+    arguments
+    asyncs
+    blank
+    classes
+    comment
+    counts
+    documented
+    functions
+    lines
+    median
+    methods
+    middle
+    names
+    nested
+    numbers
+    out
+    over
+    sites
+    sizes
+    top
+    total
+    typed
+structure_records()
+    records
+    walk()
+        argument_count
+        arguments
+        child
+        decorators
+        is_method
+        kind
+        names
+        params
+        record_id
+        returns
+vars_lines()
+    lines
+    entry()
+        name
+        numbers
+        shown
+    render()
+        child
+        children
+        indent
+        names
+vars_text()
+    head
+vars_tree()
+    root
+    skip
+    add()
+        line
+        record
+    make()
+        first
+    self_attributes()
+        annotation
+        inner
+        part
+        target
+        targets
+        value
+    walk()
+        child
+        field
+        handler
+        item
+        name
+        node
+        target
+write_python_text()
+    handle
+write_report_index()
+    body
+    folder
+    found
+    head
+    own
+    page
+    pages
+    path
+    target
+    texts
+    title
+    entry()
+        mark
+        relative
+        stamp
+    ordered()
+        found
+class DepthLifterApp    1856-3783
+    self._age_job = None    1901, 2675, 3769
+    self._busy_depth = 0    1902, 2638
+    self._drop_hooks = []    1899, 3631
+    self._last_error = &#x27;&#x27;    1905, 2647, 3698
+    self._marks_job = None    1900, 2264, 2268
+    self._quiet = False    1904, 3672, 3689
+    self._stage_prefix = &#x27;&#x27;    1903, 3676, 3690
+    self.age_var = tk.StringVar(value=&#x27;&#x27;)    1965
+    self.ai_book = None    1879, 3152
+    self.ai_file_tabs = {}    1881, 3256
+    self.ai_info_var = tk.StringVar(value=&#x27;&#x27;)    3150
+    self.ai_name_var = tk.StringVar(value=&#x27;prompt&#x27;)    3158
+    self.ai_saved_paths = {}    1883, 3401
+    self.ai_saved_tree = None    1885, 3175
+    self.ai_source_texts = {}    1880
+    self.ai_upload_paths = {}    1882, 3334
+    self.ai_upload_tree = None    1884, 3188
+    self.backup_count_var = tk.StringVar(value=&#x27;&#x27;)    3437
+    self.backup_loaded_var = tk.BooleanVar(value=False)    3435
+    self.backup_paths = {}    1877, 3449
+    self.backup_tree = None    1878, 3441
+    self.busy_bar = ttk.Progressbar(statusbar, mode=&#x27;indeterminate&#x27;, …    1990
+    self.caution_var = None    1887, 1967
+    self.cfg = load_config()    1864
+    self.colors = dict(self.host_context.get(&#x27;colors&#x27;) or uit.theme…    2544, 2549, 2551
+    self.config_saved_var = tk.StringVar(value=&#x27;&#x27;)    2482
+    self.config_tab = self.tab_frames[&#x27;Config&#x27;]    2021
+    self.density_var = self.ui_choices_controller.density_var    2526
+    self.details_var = tk.StringVar(value=&#x27;&#x27;)    1963
+    self.dir_combo = ttk.Combobox(dirbar, textvariable=self.dir_var, v…    1979
+    self.dir_var = tk.StringVar(value=str(self.cfg.get(&#x27;current_dir&#x27;…    1978
+    self.drop_hint_var = tk.StringVar(value=&#x27;&#x27;)    1966
+    self.drop_label = ttk.Label(top, text=&#x27;Drop Here&#x27;, relief=&#x27;groove&#x27;,…    1958
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    1862
+    self.encoding = &#x27;utf-8&#x27;    1874, 2699
+    self.filename = None    1873, 2698
+    self.filename_var = tk.StringVar(value=&#x27;No file loaded&#x27;)    1962
+    self.files_book = ttk.Notebook(self.tab_frames[&#x27;Files&#x27;])    2003
+    self.gateway_controller = gwc.GatewayController(self.gateway_tab, app_title…    2046
+    self.gateway_tab = ttk.Frame(self.notebook)    2025
+    self.generated = {}    1895, 2734
+    self.host_context = dict(host_context or {})    1863
+    self.html_theme_var = tk.StringVar(value=str(self.cfg.get(&#x27;html_export_…    2383
+    self.html_tree = None    1890
+    self.last_file_var = tk.StringVar(value=str(self.cfg.get(&#x27;last_file&#x27;, …    2465
+    self.master = master    1860
+    self.newline = &#x27;\n&#x27;    1875, 2700
+    self.notebook = ttk.Notebook(self)    1993
+    self.original_code = &#x27;&#x27;    1876, 2701
+    self.overlay = None    1898, 2325
+    self.overlay_text = text    2341
+    self.overlay_title = tk.StringVar(master=overlay)    2328
+    self.parts_book = ttk.Notebook(self.tab_frames[&#x27;Parts&#x27;])    2011
+    self.path_var = tk.StringVar(value=&#x27;&#x27;)    1964
+    self.publish_dir_var = tk.StringVar(value=str(self.cfg.get(&#x27;html_publish…    2373
+    self.publish_selected_var = tk.BooleanVar(value=False)    2374
+    self.publish_tab = self.tab_frames[&#x27;HTML Publish&#x27;]    2020
+    self.refresh_notes = None    1891, 1941
+    self.report_count_var = tk.StringVar(value=&#x27;&#x27;)    2375
+    self.report_paths = {}    1896, 2415
+    self.report_tree = None    1897, 2406
+    self.sort_flag_var = tk.BooleanVar(value=bool(self.cfg.get(&#x27;sort_flag&#x27;…    2472
+    self.status_var = tk.StringVar(value=&#x27;Ready&#x27;)    1987
+    self.structure_code = &#x27;&#x27;    1892, 2792, 2803
+    self.structure_data = []    1888, 2790, 2802
+    self.structure_row_ids = {}    1893, 2791
+    self.structure_tab = self.tab_frames[&#x27;Structure&#x27;]    2019
+    self.structure_tree = cct.build_treeview(frame, TV_STRUCTURE, owner=sel…    2290
+    self.tab_books = {}    1886
+    self.tab_frames = {}    1997
+    self.texts = {}    1894
+    self.theme_var = self.ui_choices_controller.theme_var    2525
+    self.ui_choices_controller = None    1889, 2514, 2529
+    self.ui_tab = ttk.Frame(self.notebook)    2022
+    self.window = master.winfo_toplevel()    1861
+    __init__()
+        host_density
+        host_theme
+        initial
+    _ai_insert()
+        prompt
+    _ai_make_source()
+        frame
+        text
+    _ai_refresh_saved()
+        files
+        iid
+        info
+        number
+        path
+        tree
+    _ai_refresh_uploads()
+        files
+        iid
+        number
+        path
+        tree
+    _ai_rescan()
+        _path
+        files
+        folder
+        frame
+        label
+        path
+    _ai_source_title()
+        name
+    _ai_stage()
+        base
+        target
+        template
+        text
+    _ai_sync()
+        key
+        text
+        widget
+    _apply_theme()
+        density
+        theme
+    _build_ai_tab()
+        _key
+        _template
+        frame
+        holder
+        label
+        left
+        namebar
+        prompt
+        right
+        savebar
+        saved
+        top
+        upbar
+        uploads
+    _build_all()
+        _count
+        code
+        indexed
+        modified
+        problem
+        sort_problem
+        source_file
+    _build_backups_tab()
+        bar
+        frame
+        holder
+    _build_config_tab()
+        frame
+        saver
+    _build_publish_tab()
+        buttons
+        entry
+        frame
+        holder
+        theme_choice
+    _build_sorted()
+        _count
+        key
+        sorted_indexed
+        sorted_text
+        value
+    _build_structure_tab()
+        bar
+        export_bar
+        frame
+    _build_text_tabs()
+        _suffix
+        button
+        buttons
+        editable
+        key
+        label
+        source
+        suffix
+    _build_ui()
+        dirbar
+        frame
+        header
+        label
+        statusbar
+        titles
+        top
+    _build_ui_choices_tab()
+        frame
+    _clear_tabs()
+        key
+    _confirm_discard()
+        labels
+    _copy_text()
+        text
+    _dir_chosen()
+        directory
+    _dirty_tabs()
+        names
+    _goto_line()
+        label
+        line
+        total
+        widget
+    _hide_function()
+        overlay
+    _index_paths()
+        base
+    _jump_from_index()
+        number
+        row
+        widget
+    _load_file()
+        built
+        code
+        encoding
+        newline
+    _open_file()
+        path
+    _process_one()
+        error
+        name
+    _publish_code_page()
+        page
+        selected_ids
+        stem
+        target
+    _refresh_backup_list()
+        entries
+        entry
+        iid
+        number
+        total
+        tree
+    _refresh_edit_marks()
+        edited
+        label
+    _refresh_report_list()
+        directory
+        files
+        folder
+        iid
+        info
+        number
+        path
+        tree
+    _remember_dir()
+        directory
+        key
+        recent
+    _report_open()
+        iid
+        path
+    _restore_tab()
+        child
+        group
+        key
+        wanted
+    _save_publish_directory()
+        directory
+    _scrolled_frame()
+        background
+        bar
+        canvas
+        inner
+        window
+    _search_bar()
+        count
+        entry
+        holder
+        query
+        whole_lines
+        next_hit()
+            here
+            ranges
+            target
+        run()
+            found
+            hit
+            line
+            matched
+            needle
+            previous
+            ranges
+            start
+            total
+    _select_tab()
+        book
+        index
+    _set_text()
+        widget
+    _structure_clicked()
+        record
+        record_id
+        tree
+    _tab_changed()
+        shown
+    _text_widget()
+        bar
+        command
+        font
+        frame
+        gutter
+        label
+        sequence
+        shown
+        text
+        x
+        y
+        refresh_gutter()
+            total
+        sync_hidden()
+            number
+            ranges
+    _update_details()
+        stat
+    _write_report_html()
+        target
+    about_text()
+        cautions
+        code
+        lines
+        records
+        tree
+    ai_add_file()
+        target
+    ai_add_selection()
+        chosen
+        first
+        first_line
+        last
+        last_line
+        widget
+    ai_clear_uploads()
+        path
+    ai_load()
+        chosen
+        text
+    ai_remove_upload()
+        chosen
+        path
+    ai_save()
+        path
+        text
+    browse_publish_directory()
+        selected
+    choose_file()
+        initial
+        selected
+    explore_dir()
+        directory
+    export_html_reports()
+        code
+        count
+        directory
+        folder
+        indexed
+        key
+        report_keys
+        stem
+        suffix
+        target
+        text
+        txt_path
+    insert_index()
+        code
+        count
+        new_code
+        source_file
+    load_file()
+        file_path
+        size
+    make_about()
+        text
+    make_calls()
+        code
+        names
+        root
+        sites
+        source_file
+        text
+    make_externals()
+        code
+        source_file
+        text
+        tree
+    make_index()
+        _key
+        _label
+        code
+        json_path
+        modified
+        records
+        source
+        source_file
+        suffix
+        text
+        txt_path
+    make_vars()
+        code
+        root
+        source_file
+        text
+        tree
+    open_publish_folder()
+        path
+    open_report_index()
+        directory
+        target
+    process_files()
+        directory
+        done
+        error
+        failed
+        files
+        number
+        path
+        raw
+    publish_structure()
+        code
+        code_name
+        directory
+        indexed
+        key
+        message
+        selected_only
+        stem
+        suffix
+    refresh_structure()
+        code
+        position
+        record
+        records
+        shown
+    restore_backup()
+        chosen
+        entry
+        is_loaded
+        target
+    save_about()
+        base
+        path
+    save_calls()
+        base
+        path
+        text
+    save_config_now()
+        stamp
+    save_externals()
+        base
+        path
+        text
+    save_index()
+        path
+        suffix
+        text
+    save_vars()
+        base
+        path
+        text
+    save_version()
+        backup
+        base
+        path
+        suffix
+        text
+    show_function()
+        body
+        code
+        first
+        header
+        last
+        lines
+        number
+        overlay
+        text
+        x
+        y
+    sort_code()
+        problem
+        source_file
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

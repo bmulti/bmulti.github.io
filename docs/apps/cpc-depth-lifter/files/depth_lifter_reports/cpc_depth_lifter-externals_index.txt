@@ -1,0 +1,214 @@
+source_file = cpc_depth_lifter.py
+source_modified = 2026-11-23 10:35:51
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 268    CAUTION: source file not named at the call
+        Path    x2    called by (module level)
+import sys    standard library    line 269
+        sys.exc_info    x2    called by DepthLifterApp._dropped, DepthLifterApp._process_one.step
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+        sys.platform.startswith    x2    called by DepthLifterApp._enable_drop, DepthLifterApp._open_folder
+import argparse    standard library    line 294
+        argparse.ArgumentParser    x1    called by parse_args
+import ast    standard library    line 295
+        ast.get_docstring    x2    called by statistics_lines, structure_records.walk
+        ast.iter_child_nodes    x3    called by calls_tree.collect, calls_tree.defs_in, structure_records.walk
+        ast.parse    x13    called by code_page_html, DepthLifterApp.about_text, DepthLifterApp.make_about, DepthLifterApp.make_calls, DepthLifterApp.make_externals, DepthLifterApp.make_index, DepthLifterApp.make_vars, DepthLifterApp.refresh_structure, lift_code, python_source_page_html, sorted_code_from_ast
+        ast.unparse    x6    called by _preview, _signature_parts
+        ast.walk    x5    called by calls_tree.local_names_of, find_insert_index, import_info, imports_report, vars_tree.self_attributes
+import builtins    standard library    line 296
+        (no calls through this import)
+import codecs    standard library    line 297
+        (no calls through this import)
+import collections as col    standard library    line 298
+        col.Counter    x3    called by calls_tree.make, imports_report, statistics_lines
+import copy    standard library    line 299
+        copy.deepcopy    x2    called by deep_merge, load_config
+import html as hl    standard library    line 300
+        hl.escape    x13    called by code_page_html, DepthLifterApp.publish_structure, html_page_shell, python_source_page_html, report_page_html, write_report_index.entry
+        hl.unescape    x1    called by write_report_index
+import json    standard library    line 301
+        json.dumps    x3    called by backup_file, DepthLifterApp.make_index, save_config
+        json.loads    x2    called by load_config, read_backup_manifest
+import os    standard library    line 302
+        os.environ.get    x1    called by _app_dir
+        os.makedirs    x3    called by DepthLifterApp.open_publish_folder, DepthLifterApp.open_report_index, DepthLifterApp.publish_structure
+        os.path.abspath    x6    called by backup_file, DepthLifterApp._refresh_backup_list, DepthLifterApp.browse_publish_directory, DepthLifterApp.load_file, DepthLifterApp.process_files, DepthLifterApp.restore_backup
+        os.path.basename    x18    called by DepthLifterApp._ai_source_title, DepthLifterApp._build_all, DepthLifterApp._process_one, DepthLifterApp._publish_code_page, DepthLifterApp._update_details, DepthLifterApp.about_text, DepthLifterApp.insert_index, DepthLifterApp.load_file, DepthLifterApp.make_calls, DepthLifterApp.make_externals, DepthLifterApp.make_index, DepthLifterApp.make_vars, DepthLifterApp.process_files, DepthLifterApp.restore_backup, DepthLifterApp.save_version, DepthLifterApp.sort_code
+        os.path.getsize    x1    called by DepthLifterApp.load_file
+        os.path.isdir    x4    called by DepthLifterApp._dir_chosen, DepthLifterApp.choose_file, DepthLifterApp.explore_dir, DepthLifterApp.process_files
+        os.path.isfile    x4    called by DepthLifterApp.__init__, DepthLifterApp.process_files, DepthLifterApp.restore_backup, DepthLifterApp.save_version
+        os.path.join    x1    called by DepthLifterApp.process_files
+        os.path.normcase    x2    called by DepthLifterApp._remember_dir
+        os.path.normpath    x2    called by DepthLifterApp._remember_dir
+        os.replace    x3    called by backup_file, log_message, save_config
+        os.startfile    x1    called by DepthLifterApp._open_folder
+        os.stat    x3    called by DepthLifterApp._source_modified, DepthLifterApp._update_age, DepthLifterApp._update_details
+        os.walk    x1    called by DepthLifterApp.process_files
+import pathlib as pl    standard library    line 303
+        pl.Path    x33    called by _app_dir, _load_html_template, ai_files_in, backup_file, DepthLifterApp._ai_rescan, DepthLifterApp._ai_stage, DepthLifterApp._index_paths, DepthLifterApp._load_file, DepthLifterApp._open_file, DepthLifterApp._publish_code_page, DepthLifterApp._refresh_report_list, DepthLifterApp._write_report_html, DepthLifterApp.export_html_reports, DepthLifterApp.process_files, DepthLifterApp.publish_structure, DepthLifterApp.save_about, DepthLifterApp.save_calls, DepthLifterApp.save_externals, DepthLifterApp.save_vars, DepthLifterApp.save_version, read_python_text, write_report_index
+        pl.Path.home    x2    called by _app_dir, DepthLifterApp.choose_file
+import re    standard library    line 304
+        re.compile    x1    called by (module level)
+        re.match    x1    called by remove_index_block
+        re.search    x1    called by write_report_index
+        re.sub    x1    called by prompt_file_name
+import shutil    standard library    line 305
+        shutil.copy2    x4    called by backup_file, DepthLifterApp._ai_stage, DepthLifterApp._write_report_html, DepthLifterApp.restore_backup
+import subprocess    standard library    line 306
+        subprocess.Popen    x2    called by DepthLifterApp._open_folder
+import sys    standard library    line 307
+        sys.exc_info    x2    called by DepthLifterApp._dropped, DepthLifterApp._process_one.step
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+        sys.platform.startswith    x2    called by DepthLifterApp._enable_drop, DepthLifterApp._open_folder
+import time    standard library    line 308
+        time.localtime    x4    called by DepthLifterApp._source_modified, DepthLifterApp._update_details, format_time, write_report_index.entry
+        time.strftime    x12    called by backup_file, DepthLifterApp._source_modified, DepthLifterApp._update_details, DepthLifterApp.publish_structure, DepthLifterApp.save_config_now, format_time, index_data, log_message, write_report_index, write_report_index.entry
+        time.time    x1    called by DepthLifterApp._update_age
+import io    standard library    line 309
+        (no calls through this import)
+import keyword    standard library    line 310
+        (no calls through this import)
+import tokenize    standard library    line 311
+        (no calls through this import)
+import tkinter as tk    standard library    line 312
+        tk.BooleanVar    x4    called by DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._search_bar
+        tk.Canvas    x2    called by DepthLifterApp._scrolled_frame
+        tk.StringVar    x20    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._build_ui, DepthLifterApp._search_bar, DepthLifterApp.show_function
+        tk.Text    x3    called by DepthLifterApp._text_widget, DepthLifterApp.show_function
+        tk.Tk    x1    called by main
+import tkinter.filedialog as tkfd    standard library    line 313
+        tkfd.askdirectory    x1    called by DepthLifterApp.browse_publish_directory
+        tkfd.askopenfilename    x1    called by DepthLifterApp.choose_file
+import tkinter.messagebox as tkmb    standard library    line 314
+        tkmb.askyesno    x6    called by DepthLifterApp._confirm_discard, DepthLifterApp.ai_clear, DepthLifterApp.ai_clear_uploads, DepthLifterApp.ai_load, DepthLifterApp.ai_save, DepthLifterApp.restore_backup
+        tkmb.showerror    x6    called by DepthLifterApp._error, DepthLifterApp._open_folder, DepthLifterApp.export_html_reports, DepthLifterApp.open_report_index, DepthLifterApp.publish_structure, install_crash_log.handler
+        tkmb.showinfo    x11    called by DepthLifterApp.ai_load, DepthLifterApp.export_html_reports, DepthLifterApp.open_report_index, DepthLifterApp.restore_backup, DepthLifterApp.save_about, DepthLifterApp.save_calls, DepthLifterApp.save_externals, DepthLifterApp.save_index, DepthLifterApp.save_vars, DepthLifterApp.save_version
+        tkmb.showwarning    x1    called by DepthLifterApp.process_files
+import tkinter.ttk as ttk    standard library    line 315
+        ttk.Button    x25    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._build_ui, DepthLifterApp._search_bar, DepthLifterApp._text_widget, DepthLifterApp.show_function
+        ttk.Checkbutton    x4    called by DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._search_bar
+        ttk.Combobox    x2    called by DepthLifterApp._build_publish_tab, DepthLifterApp._build_ui
+        ttk.Entry    x7    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._search_bar
+        ttk.Frame    x39    called by DepthLifterApp._ai_make_source, DepthLifterApp._build_ai_tab, DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._build_structure_tab, DepthLifterApp._build_ui, DepthLifterApp._build_ui_choices_tab, DepthLifterApp._scrolled_frame, DepthLifterApp._search_bar, DepthLifterApp._text_widget, DepthLifterApp.show_function
+        ttk.Label    x35    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_backups_tab, DepthLifterApp._build_config_tab, DepthLifterApp._build_gateway_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._build_structure_tab, DepthLifterApp._build_ui, DepthLifterApp._build_ui_choices_tab, DepthLifterApp._search_bar, DepthLifterApp.show_function
+        ttk.Notebook    x4    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_ui
+        ttk.Progressbar    x1    called by DepthLifterApp._build_ui
+        ttk.Scrollbar    x5    called by DepthLifterApp._scrolled_frame, DepthLifterApp._text_widget, DepthLifterApp.show_function
+        ttk.Style    x1    called by DepthLifterApp._scrolled_frame
+import traceback    standard library    line 316
+        traceback.format_exc    x1    called by DepthLifterApp.publish_structure
+        traceback.format_exception    x1    called by log_exception
+import types    standard library    line 317
+        types.SimpleNamespace    x1    called by (module level)
+import urllib.parse as urlp    standard library    line 318
+        urlp.quote    x1    called by write_report_index.entry
+import webbrowser    standard library    line 319
+        webbrowser.open    x2    called by DepthLifterApp._open_file, DepthLifterApp.open_report_index
+import cpc_ui_choices as ui_choices    third party or your own file    line 330
+        ui_choices.attach    x1    called by DepthLifterApp._build_ui_choices_tab
+import gateway_controller as gwc    third party or your own file    line 335
+        gwc.GatewayController    x1    called by DepthLifterApp._build_gateway_tab
+import cpc_notes    third party or your own file    line 342
+        cpc_notes.attach    x1    called by DepthLifterApp._attach_notes
+import cpc_ui_theme as uit    third party or your own file    line 348
+        uit.apply_app_icon    x1    called by DepthLifterApp.__init__
+        uit.apply_theme    x1    called by DepthLifterApp._apply_theme
+        uit.normalize_density_name    x4    called by DepthLifterApp.__init__, DepthLifterApp._apply_theme, DepthLifterApp.apply_ui_choices, load_config
+        uit.normalize_theme_name    x4    called by DepthLifterApp.__init__, DepthLifterApp._apply_theme, DepthLifterApp.apply_ui_choices, load_config
+        uit.theme_palette    x3    called by DepthLifterApp._apply_theme
+import cpc_treeviews as cct    third party or your own file    line 358
+        cct.add_export_buttons    x1    called by DepthLifterApp._build_structure_tab
+        cct.build_treeview    x5    called by DepthLifterApp._build_ai_tab, DepthLifterApp._build_backups_tab, DepthLifterApp._build_publish_tab, DepthLifterApp._build_structure_tab
+        cct.code_html_lines    x2    called by code_page_html, python_html_lines
+        cct.get_code_css    x2    called by code_page_html, html_page_shell
+        cct.get_code_html    x2    called by code_page_html, python_source_page_html
+        cct.insert_row    x5    called by DepthLifterApp._ai_refresh_saved, DepthLifterApp._ai_refresh_uploads, DepthLifterApp._refresh_backup_list, DepthLifterApp._refresh_report_list, DepthLifterApp.refresh_structure
+import ctypes    standard library    line 1838
+        ctypes.create_unicode_buffer    x1    called by install_file_drop.make_proc.wndproc
+        ctypes.WINFUNCTYPE    x1    called by install_file_drop
+import ctypes.wintypes as wt    standard library    line 1839
+        (no calls through this import)
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        add    x5    called by vars_tree.self_attributes, vars_tree.walk
+        BACKUP_DIR.glob    x1    called by list_backups
+        BACKUP_DIR.is_dir    x1    called by list_backups
+        BACKUP_DIR.mkdir    x2    called by backup_file, DepthLifterApp.open_backups_folder
+        by_origin.get    x1    called by externals_lines.names_of
+        by_origin.setdefault    x1    called by externals_lines.walk
+        call_proc    x1    called by install_file_drop.make_proc.wndproc
+        callback    x1    called by install_file_drop.make_proc.wndproc
+        callee_lines    x1    called by calls_lines.render
+        children.get    x1    called by ordered_records.visit
+        collect    x1    called by calls_tree.fill
+        CONFIG_PATH.is_file    x1    called by load_config
+        CONFIG_PATH.read_text    x1    called by load_config
+        CONFIG_PATH.with_suffix    x1    called by save_config
+        count.set    x2    called by DepthLifterApp._search_bar.run
+        defs_in    x1    called by calls_tree.fill
+        describe    x1    called by calls_tree.fill
+        ENCODING_LABELS.get    x2    called by DepthLifterApp._update_details, DepthLifterApp.about_text
+        entry    x1    called by vars_lines.render
+        exempt    x1    called by duplicate_defs.scan
+        fill    x2    called by calls_tree.fill
+        folder.rglob    x1    called by write_report_index.ordered
+        found.append    x1    called by duplicate_defs.scan
+        gutter.configure    x2    called by DepthLifterApp._text_widget.refresh_gutter
+        gutter.delete    x1    called by DepthLifterApp._text_widget.refresh_gutter
+        gutter.insert    x1    called by DepthLifterApp._text_widget.refresh_gutter
+        gutter.tag_add    x1    called by DepthLifterApp._text_widget.sync_hidden
+        gutter.tag_remove    x1    called by DepthLifterApp._text_widget.sync_hidden
+        gutter.yview_moveto    x2    called by DepthLifterApp._text_widget.refresh_gutter, DepthLifterApp._text_widget.scrolled
+        HTML_CODE_BODY_TEMPLATE.format    x1    called by code_page_html
+        HTML_PAGE_TEMPLATE.format    x2    called by code_page_html, html_page_shell
+        HTML_STANDARD_BODY_TEMPLATE.format    x1    called by html_page_shell
+        JUMP_RE.search    x1    called by line_number_from_index_line
+        lines.append    x5    called by calls_lines.callee_lines, calls_lines.render, vars_lines.render
+        lines.extend    x2    called by vars_lines.render
+        local_names_of    x1    called by calls_tree.fill
+        LOG_PATH.is_file    x1    called by log_message
+        LOG_PATH.stat    x1    called by log_message
+        LOG_PATH.with_suffix    x1    called by log_message
+        make    x4    called by calls_tree.fill, vars_tree.walk
+        NEWLINE_LABELS.get    x2    called by DepthLifterApp._update_details, DepthLifterApp.about_text
+        ordered.append    x1    called by ordered_records.visit
+        origin    x1    called by calls_tree.describe
+        out.append    x1    called by statistics_lines.add
+        problems.append    x1    called by DepthLifterApp._process_one.step
+        PROMPT_DIR.is_dir    x1    called by DepthLifterApp._ai_refresh_saved
+        PROMPT_DIR.mkdir    x1    called by DepthLifterApp.ai_save
+        query.get    x1    called by DepthLifterApp._search_bar.run
+        records.append    x1    called by structure_records.walk
+        render    x2    called by calls_lines.render, vars_lines.render
+        scan    x1    called by duplicate_defs.scan
+        self_attributes    x1    called by vars_tree.walk
+        shell32.DragFinish    x1    called by install_file_drop.make_proc.wndproc
+        shell32.DragQueryFileW    x3    called by install_file_drop.make_proc.wndproc
+        sync_hidden    x1    called by DepthLifterApp._text_widget.refresh_gutter
+        text.after_idle    x1    called by DepthLifterApp._text_widget.edited
+        text.compare    x1    called by DepthLifterApp._search_bar.next_hit
+        text.index    x3    called by DepthLifterApp._search_bar.next_hit, DepthLifterApp._search_bar.run, DepthLifterApp._text_widget.refresh_gutter
+        text.mark_set    x1    called by DepthLifterApp._search_bar.next_hit
+        text.search    x1    called by DepthLifterApp._search_bar.run
+        text.see    x2    called by DepthLifterApp._search_bar.next_hit, DepthLifterApp._search_bar.run
+        text.sync_hidden    x2    called by DepthLifterApp._search_bar.run
+        text.tag_add    x2    called by DepthLifterApp._search_bar.run
+        text.tag_ranges    x3    called by DepthLifterApp._search_bar.next_hit, DepthLifterApp._search_bar.run, DepthLifterApp._text_widget.sync_hidden
+        text.tag_remove    x2    called by DepthLifterApp._search_bar.run
+        text.yview    x1    called by DepthLifterApp._text_widget.refresh_gutter
+        text.yview_scroll    x1    called by DepthLifterApp._text_widget.gutter_wheel
+        UPLOAD_DIR.glob    x2    called by DepthLifterApp._ai_refresh_uploads, DepthLifterApp.ai_clear_uploads
+        UPLOAD_DIR.is_dir    x2    called by DepthLifterApp._ai_refresh_uploads, DepthLifterApp.ai_clear_uploads
+        UPLOAD_DIR.iterdir    x1    called by DepthLifterApp.ai_clear_uploads
+        UPLOAD_DIR.mkdir    x2    called by DepthLifterApp._ai_stage, DepthLifterApp.ai_open_upload_folder
+        uses.get    x1    called by imports_report.row
+        visit    x1    called by ordered_records.visit
+        walk    x7    called by externals_lines.walk, structure_records.walk, vars_tree.walk
+        whole_lines.get    x2    called by DepthLifterApp._search_bar.run
+        WNDPROC    x1    called by install_file_drop.make_proc
+        x_path.is_dir    x1    called by (module level)
+        y.set    x1    called by DepthLifterApp._text_widget.scrolled

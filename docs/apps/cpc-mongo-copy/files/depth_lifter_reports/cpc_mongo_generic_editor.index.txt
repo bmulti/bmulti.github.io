@@ -1,0 +1,97 @@
+source_file = cpc_mongo_generic_editor.py
+source_modified = 2026-11-19 17:39:38
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+attach(parent, context=None)    1628
+main()    1632
+class GenericMongoEditor    246-1625
+    __init__(self, master, embedded=False, host_context=None)    247
+    _append_history(self, action, before_record)    865
+    _apply_edit_field(self)    1155
+    _apply_initial_theme(self)    388
+    _apply_loaded_record(self, doc)    699
+    _apply_records(self, payload)    617
+    _apply_tree_field(self)    1134
+    _apply_ui_choices(self)    1293
+    _build_config_tab(self)    1241
+    _build_edit_fields_editor(self, tab)    982
+    _build_edit_tab(self)    651
+    _build_fields_tab(self)    924
+    _build_history_tab(self)    818
+    _build_list_tab(self)    455
+    _build_tree_fields_editor(self, tab)    944
+    _build_ui(self)    406
+    _build_ui_choices_tab(self)    1262
+    _capture_current_size(self)    1289
+    _coerce_value(raw, old_value)  [@staticmethod]    1548
+    _current_ref_value(self, doc)    1484
+    _display_value(value)  [@staticmethod]    1526
+    _edit_field_selected(self, event=None)    1118
+    _edit_text(value)  [@staticmethod]    1537
+    _get_dotted(doc, field)  [@staticmethod]    1503
+    _history_path(self)    843
+    _history_selected(self, event=None)    912
+    _id_query(self, record_id)    1492
+    _insert_history_entry(self, entry)    896
+    _insert_standard_row(self, tree, values)    1446
+    _json_safe(value)  [@staticmethod]    1571
+    _list_request_values(self)    584
+    _load_config(self)    343
+    _load_history_view(self)    879
+    _merge_field_candidates(self, target, fields)    1034
+    _move_field(self, target, direction)    1197
+    _move_in_visible_order(self, direction)    795
+    _ordered_edit_fields(self)    1467
+    _ordered_fields(self, key)    1460
+    _ordered_tree_fields(self)    1464
+    _poll_ui_queue(self)    1358
+    _populate_edit_form(self, doc)    711
+    _publish_connection(self)    1413
+    _publish_current_state(self)    1420
+    _read_edit_form(self)    722
+    _rebuild_edit_form(self)    668
+    _rebuild_record_tree(self)    505
+    _record_selected(self, event=None)    529
+    _record_tv_definition(self)    486
+    _refresh_edit_fields_tree(self)    1079
+    _refresh_tree_fields_tree(self)    1056
+    _remove_field(self, target)    1175
+    _renumber_fields(self, key)    1470
+    _restore_last_record_selection(self)    1476
+    _rotate_history_file(self)    850
+    _safe_int(value, default, minimum=None, maximum=None)  [@staticmethod]    1587
+    _search_changed(self, event=None)    571
+    _search_refresh(self)    579
+    _set_dotted(doc, field, value)  [@staticmethod]    1514
+    _set_ref_field(self, field)    1231
+    _set_status(self, text)    1598
+    _shared_ui_applied(self, theme, density, config)    1309
+    _start_polling(self)    1346
+    _start_worker(self, kind, function, *args)    1349
+        runner()    1350
+    _tree_field_selected(self, event=None)    1102
+    _worker_connect(self, uri, database_name, collection_name)    1332
+    _worker_copy_record(self, new_doc)    785
+    _worker_delete_record(self, query, before)    772
+    _worker_field_candidates(self)    1026
+    _worker_load_record(self, record_id)    693
+    _worker_load_record_by_ref(self, ref_field, ref_value)    1439
+    _worker_load_records(self, query, projection, sort_field, sort_direction, skip, limit)    605
+    _worker_update_record(self, query, updated, before)    754
+    close(self)    1619
+    connect_and_refresh(self)    1318
+    copy_record(self)    778
+    delete_record(self)    760
+    get_mongo_connection(self)    1339
+    next_page(self)    565
+    next_record(self)    792
+    open_record(self, record_id=None, Ref=None)    1431
+    previous_page(self)    560
+    previous_record(self)    789
+    Ref(self)  [@property]    1428
+    refresh_edit_field_candidates(self)    1023
+    refresh_records(self)    542
+    refresh_tree_field_candidates(self)    1020
+    save_config(self)    353
+    shutdown(self)    1606
+    update_record(self)    736

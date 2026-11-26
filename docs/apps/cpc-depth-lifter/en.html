@@ -1,0 +1,2509 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Code Depth Lifter</title>
+<link rel="icon" href="images/favicon-icon.png">
+<style>
+/* Shared portfolio header and footer */
+:root{color-scheme:light dark;--bg:#f4f7fa;--ink:#17212f;--muted:#566779;--card:#fff;--line:#d6dfe8;--a1:#146c77;--on:#fff;--soft:#e6f2f4;--shadow:0 3px 10px #1e3a5a1a;--hh:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141c;--ink:#e8eef6;--muted:#9fb0c4;--card:#18212d;--line:#2a374a;--a1:#7cc8d0;--on:#0b1b1f;--soft:#1c2c38;--shadow:0 3px 12px #0009}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--a1)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8f40;outline-offset:2px}
+
+/* top bar: brand, funding badge, language (wide screens), hamburger (narrow screens) */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 4px 22px #28444c10}
+.top-inner{max-width:1280px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0;font-weight:850;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.02em}
+.brand span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:11px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 13px #17394615;flex:none;background:#fff}
+.funding-alert{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.funding-flash{background:#c81729;color:#fff;border:1px solid #9c1023;box-shadow:0 0 0 2px #ffffffa1;letter-spacing:.07em;border-radius:7px;padding:6px 9px;font:900 11px/1.1 system-ui,sans-serif;animation:fund-flash 1.6s ease-in-out infinite}
+.funding-status{display:none;color:#b3202d;font:740 11px/1.25 system-ui,sans-serif;max-width:190px}
+@media (prefers-color-scheme:dark){.funding-status{color:#ff9aa6}}
+@keyframes fund-flash{0%,100%{background:#bb1126;box-shadow:0 0 0 2px #ffffffa1}50%{background:#ff304b;box-shadow:0 0 0 3px #ffb0bb}}
+.lang{display:none;align-items:center;gap:6px;font-size:13px}
+.lang select,.dr-lang select{font:inherit;padding:7px 9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.burger{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* step tracker: sits under the top bar on narrow screens while the tour is on screen */
+.tourbar{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 14px #0000001a}
+.tb-row{display:flex;align-items:center;gap:8px;padding:5px 10px;max-width:1280px;margin:auto}
+.tb-row button{flex:none;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.tb-row button:disabled{opacity:.35;cursor:default}
+.tb-txt{flex:1;min-width:0;line-height:1.25;font-size:13px}
+.tb-txt b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--a1)}
+.tb-txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tb-prog{height:3px;background:var(--line)}.tb-prog i{display:block;height:100%;width:0;background:var(--a1);transition:width .25s}
+
+/* hamburger drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dr-head strong{font-size:16px}
+.dr-head button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:12px 14px 24px;overscroll-behavior:contain}
+.dr-body h2,.side h2{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.dr-lang{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}.dr-lang select{font-size:16px;width:100%;padding:10px}
+.dr-fund{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px;border:1px solid #c8162933;border-radius:10px;text-decoration:none;color:#b3202d;font:740 12px/1.3 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.dr-fund{color:#ff9aa6}}
+.dr-body>.btn{margin-top:18px}
+
+/* page index (sidebar on wide screens, drawer on narrow screens) */
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:8px;border-left:3px solid transparent;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+.toc a.lv2{margin-left:10px;color:var(--muted)}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--a1);color:var(--ink);font-weight:700}
+.toc .n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--a1);color:var(--on);font:800 11px/20px system-ui,sans-serif;text-align:center}
+.side{display:none}
+
+/* page layout */
+.layout{max-width:1280px;margin:auto;padding:14px 14px 24px;display:block}
+.hero,.panel{display:flow-root;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{border-top:4px solid var(--a1)}
+.hero h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}.pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.hero h2,.panel>h2{font-size:1.1rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.panel>h2{margin-top:0}
+.hero p,.panel p{margin:6px 0}.panel ul,.panel ol{margin:6px 0;padding-left:22px}.panel pre{overflow:auto;background:var(--bg);padding:8px;border-radius:8px}.panel table{max-width:100%;display:block;overflow:auto}
+.splash{float:right;width:30%;max-width:190px;margin:0 0 8px 14px}.splash img{width:100%;max-height:110px;object-fit:contain;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--a1);border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--a1);background:transparent}
+.btn.pri{background:var(--a1);color:var(--on)}
+.btn:hover{background:var(--soft)}.btn.pri:hover{filter:brightness(1.1);background:var(--a1)}
+
+/* guided tour: numbered steps, screenshot between the text blocks */
+.tour-meta{margin:2px 0 14px!important;font-size:12.5px;color:var(--muted)}
+.langtext{display:flow-root}
+.langtext img{max-width:100%;height:auto}
+.lead{margin:0 0 16px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;position:relative;scroll-margin-top:calc(var(--hh) + 56px)}
+.step-n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--a1);color:var(--on);font:800 15px/36px system-ui,sans-serif;text-align:center;margin-top:1px;transition:box-shadow .2s}
+.step::before{content:"";position:absolute;left:17px;top:40px;bottom:-4px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step.cur .step-n{box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 28%,transparent)}
+.step-body{min-width:0;padding-bottom:26px}
+.step-body>h2,.step-body>h3,.step-body>h4{margin:5px 0 6px;font-size:1.15rem;line-height:1.3;border:0;padding:0}
+.step-body>p:first-of-type{margin-top:4px}
+.shot{margin:12px 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);max-width:880px}
+.shot .bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:color-mix(in srgb,var(--ink) 7%,var(--card));font-size:12px;color:var(--muted)}
+.shot .bar i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.shot .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langtext .shot img,.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff;cursor:zoom-in}
+.shot figcaption{padding:6px 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.next{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;text-decoration:none;max-width:100%}
+.next:hover{background:var(--soft)}.next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* gallery, posters, files */
+.gallery,.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gallery figure,.posters a{margin:0;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0;background:var(--bg)}
+.gallery img,.posters img{display:block;width:100%;height:100px;object-fit:contain;cursor:zoom-in}.posters img{height:150px}
+figcaption{font-size:11px;line-height:1.35;color:var(--muted)}
+#features-body:empty{display:none}
+#repository-files ul{columns:2 250px;column-gap:28px;list-style:none;padding-left:0}#repository-files li{break-inside:avoid;padding:2px 0}
+#repository-files a{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+
+@media (min-width:700px){.funding-status{display:block}}
+@media (min-width:1000px){
+  .burger,.tourbar{display:none!important}.lang{display:flex}.side{display:block}
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding-top:18px}
+  .side{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;padding:2px 4px 14px 0}
+  .side h2:first-child{margin-top:0}
+  .hero,.panel{padding:20px 26px}
+  .hero h1{font-size:1.8rem}
+}
+@media (max-width:560px){
+  .layout{padding:10px 10px 18px}.hero,.panel{padding:13px 13px;border-radius:12px}
+  .splash{float:none;width:100%;max-width:none;margin:0 0 10px}.splash img{max-height:130px}
+  .step{grid-template-columns:28px minmax(0,1fr);column-gap:10px}
+  .step-n{width:28px;height:28px;font-size:13px;line-height:28px}.step::before{left:13px;top:32px}
+  .brand small{display:none}.brand-logo{width:36px;height:36px}
+}
+@media (max-width:360px){.funding-flash{padding:5px 6px;font-size:10px}}
+/* bottom: funding and links */
+.footer{background:#16434d;color:#fff5e8;padding:46px 0 34px;border-top:6px solid #efb75f;margin-top:10px}
+.footer .wrap{padding-top:0;padding-bottom:0}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.footer .kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850;margin:0 0 7px;color:#e9bb7d}
+.footer h2{font:650 clamp(26px,3.2vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#fff6e7;margin:0 0 13px}
+.footer p{color:#d4e4e1;max-width:500px;font-size:15px}
+.footer-brand-logo{display:block;width:78px;height:78px;object-fit:contain;border-radius:15px;border:1px solid #8cb6b2;margin-bottom:18px;background:#fff}
+.footer .funding-note{margin-top:20px;padding:16px 18px;border-left:4px solid #efb75f;background:#ffffff12;border-radius:0 9px 9px 0;color:#f3e5cc;max-width:520px}
+.footer .funding-note strong{color:#fff8e7}
+.support-art{display:flex;align-items:center;gap:12px;max-width:450px;font-size:13px;color:#e2ead9;margin-top:16px}
+.support-art img{width:65px;flex:0 0 65px;height:65px;border-radius:9px;object-fit:cover}
+.support-art span{line-height:1.55}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-links a{display:block;border:1px solid #668d90;padding:14px;border-radius:10px;text-decoration:none;background:#ffffff0c;color:#ebf7f3;font-weight:720;font-size:13px;overflow-wrap:anywhere}
+.footer-links a:hover{background:#ffffff1e}
+.footer-links a span{display:block;font-size:11px;color:#b3ccca;font-weight:500;margin-top:3px}
+.footer-links a.support-link{border-color:#e5b874;background:#ecb75a15}.footer-links a.support-link:hover{background:#ecb75a30}
+.footer-bottom{border-top:1px solid #5b8183;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#c1d4d0}
+.footer-bottom a{color:#ffdc9b}
+
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.funding-flash{animation:none}.drawer,.scrim,.burger span,.tb-prog i{transition:none}}
+@media print{.funding-flash{animation:none}.topbar{position:static}.burger,.drawer,.scrim,.tourbar,.side{display:none!important}.layout{display:block}}
+.footer .wrap{max-width:1280px;margin:auto;padding:0 16px}.footer{text-align:left;padding:20px 0 16px}.footer-top{gap:20px}.footer h2{font-size:24px}.footer p{font-size:13px}.footer-brand-logo{width:44px;height:44px;margin-bottom:8px}.footer-links a{padding:7px}.footer-bottom{margin-top:14px;padding-top:10px}
+/* poster overlay: 95% of the screen, zoomable, easy to leave */
+dialog#viewer{width:95vw;height:95vh;max-width:95vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:12px;background:#0a1418;color:#fff;overflow:hidden}
+dialog#viewer::backdrop{background:#000b}
+dialog#viewer[open]{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000a;flex:none}
+.v-bar strong{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{cursor:pointer;color:#fff;font:700 14px/1 system-ui,sans-serif;background:#fff2;border:1px solid #fff7;border-radius:18px;padding:8px 13px}
+.v-bar button:hover{background:#fff4}.v-bar .close{background:#b91c1c;border-color:#fff9}
+.v-stage{flex:1;overflow:auto;display:flex;padding:10px}
+.v-stage a{display:block;margin:auto;flex:none;cursor:pointer}
+.v-stage img{display:block;max-width:calc(95vw - 20px);max-height:calc(95vh - 76px);width:auto;height:auto;object-fit:contain}
+.v-hint{flex:none;text-align:center;font-size:12px;color:#c3d4d8;padding:4px 8px 7px}
+
+
+</style>
+</head><body id="top">
+<header class="topbar" id="topbar"><div class="top-inner">
+  <a class="brand" href="../../index.html" aria-label="Return to portfolio">
+    <img class="brand-logo" src="images/logo-logo.webp" alt="" width="40" height="40">
+    <span>Python Code Depth Lifter<small id="header-description">Python</small></span>
+  </a>
+  <a class="funding-alert" href="#connect" aria-label="Funding request and support links"><strong class="funding-flash">FUNDING</strong><span class="funding-status">Nov 2026 sites and links will work with funding</span></a>
+  <div class="lang"><label for="doclang" data-i="lang">Language</label><select id="doclang"><option value="en" selected>EN</option><option value="ar">AR</option><option value="ceb">CEB</option><option value="de">DE</option><option value="es">ES</option><option value="es-mx">ES-MX</option><option value="fr">FR</option><option value="id">ID</option><option value="it">IT</option><option value="ja">JA</option><option value="ko">KO</option><option value="ms">MS</option><option value="nl">NL</option><option value="pt">PT</option><option value="ru">RU</option><option value="zh">ZH</option></select></div>
+  <button type="button" class="burger" id="burger" aria-label="Menu" data-ia="menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</div>
+<div class="tourbar" id="tourbar" hidden><div class="tb-row"><button type="button" id="tb-prev" aria-label="Previous" data-ia="prev">‹</button><div class="tb-txt"><b id="tb-step"></b><span id="tb-title"></span></div><button type="button" id="tb-next" aria-label="Next" data-ia="next">›</button></div><div class="tb-prog"><i id="tb-fill"></i></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" data-ia="menu" aria-hidden="true">
+  <div class="dr-head"><strong data-i="menu">Menu</strong><button type="button" id="dr-close" aria-label="Close" data-ia="close">✕</button></div>
+  <div class="dr-body">
+    <div class="dr-lang"><label for="doclang2" data-i="lang">Language</label><span id="dr-sel"></span></div>
+    <a class="dr-fund" href="#connect"><strong class="funding-flash">FUNDING</strong><span>Nov 2026 sites and links will work with funding</span></a>
+    <h2 data-i="onpage">On this page</h2><div class="toc" id="toc-m"></div>
+    <div id="extra-m" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links-m"></div></div>
+    <a class="btn" href="../../index.html">Portfolio</a>
+  </div>
+</aside>
+<div class="layout">
+<nav class="side" id="page-index" aria-label="Page index"><h2 data-i="onpage">On this page</h2><div class="toc" id="toc"></div><div id="extra-pages" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links"></div></div></nav>
+<main id="application">
+  <section class="hero" id="description">
+    <a class="splash" href="../../index.html"><img src="images/splash-cpc-depth-lifter-spash.webp" alt="Application title image"></a>
+    <h1>Python Code Depth Lifter</h1><span class="pill">Python · v4.8</span>
+    <h2>Description</h2><div id="description-text"><p>Dissect a python file</p></div>
+    <p class="actions"><a class="btn pri" href="#about" data-i="start">Start the tour</a><a class="btn" href="https://github.com/bmulti/python-code-depth-lifter">Repository</a><a class="btn" href="../../index.html">Portfolio</a></p>
+  </section>
+  
+  <section class="panel tour" id="about"><h2>About this application (16 languages)</h2>
+    <p class="tour-meta" id="tour-meta"></p>
+    <div id="langtexts"><div class="langtext" data-lang="en"><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — what this application does
+Python Code Depth Lifter examines one Python file and presents its code,
+functions, classes, variables, calls and imports in separate views. It builds
+sorted and indexed working copies, produces text and HTML reports, and helps
+prepare selected source material for an AI prompt. Reading a file does not run
+its Python code.
+
+Start with Open at the top of the window to choose a Python file, or select a
+folder in Current dir. Explore opens the folder and Refresh reloads the file.
+The Files tabs contain the source versions; Parts contains the analysis. Use
+Save File only when you intend to replace the loaded source. A backup is made
+first. Other Save buttons create separate files or reports.
+
+[tab:files]
+# Files
+Original shows the loaded Python source without allowing direct editing. The
+Sorted tab contains an editable copy with functions and classes reordered by
+name. Sort Original File rebuilds the sorted versions from the original text.
+Sorting changes the order of definitions, so review the result before saving.
+
+Indexed shows an editable working copy containing a generated depth index.
+Sorted Indexed combines the sorted code with an index. Insert Index rebuilds
+the index block in the selected working copy; it does not save that change to
+the source file by itself. The index gives function and class names, nesting,
+parameters and line numbers.
+
+Each source view offers Copy and a text search. Enter advances to another
+match; Lines shows only matching lines without deleting the other text. Save
+File writes the displayed version over the loaded source, first saving its
+previous contents in Backups. Save Sorted, Save Indexed and Save Sorted Indexed
+write separate named Python files beside the source instead.
+
+[tab:parts]
+# Parts
+Index lists functions and classes from Indexed; Sorted Index uses Sorted
+Indexed. Make Index refreshes the selected index and writes corresponding
+.index.txt and .index.json files beside the source. Save Index saves the
+currently displayed index text. Double-click an indexed entry to jump to its
+line in the matching code view.
+
+Vars lists module variables, class variables, self attributes and variables
+inside functions. Make Vars rebuilds the report and Save Vars writes
+&lt;stem&gt;-vars_index.txt. Calls identifies function calls and their likely origin.
+Make Calls rebuilds it and Save Calls writes &lt;stem&gt;-calls_index.txt.
+
+Externals lists imports and external names called through them, including
+which functions use them. Make Externals refreshes this report; Save Externals
+writes &lt;stem&gt;-externals_index.txt. These reports describe the source without
+executing it.
+
+Structure displays the extracted functions and classes in the shared Treeview,
+including nesting depth, type, name, parameters, return type, decorators and
+line range. Click a row to inspect its source in an overlay; Close hides the
+preview. The shared controls can export the displayed structure as HTML, CSV
+or JSON. Column headings can change the display order.
+
+About reports the loaded file&#x27;s encoding, line endings, statistics, imports
+and cautions, including repeated definitions. Make About refreshes the report
+and Save About writes &lt;stem&gt;-about.txt beside the source. Report cautions are
+static observations, not proof that the code is defective.
+
+[tab:ai]
+# Ai
+The left side offers the source versions and analysis reports as read-only
+material. It also lists any .ai.txt files beside the loaded Python file. Use
+Rescan .ai.txt after adding or changing these files.
+
+Select text in a source and press Add Selection to insert it into the prompt,
+with its file name and line numbers. Add Whole File (upload) instead puts a
+copy in the upload folder and inserts an attachment reminder into the prompt.
+This stages a file locally; it does not send the file to an AI service.
+
+Edit the prompt on the right. Give it a Prompt name and choose Save Prompt to
+store it as &lt;name&gt;.ai.txt in the application&#x27;s prompts folder. Load Selected
+restores a saved prompt; Clear empties the editor after confirmation. Open
+Upload Folder shows staged attachments, while Remove Selected and Clear Uploads
+delete staged copies. These actions do not delete the original source files.
+
+[tab:html-publish]
+# HTML Publish
+Choose the Report directory and light or dark HTML appearance. Publish
+Structure exports the current Structure Treeview and a code page. Selected
+rows only limits structure publishing to the selected entries. Publish +
+Update Index also generates index.html for the report folder.
+
+Export TXT + HTML reports and Python writes the available analysis reports as
+text and styled HTML, along with original and indexed Python source pages.
+Generated Python HTML has syntax highlighting and numbered lines; indexed
+pages include links to definitions. Open Index rebuilds and opens the report
+index in a browser. Open Publish Folder opens the output location; Refresh
+List updates the displayed report files. Double-click a report entry to open
+it using the system&#x27;s available file handling.
+
+On supported Windows systems, dropping Python files or a folder onto the
+application processes the supplied Python files, creates index and variable
+reports, publishes structure pages and updates the report index. A dropped
+folder is scanned for Python files directly inside it, not recursively.
+
+[tab:backups]
+# Backups
+Backups lists saved copies with their creation times, sizes, original paths
+and reasons. Save File creates a backup before overwriting the loaded Python
+source. Loaded file only filters the list to backups belonging to that file.
+Refresh List rereads the backup records; Open Backups Folder shows the copies.
+
+Restore Selected copies the chosen backup over its original path after asking
+for confirmation. If that original still exists, the application backs up its
+current contents before restoring the older copy. Check the original path and
+backup date carefully before restoring.
+
+[tab:config]
+# Config
+Config shows the last opened file, current directory, HTML publish directory
+and settings-file location. The sort_flag option controls whether alphabetical
+sorting ignores a leading underscore in a name. Refresh can rebuild the views
+after changing the sorting option.
+
+Save Config writes the current settings to cc_depth_lifter.json. The application
+also remembers recent directories, the last selected file and tabs, and the
+HTML export appearance. The current directory and publish directory are saved
+when changed. Source code is not written by changing Config settings.
+
+[tab:ui-choices]
+# UI Choices
+Choose the application theme, interface density and window size through the
+shared UI Choices controls when available. These appearance settings are
+separate from Python analysis, source saving and HTML export appearance.
+
+[tab:gateway]
+# Gateway
+Use the shared Gateway launcher to access registered applications when the
+Gateway module is available. Launching another item is separate from reading,
+editing or publishing the Python file currently open in Depth Lifter.
+</p></div><div class="langtext" data-lang="ar" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — وظيفة هذا التطبيق
+يفحص Python Code Depth Lifter ملف Python واحداً ويعرض شفرته ودواله وفئاته ومتغيراته
+واستدعاءاته وعمليات الاستيراد في عروض منفصلة. وينشئ نسخ عمل مرتبة ومفهرسة، ويصدر
+تقارير نصية وتقارير HTML، ويساعد على إعداد أجزاء من الشفرة المصدرية لاستخدامها في
+مطالبة للذكاء الاصطناعي. قراءة الملف لا تنفذ شفرته المكتوبة بلغة Python.
+
+ابدأ باستخدام Open أعلى النافذة لاختيار ملف Python، أو اختر مجلداً في Current dir.
+يفتح Explore المجلد، ويعيد Refresh تحميل الملف. تحتوي علامات Files على نسخ الشفرة
+المصدرية، بينما تحتوي Parts على التحليل. لا تستخدم Save File إلا عندما تريد استبدال
+الملف المصدر المحمل. يتم إنشاء نسخة احتياطية أولاً. وتنشئ أزرار Save الأخرى ملفات أو
+تقارير منفصلة.
+
+[tab:files]
+# الملفات
+يعرض Original شفرة Python المصدرية المحملة دون السماح بتحريرها مباشرة. تحتوي علامة
+Sorted على نسخة قابلة للتحرير أعيد ترتيب الدوال والفئات فيها بحسب الاسم. يعيد Sort
+Original File إنشاء النسخ المرتبة من النص الأصلي. يغير الترتيب تسلسل التعريفات، لذا
+راجع النتيجة قبل الحفظ.
+
+يعرض Indexed نسخة عمل قابلة للتحرير تحتوي على فهرس عمق تم إنشاؤه آلياً. يجمع Sorted
+Indexed بين الشفرة المرتبة والفهرس. يعيد Insert Index إنشاء كتلة الفهرس في نسخة
+العمل المحددة، لكنه لا يحفظ هذا التغيير في الملف المصدر من تلقاء نفسه. يسرد الفهرس
+أسماء الدوال والفئات ومستويات التداخل والمعاملات وأرقام الأسطر.
+
+يوفر كل عرض للشفرة Copy والبحث النصي. ينتقل Enter إلى المطابقة التالية، ويعرض Lines
+الأسطر المطابقة فقط دون حذف بقية النص. يكتب Save File النسخة المعروضة فوق الملف
+المصدر المحمل، بعد حفظ محتوياته السابقة في Backups. أما Save Sorted وSave Indexed
+وSave Sorted Indexed فتنشئ ملفات Python منفصلة بأسماء خاصة بجوار الملف المصدر.
+
+[tab:parts]
+# الأجزاء
+يسرد Index الدوال والفئات من Indexed، بينما يستخدم Sorted Index المحتوى الموجود في
+Sorted Indexed. يحدث Make Index الفهرس المحدد ويكتب ملفات .index.txt و.index.json
+المقابلة بجوار المصدر. يحفظ Save Index نص الفهرس المعروض حالياً. انقر مرتين على أحد
+إدخالات الفهرس للانتقال إلى سطره في عرض الشفرة المقابل.
+
+يسرد Vars متغيرات الوحدة ومتغيرات الفئات وسمات self والمتغيرات داخل الدوال. يعيد
+Make Vars إنشاء التقرير، ويكتب Save Vars الملف &lt;stem&gt;-vars_index.txt. يحدد Calls
+استدعاءات الدوال ومصادرها المحتملة. يعيد Make Calls إنشاء التقرير، ويكتب Save Calls
+الملف &lt;stem&gt;-calls_index.txt.
+
+يسرد Externals عمليات الاستيراد والأسماء الخارجية المستدعاة من خلالها، بما في ذلك
+الدوال التي تستخدمها. يحدث Make Externals هذا التقرير، ويكتب Save Externals الملف
+&lt;stem&gt;-externals_index.txt. تصف هذه التقارير الشفرة المصدرية دون تنفيذها.
+
+يعرض Structure الدوال والفئات المستخرجة في Treeview المشترك، مع عمق التداخل والنوع
+والاسم والمعاملات ونوع القيمة المعادة والمزخرفات ونطاق الأسطر. انقر على صف لفحص
+شفرته في طبقة عرض إضافية؛ يخفي Close المعاينة. تستطيع عناصر التحكم المشتركة تصدير
+البنية المعروضة بصيغة HTML أو CSV أو JSON. ويمكن لعناوين الأعمدة تغيير ترتيب العرض.
+
+يعرض About ترميز الملف المحمل ونهايات الأسطر والإحصاءات والاستيرادات والتحذيرات، بما
+فيها التعريفات المكررة. يحدث Make About التقرير، ويكتب Save About الملف
+&lt;stem&gt;-about.txt بجوار المصدر. التحذيرات ملاحظات ناتجة عن تحليل ثابت، وليست دليلاً
+على وجود عيوب في الشفرة.
+
+[tab:ai]
+# الذكاء الاصطناعي
+يوفر الجانب الأيسر نسخ الشفرة المصدرية وتقارير التحليل للقراءة فقط. ويسرد أيضاً أي
+ملفات .ai.txt بجوار ملف Python المحمل. استخدم Rescan .ai.txt بعد إضافة هذه الملفات
+أو تغييرها.
+
+حدد نصاً في المصدر واضغط Add Selection لإدراجه في المطالبة مع اسم الملف وأرقام
+الأسطر. أما Add Whole File (upload) فيضع نسخة كاملة في مجلد الرفع ويضيف تذكيراً
+بالمرفق إلى المطالبة. يجهز هذا الإجراء الملف محلياً فقط، ولا يرسله إلى خدمة ذكاء
+اصطناعي.
+
+حرر المطالبة في الجانب الأيمن. أدخل Prompt name واختر Save Prompt لحفظها باسم
+&lt;name&gt;.ai.txt في مجلد المطالبات الخاص بالتطبيق. يستعيد Load Selected مطالبة محفوظة،
+ويمسح Clear محتوى المحرر بعد التأكيد. يعرض Open Upload Folder المرفقات المجهزة،
+بينما يحذف Remove Selected وClear Uploads النسخ المجهزة. لا تحذف هذه الإجراءات
+الملفات المصدرية الأصلية.
+
+[tab:html-publish]
+# نشر HTML
+اختر Report directory ومظهر HTML الفاتح أو الداكن. يصدر Publish Structure محتوى
+Structure Treeview الحالي وصفحة شفرة. يقصر Selected rows only نشر البنية على
+الإدخالات المحددة. وينشئ Publish + Update Index أيضاً ملف index.html في مجلد
+التقارير.
+
+يكتب Export TXT + HTML reports and Python تقارير التحليل المتاحة كنصوص وصفحات HTML
+منسقة، إلى جانب صفحات شفرة Python الأصلية والمفهرسة. تتضمن صفحات Python HTML الناتجة
+تمييزاً لبنية الشفرة وأرقام الأسطر، وتحتوي الصفحات المفهرسة على روابط للتعريفات.
+يعيد Open Index بناء فهرس التقارير ويفتحه في متصفح. يفتح Open Publish Folder مجلد
+الإخراج، ويحدث Refresh List قائمة ملفات التقارير المعروضة. انقر مرتين على تقرير
+لفتحه باستخدام البرنامج المتاح في النظام.
+
+في أنظمة Windows المدعومة، تؤدي عملية سحب ملفات Python أو مجلد وإفلاتها على التطبيق
+إلى معالجة الملفات المقدمة، وإنشاء تقارير للفهرس والمتغيرات، ونشر صفحات البنية،
+وتحديث فهرس التقارير. يفحص المجلد الذي يتم إفلاته بحثاً عن ملفات Python الموجودة
+داخله مباشرة فقط، دون البحث المتكرر داخل المجلدات الفرعية.
+
+[tab:backups]
+# النسخ الاحتياطية
+يسرد Backups النسخ المحفوظة مع أوقات إنشائها وأحجامها ومساراتها الأصلية وأسباب
+إنشائها. ينشئ Save File نسخة احتياطية قبل الكتابة فوق مصدر Python المحمل. يعرض
+Loaded file only النسخ الاحتياطية التابعة لذلك الملف فقط. يعيد Refresh List قراءة
+سجلات النسخ الاحتياطية، ويفتح Open Backups Folder المجلد الذي يحتوي عليها.
+
+ينسخ Restore Selected النسخة الاحتياطية المحددة إلى مسارها الأصلي بعد طلب التأكيد.
+إذا كان الملف الأصلي ما زال موجوداً، يحفظ التطبيق نسخة احتياطية من محتواه الحالي قبل
+استعادة النسخة الأقدم. تحقق بعناية من المسار الأصلي وتاريخ النسخة الاحتياطية قبل
+الاستعادة.
+
+[tab:config]
+# الإعدادات
+يعرض Config آخر ملف مفتوح والمجلد الحالي ومجلد نشر HTML وموقع ملف الإعدادات. يحدد
+الخيار sort_flag ما إذا كان الترتيب الأبجدي يتجاهل الشرطة السفلية في بداية الاسم.
+يستطيع Refresh إعادة بناء العروض بعد تغيير خيار الترتيب.
+
+يكتب Save Config الإعدادات الحالية في cc_depth_lifter.json. ويتذكر التطبيق أيضاً
+المجلدات المستخدمة مؤخراً وآخر ملف وعلامات تبويب محددة ومظهر تصدير HTML. يحفظ المجلد
+الحالي ومجلد النشر عند تغييرهما. لا يؤدي تغيير إعدادات Config إلى كتابة الشفرة
+المصدرية.
+
+[tab:ui-choices]
+# خيارات الواجهة
+اختر سمة التطبيق وكثافة الواجهة وحجم النافذة من خلال عناصر التحكم المشتركة UI
+Choices عند توفرها. إعدادات المظهر هذه منفصلة عن تحليل Python وحفظ الشفرة المصدرية
+ومظهر تصدير HTML.
+
+[tab:gateway]
+# Gateway
+استخدم مشغل Gateway المشترك للوصول إلى التطبيقات المسجلة عند توفر وحدة Gateway.
+تشغيل عنصر آخر إجراء مستقل عن قراءة ملف Python المفتوح حالياً في Depth Lifter أو
+تحريره أو نشره.
+</p></div><div class="langtext" data-lang="ceb" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — unsay gibuhat sa aplikasyon
+Ang Python Code Depth Lifter nagsusi sa usa ka Python file ug nagpakita sa code, mga
+function, class, variable, tawag ug import niini sa nagkalainlaing view. Naghimo
+kini og mga kopya sa trabaho nga gihan-ay ug adunay indeks, nagpagawas og mga report
+sa text ug HTML, ug nagtabang sa pag-andam sa piniling source code alang sa usa ka
+AI prompt. Ang pagbasa sa file dili magpadagan sa Python code niini.
+
+Sugdi sa Open sa ibabaw sa bintana aron mopili og Python file, o pagpili og folder
+sa Current dir. Ang Explore moabli sa folder ug ang Refresh mokarga pag-usab sa
+file. Ang mga tab sa Files adunay lainlaing bersyon sa source code; ang Parts adunay
+pagtuki. Gamita lang ang Save File kon tuyo nimo nga ilisan ang gikargang source
+file. Una nga himoon ang backup. Ang ubang Save button maghimo og lahi nga mga file
+o report.
+
+[tab:files]
+# Mga File
+Ang Original nagpakita sa gikargang Python source apan dili motugot sa direktang
+pag-edit. Ang Sorted adunay ma-edit nga kopya diin ang mga function ug class
+gihan-ay pag-usab sumala sa ngalan. Ang Sort Original File naghimo pag-usab sa mga
+gihan-ay nga bersyon gikan sa orihinal nga text. Ang paghan-ay mag-usab sa han-ay sa
+mga depinisyon, busa susiha ang resulta sa dili pa i-save.
+
+Ang Indexed nagpakita sa ma-edit nga kopya sa trabaho nga adunay awtomatikong depth
+index. Ang Sorted Indexed naghiusa sa gihan-ay nga code ug indeks. Ang Insert Index
+nagtukod pag-usab sa index block sa piniling kopya; dili kini awtomatikong mag-save
+sa kausaban ngadto sa source file. Ang indeks naglista sa mga ngalan sa function ug
+class, pagkalakip sa sulod, parameter ug numero sa linya.
+
+Ang matag source view adunay Copy ug pagpangita sa text. Ang Enter mopadayon sa
+sunod nga kapareho; ang Lines magpakita lang sa mga linya nga kapareho nga dili
+magwagtang sa ubang text. Ang Save File mosapaw sa gikargang source gamit ang
+gipakitang bersyon human i-save ang daang sulod sa Backups. Ang Save Sorted, Save
+Indexed ug Save Sorted Indexed maghimo hinuon og lahi nga mga Python file tapad sa
+orihinal.
+
+[tab:parts]
+# Mga Bahin
+Ang Index naglista sa mga function ug class gikan sa Indexed; ang Sorted Index
+mogamit sa Sorted Indexed. Ang Make Index mopabag-o sa piniling indeks ug mosulat sa
+katugbang nga .index.txt ug .index.json nga mga file tapad sa source. Ang Save Index
+magtipig sa gipakitang index text. I-double-click ang entrada sa indeks aron moadto
+sa linya niini sa katugbang nga code view.
+
+Ang Vars naglista sa module variable, class variable, self attribute ug variable
+sulod sa mga function. Ang Make Vars maghimo pag-usab sa report ug ang Save Vars
+mosulat sa &lt;stem&gt;-vars_index.txt. Ang Calls moila sa mga tawag sa function ug sa
+lagmit nga gigikanan niini. Ang Make Calls maghimo pag-usab sa report ug ang Save
+Calls mosulat sa &lt;stem&gt;-calls_index.txt.
+
+Ang Externals naglista sa mga import ug mga ngalan sa gawas nga gitawag pinaagi
+niini, apil ang mga function nga mogamit niini. Ang Make Externals mopabag-o sa
+report; ang Save Externals mosulat sa &lt;stem&gt;-externals_index.txt. Kining mga report
+naghulagway sa source nga dili magpadagan niini.
+
+Ang Structure nagpakita sa nakuhang mga function ug class sa gipaambit nga Treeview,
+apil ang giladmon sa pagkalakip, matang, ngalan, mga parameter, return type,
+decorator ug sakop sa linya. I-klik ang usa ka row aron tan-awon ang source niini sa
+overlay; ang Close motago sa preview. Ang gipaambit nga mga control makahimo sa
+pag-export sa gipakitang istruktura ngadto sa HTML, CSV o JSON. Ang mga ulohan sa
+column makausab sa han-ay sa pagpakita.
+
+Ang About nagreport sa encoding sa gikargang file, mga line ending, estadistika, mga
+import ug pasidaan, lakip ang balikbalik nga depinisyon. Ang Make About mopabag-o sa
+report ug ang Save About mosulat sa &lt;stem&gt;-about.txt tapad sa source. Ang mga
+pasidaan mga obserbasyon lamang sa static analysis, dili pamatuod nga adunay sayop
+ang code.
+
+[tab:ai]
+# AI
+Sa wala makita ang mga bersyon sa source ug report sa pagtuki nga mabasa lamang.
+Gilista usab niini ang mga .ai.txt file tapad sa gikargang Python file. Gamita ang
+Rescan .ai.txt human magdugang o mag-usab niini nga mga file.
+
+Pagpili og text sa source ug pindota ang Add Selection aron ibutang kini sa prompt
+uban sa ngalan sa file ug mga numero sa linya. Ang Add Whole File (upload) magbutang
+hinuon og kopya sa upload folder ug magdugang og pahinumdom sa attachment sa prompt.
+Giandam ra ang file sa lokal nga computer; wala kini ipadala sa AI service.
+
+I-edit ang prompt sa tuo. Hatagi kini og Prompt name ug pilia ang Save Prompt aron
+tipigan kini isip &lt;name&gt;.ai.txt sa prompts folder sa aplikasyon. Ang Load Selected
+mopabalik sa gitipig nga prompt; ang Clear mohawan sa editor human sa kumpirmasyon.
+Ang Open Upload Folder magpakita sa giandam nga mga attachment, samtang ang Remove
+Selected ug Clear Uploads magwagtang sa giandam nga mga kopya. Dili niini papason
+ang orihinal nga mga source file.
+
+[tab:html-publish]
+# Pagmantala sa HTML
+Pilia ang Report directory ug ang hayag o ngitngit nga HTML nga panagway. Ang
+Publish Structure mo-export sa kasamtangang Structure Treeview ug usa ka code page.
+Ang Selected rows only maglimite sa pagmantala ngadto sa napiling mga entrada. Ang
+Publish + Update Index mohimo usab og index.html alang sa report folder.
+
+Ang Export TXT + HTML reports and Python mosulat sa anaa nga mga analysis report
+isip text ug gipormahan nga HTML, uban sa mga pahina sa orihinal ug indexed nga
+Python source. Ang nahimong Python HTML adunay syntax highlighting ug numero sa mga
+linya; ang indexed nga mga pahina adunay link ngadto sa mga depinisyon. Ang Open
+Index magtukod pag-usab ug moabli sa report index sa browser. Ang Open Publish
+Folder moabli sa output folder; ang Refresh List mopabag-o sa listahan sa mga report
+file. I-double-click ang report aron maabli kini gamit ang anaa nga programa sa
+sistema.
+
+Sa gisuportahang Windows system, ang pag-drag ug pag-drop sa mga Python file o
+folder ngadto sa aplikasyon moproseso sa gihatag nga Python file, mohimo og mga
+report sa indeks ug variable, momantala sa mga pahina sa istruktura ug mopabag-o sa
+report index. Ang gidrop nga folder susihon lamang alang sa Python file nga diretso
+naa sa sulod niini, dili apil ang mga subfolder.
+
+[tab:backups]
+# Mga Backup
+Ang Backups naglista sa gitipig nga mga kopya uban sa oras sa paghimo, gidak-on,
+orihinal nga path ug mga hinungdan. Ang Save File mohimo og backup una mosapaw sa
+gikargang Python source. Ang Loaded file only magsala sa lista aron backup lang sa
+maong file ang makita. Ang Refresh List mobasa pag-usab sa mga rekord; ang Open
+Backups Folder magpakita sa mga kopya.
+
+Ang Restore Selected mokopya sa piniling backup ngadto sa orihinal nga path human
+mangayo og kumpirmasyon. Kon anaa pa ang orihinal, i-backup una sa aplikasyon ang
+kasamtangang sulod niini sa dili pa ibalik ang mas daang kopya. Susiha pag-ayo ang
+orihinal nga path ug petsa sa backup sa dili pa mag-restore.
+
+[tab:config]
+# Konpigurasyon
+Ang Config nagpakita sa kataposang giablihang file, kasamtangang directory,
+directory sa HTML publish ug nahimutangan sa settings file. Ang sort_flag magbuot
+kon ang alphabetical sorting mobale-wala sa underscore sa sinugdanan sa ngalan. Ang
+Refresh makahimo pag-usab sa mga view human mausab ang maong kapilian.
+
+Ang Save Config mosulat sa kasamtangang mga setting ngadto sa cc_depth_lifter.json.
+Hinumdoman usab sa aplikasyon ang bag-o lang gigamit nga mga directory, kataposang
+gipiling file ug tab, ug panagway sa HTML export. Ang kasamtangang directory ug
+publish directory ma-save kon mausab. Ang pag-usab sa Config dili mosulat sa source
+code.
+
+[tab:ui-choices]
+# Mga Pilian sa Interface
+Pilia ang tema sa aplikasyon, kadensidad sa interface ug gidak-on sa bintana pinaagi
+sa gipaambit nga UI Choices control kon anaa. Kining mga setting sa panagway lahi sa
+Python analysis, pag-save sa source ug panagway sa HTML export.
+
+[tab:gateway]
+# Gateway
+Gamita ang gipaambit nga Gateway launcher aron maka-access sa rehistradong mga
+aplikasyon kon anaa ang Gateway module. Ang paglunsad sa laing butang lahi sa
+pagbasa, pag-edit o pagmantala sa Python file nga kasamtangang giablihan sa Depth
+Lifter.
+</p></div><div class="langtext" data-lang="de" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — Funktionen dieser Anwendung
+Python Code Depth Lifter untersucht eine Python-Datei und zeigt ihren Code,
+Funktionen, Klassen, Variablen, Aufrufe und Importe in getrennten Ansichten an. Die
+Anwendung erstellt sortierte und indizierte Arbeitskopien, erzeugt Text- und
+HTML-Berichte und bereitet ausgewähltes Quellmaterial für eine KI-Anfrage vor. Beim
+Lesen einer Datei wird deren Python-Code nicht ausgeführt.
+
+Beginnen Sie oben im Fenster mit Open, um eine Python-Datei auszuwählen, oder wählen
+Sie unter Current dir einen Ordner. Explore öffnet den Ordner, Refresh lädt die
+Datei erneut. Die Files-Registerkarten enthalten die Quellcodeversionen; Parts
+enthält die Analyse. Verwenden Sie Save File nur, wenn die geladene Quelldatei
+ersetzt werden soll. Zuvor wird eine Sicherung angelegt. Andere Save-Schaltflächen
+erzeugen separate Dateien oder Berichte.
+
+[tab:files]
+# Dateien
+Original zeigt den geladenen Python-Quelltext an, ohne direkte Bearbeitung
+zuzulassen. Sorted enthält eine bearbeitbare Kopie mit nach Namen geordneten
+Funktionen und Klassen. Sort Original File erstellt die sortierten Versionen erneut
+aus dem Originaltext. Das Sortieren verändert die Reihenfolge der Definitionen;
+prüfen Sie das Ergebnis vor dem Speichern.
+
+Indexed zeigt eine bearbeitbare Arbeitskopie mit einem erzeugten Tiefenindex. Sorted
+Indexed kombiniert den sortierten Code mit einem Index. Insert Index erstellt den
+Indexblock in der ausgewählten Arbeitskopie neu; die Änderung wird dadurch nicht
+automatisch in der Quelldatei gespeichert. Der Index nennt Funktions- und
+Klassennamen, Verschachtelungen, Parameter und Zeilennummern.
+
+Jede Quellcodeansicht bietet Copy und eine Textsuche. Enter springt zum nächsten
+Treffer; Lines zeigt nur passende Zeilen an, ohne den restlichen Text zu löschen.
+Save File überschreibt die geladene Quelldatei mit der angezeigten Version, nachdem
+der vorherige Inhalt in Backups gesichert wurde. Save Sorted, Save Indexed und Save
+Sorted Indexed schreiben stattdessen gesonderte Python-Dateien neben die Quelldatei.
+
+[tab:parts]
+# Bestandteile
+Index listet Funktionen und Klassen aus Indexed auf; Sorted Index verwendet Sorted
+Indexed. Make Index aktualisiert den ausgewählten Index und schreibt die zugehörigen
+Dateien .index.txt und .index.json neben die Quelldatei. Save Index speichert den
+gerade angezeigten Indextext. Doppelklicken Sie auf einen Eintrag, um zu dessen
+Zeile in der entsprechenden Codeansicht zu springen.
+
+Vars listet Modulvariablen, Klassenvariablen, self-Attribute und Variablen innerhalb
+von Funktionen auf. Make Vars erstellt den Bericht neu, Save Vars schreibt
+&lt;stem&gt;-vars_index.txt. Calls erkennt Funktionsaufrufe und ihre wahrscheinliche
+Herkunft. Make Calls erstellt den Bericht neu, Save Calls schreibt
+&lt;stem&gt;-calls_index.txt.
+
+Externals listet Importe und dadurch aufgerufene externe Namen auf, einschließlich
+der Funktionen, die sie verwenden. Make Externals aktualisiert diesen Bericht; Save
+Externals schreibt &lt;stem&gt;-externals_index.txt. Diese Berichte beschreiben den
+Quellcode, ohne ihn auszuführen.
+
+Structure zeigt die ermittelten Funktionen und Klassen im gemeinsamen Treeview an,
+einschließlich Verschachtelungstiefe, Typ, Name, Parametern, Rückgabetyp,
+Dekoratoren und Zeilenbereich. Klicken Sie auf eine Zeile, um den zugehörigen Code
+in einer eingeblendeten Ansicht zu prüfen; Close schließt die Vorschau. Die
+gemeinsamen Steuerelemente können die angezeigte Struktur als HTML, CSV oder JSON
+exportieren. Spaltenüberschriften ändern die Anzeigereihenfolge.
+
+About berichtet über die Kodierung der geladenen Datei, Zeilenenden, Statistiken,
+Importe und Warnhinweise, einschließlich mehrfacher Definitionen. Make About
+aktualisiert den Bericht und Save About schreibt &lt;stem&gt;-about.txt neben die
+Quelldatei. Diese Hinweise sind statische Beobachtungen und kein Beweis für
+fehlerhaften Code.
+
+[tab:ai]
+# KI
+Links stehen Quellcodeversionen und Analyseberichte schreibgeschützt zur Verfügung.
+Dort werden auch alle .ai.txt-Dateien neben der geladenen Python-Datei aufgelistet.
+Verwenden Sie Rescan .ai.txt, nachdem Sie solche Dateien hinzugefügt oder geändert
+haben.
+
+Wählen Sie Text im Quellcode aus und drücken Sie Add Selection, um ihn zusammen mit
+Dateiname und Zeilennummern in die KI-Anfrage einzufügen. Add Whole File (upload)
+legt stattdessen eine Kopie im Upload-Ordner ab und fügt einen Hinweis auf den
+Anhang in die Anfrage ein. Damit wird die Datei nur lokal vorbereitet und nicht an
+einen KI-Dienst übertragen.
+
+Bearbeiten Sie die Anfrage rechts. Geben Sie einen Prompt name ein und wählen Sie
+Save Prompt, um sie als &lt;name&gt;.ai.txt im Anfrageordner der Anwendung zu speichern.
+Load Selected lädt eine gespeicherte Anfrage; Clear leert den Editor nach
+Bestätigung. Open Upload Folder zeigt vorbereitete Anhänge; Remove Selected und
+Clear Uploads löschen diese Kopien. Die ursprünglichen Quelldateien bleiben
+erhalten.
+
+[tab:html-publish]
+# HTML-Veröffentlichung
+Wählen Sie Report directory sowie ein helles oder dunkles HTML-Design. Publish
+Structure exportiert den aktuellen Structure-Treeview und eine Codeseite. Selected
+rows only beschränkt die Strukturveröffentlichung auf markierte Einträge. Publish +
+Update Index erstellt außerdem index.html im Berichtsordner.
+
+Export TXT + HTML reports and Python schreibt die vorhandenen Analyseberichte als
+Text und formatierte HTML-Dateien sowie Seiten des ursprünglichen und indizierten
+Python-Quellcodes. Das erzeugte HTML bietet Syntaxhervorhebung und Zeilennummern;
+indizierte Seiten verlinken Definitionen. Open Index erstellt den Berichtsindex
+erneut und öffnet ihn im Browser. Open Publish Folder öffnet den Ausgabeordner;
+Refresh List aktualisiert die angezeigten Berichte. Durch Doppelklicken wird ein
+Bericht mit dem verfügbaren Systemprogramm geöffnet.
+
+Unter unterstützten Windows-Systemen verarbeitet das Ablegen von Python-Dateien oder
+eines Ordners auf der Anwendung die übergebenen Python-Dateien, erstellt Index- und
+Variablenberichte, veröffentlicht Strukturseiten und aktualisiert den Berichtsindex.
+Ein abgelegter Ordner wird nur direkt nach enthaltenen Python-Dateien durchsucht,
+nicht rekursiv.
+
+[tab:backups]
+# Sicherungen
+Backups listet gespeicherte Kopien mit Erstellungszeit, Größe, ursprünglichem Pfad
+und Grund auf. Save File erstellt vor dem Überschreiben der geladenen
+Python-Quelldatei eine Sicherung. Loaded file only zeigt ausschließlich Sicherungen
+dieser Datei. Refresh List liest die Sicherungsdaten erneut; Open Backups Folder
+öffnet den Sicherungsordner.
+
+Restore Selected kopiert nach einer Bestätigung die ausgewählte Sicherung an ihren
+ursprünglichen Pfad. Wenn die Originaldatei noch vorhanden ist, sichert die
+Anwendung deren aktuellen Inhalt vor dem Wiederherstellen der älteren Kopie. Prüfen
+Sie den ursprünglichen Pfad und das Sicherungsdatum sorgfältig.
+
+[tab:config]
+# Konfiguration
+Config zeigt die zuletzt geöffnete Datei, das aktuelle Verzeichnis, das
+HTML-Veröffentlichungsverzeichnis und den Speicherort der Einstellungsdatei. Die
+Option sort_flag bestimmt, ob die alphabetische Sortierung einen führenden
+Unterstrich im Namen ignoriert. Refresh kann nach einer Änderung die Ansichten neu
+erstellen.
+
+Save Config schreibt die aktuellen Einstellungen in cc_depth_lifter.json. Die
+Anwendung merkt sich außerdem zuletzt verwendete Verzeichnisse, die zuletzt
+ausgewählte Datei und Registerkarten sowie das Aussehen des HTML-Exports. Das
+aktuelle und das Veröffentlichungsverzeichnis werden bei Änderungen gespeichert.
+Änderungen an Config schreiben keinen Quellcode.
+
+[tab:ui-choices]
+# Oberflächenauswahl
+Wählen Sie das Anwendungsthema, die Oberflächendichte und Fenstergröße über die
+gemeinsamen UI Choices-Steuerelemente, sofern verfügbar. Diese
+Darstellungseinstellungen sind von Python-Analyse, Quellcodespeicherung und
+HTML-Exportdesign getrennt.
+
+[tab:gateway]
+# Gateway
+Verwenden Sie den gemeinsamen Gateway-Starter, um bei verfügbarem Gateway-Modul auf
+registrierte Anwendungen zuzugreifen. Das Starten anderer Elemente ist unabhängig
+vom Lesen, Bearbeiten oder Veröffentlichen der derzeit in Depth Lifter geöffneten
+Python-Datei.
+</p></div><div class="langtext" data-lang="es" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — qué hace esta aplicación
+Python Code Depth Lifter examina un archivo Python y muestra su código, funciones,
+clases, variables, llamadas e importaciones en vistas separadas. Crea copias de
+trabajo ordenadas e indexadas, produce informes de texto y HTML y ayuda a preparar
+el material fuente seleccionado para una instrucción de IA. Leer un archivo no
+ejecuta su código Python.
+
+Comience con Open en la parte superior para elegir un archivo Python o seleccione
+una carpeta en Current dir. Explore abre la carpeta y Refresh vuelve a cargar el
+archivo. Las pestañas de Files contienen las versiones del código; Parts contiene el
+análisis. Use Save File solo cuando quiera reemplazar el archivo fuente cargado.
+Antes se hace una copia de seguridad. Los otros botones Save crean archivos o
+informes independientes.
+
+[tab:files]
+# Archivos
+Original muestra el código Python cargado sin permitir editarlo directamente. La
+pestaña Sorted contiene una copia editable con las funciones y clases reorganizadas
+por nombre. Sort Original File reconstruye las versiones ordenadas a partir del
+texto original. La ordenación cambia el orden de las definiciones; revise el
+resultado antes de guardarlo.
+
+Indexed muestra una copia de trabajo editable con un índice de profundidad generado.
+Sorted Indexed combina el código ordenado con un índice. Insert Index reconstruye el
+bloque de índice en la copia de trabajo seleccionada; no guarda por sí solo el
+cambio en el archivo fuente. El índice indica los nombres de funciones y clases, el
+anidamiento, los parámetros y los números de línea.
+
+Cada vista del código ofrece Copy y una búsqueda de texto. Enter avanza a otra
+coincidencia; Lines muestra solo las líneas coincidentes sin borrar el resto del
+texto. Save File sobrescribe el archivo fuente cargado con la versión mostrada,
+después de guardar su contenido anterior en Backups. Save Sorted, Save Indexed y
+Save Sorted Indexed crean archivos Python independientes junto al original.
+
+[tab:parts]
+# Partes
+Index enumera las funciones y clases de Indexed; Sorted Index utiliza Sorted
+Indexed. Make Index actualiza el índice seleccionado y escribe los archivos
+correspondientes .index.txt y .index.json junto al original. Save Index guarda el
+texto del índice que se muestra. Haga doble clic en una entrada para saltar a su
+línea en la vista del código correspondiente.
+
+Vars enumera variables de módulo, variables de clase, atributos self y variables
+dentro de funciones. Make Vars reconstruye el informe y Save Vars escribe
+&lt;stem&gt;-vars_index.txt. Calls identifica las llamadas a funciones y su posible
+origen. Make Calls reconstruye el informe y Save Calls escribe
+&lt;stem&gt;-calls_index.txt.
+
+Externals enumera las importaciones y los nombres externos utilizados a través de
+ellas, incluidas las funciones que los emplean. Make Externals actualiza este
+informe; Save Externals escribe &lt;stem&gt;-externals_index.txt. Estos informes describen
+el código sin ejecutarlo.
+
+Structure muestra las funciones y clases extraídas en el Treeview compartido,
+incluido el nivel de anidamiento, tipo, nombre, parámetros, tipo de retorno,
+decoradores e intervalo de líneas. Pulse una fila para examinar su código en una
+ventana superpuesta; Close oculta la vista previa. Los controles compartidos
+permiten exportar la estructura mostrada como HTML, CSV o JSON. Los encabezados de
+columna pueden cambiar el orden de visualización.
+
+About informa sobre la codificación del archivo cargado, los finales de línea,
+estadísticas, importaciones y advertencias, incluidas definiciones repetidas. Make
+About actualiza el informe y Save About escribe &lt;stem&gt;-about.txt junto al original.
+Las advertencias son observaciones estáticas, no pruebas de que el código sea
+defectuoso.
+
+[tab:ai]
+# IA
+La parte izquierda ofrece las versiones del código y los informes de análisis como
+material de solo lectura. También enumera los archivos .ai.txt que hay junto al
+archivo Python cargado. Use Rescan .ai.txt después de añadir o cambiar esos
+archivos.
+
+Seleccione texto en el código y pulse Add Selection para insertarlo en la
+instrucción, con su nombre de archivo y números de línea. Add Whole File (upload)
+coloca una copia en la carpeta de carga e inserta un recordatorio de archivo adjunto
+en la instrucción. Esto prepara el archivo localmente; no lo envía a un servicio de
+IA.
+
+Edite la instrucción a la derecha. Asígnele un Prompt name y seleccione Save Prompt
+para guardarla como &lt;name&gt;.ai.txt en la carpeta de instrucciones de la aplicación.
+Load Selected recupera una instrucción guardada; Clear vacía el editor tras
+confirmarlo. Open Upload Folder muestra los adjuntos preparados, mientras que Remove
+Selected y Clear Uploads borran las copias preparadas. Estas acciones no borran los
+archivos fuente originales.
+
+[tab:html-publish]
+# Publicación HTML
+Elija Report directory y el aspecto HTML claro u oscuro. Publish Structure exporta
+el Treeview actual de Structure y una página de código. Selected rows only limita la
+publicación de la estructura a las entradas seleccionadas. Publish + Update Index
+también genera index.html para la carpeta de informes.
+
+Export TXT + HTML reports and Python escribe los informes de análisis disponibles
+como texto y HTML con estilo, junto con páginas del código Python original e
+indexado. El HTML generado tiene resaltado de sintaxis y líneas numeradas; las
+páginas indexadas incluyen enlaces a definiciones. Open Index reconstruye y abre el
+índice de informes en un navegador. Open Publish Folder abre la ubicación de salida;
+Refresh List actualiza los archivos de informe mostrados. Haga doble clic en un
+informe para abrirlo mediante el sistema.
+
+En sistemas Windows compatibles, arrastrar archivos Python o una carpeta a la
+aplicación procesa los archivos suministrados, crea informes de índices y variables,
+publica páginas de estructura y actualiza el índice de informes. Una carpeta
+arrastrada se examina solo para encontrar archivos Python en su interior directo,
+sin recorrer subcarpetas.
+
+[tab:backups]
+# Copias de seguridad
+Backups enumera las copias guardadas con fecha de creación, tamaño, rutas originales
+y motivos. Save File crea una copia antes de sobrescribir el código Python cargado.
+Loaded file only filtra la lista para mostrar solo las copias del archivo cargado.
+Refresh List vuelve a leer los registros; Open Backups Folder muestra las copias.
+
+Restore Selected copia la copia de seguridad elegida a su ruta original después de
+pedir confirmación. Si el original todavía existe, la aplicación guarda primero una
+copia de su contenido actual antes de restaurar la versión anterior. Compruebe bien
+la ruta original y la fecha de la copia antes de restaurar.
+
+[tab:config]
+# Configuración
+Config muestra el último archivo abierto, el directorio actual, el directorio de
+publicación HTML y la ubicación del archivo de configuración. La opción sort_flag
+determina si la ordenación alfabética ignora un guion bajo inicial en los nombres.
+Refresh puede reconstruir las vistas después de cambiar esta opción.
+
+Save Config guarda la configuración actual en cc_depth_lifter.json. La aplicación
+también recuerda los directorios recientes, el último archivo y las pestañas
+seleccionados y el aspecto de exportación HTML. El directorio actual y el de
+publicación se guardan al cambiarlos. Cambiar Config no escribe código fuente.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Elija el tema de la aplicación, la densidad de la interfaz y el tamaño de ventana
+mediante los controles compartidos UI Choices, cuando estén disponibles. Estas
+opciones de aspecto son independientes del análisis Python, de guardar código y de
+la apariencia de exportación HTML.
+
+[tab:gateway]
+# Gateway
+Use el lanzador compartido Gateway para acceder a aplicaciones registradas cuando
+esté disponible el módulo Gateway. Abrir otro elemento es independiente de leer,
+editar o publicar el archivo Python abierto actualmente en Depth Lifter.
+</p></div><div class="langtext" data-lang="es-mx" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — para qué sirve esta aplicación
+Python Code Depth Lifter examina un archivo Python y muestra su código, funciones,
+clases, variables, llamadas e importaciones en vistas separadas. Genera copias de
+trabajo ordenadas e indexadas, crea reportes de texto y HTML y ayuda a preparar
+código seleccionado para una instrucción de IA. Leer el archivo no ejecuta su código
+Python.
+
+Empiece con Open en la parte superior para elegir un archivo Python o seleccione una
+carpeta en Current dir. Explore abre la carpeta y Refresh vuelve a cargar el
+archivo. Las pestañas Files contienen las versiones del código y Parts contiene el
+análisis. Use Save File solo si desea reemplazar el código fuente cargado. Primero
+se crea un respaldo. Los demás botones Save generan archivos o reportes
+independientes.
+
+[tab:files]
+# Archivos
+Original muestra el código Python cargado sin permitir su edición directa. Sorted
+contiene una copia editable con funciones y clases ordenadas por nombre. Sort
+Original File vuelve a generar las versiones ordenadas a partir del texto original.
+Ordenar cambia la posición de las definiciones, así que revise el resultado antes de
+guardarlo.
+
+Indexed muestra una copia de trabajo editable con un índice de profundidad generado.
+Sorted Indexed combina el código ordenado con ese índice. Insert Index vuelve a
+generar el bloque de índice en la copia seleccionada; por sí solo no guarda el
+cambio en el archivo fuente. El índice incluye nombres de funciones y clases,
+niveles de anidamiento, parámetros y números de línea.
+
+Cada vista del código tiene Copy y búsqueda de texto. Enter avanza a la siguiente
+coincidencia; Lines muestra solo las líneas que coinciden sin eliminar el resto del
+texto. Save File sobrescribe el código fuente cargado con la versión mostrada,
+después de guardar el contenido anterior en Backups. Save Sorted, Save Indexed y
+Save Sorted Indexed generan archivos Python independientes junto al original.
+
+[tab:parts]
+# Partes
+Index muestra las funciones y clases de Indexed; Sorted Index utiliza Sorted
+Indexed. Make Index actualiza el índice seleccionado y genera archivos .index.txt y
+.index.json junto al código original. Save Index guarda el texto mostrado. Haga
+doble clic en una entrada del índice para ir a su línea en la vista de código
+correspondiente.
+
+Vars muestra variables del módulo, de clases, atributos self y variables dentro de
+funciones. Make Vars vuelve a generar el reporte y Save Vars escribe
+&lt;stem&gt;-vars_index.txt. Calls identifica las llamadas a funciones y su origen
+probable. Make Calls vuelve a generar el reporte y Save Calls escribe
+&lt;stem&gt;-calls_index.txt.
+
+Externals muestra importaciones y nombres externos utilizados mediante ellas,
+incluidas las funciones que los usan. Make Externals actualiza el reporte; Save
+Externals escribe &lt;stem&gt;-externals_index.txt. Estos reportes describen el código sin
+ejecutarlo.
+
+Structure muestra las funciones y clases extraídas en el Treeview compartido, con
+profundidad de anidamiento, tipo, nombre, parámetros, tipo de retorno, decoradores e
+intervalo de líneas. Haga clic en una fila para revisar su código en una ventana
+superpuesta; Close oculta la vista previa. Los controles compartidos exportan la
+estructura como HTML, CSV o JSON. Los encabezados de columna pueden modificar el
+orden mostrado.
+
+About muestra la codificación del archivo, los saltos de línea, estadísticas,
+importaciones y advertencias, incluidas definiciones repetidas. Make About actualiza
+el reporte y Save About escribe &lt;stem&gt;-about.txt junto al código original. Las
+advertencias son observaciones estáticas, no una prueba de errores en el código.
+
+[tab:ai]
+# IA
+El lado izquierdo ofrece las versiones del código y reportes de análisis como
+material de solo lectura. También enumera archivos .ai.txt ubicados junto al archivo
+Python cargado. Use Rescan .ai.txt después de agregar o modificar estos archivos.
+
+Seleccione texto en el código y presione Add Selection para insertarlo en la
+instrucción, con nombre de archivo y números de línea. Add Whole File (upload) pone
+una copia en la carpeta de carga e incluye un recordatorio de archivo adjunto en la
+instrucción. El archivo se prepara localmente, no se manda a ningún servicio de IA.
+
+Edite la instrucción del lado derecho. Escriba un Prompt name y presione Save Prompt
+para guardarla como &lt;name&gt;.ai.txt en la carpeta de instrucciones de la aplicación.
+Load Selected recupera una instrucción guardada; Clear vacía el editor tras pedir
+confirmación. Open Upload Folder muestra los archivos preparados y Remove Selected y
+Clear Uploads eliminan esas copias. No se eliminan los archivos fuente originales.
+
+[tab:html-publish]
+# Publicación HTML
+Elija Report directory y la apariencia clara u oscura de HTML. Publish Structure
+exporta el Treeview actual de Structure y una página de código. Selected rows only
+limita la publicación a los registros seleccionados. Publish + Update Index también
+genera index.html en la carpeta de reportes.
+
+Export TXT + HTML reports and Python genera los reportes de análisis en texto y HTML
+con estilo, además de páginas con el código Python original e indexado. El HTML
+incluye resaltado de sintaxis y líneas numeradas; las páginas indexadas contienen
+enlaces a las definiciones. Open Index reconstruye y abre el índice de reportes en
+el navegador. Open Publish Folder abre la carpeta de salida; Refresh List actualiza
+la lista. Haga doble clic en un reporte para abrirlo con el programa disponible del
+sistema.
+
+En sistemas Windows compatibles, al arrastrar archivos Python o una carpeta a la
+aplicación se procesan los archivos, se generan reportes de índices y variables, se
+publican páginas de estructura y se actualiza el índice. Si se arrastra una carpeta,
+solo se buscan archivos Python directamente dentro de ella, sin revisar subcarpetas.
+
+[tab:backups]
+# Respaldos
+Backups muestra las copias guardadas con sus fechas, tamaños, rutas originales y
+motivos. Save File crea un respaldo antes de sobrescribir el archivo Python cargado.
+Loaded file only muestra únicamente los respaldos de ese archivo. Refresh List
+vuelve a leer los registros y Open Backups Folder abre la carpeta de respaldos.
+
+Restore Selected copia el respaldo elegido sobre su ruta original después de
+solicitar confirmación. Si el original todavía existe, la aplicación respalda su
+contenido actual antes de restaurar la copia anterior. Revise cuidadosamente la ruta
+original y la fecha del respaldo.
+
+[tab:config]
+# Configuración
+Config muestra el último archivo abierto, la carpeta actual, la carpeta de
+publicación HTML y la ubicación del archivo de configuración. sort_flag determina si
+el orden alfabético ignora el guion bajo inicial de un nombre. Refresh puede
+reconstruir las vistas después de cambiar esta opción.
+
+Save Config guarda los ajustes en cc_depth_lifter.json. La aplicación también
+recuerda carpetas recientes, el último archivo y las pestañas seleccionadas, así
+como la apariencia de exportación HTML. Las carpetas actual y de publicación se
+guardan al cambiarlas. Modificar Config no escribe código fuente.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Elija el tema, la densidad de interfaz y el tamaño de la ventana mediante los
+controles compartidos UI Choices si están disponibles. Estos ajustes son
+independientes del análisis Python, de guardar el código y de la apariencia de
+exportación HTML.
+
+[tab:gateway]
+# Gateway
+Use el iniciador compartido Gateway para acceder a aplicaciones registradas cuando
+esté disponible ese módulo. Abrir otro elemento no afecta la lectura, edición o
+publicación del archivo Python abierto en Depth Lifter.
+</p></div><div class="langtext" data-lang="fr" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — rôle de cette application
+Python Code Depth Lifter examine un fichier Python et présente son code, ses
+fonctions, classes, variables, appels et importations dans des vues distinctes. Il
+crée des copies de travail triées et indexées, produit des rapports texte et HTML et
+aide à préparer des extraits de source pour une instruction destinée à une IA. La
+lecture d’un fichier n’exécute pas son code Python.
+
+Commencez par Open en haut de la fenêtre pour choisir un fichier Python, ou
+sélectionnez un dossier dans Current dir. Explore ouvre le dossier et Refresh
+recharge le fichier. Les onglets Files contiennent les versions du code source ;
+Parts contient l’analyse. Utilisez Save File uniquement pour remplacer le fichier
+source chargé. Une sauvegarde est d’abord créée. Les autres boutons Save créent des
+fichiers ou des rapports distincts.
+
+[tab:files]
+# Fichiers
+Original affiche le code Python chargé sans autoriser sa modification directe.
+L’onglet Sorted contient une copie modifiable dont les fonctions et classes sont
+classées par nom. Sort Original File reconstruit les versions triées à partir du
+texte d’origine. Le tri modifie l’ordre des définitions ; vérifiez le résultat avant
+de l’enregistrer.
+
+Indexed affiche une copie de travail modifiable contenant un index de profondeur
+généré. Sorted Indexed combine le code trié avec un index. Insert Index reconstruit
+le bloc d’index dans la copie sélectionnée ; cette action seule n’enregistre pas la
+modification dans le fichier source. L’index indique les noms des fonctions et
+classes, leur imbrication, leurs paramètres et les numéros de ligne.
+
+Chaque vue du code propose Copy et une recherche textuelle. Enter passe à la
+correspondance suivante ; Lines affiche seulement les lignes correspondantes sans
+supprimer les autres. Save File remplace le contenu du fichier source chargé par la
+version affichée, après avoir sauvegardé son ancien contenu dans Backups. Save
+Sorted, Save Indexed et Save Sorted Indexed créent plutôt des fichiers Python
+distincts à côté du source.
+
+[tab:parts]
+# Éléments
+Index répertorie les fonctions et classes d’Indexed ; Sorted Index utilise Sorted
+Indexed. Make Index actualise l’index sélectionné et écrit les fichiers .index.txt
+et .index.json correspondants à côté du source. Save Index enregistre le texte de
+l’index affiché. Double-cliquez sur une entrée pour accéder à sa ligne dans la vue
+de code correspondante.
+
+Vars répertorie les variables de module, de classe, les attributs self et les
+variables internes aux fonctions. Make Vars reconstruit le rapport et Save Vars
+écrit &lt;stem&gt;-vars_index.txt. Calls repère les appels de fonction et leur origine
+probable. Make Calls reconstruit ce rapport et Save Calls écrit
+&lt;stem&gt;-calls_index.txt.
+
+Externals répertorie les importations et les noms externes appelés par leur
+intermédiaire, ainsi que les fonctions qui les utilisent. Make Externals actualise
+ce rapport ; Save Externals écrit &lt;stem&gt;-externals_index.txt. Ces rapports décrivent
+le code source sans l’exécuter.
+
+Structure affiche les fonctions et classes extraites dans le Treeview partagé, avec
+la profondeur d’imbrication, le type, le nom, les paramètres, le type de retour, les
+décorateurs et les plages de lignes. Cliquez sur une ligne pour examiner son code
+dans une fenêtre superposée ; Close masque l’aperçu. Les commandes partagées peuvent
+exporter la structure en HTML, CSV ou JSON. Les en-têtes de colonnes peuvent changer
+l’ordre d’affichage.
+
+About indique l’encodage du fichier chargé, les fins de ligne, les statistiques, les
+importations et les avertissements, notamment les définitions répétées. Make About
+actualise le rapport et Save About écrit &lt;stem&gt;-about.txt à côté du source. Ces
+avertissements sont des observations statiques, pas la preuve d’un défaut du code.
+
+[tab:ai]
+# IA
+La partie gauche propose les versions du code source et les rapports d’analyse en
+lecture seule. Elle répertorie également les fichiers .ai.txt à côté du fichier
+Python chargé. Utilisez Rescan .ai.txt après avoir ajouté ou modifié ces fichiers.
+
+Sélectionnez du texte dans le source, puis cliquez sur Add Selection pour l’insérer
+dans l’instruction avec le nom du fichier et les numéros de ligne. Add Whole File
+(upload) place plutôt une copie dans le dossier de téléversement et insère un rappel
+de pièce jointe dans l’instruction. Le fichier est préparé localement et n’est pas
+envoyé à un service d’IA.
+
+Modifiez l’instruction à droite. Donnez-lui un Prompt name, puis choisissez Save
+Prompt pour l’enregistrer comme &lt;name&gt;.ai.txt dans le dossier des instructions de
+l’application. Load Selected restaure une instruction enregistrée ; Clear vide
+l’éditeur après confirmation. Open Upload Folder affiche les pièces jointes
+préparées ; Remove Selected et Clear Uploads suppriment les copies préparées. Ces
+commandes ne suppriment pas les fichiers source originaux.
+
+[tab:html-publish]
+# Publication HTML
+Choisissez Report directory et une apparence HTML claire ou sombre. Publish
+Structure exporte le Treeview Structure actuel et une page de code. Selected rows
+only limite la publication de la structure aux entrées sélectionnées. Publish +
+Update Index génère également index.html dans le dossier des rapports.
+
+Export TXT + HTML reports and Python écrit les rapports d’analyse disponibles en
+texte et en HTML mis en forme, ainsi que les pages du code Python original et
+indexé. Le HTML généré met en évidence la syntaxe et numérote les lignes ; les pages
+indexées proposent des liens vers les définitions. Open Index reconstruit puis ouvre
+l’index des rapports dans un navigateur. Open Publish Folder ouvre le dossier de
+sortie ; Refresh List actualise la liste des rapports. Double-cliquez sur un rapport
+pour l’ouvrir avec l’application disponible dans le système.
+
+Sur les systèmes Windows compatibles, déposer des fichiers Python ou un dossier sur
+l’application traite les fichiers fournis, crée des rapports d’index et de
+variables, publie des pages de structure et actualise l’index des rapports. Un
+dossier déposé est examiné uniquement pour les fichiers Python directement présents,
+sans recherche récursive.
+
+[tab:backups]
+# Sauvegardes
+Backups répertorie les copies enregistrées avec leur date de création, taille,
+chemin d’origine et motif. Save File crée une sauvegarde avant d’écraser le source
+Python chargé. Loaded file only filtre la liste pour ne conserver que les copies de
+ce fichier. Refresh List relit les enregistrements ; Open Backups Folder affiche les
+sauvegardes.
+
+Restore Selected recopie la sauvegarde choisie vers son chemin d’origine après
+confirmation. Si le fichier d’origine existe encore, l’application sauvegarde son
+contenu actuel avant de restaurer l’ancienne copie. Vérifiez soigneusement le chemin
+et la date de sauvegarde avant la restauration.
+
+[tab:config]
+# Configuration
+Config affiche le dernier fichier ouvert, le répertoire courant, le répertoire de
+publication HTML et l’emplacement du fichier de paramètres. L’option sort_flag
+indique si le tri alphabétique ignore un trait de soulignement au début d’un nom.
+Refresh peut reconstruire les vues après modification de cette option.
+
+Save Config enregistre les paramètres actuels dans cc_depth_lifter.json.
+L’application mémorise également les répertoires récents, le dernier fichier et les
+derniers onglets sélectionnés, ainsi que l’apparence des exports HTML. Les
+répertoires courant et de publication sont enregistrés lorsqu’ils changent. Modifier
+Config n’écrit pas le code source.
+
+[tab:ui-choices]
+# Choix de l’interface
+Choisissez le thème, la densité de l’interface et la taille de la fenêtre à l’aide
+des commandes communes UI Choices, lorsqu’elles sont disponibles. Ces paramètres
+d’apparence sont indépendants de l’analyse Python, de l’enregistrement du source et
+de l’apparence des exports HTML.
+
+[tab:gateway]
+# Gateway
+Utilisez le lanceur commun Gateway pour accéder aux applications enregistrées si le
+module Gateway est disponible. Lancer un autre élément est indépendant de la
+lecture, de la modification ou de la publication du fichier Python actuellement
+ouvert dans Depth Lifter.
+</p></div><div class="langtext" data-lang="id" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — fungsi aplikasi ini
+Python Code Depth Lifter memeriksa sebuah berkas Python dan menampilkan kode,
+fungsi, kelas, variabel, pemanggilan, serta impor dalam tampilan terpisah. Aplikasi
+ini membuat salinan kerja yang diurutkan dan diindeks, menghasilkan laporan teks dan
+HTML, serta membantu menyiapkan materi sumber terpilih untuk perintah AI. Membaca
+berkas tidak menjalankan kode Python di dalamnya.
+
+Mulailah dengan Open di bagian atas jendela untuk memilih berkas Python, atau pilih
+folder pada Current dir. Explore membuka folder dan Refresh memuat ulang berkas. Tab
+Files berisi versi kode sumber; Parts berisi hasil analisis. Gunakan Save File hanya
+ketika ingin mengganti berkas sumber yang telah dimuat. Cadangan dibuat terlebih
+dahulu. Tombol Save lainnya menghasilkan berkas atau laporan terpisah.
+
+[tab:files]
+# Berkas
+Original menampilkan sumber Python yang dimuat tanpa mengizinkan penyuntingan
+langsung. Tab Sorted berisi salinan yang dapat diedit dengan fungsi dan kelas
+diurutkan menurut nama. Sort Original File membuat ulang versi terurut dari teks
+asli. Pengurutan mengubah urutan definisi, jadi periksa hasilnya sebelum menyimpan.
+
+Indexed menampilkan salinan kerja yang dapat diedit dengan indeks kedalaman yang
+dibuat otomatis. Sorted Indexed menggabungkan kode terurut dengan indeks. Insert
+Index membangun ulang blok indeks pada salinan terpilih; tindakan ini saja tidak
+menyimpan perubahan ke berkas sumber. Indeks mencantumkan nama fungsi dan kelas,
+susunan bersarang, parameter, dan nomor baris.
+
+Setiap tampilan sumber memiliki Copy dan pencarian teks. Enter berpindah ke
+kecocokan berikutnya; Lines hanya menampilkan baris yang cocok tanpa menghapus teks
+lainnya. Save File menimpa berkas sumber yang dimuat dengan versi yang ditampilkan,
+setelah menyimpan isi sebelumnya ke Backups. Save Sorted, Save Indexed, dan Save
+Sorted Indexed justru menghasilkan berkas Python terpisah di samping sumber.
+
+[tab:parts]
+# Bagian
+Index mencantumkan fungsi dan kelas dari Indexed; Sorted Index menggunakan Sorted
+Indexed. Make Index menyegarkan indeks terpilih dan menulis berkas .index.txt serta
+.index.json yang sesuai di samping sumber. Save Index menyimpan teks indeks yang
+sedang ditampilkan. Klik dua kali entri indeks untuk melompat ke barisnya pada
+tampilan kode yang sesuai.
+
+Vars mencantumkan variabel modul, variabel kelas, atribut self, dan variabel di
+dalam fungsi. Make Vars membuat ulang laporan dan Save Vars menulis
+&lt;stem&gt;-vars_index.txt. Calls mengidentifikasi pemanggilan fungsi dan kemungkinan
+asalnya. Make Calls membuat ulang laporan dan Save Calls menulis
+&lt;stem&gt;-calls_index.txt.
+
+Externals mencantumkan impor dan nama eksternal yang dipanggil melaluinya, termasuk
+fungsi yang menggunakannya. Make Externals menyegarkan laporan ini; Save Externals
+menulis &lt;stem&gt;-externals_index.txt. Laporan tersebut menjelaskan kode sumber tanpa
+menjalankannya.
+
+Structure menampilkan fungsi dan kelas yang diekstrak dalam Treeview bersama,
+termasuk kedalaman bersarang, jenis, nama, parameter, tipe pengembalian, dekorator,
+dan rentang baris. Klik baris untuk memeriksa sumbernya pada tampilan lapisan; Close
+menyembunyikan pratinjau. Kontrol bersama dapat mengekspor struktur ke HTML, CSV,
+atau JSON. Judul kolom dapat mengubah urutan tampilan.
+
+About melaporkan pengodean berkas yang dimuat, akhir baris, statistik, impor, dan
+peringatan, termasuk definisi yang berulang. Make About menyegarkan laporan dan Save
+About menulis &lt;stem&gt;-about.txt di samping sumber. Peringatan tersebut merupakan
+pengamatan statis, bukan bukti kode mengalami kerusakan.
+
+[tab:ai]
+# AI
+Sisi kiri menyediakan versi sumber dan laporan analisis sebagai materi hanya baca.
+Bagian ini juga mencantumkan berkas .ai.txt di samping berkas Python yang dimuat.
+Gunakan Rescan .ai.txt setelah menambah atau mengubah berkas tersebut.
+
+Pilih teks pada sumber lalu tekan Add Selection untuk memasukkannya ke dalam
+perintah bersama nama berkas dan nomor baris. Add Whole File (upload) sebagai
+gantinya menaruh salinan di folder unggahan dan menyisipkan pengingat lampiran pada
+perintah. Berkas hanya dipersiapkan secara lokal, tidak dikirim ke layanan AI.
+
+Edit perintah di sebelah kanan. Beri Prompt name lalu pilih Save Prompt untuk
+menyimpannya sebagai &lt;name&gt;.ai.txt di folder prompt aplikasi. Load Selected
+memulihkan perintah tersimpan; Clear mengosongkan editor setelah konfirmasi. Open
+Upload Folder menampilkan lampiran yang telah disiapkan, sedangkan Remove Selected
+dan Clear Uploads menghapus salinan yang disiapkan. Tindakan ini tidak menghapus
+berkas sumber asli.
+
+[tab:html-publish]
+# Publikasi HTML
+Pilih Report directory dan tampilan HTML terang atau gelap. Publish Structure
+mengekspor Treeview Structure saat ini dan satu halaman kode. Selected rows only
+membatasi publikasi struktur pada entri yang dipilih. Publish + Update Index juga
+menghasilkan index.html di folder laporan.
+
+Export TXT + HTML reports and Python menulis laporan analisis yang tersedia dalam
+bentuk teks dan HTML bergaya, bersama halaman sumber Python asli dan berindeks. HTML
+yang dibuat memiliki penyorotan sintaks dan nomor baris; halaman berindeks
+menyediakan tautan ke definisi. Open Index membuat ulang dan membuka indeks laporan
+di peramban. Open Publish Folder membuka lokasi keluaran; Refresh List memperbarui
+daftar berkas laporan. Klik dua kali entri laporan untuk membukanya memakai program
+yang tersedia di sistem.
+
+Pada sistem Windows yang didukung, menyeret berkas Python atau folder ke aplikasi
+memproses berkas Python yang disediakan, membuat laporan indeks dan variabel,
+memublikasikan halaman struktur, serta memperbarui indeks laporan. Folder yang
+diseret hanya diperiksa untuk berkas Python yang langsung berada di dalamnya, tidak
+secara rekursif.
+
+[tab:backups]
+# Cadangan
+Backups mencantumkan salinan tersimpan beserta waktu pembuatan, ukuran, jalur asli,
+dan alasannya. Save File membuat cadangan sebelum menimpa sumber Python yang dimuat.
+Loaded file only menyaring daftar agar hanya cadangan untuk berkas tersebut yang
+tampil. Refresh List membaca ulang catatan cadangan; Open Backups Folder menampilkan
+salinannya.
+
+Restore Selected menyalin cadangan terpilih ke jalur aslinya setelah meminta
+konfirmasi. Jika berkas asli masih ada, aplikasi terlebih dahulu mencadangkan isinya
+saat ini sebelum memulihkan salinan yang lebih lama. Periksa jalur asli dan tanggal
+cadangan dengan cermat sebelum memulihkan.
+
+[tab:config]
+# Konfigurasi
+Config menampilkan berkas yang terakhir dibuka, direktori saat ini, direktori
+publikasi HTML, dan lokasi berkas pengaturan. Opsi sort_flag menentukan apakah
+pengurutan alfabet mengabaikan garis bawah pada awal nama. Refresh dapat membangun
+ulang tampilan setelah opsi ini diubah.
+
+Save Config menulis pengaturan saat ini ke cc_depth_lifter.json. Aplikasi juga
+mengingat direktori terakhir, berkas dan tab terakhir yang dipilih, serta tampilan
+ekspor HTML. Direktori saat ini dan direktori publikasi disimpan saat diubah.
+Mengubah Config tidak menulis kode sumber.
+
+[tab:ui-choices]
+# Pilihan Antarmuka
+Pilih tema aplikasi, kepadatan antarmuka, dan ukuran jendela melalui kontrol bersama
+UI Choices jika tersedia. Pengaturan tampilan ini terpisah dari analisis Python,
+penyimpanan sumber, dan tampilan ekspor HTML.
+
+[tab:gateway]
+# Gateway
+Gunakan peluncur bersama Gateway untuk mengakses aplikasi terdaftar ketika modul
+Gateway tersedia. Menjalankan item lain terpisah dari membaca, mengedit, atau
+memublikasikan berkas Python yang sedang terbuka di Depth Lifter.
+</p></div><div class="langtext" data-lang="it" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — funzione dell’applicazione
+Python Code Depth Lifter esamina un file Python e ne presenta il codice, le
+funzioni, le classi, le variabili, le chiamate e le importazioni in viste separate.
+Crea copie di lavoro ordinate e indicizzate, produce rapporti testuali e HTML e
+aiuta a preparare materiale sorgente selezionato per una richiesta a una IA. La
+lettura di un file non ne esegue il codice Python.
+
+Iniziare con Open nella parte superiore della finestra per scegliere un file Python
+oppure selezionare una cartella in Current dir. Explore apre la cartella e Refresh
+ricarica il file. Le schede Files contengono le versioni del sorgente; Parts
+contiene l’analisi. Usare Save File soltanto quando si intende sostituire il file
+sorgente caricato. Prima viene creata una copia di sicurezza. Gli altri pulsanti
+Save creano file o rapporti separati.
+
+[tab:files]
+# File
+Original mostra il sorgente Python caricato senza consentire modifiche dirette. La
+scheda Sorted contiene una copia modificabile con funzioni e classi riordinate per
+nome. Sort Original File ricrea le versioni ordinate dal testo originale.
+L’ordinamento cambia la sequenza delle definizioni, quindi controllare il risultato
+prima di salvarlo.
+
+Indexed presenta una copia di lavoro modificabile con un indice di profondità
+generato. Sorted Indexed combina il codice ordinato con un indice. Insert Index
+ricrea il blocco indice nella copia selezionata, ma non salva automaticamente la
+modifica nel file sorgente. L’indice contiene i nomi di funzioni e classi, i livelli
+di annidamento, i parametri e i numeri di riga.
+
+Ogni vista del sorgente offre Copy e la ricerca testuale. Enter passa alla
+corrispondenza successiva; Lines mostra soltanto le righe corrispondenti senza
+eliminare il resto del testo. Save File sovrascrive il sorgente caricato con la
+versione visualizzata, dopo averne conservato il contenuto precedente in Backups.
+Save Sorted, Save Indexed e Save Sorted Indexed creano invece file Python separati
+accanto al sorgente.
+
+[tab:parts]
+# Componenti
+Index elenca funzioni e classi da Indexed; Sorted Index usa Sorted Indexed. Make
+Index aggiorna l’indice selezionato e scrive i relativi file .index.txt e
+.index.json accanto al sorgente. Save Index salva il testo dell’indice visualizzato.
+Fare doppio clic su una voce indicizzata per raggiungere la riga corrispondente
+nella relativa vista del codice.
+
+Vars elenca le variabili di modulo e di classe, gli attributi self e le variabili
+interne alle funzioni. Make Vars rigenera il rapporto e Save Vars scrive
+&lt;stem&gt;-vars_index.txt. Calls identifica le chiamate alle funzioni e la loro
+probabile origine. Make Calls rigenera il rapporto e Save Calls scrive
+&lt;stem&gt;-calls_index.txt.
+
+Externals elenca le importazioni e i nomi esterni chiamati tramite esse, comprese le
+funzioni che li usano. Make Externals aggiorna il rapporto; Save Externals scrive
+&lt;stem&gt;-externals_index.txt. Questi rapporti descrivono il sorgente senza eseguirlo.
+
+Structure visualizza le funzioni e le classi estratte nel Treeview condiviso, con
+profondità di annidamento, tipo, nome, parametri, tipo restituito, decoratori e
+intervallo di righe. Selezionare una riga per esaminarne il sorgente in una finestra
+sovrapposta; Close nasconde l’anteprima. I controlli condivisi permettono di
+esportare la struttura in HTML, CSV o JSON. Le intestazioni delle colonne possono
+modificare l’ordine di visualizzazione.
+
+About riporta la codifica del file caricato, i terminatori di riga, le statistiche,
+le importazioni e le avvertenze, comprese le definizioni ripetute. Make About
+aggiorna il rapporto e Save About scrive &lt;stem&gt;-about.txt accanto al sorgente. Le
+avvertenze sono osservazioni statiche, non prove di errori nel codice.
+
+[tab:ai]
+# IA
+La parte sinistra offre le versioni del sorgente e i rapporti di analisi come
+materiale di sola lettura. Elenca anche i file .ai.txt presenti accanto al file
+Python caricato. Usare Rescan .ai.txt dopo aver aggiunto o modificato questi file.
+
+Selezionare testo nel sorgente e premere Add Selection per inserirlo nella richiesta
+con il nome del file e i numeri di riga. Add Whole File (upload) colloca invece una
+copia nella cartella di caricamento e inserisce un promemoria dell’allegato nella
+richiesta. Questa operazione prepara il file localmente, senza inviarlo a un
+servizio di IA.
+
+Modificare la richiesta sulla destra. Assegnarle un Prompt name e scegliere Save
+Prompt per salvarla come &lt;name&gt;.ai.txt nella cartella delle richieste
+dell’applicazione. Load Selected ripristina una richiesta salvata; Clear svuota
+l’editor dopo la conferma. Open Upload Folder mostra gli allegati preparati, mentre
+Remove Selected e Clear Uploads eliminano le copie preparate. Queste operazioni non
+eliminano i file sorgenti originali.
+
+[tab:html-publish]
+# Pubblicazione HTML
+Scegliere Report directory e l’aspetto HTML chiaro o scuro. Publish Structure
+esporta il Treeview Structure corrente e una pagina di codice. Selected rows only
+limita la pubblicazione alle voci selezionate. Publish + Update Index genera anche
+index.html nella cartella dei rapporti.
+
+Export TXT + HTML reports and Python scrive i rapporti di analisi disponibili in
+formato testuale e HTML formattato, insieme alle pagine del sorgente Python
+originale e indicizzato. L’HTML generato evidenzia la sintassi e numera le righe; le
+pagine indicizzate contengono collegamenti alle definizioni. Open Index ricrea e
+apre l’indice dei rapporti in un browser. Open Publish Folder apre la cartella di
+destinazione; Refresh List aggiorna i file elencati. Fare doppio clic su un rapporto
+per aprirlo con il programma disponibile nel sistema.
+
+Nei sistemi Windows supportati, trascinare file Python o una cartella
+sull’applicazione elabora i file forniti, crea rapporti su indici e variabili,
+pubblica pagine strutturali e aggiorna l’indice dei rapporti. Una cartella
+trascinata viene esaminata soltanto per i file Python al suo interno immediato,
+senza ricerca ricorsiva.
+
+[tab:backups]
+# Copie di sicurezza
+Backups elenca le copie salvate con data di creazione, dimensioni, percorsi
+originali e motivi. Save File crea una copia prima di sovrascrivere il sorgente
+Python caricato. Loaded file only mostra soltanto le copie relative a quel file.
+Refresh List rilegge i registri; Open Backups Folder mostra le copie.
+
+Restore Selected copia il salvataggio scelto nel percorso originale dopo aver
+richiesto conferma. Se l’originale esiste ancora, l’applicazione ne salva prima il
+contenuto corrente e poi ripristina la copia precedente. Verificare con attenzione
+il percorso originale e la data della copia prima del ripristino.
+
+[tab:config]
+# Configurazione
+Config mostra l’ultimo file aperto, la cartella corrente, la cartella di
+pubblicazione HTML e il percorso del file delle impostazioni. L’opzione sort_flag
+stabilisce se l’ordinamento alfabetico ignora un trattino basso iniziale nel nome.
+Refresh può ricreare le viste dopo aver cambiato questa opzione.
+
+Save Config scrive le impostazioni correnti in cc_depth_lifter.json. L’applicazione
+ricorda anche le cartelle recenti, l’ultimo file e le schede selezionate e l’aspetto
+dell’esportazione HTML. Le cartelle corrente e di pubblicazione vengono salvate
+quando cambiano. Modificare Config non scrive nel codice sorgente.
+
+[tab:ui-choices]
+# Opzioni interfaccia
+Scegliere tema, densità dell’interfaccia e dimensioni della finestra con i controlli
+condivisi UI Choices, quando disponibili. Queste impostazioni grafiche sono
+indipendenti dall’analisi Python, dal salvataggio del sorgente e dall’aspetto
+dell’esportazione HTML.
+
+[tab:gateway]
+# Gateway
+Usare l’avviatore condiviso Gateway per accedere alle applicazioni registrate, se il
+modulo Gateway è disponibile. L’avvio di un altro elemento è separato dalla lettura,
+modifica o pubblicazione del file Python attualmente aperto in Depth Lifter.
+</p></div><div class="langtext" data-lang="ja" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — このアプリの機能
+Python Code Depth Lifter は、1つの Python
+ファイルを調べ、コード、関数、クラス、変数、呼び出し、インポートを別々の画面に表示します。並べ替えた作業用コピーや索引付きコピーを作成し、テキストと HTML
+のレポートを出力します。また、選択したソースコードを AI への指示文に使えるよう準備します。ファイルを読むだけでは Python コードは実行されません。
+
+ウィンドウ上部の Open で Python ファイルを選ぶか、Current dir でフォルダーを選択します。Explore はフォルダーを開き、Refresh
+はファイルを再読み込みします。Files のタブにはソースの各バージョンがあり、Parts に分析結果があります。Save File
+は読み込んだソースを置き換える場合だけ使用してください。先にバックアップが作られます。他の Save ボタンは別のファイルやレポートを作成します。
+
+[tab:files]
+# ファイル
+Original には読み込んだ Python ソースが表示され、直接編集はできません。Sorted
+には、関数とクラスを名前順に並べ替えた編集可能なコピーがあります。Sort Original File
+は元のテキストから並べ替え版を再作成します。並べ替えると定義の順序が変わるため、保存前に結果を確認してください。
+
+Indexed には、自動生成された深さの索引を含む編集可能な作業用コピーが表示されます。Sorted Indexed
+は並べ替えたコードと索引を組み合わせます。Insert Index
+は選択したコピーの索引部分を再作成しますが、それだけでは元のソースファイルに保存されません。索引には関数名とクラス名、入れ子構造、引数、行番号が記載されます。
+
+各ソース画面には Copy とテキスト検索があります。Enter で次の一致箇所に移動し、Lines は他のテキストを削除せず一致する行だけを表示します。Save
+File は表示中の版で読み込み元のソースを上書きしますが、先に以前の内容を Backups に保存します。Save Sorted、Save Indexed、Save
+Sorted Indexed は代わりに元のファイルの隣へ別名の Python ファイルを書き込みます。
+
+[tab:parts]
+# 構成要素
+Index は Indexed の関数とクラスを一覧表示し、Sorted Index は Sorted Indexed を使用します。Make Index
+は選択した索引を更新し、元のファイルと同じ場所に対応する .index.txt と .index.json を作成します。Save Index
+は表示中の索引テキストを保存します。索引項目をダブルクリックすると、対応するコード画面の該当行へ移動します。
+
+Vars はモジュール変数、クラス変数、self 属性、関数内の変数を一覧表示します。Make Vars はレポートを再作成し、Save Vars は
+&lt;stem&gt;-vars_index.txt を書き込みます。Calls は関数呼び出しとその推定元を調べます。Make Calls はレポートを再作成し、Save
+Calls は &lt;stem&gt;-calls_index.txt を書き込みます。
+
+Externals はインポートと、それを通じて呼び出す外部名、使用している関数を一覧表示します。Make Externals はレポートを更新し、Save
+Externals は &lt;stem&gt;-externals_index.txt を書き込みます。これらのレポートはソースを実行せずに内容を説明します。
+
+Structure は抽出した関数とクラスを共有 Treeview
+に表示します。入れ子の深さ、種類、名前、引数、戻り値の型、デコレーター、行の範囲も表示されます。行をクリックすると重ねて表示される画面でソースを確認でき、Close
+でプレビューを閉じます。共有機能から表示中の構造を HTML、CSV、JSON で出力できます。列見出しで表示順を変更できます。
+
+About には読み込んだファイルの文字エンコーディング、改行方式、統計、インポート、重複した定義などの注意事項が表示されます。Make About
+はレポートを更新し、Save About は元のファイルの隣に &lt;stem&gt;-about.txt
+を書き込みます。注意事項は静的な観察結果であり、コードに欠陥がある証拠ではありません。
+
+[tab:ai]
+# AI
+左側にはソースの各バージョンと分析レポートが読み取り専用で表示されます。読み込んだ Python ファイルの隣にある .ai.txt
+ファイルも一覧表示されます。これらのファイルを追加または変更したら Rescan .ai.txt を使用します。
+
+ソース内のテキストを選んで Add Selection を押すと、ファイル名と行番号とともに指示文へ挿入されます。Add Whole File (upload)
+は代わりにファイル全体のコピーをアップロード用フォルダーに置き、指示文に添付ファイルの注意書きを挿入します。これはローカルでの準備であり、AI
+サービスへ送信するわけではありません。
+
+右側で指示文を編集します。Prompt name を付け、Save Prompt を選ぶとアプリのプロンプト用フォルダーに &lt;name&gt;.ai.txt
+として保存されます。Load Selected は保存済みの指示文を復元し、Clear は確認後に編集欄を空にします。Open Upload Folder
+は準備した添付ファイルを表示し、Remove Selected と Clear Uploads は準備したコピーを削除します。元のソースファイルは削除されません。
+
+[tab:html-publish]
+# HTML 公開
+Report directory と HTML の明るい表示または暗い表示を選択します。Publish Structure は現在の Structure
+Treeview とコードページを出力します。Selected rows only は選択項目だけを公開対象にします。Publish + Update Index
+はレポート用フォルダーに index.html も作成します。
+
+Export TXT + HTML reports and Python は利用可能な分析レポートをテキストと装飾付き HTML に書き出し、元の Python
+ソースと索引付きソースのページも作成します。生成された HTML には構文の色分けと行番号があり、索引付きページには定義へのリンクがあります。Open Index
+はレポートの索引を再作成してブラウザーで開きます。Open Publish Folder は出力先を開き、Refresh List
+は表示中のレポート一覧を更新します。レポートをダブルクリックするとシステムの利用可能なアプリで開きます。
+
+対応する Windows 環境では、Python ファイルまたはフォルダーをアプリにドラッグしてドロップすると、指定された Python
+ファイルを処理して索引や変数のレポートを作り、構造ページを公開し、レポート索引を更新します。フォルダーをドロップした場合は、その直下の Python
+ファイルだけを調べ、サブフォルダーは再帰的に検索しません。
+
+[tab:backups]
+# バックアップ
+Backups には保存したコピーの作成日時、サイズ、元のパス、理由が表示されます。Save File は読み込んだ Python
+ソースを上書きする前にバックアップを作成します。Loaded file only は現在のファイルに属するバックアップだけを表示します。Refresh List
+は記録を読み直し、Open Backups Folder はバックアップの保存先を開きます。
+
+Restore Selected
+は確認を求めた後、選択したバックアップを元のパスへコピーします。元のファイルがまだ存在する場合、古い版を復元する前に現在の内容をバックアップします。復元前に元のパスとバックアップの日付を慎重に確認してください。
+
+[tab:config]
+# 設定
+Config には最後に開いたファイル、現在のフォルダー、HTML 公開先、設定ファイルの場所が表示されます。sort_flag
+は、名前の先頭にあるアンダースコアをアルファベット順の並べ替えで無視するかどうかを設定します。変更後は Refresh で画面を再作成できます。
+
+Save Config は現在の設定を cc_depth_lifter.json に保存します。アプリは最近使用したフォルダー、最後に選択したファイルとタブ、HTML
+出力の外観も記憶します。現在のフォルダーと公開先は変更時に保存されます。Config を変更してもソースコードは書き換えられません。
+
+[tab:ui-choices]
+# 画面の選択
+共有 UI Choices 機能が利用可能な場合、アプリのテーマ、画面の密度、ウィンドウの大きさを選択できます。これらの表示設定は Python
+の分析、ソース保存、HTML 出力の外観とは別です。
+
+[tab:gateway]
+# Gateway
+Gateway モジュールが利用可能な場合、共有 Gateway ランチャーから登録済みのアプリを開けます。他の項目を起動することは、現在 Depth Lifter
+で開いている Python ファイルの読み取り、編集、公開とは別の操作です。
+</p></div><div class="langtext" data-lang="ko" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — 이 프로그램의 기능
+Python Code Depth Lifter는 하나의 Python 파일을 분석하여 코드, 함수, 클래스, 변수, 호출 및 가져오기 항목을 별도의 화면에
+표시합니다. 정렬된 작업 복사본과 인덱스가 포함된 복사본을 만들고 텍스트 및 HTML 보고서를 생성하며 선택한 원본 코드를 인공지능 프롬프트에 사용할
+수 있도록 준비합니다. 파일을 읽는 과정에서는 Python 코드가 실행되지 않습니다.
+
+창 위쪽의 Open으로 Python 파일을 선택하거나 Current dir에서 폴더를 선택하세요. Explore는 폴더를 열고 Refresh는 파일을
+다시 불러옵니다. Files 탭에는 원본 코드의 여러 버전이 있고 Parts에는 분석 결과가 있습니다. 불러온 원본 파일을 실제로 교체하려는 경우에만
+Save File을 사용하세요. 먼저 백업이 만들어집니다. 다른 Save 버튼은 별도 파일이나 보고서를 만듭니다.
+
+[tab:files]
+# 파일
+Original은 불러온 Python 원본을 보여 주지만 직접 편집할 수는 없습니다. Sorted 탭에는 함수와 클래스를 이름순으로 재정렬한 편집
+가능한 복사본이 있습니다. Sort Original File은 원래 텍스트로 정렬 버전을 다시 생성합니다. 정렬하면 정의 순서가 바뀌므로 저장하기 전에
+결과를 검토하세요.
+
+Indexed는 생성된 깊이 인덱스를 포함한 편집 가능한 작업 복사본을 보여 줍니다. Sorted Indexed는 정렬된 코드와 인덱스를 결합합니다.
+Insert Index는 선택한 작업 복사본의 인덱스 영역을 다시 만들지만, 이 작업만으로 원본 파일에 변경 내용이 저장되지는 않습니다. 인덱스에는
+함수와 클래스 이름, 중첩 관계, 매개변수 및 줄 번호가 표시됩니다.
+
+각 원본 코드 화면에는 Copy와 텍스트 검색 기능이 있습니다. Enter는 다음 일치 항목으로 이동하고 Lines는 다른 텍스트를 삭제하지 않은 채
+일치하는 줄만 보여 줍니다. Save File은 이전 내용을 Backups에 저장한 다음 표시된 버전으로 불러온 원본 파일을 덮어씁니다. Save
+Sorted, Save Indexed 및 Save Sorted Indexed는 대신 원본 파일 옆에 별도 이름의 Python 파일을 생성합니다.
+
+[tab:parts]
+# 구성 요소
+Index는 Indexed의 함수와 클래스를 나열하고 Sorted Index는 Sorted Indexed를 사용합니다. Make Index는 선택한
+인덱스를 갱신하고 원본 옆에 관련 .index.txt 및 .index.json 파일을 기록합니다. Save Index는 현재 표시된 인덱스 텍스트를
+저장합니다. 인덱스 항목을 두 번 클릭하면 해당 코드 화면의 지정된 줄로 이동합니다.
+
+Vars는 모듈 변수, 클래스 변수, self 속성 및 함수 내부 변수를 나열합니다. Make Vars는 보고서를 다시 만들고 Save Vars는
+&lt;stem&gt;-vars_index.txt를 기록합니다. Calls는 함수 호출과 예상 출처를 확인합니다. Make Calls는 보고서를 다시 만들고
+Save Calls는 &lt;stem&gt;-calls_index.txt를 기록합니다.
+
+Externals는 가져오기 항목과 이를 통해 호출하는 외부 이름, 그리고 이를 사용하는 함수를 나열합니다. Make Externals는 이 보고서를
+갱신하고 Save Externals는 &lt;stem&gt;-externals_index.txt를 기록합니다. 이 보고서들은 코드를 실행하지 않고 원본을
+설명합니다.
+
+Structure는 추출된 함수와 클래스를 공용 Treeview에 중첩 깊이, 종류, 이름, 매개변수, 반환 형식, 데코레이터 및 줄 범위와 함께
+표시합니다. 행을 클릭하면 겹쳐 표시되는 창에서 원본을 확인할 수 있으며 Close는 미리 보기를 닫습니다. 공용 기능으로 표시된 구조를 HTML,
+CSV 또는 JSON으로 내보낼 수 있습니다. 열 제목으로 표시 순서를 바꿀 수 있습니다.
+
+About에는 불러온 파일의 인코딩, 줄 끝 형식, 통계, 가져오기 항목과 중복 정의를 포함한 주의 사항이 표시됩니다. Make About는 보고서를
+갱신하고 Save About는 원본 옆에 &lt;stem&gt;-about.txt를 기록합니다. 보고서의 주의 사항은 정적 분석 결과이며 코드에 결함이 있다는
+증거는 아닙니다.
+
+[tab:ai]
+# 인공지능
+왼쪽에는 원본 코드 버전과 분석 보고서가 읽기 전용으로 표시됩니다. 불러온 Python 파일 옆에 있는 .ai.txt 파일도 나열합니다. 이러한 파일을
+추가하거나 바꾼 후에는 Rescan .ai.txt를 사용하세요.
+
+원본에서 텍스트를 선택하고 Add Selection을 누르면 파일 이름과 줄 번호를 포함하여 프롬프트에 삽입됩니다. Add Whole File
+(upload)은 대신 파일 복사본을 업로드 폴더에 두고 프롬프트에 첨부 파일 알림을 삽입합니다. 파일은 로컬에서만 준비되며 인공지능 서비스로 전송되지
+않습니다.
+
+오른쪽에서 프롬프트를 편집하세요. Prompt name을 입력한 다음 Save Prompt를 선택하면 프로그램의 프롬프트 폴더에
+&lt;name&gt;.ai.txt로 저장됩니다. Load Selected는 저장된 프롬프트를 복원하고 Clear는 확인 후 편집기를 비웁니다. Open
+Upload Folder는 준비된 첨부 파일을 보여 주며 Remove Selected와 Clear Uploads는 준비된 복사본을 삭제합니다. 원래
+원본 파일은 삭제하지 않습니다.
+
+[tab:html-publish]
+# HTML 게시
+Report directory와 밝은 또는 어두운 HTML 화면 스타일을 선택하세요. Publish Structure는 현재 Structure
+Treeview와 코드 페이지를 내보냅니다. Selected rows only는 선택된 항목만 게시합니다. Publish + Update Index는
+보고서 폴더에 index.html도 생성합니다.
+
+Export TXT + HTML reports and Python은 사용 가능한 분석 보고서를 텍스트와 서식 있는 HTML로 기록하고 원본 및 인덱스가
+있는 Python 코드 페이지도 생성합니다. 생성된 HTML에는 구문 강조 표시와 줄 번호가 있고, 인덱스 페이지에는 정의로 연결되는 링크가 있습니다.
+Open Index는 보고서 인덱스를 다시 만들어 브라우저로 엽니다. Open Publish Folder는 출력 폴더를 열고 Refresh List는
+표시된 보고서 목록을 갱신합니다. 보고서를 두 번 클릭하면 시스템에서 지원하는 프로그램으로 열립니다.
+
+지원되는 Windows 환경에서는 Python 파일이나 폴더를 프로그램에 끌어다 놓으면 전달된 Python 파일을 처리하고 인덱스와 변수 보고서를
+만들며 구조 페이지를 게시하고 보고서 인덱스를 갱신합니다. 폴더를 끌어다 놓은 경우 그 폴더 바로 아래의 Python 파일만 검색하며 하위 폴더는
+재귀적으로 검색하지 않습니다.
+
+[tab:backups]
+# 백업
+Backups는 저장된 복사본의 생성 시간, 크기, 원래 경로와 이유를 나열합니다. Save File은 불러온 Python 원본을 덮어쓰기 전에 백업을
+만듭니다. Loaded file only는 해당 파일의 백업만 목록에 표시합니다. Refresh List는 백업 기록을 다시 읽고 Open
+Backups Folder는 복사본이 있는 폴더를 엽니다.
+
+Restore Selected는 확인을 받은 후 선택한 백업을 원래 경로에 복사합니다. 원본 파일이 여전히 존재하면 이전 버전을 복원하기 전에 현재
+내용을 먼저 백업합니다. 복원 전에 원래 경로와 백업 날짜를 신중하게 확인하세요.
+
+[tab:config]
+# 설정
+Config에는 마지막으로 연 파일, 현재 폴더, HTML 게시 폴더 및 설정 파일 위치가 표시됩니다. sort_flag 옵션은 이름 앞의 밑줄을
+알파벳순 정렬에서 무시할지 결정합니다. 옵션을 변경한 뒤 Refresh로 화면을 다시 구성할 수 있습니다.
+
+Save Config는 현재 설정을 cc_depth_lifter.json에 저장합니다. 프로그램은 최근 폴더, 마지막으로 선택한 파일과 탭, HTML
+출력 스타일도 기억합니다. 현재 폴더와 게시 폴더는 변경 시 저장됩니다. Config 설정을 바꾸더라도 원본 코드는 수정되지 않습니다.
+
+[tab:ui-choices]
+# 인터페이스 선택
+공용 UI Choices 기능이 제공되면 프로그램 테마, 화면 밀도 및 창 크기를 선택할 수 있습니다. 이러한 화면 설정은 Python 분석, 원본
+저장 및 HTML 출력 스타일과 별개입니다.
+
+[tab:gateway]
+# Gateway
+Gateway 모듈을 사용할 수 있는 경우 공용 Gateway 실행기를 통해 등록된 프로그램에 접근할 수 있습니다. 다른 항목을 실행하는 것은 현재
+Depth Lifter에서 열린 Python 파일을 읽거나 편집하거나 게시하는 작업과는 별개입니다.
+</p></div><div class="langtext" data-lang="ms" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — fungsi aplikasi ini
+Python Code Depth Lifter memeriksa satu fail Python dan memaparkan kod, fungsi,
+kelas, pemboleh ubah, panggilan dan import dalam paparan berasingan. Aplikasi ini
+membina salinan kerja yang disusun dan diindeks, menghasilkan laporan teks dan HTML
+serta membantu menyediakan bahan sumber terpilih untuk arahan AI. Membaca fail tidak
+menjalankan kod Python di dalamnya.
+
+Mulakan dengan Open di bahagian atas tetingkap untuk memilih fail Python, atau pilih
+folder dalam Current dir. Explore membuka folder dan Refresh memuatkan semula fail.
+Tab Files mengandungi versi kod sumber; Parts mengandungi analisis. Gunakan Save
+File hanya apabila anda hendak menggantikan fail sumber yang dimuatkan. Salinan
+sandaran dibuat terlebih dahulu. Butang Save yang lain menghasilkan fail atau
+laporan berasingan.
+
+[tab:files]
+# Fail
+Original memaparkan kod sumber Python yang dimuatkan tanpa membenarkan suntingan
+terus. Tab Sorted mengandungi salinan boleh sunting dengan fungsi dan kelas disusun
+semula mengikut nama. Sort Original File membina semula versi tersusun daripada teks
+asal. Penyusunan mengubah urutan takrif, jadi semak hasilnya sebelum menyimpan.
+
+Indexed memaparkan salinan kerja boleh sunting yang mengandungi indeks kedalaman
+terjana. Sorted Indexed menggabungkan kod tersusun dengan indeks. Insert Index
+membina semula blok indeks dalam salinan kerja yang dipilih; tindakan ini sendiri
+tidak menyimpan perubahan pada fail sumber. Indeks menyenaraikan nama fungsi dan
+kelas, struktur bersarang, parameter dan nombor baris.
+
+Setiap paparan sumber menyediakan Copy dan carian teks. Enter bergerak ke padanan
+seterusnya; Lines hanya memaparkan baris sepadan tanpa memadam teks lain. Save File
+menulis ganti fail sumber yang dimuatkan dengan versi yang dipaparkan, selepas
+menyimpan kandungan sebelumnya dalam Backups. Save Sorted, Save Indexed dan Save
+Sorted Indexed sebaliknya menulis fail Python berasingan di sebelah sumber.
+
+[tab:parts]
+# Bahagian
+Index menyenaraikan fungsi dan kelas daripada Indexed; Sorted Index menggunakan
+Sorted Indexed. Make Index menyegarkan indeks terpilih dan menulis fail .index.txt
+dan .index.json yang sepadan di sebelah sumber. Save Index menyimpan teks indeks
+yang sedang dipaparkan. Klik dua kali entri indeks untuk pergi ke barisnya dalam
+paparan kod yang sepadan.
+
+Vars menyenaraikan pemboleh ubah modul, pemboleh ubah kelas, atribut self dan
+pemboleh ubah dalam fungsi. Make Vars membina semula laporan dan Save Vars menulis
+&lt;stem&gt;-vars_index.txt. Calls mengenal pasti panggilan fungsi dan kemungkinan
+asalnya. Make Calls membina semula laporan dan Save Calls menulis
+&lt;stem&gt;-calls_index.txt.
+
+Externals menyenaraikan import dan nama luaran yang dipanggil melaluinya, termasuk
+fungsi yang menggunakannya. Make Externals menyegarkan laporan ini; Save Externals
+menulis &lt;stem&gt;-externals_index.txt. Laporan ini menerangkan sumber tanpa
+melaksanakannya.
+
+Structure memaparkan fungsi dan kelas yang diekstrak dalam Treeview bersama,
+termasuk kedalaman bersarang, jenis, nama, parameter, jenis pulangan, decorator dan
+julat baris. Klik baris untuk meneliti sumbernya dalam paparan tindihan; Close
+menyembunyikan pratonton. Kawalan bersama boleh mengeksport struktur yang dipaparkan
+sebagai HTML, CSV atau JSON. Tajuk lajur boleh mengubah urutan paparan.
+
+About melaporkan pengekodan fail yang dimuatkan, penamat baris, statistik, import
+dan amaran, termasuk takrif berulang. Make About menyegarkan laporan dan Save About
+menulis &lt;stem&gt;-about.txt di sebelah sumber. Amaran laporan ialah pemerhatian statik,
+bukan bukti kod itu bermasalah.
+
+[tab:ai]
+# AI
+Bahagian kiri menyediakan versi sumber dan laporan analisis sebagai bahan baca
+sahaja. Ia juga menyenaraikan sebarang fail .ai.txt di sebelah fail Python yang
+dimuatkan. Gunakan Rescan .ai.txt selepas menambah atau mengubah fail tersebut.
+
+Pilih teks dalam sumber dan tekan Add Selection untuk memasukkannya ke dalam arahan
+bersama nama fail dan nombor baris. Add Whole File (upload) sebaliknya meletakkan
+salinan dalam folder muat naik dan menambah peringatan lampiran pada arahan. Fail
+hanya disediakan secara setempat; ia tidak dihantar ke perkhidmatan AI.
+
+Sunting arahan di sebelah kanan. Berikan Prompt name dan pilih Save Prompt untuk
+menyimpannya sebagai &lt;name&gt;.ai.txt dalam folder arahan aplikasi. Load Selected
+memulihkan arahan tersimpan; Clear mengosongkan penyunting selepas pengesahan. Open
+Upload Folder memaparkan lampiran yang telah disediakan, manakala Remove Selected
+dan Clear Uploads memadam salinan tersebut. Tindakan ini tidak memadam fail sumber
+asal.
+
+[tab:html-publish]
+# Penerbitan HTML
+Pilih Report directory dan penampilan HTML cerah atau gelap. Publish Structure
+mengeksport Treeview Structure semasa dan halaman kod. Selected rows only
+mengehadkan penerbitan struktur kepada entri terpilih. Publish + Update Index turut
+menghasilkan index.html untuk folder laporan.
+
+Export TXT + HTML reports and Python menulis laporan analisis yang tersedia sebagai
+teks dan HTML berformat, bersama halaman sumber Python asal dan berindeks. HTML
+Python yang dijana mempunyai penyerlahan sintaks dan nombor baris; halaman berindeks
+mengandungi pautan ke takrif. Open Index membina semula dan membuka indeks laporan
+dalam pelayar. Open Publish Folder membuka lokasi output; Refresh List mengemas kini
+senarai fail laporan. Klik dua kali entri laporan untuk membukanya menggunakan
+program yang tersedia pada sistem.
+
+Pada sistem Windows yang disokong, menyeret dan melepaskan fail Python atau folder
+ke aplikasi akan memproses fail Python yang diberikan, menghasilkan laporan indeks
+dan pemboleh ubah, menerbitkan halaman struktur dan mengemas kini indeks laporan.
+Folder yang dilepaskan hanya diperiksa untuk fail Python yang berada terus di
+dalamnya, bukan secara rekursif.
+
+[tab:backups]
+# Sandaran
+Backups menyenaraikan salinan tersimpan dengan masa penciptaan, saiz, laluan asal
+dan sebab. Save File membuat sandaran sebelum menulis ganti sumber Python yang
+dimuatkan. Loaded file only menapis senarai supaya hanya sandaran fail tersebut
+dipaparkan. Refresh List membaca semula rekod sandaran; Open Backups Folder
+menunjukkan salinan tersebut.
+
+Restore Selected menyalin sandaran pilihan ke laluan asal selepas meminta
+pengesahan. Jika fail asal masih wujud, aplikasi menyandarkan kandungan semasanya
+terlebih dahulu sebelum memulihkan salinan lama. Semak laluan asal dan tarikh
+sandaran dengan teliti sebelum memulihkan.
+
+[tab:config]
+# Konfigurasi
+Config memaparkan fail terakhir dibuka, direktori semasa, direktori penerbitan HTML
+dan lokasi fail tetapan. Pilihan sort_flag menentukan sama ada susunan abjad
+mengabaikan garis bawah pada permulaan nama. Refresh boleh membina semula paparan
+selepas pilihan ini diubah.
+
+Save Config menulis tetapan semasa ke cc_depth_lifter.json. Aplikasi juga mengingati
+direktori terkini, fail dan tab terakhir dipilih serta penampilan eksport HTML.
+Direktori semasa dan direktori penerbitan disimpan apabila berubah. Mengubah Config
+tidak menulis kod sumber.
+
+[tab:ui-choices]
+# Pilihan Antara Muka
+Pilih tema aplikasi, kepadatan antara muka dan saiz tetingkap melalui kawalan UI
+Choices bersama jika tersedia. Tetapan penampilan ini berasingan daripada analisis
+Python, penyimpanan sumber dan penampilan eksport HTML.
+
+[tab:gateway]
+# Gateway
+Gunakan pelancar Gateway bersama untuk mengakses aplikasi berdaftar apabila modul
+Gateway tersedia. Melancarkan item lain adalah berasingan daripada membaca,
+menyunting atau menerbitkan fail Python yang sedang dibuka dalam Depth Lifter.
+</p></div><div class="langtext" data-lang="nl" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — wat deze toepassing doet
+Python Code Depth Lifter onderzoekt één Python-bestand en toont de code, functies,
+klassen, variabelen, aanroepen en imports in afzonderlijke weergaven. Het maakt
+gesorteerde en geïndexeerde werkkopieën, produceert tekst- en HTML-rapporten en
+helpt geselecteerde broncode voorbereiden voor een AI-prompt. Bij het lezen van een
+bestand wordt de Python-code niet uitgevoerd.
+
+Begin met Open bovenaan het venster om een Python-bestand te kiezen, of selecteer
+een map bij Current dir. Explore opent de map en Refresh laadt het bestand opnieuw.
+De tabbladen onder Files bevatten de bronversies; Parts bevat de analyse. Gebruik
+Save File alleen als u het geladen bronbestand wilt vervangen. Eerst wordt een
+back-up gemaakt. Andere Save-knoppen maken afzonderlijke bestanden of rapporten.
+
+[tab:files]
+# Bestanden
+Original toont de geladen Python-broncode zonder rechtstreekse bewerking toe te
+staan. Sorted bevat een bewerkbare kopie waarvan functies en klassen op naam zijn
+gerangschikt. Sort Original File maakt de gesorteerde versies opnieuw vanuit de
+oorspronkelijke tekst. Sorteren wijzigt de volgorde van definities; controleer
+daarom het resultaat voordat u opslaat.
+
+Indexed toont een bewerkbare werkkopie met een gegenereerde diepte-index. Sorted
+Indexed combineert gesorteerde code met een index. Insert Index bouwt het indexblok
+opnieuw op in de geselecteerde werkkopie, maar slaat die wijziging niet vanzelf op
+in het bronbestand. De index vermeldt functie- en klassenamen, nesten, parameters en
+regelnummers.
+
+Elke bronweergave heeft Copy en tekstzoeken. Enter gaat naar de volgende
+overeenkomst; Lines toont alleen passende regels zonder de overige tekst te
+verwijderen. Save File overschrijft het geladen bronbestand met de getoonde versie,
+nadat de vorige inhoud in Backups is bewaard. Save Sorted, Save Indexed en Save
+Sorted Indexed maken in plaats daarvan afzonderlijke Python-bestanden naast het
+origineel.
+
+[tab:parts]
+# Onderdelen
+Index geeft functies en klassen uit Indexed weer; Sorted Index gebruikt Sorted
+Indexed. Make Index vernieuwt de geselecteerde index en schrijft de bijbehorende
+bestanden .index.txt en .index.json naast de broncode. Save Index bewaart de huidige
+indextekst. Dubbelklik op een indexvermelding om naar de regel in de overeenkomstige
+codeweergave te springen.
+
+Vars toont modulevariabelen, klassevariabelen, self-attributen en variabelen binnen
+functies. Make Vars bouwt het rapport opnieuw op en Save Vars schrijft
+&lt;stem&gt;-vars_index.txt. Calls herkent functieaanroepen en hun vermoedelijke herkomst.
+Make Calls vernieuwt het rapport en Save Calls schrijft &lt;stem&gt;-calls_index.txt.
+
+Externals toont imports en externe namen die via die imports worden aangeroepen,
+inclusief de functies die ze gebruiken. Make Externals vernieuwt dit rapport; Save
+Externals schrijft &lt;stem&gt;-externals_index.txt. Deze rapporten beschrijven de
+broncode zonder die uit te voeren.
+
+Structure toont de gevonden functies en klassen in de gedeelde Treeview, inclusief
+nestdiepte, type, naam, parameters, retourtype, decoratoren en regelbereik. Klik op
+een rij om de broncode in een bovenliggende weergave te bekijken; Close verbergt het
+voorbeeld. De gedeelde bediening kan de getoonde structuur exporteren als HTML, CSV
+of JSON. Kolomkoppen kunnen de weergavevolgorde veranderen.
+
+About geeft de codering van het geladen bestand, regeleinden, statistieken, imports
+en waarschuwingen weer, waaronder herhaalde definities. Make About vernieuwt het
+rapport en Save About schrijft &lt;stem&gt;-about.txt naast de broncode. Waarschuwingen
+zijn statische waarnemingen, geen bewijs dat de code gebrekkig is.
+
+[tab:ai]
+# AI
+Links worden bronversies en analyserapporten als alleen-lezenmateriaal aangeboden.
+Ook alle .ai.txt-bestanden naast het geladen Python-bestand staan daar vermeld.
+Gebruik Rescan .ai.txt nadat u deze bestanden hebt toegevoegd of gewijzigd.
+
+Selecteer tekst in de broncode en kies Add Selection om die met bestandsnaam en
+regelnummers aan de prompt toe te voegen. Add Whole File (upload) plaatst in plaats
+daarvan een kopie in de uploadmap en voegt een herinnering aan de bijlage toe aan de
+prompt. Dit bereidt het bestand lokaal voor; er wordt niets naar een AI-dienst
+verzonden.
+
+Bewerk de prompt rechts. Geef een Prompt name op en kies Save Prompt om deze als
+&lt;name&gt;.ai.txt in de promptmap van de toepassing op te slaan. Load Selected haalt een
+opgeslagen prompt terug; Clear leegt de editor na bevestiging. Open Upload Folder
+toont voorbereide bijlagen; Remove Selected en Clear Uploads verwijderen de
+voorbereide kopieën. De oorspronkelijke bronbestanden worden niet verwijderd.
+
+[tab:html-publish]
+# HTML publiceren
+Kies Report directory en een licht of donker HTML-uiterlijk. Publish Structure
+exporteert de huidige Structure-Treeview en een codepagina. Selected rows only
+beperkt de publicatie tot geselecteerde vermeldingen. Publish + Update Index maakt
+ook index.html voor de rapportmap.
+
+Export TXT + HTML reports and Python schrijft de beschikbare analyserapporten als
+tekst en opgemaakte HTML, samen met pagina’s van de oorspronkelijke en geïndexeerde
+Python-broncode. Gegenereerde HTML heeft syntaxisaccentuering en genummerde regels;
+geïndexeerde pagina’s bevatten links naar definities. Open Index bouwt de
+rapportindex opnieuw op en opent deze in een browser. Open Publish Folder opent de
+uitvoermap; Refresh List vernieuwt de rapportlijst. Dubbelklik op een rapport om het
+met een beschikbaar systeemprogramma te openen.
+
+Op ondersteunde Windows-systemen verwerkt het neerzetten van Python-bestanden of een
+map op de toepassing de aangeleverde bestanden, maakt index- en variabelenrapporten,
+publiceert structuurpagina’s en vernieuwt de rapportindex. Een neergezette map wordt
+alleen rechtstreeks op aanwezige Python-bestanden doorzocht, niet recursief.
+
+[tab:backups]
+# Back-ups
+Backups toont opgeslagen kopieën met aanmaakdatum, grootte, oorspronkelijke paden en
+redenen. Save File maakt vóór het overschrijven van de geladen Python-broncode een
+back-up. Loaded file only beperkt de lijst tot back-ups van dat bestand. Refresh
+List leest de back-upgegevens opnieuw; Open Backups Folder toont de kopieën.
+
+Restore Selected kopieert de gekozen back-up na bevestiging naar het oorspronkelijke
+pad. Als het oorspronkelijke bestand nog bestaat, maakt de toepassing eerst een
+back-up van de huidige inhoud voordat de oudere kopie wordt teruggezet. Controleer
+het oorspronkelijke pad en de back-updatum zorgvuldig.
+
+[tab:config]
+# Configuratie
+Config toont het laatst geopende bestand, de huidige map, de HTML-publicatiemap en
+de locatie van het instellingenbestand. De optie sort_flag bepaalt of alfabetisch
+sorteren een voorafgaand onderstrepingsteken in de naam negeert. Refresh kan de
+weergaven na wijziging opnieuw opbouwen.
+
+Save Config schrijft de huidige instellingen naar cc_depth_lifter.json. De
+toepassing onthoudt ook recente mappen, het laatst gekozen bestand en de tabbladen
+en het uiterlijk van HTML-export. De huidige map en publicatiemap worden bij
+wijzigingen opgeslagen. Aanpassingen in Config schrijven geen broncode.
+
+[tab:ui-choices]
+# Interfacekeuzes
+Kies het thema, de interfacedichtheid en venstergrootte via de gedeelde bediening UI
+Choices, indien beschikbaar. Deze uiterlijkinstellingen staan los van
+Python-analyse, het opslaan van de broncode en de HTML-exportweergave.
+
+[tab:gateway]
+# Gateway
+Gebruik de gedeelde Gateway-starter om geregistreerde toepassingen te openen wanneer
+de Gateway-module beschikbaar is. Een ander onderdeel starten staat los van het
+lezen, bewerken of publiceren van het Python-bestand dat momenteel in Depth Lifter
+is geopend.
+</p></div><div class="langtext" data-lang="pt" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — o que esta aplicação faz
+O Python Code Depth Lifter examina um ficheiro Python e apresenta o seu código,
+funções, classes, variáveis, chamadas e importações em vistas separadas. Cria cópias
+de trabalho ordenadas e indexadas, produz relatórios de texto e HTML e ajuda a
+preparar material de código selecionado para uma instrução de IA. Ler um ficheiro
+não executa o seu código Python.
+
+Comece por Open no topo da janela para escolher um ficheiro Python ou selecione uma
+pasta em Current dir. Explore abre a pasta e Refresh recarrega o ficheiro. Os
+separadores Files contêm as versões do código-fonte; Parts contém a análise. Utilize
+Save File apenas quando quiser substituir o ficheiro carregado. Primeiro é criada
+uma cópia de segurança. Os restantes botões Save criam ficheiros ou relatórios
+separados.
+
+[tab:files]
+# Ficheiros
+Original mostra o código Python carregado sem permitir edição direta. O separador
+Sorted contém uma cópia editável com funções e classes reordenadas pelo nome. Sort
+Original File reconstrói as versões ordenadas a partir do texto original. A
+ordenação altera a sequência das definições, pelo que deve verificar o resultado
+antes de guardar.
+
+Indexed apresenta uma cópia de trabalho editável que contém um índice de
+profundidade gerado. Sorted Indexed combina o código ordenado com um índice. Insert
+Index reconstrói o bloco do índice na cópia selecionada, mas não guarda por si só
+essa alteração no ficheiro-fonte. O índice apresenta nomes de funções e classes,
+níveis de aninhamento, parâmetros e números de linha.
+
+Cada vista do código dispõe de Copy e pesquisa de texto. Enter avança para outra
+correspondência; Lines mostra apenas as linhas correspondentes sem apagar o restante
+texto. Save File substitui o ficheiro-fonte carregado pela versão apresentada,
+depois de guardar o conteúdo anterior em Backups. Save Sorted, Save Indexed e Save
+Sorted Indexed criam ficheiros Python separados junto do original.
+
+[tab:parts]
+# Componentes
+Index lista funções e classes de Indexed; Sorted Index utiliza Sorted Indexed. Make
+Index atualiza o índice selecionado e escreve os ficheiros .index.txt e .index.json
+correspondentes junto do código-fonte. Save Index guarda o texto do índice
+apresentado. Faça duplo clique numa entrada para ir à sua linha na vista do código
+correspondente.
+
+Vars lista variáveis do módulo, variáveis de classe, atributos self e variáveis
+dentro de funções. Make Vars reconstrói o relatório e Save Vars escreve
+&lt;stem&gt;-vars_index.txt. Calls identifica chamadas de funções e a sua provável origem.
+Make Calls reconstrói o relatório e Save Calls escreve &lt;stem&gt;-calls_index.txt.
+
+Externals lista importações e nomes externos chamados através delas, incluindo as
+funções que os utilizam. Make Externals atualiza este relatório; Save Externals
+escreve &lt;stem&gt;-externals_index.txt. Estes relatórios descrevem o código-fonte sem o
+executar.
+
+Structure apresenta as funções e classes extraídas no Treeview partilhado, incluindo
+profundidade de aninhamento, tipo, nome, parâmetros, tipo de retorno, decoradores e
+intervalo de linhas. Clique numa linha para examinar o seu código numa janela
+sobreposta; Close oculta a pré-visualização. Os controlos partilhados podem exportar
+a estrutura apresentada como HTML, CSV ou JSON. Os cabeçalhos das colunas podem
+alterar a ordem de apresentação.
+
+About informa sobre a codificação do ficheiro carregado, finais de linha,
+estatísticas, importações e avisos, incluindo definições repetidas. Make About
+atualiza o relatório e Save About escreve &lt;stem&gt;-about.txt junto do código-fonte. Os
+avisos são observações estáticas, não provas de defeitos no código.
+
+[tab:ai]
+# IA
+O lado esquerdo disponibiliza as versões do código-fonte e os relatórios de análise
+apenas para leitura. Também lista os ficheiros .ai.txt existentes junto do ficheiro
+Python carregado. Utilize Rescan .ai.txt depois de adicionar ou alterar estes
+ficheiros.
+
+Selecione texto no código e prima Add Selection para o inserir na instrução, com o
+nome do ficheiro e os números de linha. Add Whole File (upload) coloca uma cópia na
+pasta de carregamentos e insere um lembrete de anexo na instrução. O ficheiro fica
+preparado localmente; não é enviado a um serviço de IA.
+
+Edite a instrução à direita. Atribua-lhe um Prompt name e escolha Save Prompt para a
+guardar como &lt;name&gt;.ai.txt na pasta de instruções da aplicação. Load Selected
+recupera uma instrução guardada; Clear limpa o editor após confirmação. Open Upload
+Folder mostra os anexos preparados, enquanto Remove Selected e Clear Uploads
+eliminam as cópias preparadas. Estas ações não eliminam os ficheiros-fonte
+originais.
+
+[tab:html-publish]
+# Publicação HTML
+Escolha Report directory e o aspeto HTML claro ou escuro. Publish Structure exporta
+o Treeview Structure atual e uma página de código. Selected rows only limita a
+publicação da estrutura às entradas selecionadas. Publish + Update Index também gera
+index.html na pasta de relatórios.
+
+Export TXT + HTML reports and Python escreve os relatórios de análise disponíveis
+como texto e HTML formatado, juntamente com páginas do código Python original e
+indexado. O HTML gerado tem realce de sintaxe e linhas numeradas; as páginas
+indexadas incluem ligações às definições. Open Index reconstrói e abre o índice dos
+relatórios num navegador. Open Publish Folder abre o destino; Refresh List atualiza
+a lista de relatórios. Faça duplo clique num relatório para o abrir com o programa
+disponível no sistema.
+
+Nos sistemas Windows compatíveis, largar ficheiros Python ou uma pasta sobre a
+aplicação processa os ficheiros fornecidos, cria relatórios de índices e variáveis,
+publica páginas de estrutura e atualiza o índice de relatórios. Uma pasta largada é
+analisada apenas quanto aos ficheiros Python que contém diretamente, sem procurar em
+subpastas.
+
+[tab:backups]
+# Cópias de segurança
+Backups lista cópias guardadas com datas de criação, tamanhos, caminhos originais e
+motivos. Save File cria uma cópia de segurança antes de substituir o código Python
+carregado. Loaded file only filtra a lista para mostrar apenas as cópias desse
+ficheiro. Refresh List relê os registos; Open Backups Folder mostra as cópias.
+
+Restore Selected copia a cópia de segurança escolhida para o caminho original depois
+de pedir confirmação. Se o original ainda existir, a aplicação guarda primeiro o seu
+conteúdo atual antes de restaurar a cópia anterior. Verifique cuidadosamente o
+caminho original e a data da cópia antes de restaurar.
+
+[tab:config]
+# Configuração
+Config mostra o último ficheiro aberto, o diretório atual, o diretório de publicação
+HTML e a localização do ficheiro de definições. A opção sort_flag determina se a
+ordenação alfabética ignora um sublinhado inicial no nome. Refresh pode reconstruir
+as vistas após alterar esta opção.
+
+Save Config escreve as definições atuais em cc_depth_lifter.json. A aplicação também
+recorda diretórios recentes, o último ficheiro e separadores selecionados e a
+aparência da exportação HTML. Os diretórios atual e de publicação são guardados
+quando alterados. Mudar Config não altera o código-fonte.
+
+[tab:ui-choices]
+# Opções da interface
+Escolha o tema da aplicação, a densidade da interface e o tamanho da janela através
+dos controlos partilhados UI Choices, quando disponíveis. Estas opções visuais são
+independentes da análise Python, da gravação do código-fonte e do aspeto da
+exportação HTML.
+
+[tab:gateway]
+# Gateway
+Utilize o lançador partilhado Gateway para aceder às aplicações registadas quando o
+módulo Gateway estiver disponível. Abrir outro elemento é independente de ler,
+editar ou publicar o ficheiro Python atualmente aberto no Depth Lifter.
+</p></div><div class="langtext" data-lang="ru" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — назначение приложения
+Python Code Depth Lifter анализирует один файл Python и показывает его код, функции,
+классы, переменные, вызовы и импорты в отдельных представлениях. Приложение создаёт
+отсортированные и индексированные рабочие копии, формирует текстовые и HTML-отчёты и
+помогает подготовить выбранный исходный материал для запроса к ИИ. Чтение файла не
+приводит к выполнению его кода Python.
+
+Начните с кнопки Open в верхней части окна, чтобы выбрать файл Python, либо выберите
+папку в Current dir. Explore открывает папку, а Refresh повторно загружает файл. На
+вкладках Files находятся версии исходного кода, а в Parts — результаты анализа.
+Используйте Save File только тогда, когда действительно хотите заменить загруженный
+исходный файл. Сначала создаётся резервная копия. Остальные кнопки Save создают
+отдельные файлы или отчёты.
+
+[tab:files]
+# Файлы
+Original показывает загруженный исходный код Python без возможности
+непосредственного редактирования. Вкладка Sorted содержит редактируемую копию, где
+функции и классы переставлены в алфавитном порядке. Sort Original File заново
+создаёт отсортированные версии из исходного текста. Сортировка меняет порядок
+определений, поэтому проверьте результат перед сохранением.
+
+Indexed показывает редактируемую рабочую копию с автоматически сформированным
+индексом глубины вложенности. Sorted Indexed объединяет отсортированный код с
+индексом. Insert Index перестраивает блок индекса в выбранной рабочей копии, но сам
+по себе не сохраняет изменение в исходном файле. Индекс содержит имена функций и
+классов, уровни вложенности, параметры и номера строк.
+
+В каждом представлении кода есть Copy и текстовый поиск. Enter переходит к
+следующему совпадению; Lines показывает только совпадающие строки, не удаляя
+остальной текст. Save File перезаписывает загруженный исходный файл отображаемой
+версией, предварительно сохранив его прежнее содержимое в Backups. Save Sorted, Save
+Indexed и Save Sorted Indexed вместо этого создают отдельные файлы Python рядом с
+исходным.
+
+[tab:parts]
+# Составные части
+Index перечисляет функции и классы из Indexed; Sorted Index использует Sorted
+Indexed. Make Index обновляет выбранный индекс и записывает рядом с исходным файлом
+соответствующие файлы .index.txt и .index.json. Save Index сохраняет отображаемый
+текст индекса. Дважды щёлкните по записи индекса, чтобы перейти к её строке в
+соответствующем представлении кода.
+
+Vars перечисляет переменные модуля, переменные классов, атрибуты self и переменные
+внутри функций. Make Vars пересоздаёт отчёт, а Save Vars записывает
+&lt;stem&gt;-vars_index.txt. Calls определяет вызовы функций и их предполагаемое
+происхождение. Make Calls пересоздаёт отчёт, а Save Calls записывает
+&lt;stem&gt;-calls_index.txt.
+
+Externals перечисляет импорты и внешние имена, вызываемые через них, в том числе
+функции, которые их используют. Make Externals обновляет этот отчёт; Save Externals
+записывает &lt;stem&gt;-externals_index.txt. Эти отчёты описывают исходный код, не
+выполняя его.
+
+Structure показывает извлечённые функции и классы в общем Treeview, включая глубину
+вложенности, тип, имя, параметры, возвращаемый тип, декораторы и диапазон строк.
+Щёлкните по строке, чтобы просмотреть её исходный код во всплывающем слое; Close
+скрывает предварительный просмотр. Общие элементы управления позволяют
+экспортировать показанную структуру в HTML, CSV или JSON. Заголовки столбцов
+позволяют менять порядок отображения.
+
+About сообщает о кодировке загруженного файла, окончаниях строк, статистике,
+импортах и предупреждениях, включая повторные определения. Make About обновляет
+отчёт, а Save About записывает &lt;stem&gt;-about.txt рядом с исходным файлом.
+Предупреждения являются результатом статического наблюдения и сами по себе не
+доказывают наличие ошибок в коде.
+
+[tab:ai]
+# ИИ
+Слева в режиме только для чтения представлены версии исходного кода и аналитические
+отчёты. Там же перечислены все файлы .ai.txt, находящиеся рядом с загруженным файлом
+Python. После добавления или изменения этих файлов используйте Rescan .ai.txt.
+
+Выделите текст в исходном коде и нажмите Add Selection, чтобы вставить его в запрос
+вместе с именем файла и номерами строк. Add Whole File (upload) вместо этого
+помещает копию в папку загрузки и добавляет к запросу напоминание о вложении. Файл
+подготавливается локально, но не отправляется в сервис ИИ.
+
+Редактируйте запрос справа. Укажите Prompt name и выберите Save Prompt, чтобы
+сохранить его как &lt;name&gt;.ai.txt в папке запросов приложения. Load Selected
+восстанавливает сохранённый запрос; Clear очищает редактор после подтверждения. Open
+Upload Folder показывает подготовленные вложения, а Remove Selected и Clear Uploads
+удаляют подготовленные копии. Эти действия не удаляют исходные файлы.
+
+[tab:html-publish]
+# Публикация HTML
+Выберите Report directory и светлый либо тёмный стиль HTML. Publish Structure
+экспортирует текущий Treeview раздела Structure и страницу с кодом. Selected rows
+only ограничивает публикацию структуры выбранными записями. Publish + Update Index
+также создаёт index.html в папке отчётов.
+
+Export TXT + HTML reports and Python записывает доступные аналитические отчёты в
+виде текста и оформленного HTML, а также страницы исходного и индексированного кода
+Python. Созданный Python HTML содержит подсветку синтаксиса и нумерацию строк;
+индексированные страницы включают ссылки на определения. Open Index перестраивает
+индекс отчётов и открывает его в браузере. Open Publish Folder открывает папку
+результатов; Refresh List обновляет список отображаемых отчётов. Дважды щёлкните по
+отчёту, чтобы открыть его доступной системной программой.
+
+В поддерживаемых версиях Windows перетаскивание файлов Python или папки в приложение
+запускает обработку переданных файлов Python, создаёт отчёты об индексах и
+переменных, публикует страницы структуры и обновляет индекс отчётов. В перетащенной
+папке поиск файлов Python выполняется только на верхнем уровне, без рекурсивного
+обхода вложенных папок.
+
+[tab:backups]
+# Резервные копии
+Backups перечисляет сохранённые копии с указанием времени создания, размеров,
+исходных путей и причин. Save File создаёт резервную копию перед перезаписью
+загруженного исходного файла Python. Loaded file only оставляет в списке только
+копии этого файла. Refresh List повторно читает записи о копиях; Open Backups Folder
+открывает папку с копиями.
+
+Restore Selected после запроса подтверждения копирует выбранную резервную копию по
+её исходному пути. Если исходный файл ещё существует, приложение сначала сохраняет
+резервную копию его текущего содержимого, а затем восстанавливает более старую
+версию. Внимательно проверьте исходный путь и дату копии перед восстановлением.
+
+[tab:config]
+# Конфигурация
+Config показывает последний открытый файл, текущий каталог, каталог публикации HTML
+и расположение файла настроек. Параметр sort_flag определяет, следует ли при
+сортировке по алфавиту игнорировать начальное подчёркивание в имени. После изменения
+параметра Refresh может заново построить представления.
+
+Save Config записывает текущие настройки в cc_depth_lifter.json. Приложение также
+запоминает недавно использованные каталоги, последний выбранный файл и вкладки, а
+также оформление экспорта HTML. Текущий каталог и каталог публикации сохраняются при
+изменении. Изменение настроек Config не записывает исходный код.
+
+[tab:ui-choices]
+# Настройки интерфейса
+Если доступны общие элементы управления UI Choices, выберите с их помощью тему
+приложения, плотность интерфейса и размер окна. Эти параметры оформления независимы
+от анализа Python, сохранения исходного кода и оформления экспорта HTML.
+
+[tab:gateway]
+# Gateway
+Используйте общий запускатель Gateway для доступа к зарегистрированным приложениям,
+если модуль Gateway доступен. Запуск другого элемента не связан с чтением,
+редактированием или публикацией файла Python, который сейчас открыт в Depth Lifter.
+</p></div><div class="langtext" data-lang="zh" hidden><p style="white-space:pre-wrap">[intro]
+# Python Code Depth Lifter — 本应用的功能
+Python Code Depth Lifter 检查单个 Python
+文件，并在不同视图中显示代码、函数、类、变量、调用和导入。它创建排序和索引后的工作副本，生成文本及 HTML
+报告，并帮助将选定的源代码整理成供人工智能使用的提示内容。读取文件不会执行其中的 Python 代码。
+
+先点击窗口顶部的 Open 选择 Python 文件，或在 Current dir 中选择文件夹。Explore 可打开文件夹，Refresh
+会重新加载文件。Files 中的选项卡包含源代码的不同版本；Parts 显示分析内容。只有在确实要替换当前加载的源文件时才使用 Save
+File；程序会先创建备份。其他 Save 按钮会创建独立文件或报告。
+
+[tab:files]
+# 文件
+Original 显示已加载的 Python 源代码，但不允许直接编辑。Sorted 包含一份可编辑副本，其中函数和类按名称重新排序。Sort Original
+File 会依据原始文本重新生成排序版本。排序会改变定义的顺序，因此保存前请检查结果。
+
+Indexed 显示包含自动生成的深度索引的可编辑工作副本。Sorted Indexed 将排序后的代码与索引结合。Insert Index
+会在选定的工作副本中重建索引块；仅执行此操作不会将更改保存到源文件。索引列出函数和类的名称、嵌套层级、参数和行号。
+
+每个源代码视图都提供 Copy 和文本搜索。Enter 可跳转到下一个匹配项；Lines 只显示匹配行，但不会删除其他文本。Save File
+会用显示的版本覆盖已加载的源文件，并先将原内容保存到 Backups。Save Sorted、Save Indexed 和 Save Sorted Indexed
+则在源文件旁分别创建单独命名的 Python 文件。
+
+[tab:parts]
+# 代码组成
+Index 列出 Indexed 中的函数和类；Sorted Index 使用 Sorted Indexed。Make Index 刷新选定索引，并在源文件旁生成对应的
+.index.txt 和 .index.json 文件。Save Index 保存当前显示的索引文本。双击索引条目可跳转到相应代码视图中的对应行。
+
+Vars 列出模块变量、类变量、self 属性以及函数内部的变量。Make Vars 重新生成报告，Save Vars 写入
+&lt;stem&gt;-vars_index.txt。Calls 识别函数调用及其可能的来源。Make Calls 重新生成报告，Save Calls 写入
+&lt;stem&gt;-calls_index.txt。
+
+Externals 列出导入项以及通过这些导入项调用的外部名称，还包括使用它们的函数。Make Externals 刷新此报告；Save Externals 写入
+&lt;stem&gt;-externals_index.txt。这些报告仅描述源代码，并不执行代码。
+
+Structure 在共享 Treeview
+中显示提取出的函数和类，包括嵌套深度、类型、名称、参数、返回类型、装饰器及行号范围。点击一行可在浮层中查看对应源代码；Close
+会关闭预览。共享控件可将显示的结构导出为 HTML、CSV 或 JSON。点击列标题可以调整显示顺序。
+
+About 显示已加载文件的编码、行结束符、统计数据、导入项和警告，其中包括重复定义。Make About 刷新报告，Save About 在源文件旁写入
+&lt;stem&gt;-about.txt。报告中的警告只是静态观察结果，并不证明代码存在缺陷。
+
+[tab:ai]
+# 人工智能
+左侧以只读方式提供各个源代码版本和分析报告，同时列出已加载 Python 文件旁的所有 .ai.txt 文件。添加或修改这些文件后，使用 Rescan .ai.txt
+重新扫描。
+
+在源代码中选择文字，然后点击 Add Selection，将其连同文件名和行号插入提示内容。Add Whole File (upload)
+则将整个文件复制到上传文件夹，并在提示内容中插入附件提醒。此操作只在本地准备文件，不会向人工智能服务发送文件。
+
+在右侧编辑提示内容。填写 Prompt name，再选择 Save Prompt，将提示内容以 &lt;name&gt;.ai.txt 的名称保存在应用程序的提示文件夹中。Load
+Selected 恢复已保存的提示；Clear 在确认后清空编辑器。Open Upload Folder 显示已准备的附件；Remove Selected 和
+Clear Uploads 删除准备好的副本。这些操作不会删除原始源文件。
+
+[tab:html-publish]
+# HTML 发布
+选择 Report directory 和浅色或深色 HTML 外观。Publish Structure 导出当前 Structure Treeview
+和一个代码页面。Selected rows only 将结构发布限制为选中的条目。Publish + Update Index 还会为报告文件夹生成
+index.html。
+
+Export TXT + HTML reports and Python 将现有分析报告导出为文本和带样式的 HTML，同时生成原始及带索引的 Python
+源代码页面。生成的 Python HTML 具有语法高亮和行号；索引页面提供指向定义的链接。Open Index 重建报告索引并在浏览器中打开。Open Publish
+Folder 打开输出目录；Refresh List 更新显示的报告文件。双击报告条目可通过系统中可用的程序打开文件。
+
+在支持的 Windows 系统上，将 Python 文件或文件夹拖放到应用程序中，会处理提供的 Python
+文件、创建索引和变量报告、发布结构页面，并更新报告索引。对于拖入的文件夹，只检查其直接包含的 Python 文件，不会递归扫描子文件夹。
+
+[tab:backups]
+# 备份
+Backups 列出已保存的副本，显示创建时间、大小、原始路径和备份原因。Save File 在覆盖已加载的 Python 源文件之前创建备份。Loaded file
+only 将列表筛选为仅显示当前文件的备份。Refresh List 重新读取备份记录；Open Backups Folder 显示备份副本。
+
+Restore Selected
+在请求确认后，将选中的备份复制回其原始路径。如果原文件仍然存在，应用程序会先备份其当前内容，然后再恢复旧副本。恢复之前请仔细核对原始路径和备份日期。
+
+[tab:config]
+# 配置
+Config 显示上次打开的文件、当前目录、HTML 发布目录以及配置文件的位置。sort_flag 选项决定按字母排序时是否忽略名称开头的下划线。更改排序选项后，可用
+Refresh 重建视图。
+
+Save Config 将当前设置写入 cc_depth_lifter.json。应用程序还会记住最近使用的目录、上次选中的文件和选项卡，以及 HTML
+导出的外观。当前目录和发布目录在更改时会自动保存。修改 Config 设置不会写入源代码。
+
+[tab:ui-choices]
+# 界面选项
+如果共享 UI Choices 控件可用，可通过它选择应用程序主题、界面密度和窗口大小。这些外观设置与 Python 分析、源代码保存及 HTML 导出外观相互独立。
+
+[tab:gateway]
+# Gateway
+当 Gateway 模块可用时，可使用共享的 Gateway 启动器访问已注册的应用程序。启动其他项目与读取、编辑或发布当前在 Depth Lifter 中打开的
+Python 文件是不同的操作。
+</p></div></div>
+  </section>
+  
+  <section class="panel" id="features"><h2>Features</h2><div id="features-body"><p>Features not supplied.</p></div></section>
+  
+  <section class="panel" id="primary-poster"><h2>Primary poster</h2><div class="posters"><a href="images/poster-cpc-depth-lifter-poster.webp"><img src="images/poster-cpc-depth-lifter-poster.webp" alt="Primary poster" loading="lazy"></a></div></section>
+  <section class="panel" id="posters"><h2>Posters (4)</h2><div class="posters"><a href="images/poster-cpc-depth-lifter-poster.webp"><img src="images/poster-cpc-depth-lifter-poster.webp" alt="cpc_depth_lifter_poster.webp" loading="lazy"></a><a href="images/005-cpc-depth-lifter-poster-article-cofe.webp"><img src="images/005-cpc-depth-lifter-poster-article-cofe.webp" alt="cpc_depth_lifter_poster@article@cofe.webp" loading="lazy"></a><a href="images/006-cpc-depth-lifter-poster-2.webp"><img src="images/006-cpc-depth-lifter-poster-2.webp" alt="cpc_depth_lifter_poster_2.webp" loading="lazy"></a><a href="images/007-cpc-depth-lifter-poster-3.webp"><img src="images/007-cpc-depth-lifter-poster-3.webp" alt="cpc_depth_lifter_poster_3.webp" loading="lazy"></a></div></section>
+  <section class="panel" id="repository-files"><h2>Repository files</h2><section class="panel"><h2>Additional HTML pages (8)</h2><ul><li><a href="files/code_body.html">code_body.html</a> (374 bytes)</li><li><a href="files/cpc_depth_lifter-brochure.htm">cpc_depth_lifter-brochure.htm</a> (1,280,543 bytes)</li><li><a href="files/cpc_depth_lifter-vars_index.html">cpc_depth_lifter-vars_index.html</a> (33,171 bytes)</li><li><a href="files/cpc_depth_lifter.index.html">cpc_depth_lifter.index.html</a> (20,873 bytes)</li><li><a href="files/depth_lifter_learning_page.html">depth_lifter_learning_page.html</a> (4,346,458 bytes)</li><li><a href="files/learn.htm">learn.htm</a> (6,741,155 bytes)</li><li><a href="files/page.html">page.html</a> (210 bytes)</li><li><a href="files/standard_body.html">standard_body.html</a> (156 bytes)</li></ul></section><section class="panel"><h2>Report indexes (1)</h2><ul><li><a href="files/depth_lifter_reports/index.html">depth_lifter_reports</a> (17 files)</li></ul></section></section>
+</main>
+</div>
+<footer class="footer" id="connect"><div class="wrap"><div class="footer-top"><div>
+<img class="footer-brand-logo" src="images/logo-logo.webp" alt="" width="78" height="78">
+<p class="kicker">Keep exploring</p><h2>There is always another door.</h2>
+<p>Mr Bmulti is the creative and educational work of Christopher Patrick Cotton, bringing songs, learning resources, science, software, art, and questions together.</p>
+<p>Most importantly: keep the curiosity, and keep asking for evidence.</p>
+<p class="funding-note"><strong>Funding is very welcome, as I am a tourist on this planet.</strong> With funding to bring in some assistance, there will be 1,000 songs, more than 20 books, a peer-to-peer sharing app for media, and many more public applications and fun learning resources.</p>
+<div class="support-art"><img alt="Colourful illustrated record artwork about supporting music and creativity" loading="lazy" src="data:image/webp;base64,UklGRrQmAABXRUJQVlA4IKgmAABQqQCdASosASwBPpFCmUolo6KmptVtINASCU3CtsVBpLCC3eVZ4YG+D5enN/mX9/5ny1feu/L/2vXl/gvSN6PXm284jzft++/o3qq+dT63H+itj5ujtS/H49YHPtl/avEUex2gt+P+X5r/wn+i6Tv+X42P1X1DP1R6x//F5lGqKD8csCZS9BOQuu0hnD+vx+tKwBrWMzt9tOUDfb6+y63wALmVK1QAPYqr66SLzmiqx/2Nlpt5uIAxnIZ21GnCantJ9RljOAufRTwS0m22Ac1rCNUR3Oy255XCdEmgVsD0K+37072UiUitbCYKiyqc6nF2C8y5tZR534qC9GKOOKjsZr6UtYxN0RSTD030v7MiyJAYyNm/L++FfITZLTydGuudri4yvYr/RGo+VQEKMVuKc6P+IaWOhbUH9sVfP9tSUUAzeJzxSq4rYWvVPf+AmmzA5ApP0vIKGT+dUhx8keRAoBYH/XPnPvxzH7mu8Af++xgguGT1KYNCZ3HBFaCggTVsp+ZNBbQOIugW3Cy5uNCwmT4uJ7hg+Vpr+FBhP2OODvyATNPJX+ITGWDbc/ov3in/6EV5kOE9/lew8s8edt875zpj2xXW2Wd2t6vgo9fMRy6X+E03OiRo1SqMWkXL6RMSgoUqfMW/a1lZelc+3ElqPA4y0nCW5GoPS2wDz2Y0RfdidH+xlU5z6OwtaLqERXCqH8TgnmQ0DRhQ/3mQu7ximQgEWdoMxtDsN0t6XQ6yunTS48CbWItCtXpuZzU3r6w05b1A7x4gBbSKubs6P9aZqBsDQrBPZBn7wPUFt11gsWWRzs6rIHLBHze9Dw1K9VyLzDFXFpjNUUjffXvPDYeZg0n5sttnKQ2qdocwNfqOsLQ5tH5CwNOdfROgIZxyS/33gIlR5sKWSjsqbfSMHPhVWXNAGqCyko57RjsgGn6RrFOD2Wl3bFDzFbC8pgZpQHnpTSOqKLShO5C+bwpa4rYcgTClfQteL4CI5gtywh7ktWfri9mzyyBBMi0i/18jNx+h1HiF4HeDRv33GIQGGhv4n/72V8dFKJ6xRokX3Q77waS2ZGmIGvQMA2kZSfuunebs8BmfD+/2S3wLzLmNTJmvHPkwqrjovFfkm7ezkKcA2vFzXJPf/7Tye4shVdiD+hrV1t0l37OswT+4Bz60yqhc4WeDF/fTT4/l406Wfxcswedjh+slo+Zjb7aIrm/OU9gZFo1+U+U1yAXpqa/VLVmJKZiJ/PRuOkiPMvIfgDQVHz5to3hWj18Qlg9iAHTHlEg0CqQ+BHN9281+oHehNnO1CeTXLp7VHNjj1NwqtxV1VYuuruX1qpHE83G1Bd6/jvW9dEt2bxjkgfCNJZoRj7LeaYQhb+XAVvZE88ACe9qD64J18TYQEk7Rbs/asoUwjd9KcxgtbXtiPd/5etSaUhJmNgQtdx/1kYrF+ooGVyfHy26aAAA2MraMJd8SwL7xzrPXs6DtASZmph5IpeDFOpAX23487KrFm8QeDZmlfR53o/UDUPjwiPiYCertMJNBUSGQffweWxhgCj1IePWaDG3G2+0r1jO7VqTOPBX04sVbBVyjft9oD05oS7S9g59qW3Mwj/VdLKEN6dE4fwnWaf/7cY7PaFVJ8la3QxREfM7gqhaeU7/kQBYh/oFhQDXbAiVLZYUJiFNi6yV2nvzWxV6OeY6N0eOcuh4pPYwBEBocl3PLhM82akkOjWpLa0+n1bny8MyIP3+t+9DqTKTZP0Pj9XS1B1QccbVao+wFJxfvGd8K0b/Nj9alDR7fpQAdvNrTcG9d7v7+ulVijIlSCwRtbRgAAP7yZlnthhrfu9kgOv+/fuP8mXCfsjovk5Jx3sA7sDCTJDvoTC7NhljdAjCkNQVCyu0f7e1f4qYoHtOqtBtrml1joA7Cc2kqP2cYWKUsE3S9kq+koNf22kpXOv2AhSZsBL/vq8rwGOTI+Bc/eANf/M/WMosPxRiMJQN4AmrI6NXE7OuWAENuymdfmXgca9LAeAdHwvFxKuJrSoQBiwAADNIgglaCqgAI9oAAagz2UEY0oV9kYeEMKzae3+CoW7GdetZe9BRECA3gLxMYZnDOY8dKmNP3IPRhSD5zAUE65ZCqgjFNLZI9ucerQmmMHFa06i7y38+B2vCdTuDRBowJGVoK9341tIDLSyyXHjh5o/abFbdycJzMbvEnZEmjXF28Sjul6C1UrHkqUKGrAmP+i2Ek+RiiXHc9akWepEj2Fvs1tBvDorwQKxlGHSZXW395WSe6fetEmJ/kgDRlUo9x0JeutR39CNQQC7LAHRZJK8SkpOu4FF83qDXvtibKSU4w+WpIE7lp+4rp5PR0quUZrDEM1O2/K1j2SY5x0mrx9MYpn8LEic/VYQSJdklIjgc1nUZF7ohRCr28EfqyaQF336vxkalVcdLUj+mueE+hy8vfv6xZ1omVxJmsRKEoEZWZtlQHpy+9DXVYfEAfVR8XzGFP9dIhg4aCVqCa6OnNkF1zdS9qqljidgXbeTksD7QsJKnfc8yHCBZZ79GyovZQwTN38zH0KEo7CLzdMtmluA+aqjnnHvE0PDleDUinNr9pci5E+whCbhYE8BTcciBZATwUalFbXtGaLTx2IiwfDEwb80FfzlF0SxEOsoZYVJIX+d6cygE2YfbMKzkCMc1Twvezk7bX0lDkG/28Azd95WM5MGVqoXY4KcjSlVBdeKH7Wwd6Oc+bN5+nXSXml2AE8cyLlZi9vnOfM/Dayj2B1iapi0QH1jZV+smthCSuy8HpLEaweDfrEwQfeAj3GblIknZR47YxrVFLXeBTFfW3RPlhvsmdPWJj4BVVVcOAqWm/y3Lwogf/mV3SOIY+dElO51+wa5qFXyx7Uek3krJF6HfP+n1VP2RHlTO2gm55xl0RX7YoiuARGlYOcyuvDx0tC19LUgow7eeYa2lWNxbKaLqHyQA2mQGfvEhjtzwcavfuEW0+7qBWD5qmyEfG47l2U5Dt7l/sCpv3biq+CaVefGI3QD3NNyfhA1sz6BForRgr1FXpTaLFVkCSqhiKRmYvyLnQ2dliTT7Iw/TtWkfZtO/1L3SlBjxE64SgJ1Mjxb0KYVfxn+Jn3BSHbLEHvYNVbyGos75fpiddfPJ+wJwF/C+cHc2ZX5pD6qBiLgDPvgphtHwgyy3SytYz/Ib9sUM+qb0vyJx18vrnnqqm2wh0GSG14Isgqf0OG2/wOSf0+8HyE3DGA6GQ31nHHTFmjZ5cOjldGNMURgjdrpW5k3mkzT9z5OR7O3i9qkxR837ANFlXYSgzlUxrzrcAX3Ao5MWqYum7jANMRDT20WOGjIHTj+qF1W8Iydhge8odzTsVsAcNL0ltmQHkJoo3KO2mWRU9hFoUaN+uxe5ECbqRnI2QO5cCg24PbxBfc7TuMYyHLNAx0SpjvOdWSf/dkXlPnIcrNSoUeKuloOVy1WtdSxy/idNIZF0d054keA7hF3MvZtklRO4uZGLmnOOeEDHxHrfXiL2LejUBjIpRfL6dMyR4MjmVCNj5nPj9XTiG/bzaW3j/WB8ivnWHw80I0iZire4C19fLUE6FVRuich4EnidSaGXEEm/n/ftJHrlU0WWyu/zfXU2w4FE3lEDyqB7mmWPL7AC64amYSHhEOEKi01z25/9jBAdjcoKYFTdLXMxE38LW8yN5UYiaKAzYa2RtL6rv7AzP998WQyqSW3jeW27nQbq4q7+Dxl7xyqXYJ1tGsyZCtszmyEcfz4YVZKQFdcLr0JJuXOJYWdJN+nT3WweChXM9MYXBUQndEhM2AJWE2ZS793KB64I+Owuja5F3CFl71dkZNw1XHYMAyx8026YFAPQXBFd1+5M1Tn6KsVGbtS3710FTfew4TgqDMJFbIF4JMX6H1A/JyMLdubINZlanGYretKmVL2bX/sCDi1dGyBaKk4UQNdJBC+BKeCnoAE6XZBiMDzFsTsjrPQ+ajAaM6CuKCdpyzuRDz7iZoSaYP5pew2oUviPtMtS6QVmBpE/euLy9kyr8vMSPyQJKzwuHaJohgjjrorM8onEpWowh021Y8Glpb8xgpCSPRfJUd+u4mvuWR+ZwosUisldGheS43qO2zYrLr83wTWpx0bSCQFCg3xBvJRfkfY/2Ni5FfrVEr/Q6zd3Py64RrWgYOmu9rFe5HLscfHqn/HvvkLe3E4idDVb3AWt93OPpXZsLDEzj4293jo8gsiEJgFR6/qI7MmneSgUGhPh36azVC6ZrCYr036qMlqQKVkhVnwiwi57tGew3GsgBhburot1QeUY30brNcbYR5SOyedT/MEYmFzzQhPkRweK1IvUqqlTbBtGqS46t+BSWkLFAe1IGRSWccV5MWOOJClLJRAQw8mLN6u45BsRm2Y7mFWzGpKz9zvB5SxjzwBwOroxWupxihmBgEBLssf6/CnuMS+p5ZzboNez6pN4TtecW3jBl0iTuVnxrqxkVdAreKDlNRixg8kxvZEMJqzsi7PSQZdC+3W7gR46oDHeL66syVQCLsUcxT4B/MaFcRkFd+GCS1B04Sr7TpqEvhD+jGVc1G/4tycu82xY5pBT6Gh1VTblcTTxJ9RpQYTlHiSj4OKgb+VnmHZDk+CXRN145kGoFVOS+jAe3+bc8LPj4VNy5PWuETh/CvAT5LCdJ/HQZaE6dEXSm0OvbqeBSy88UBP/bDQ4YSzzL1bXb+D0YS4e2PMTL5DKux9sabFxX6uhWN8d5gcNQmeL9LBCRk+1RsT7QTn3cggk/9BfjYWPYrwMynVGwf7S6tzL0X3V0sczr4zR/rV+GCDJQttCYwlGN9wajruNkEK3Y8tfDPvb0P1qg/ISnf7ysr+R5zh52aQeP9lYk3LyVcZs5jUgqAQQPJCE2hnTn5y20OSgjMvmmcZ+8zmtbKrB3e4F4UmYIpEdk2OQnqd47eso1b0paPYEPudJt3Ex3KFfVBppiDCVpQg3V69gqTXZquzY555V8vna6cIGD8Eq4kUfgIgcHPymA4pL8ok+a/nlKMKPLr/EuPn1xMLgHkDA11YXgINiV2o9a/f5R+d0Z+zS1KZOSHsw3dkkBUKzoXpjHLde3s6OcAHX2Ugioss+MkI3MrgI1bqI6jgOaJlVqE+BCfFpntSI4MqtSJDFGvHX5xRFZSntJQeSqdAuWpc1RlWqHr4hbG5HhSt/UTHV+2txhCHNmw+G8VB4BHZ/48ug6neqWhV09qAX5c2gts6de4d1qTf3cHDej40BZrrRXqDSONytHsYPhjDhtsPPgMiORiGYveuQdIpkRbM0xf0KDr7XWpwjMeBCo2hCFTG0zpgSHOozCTxwRbFFOdEGqzw1QIB2SwUiSKRLeWuRVSXIVVGyeQuCrYbV+E+d+3l8QHRfxhh9UUc8tXF9lbISdDMiEWfQil7WFL9xv0jlKnXWisauOxHKV/JMyAQJDgmsy3ChkIPp7VwRy+Z4lu0Pc/Z+TATclNn3J5/5SgplzKY0k2fkU1V66GOFh7P4S5C+EWvL5F0QhKsyfDq9Ab09BzY/IsRw0UJU0E8SM8/J8nztwdR/YPYuOIKmkupMBN2F+MtqnYo9jq0zCGdFl4YXLnf8tNqxkZ5J2+V3W8TFNOCZuHpwhpO0kbMAB4wbAI6ciQY/AfBgq7m779d8i+olIsRizCLkM2g7uRqUHpXNGKzPJuoL3jRkS58rA46zsTSZu3Ku33x56bbo+aVQtfii+2mBQUXzz92nr/3k58/DzjXu26RXUoU8JSZ3ZA3F3vbc/7OBtf/Cv/P859lXazN/Lsv87aQ+hEtq9tgtoUSqjckfgUnfr1mWwpHu4XpmlIZIp9UUK0E2vxYPAxlHwry1rXYvcsHih6LO54N/fj9qFc5M8WTCXkhMXF0feiMMbfbBBEc7F8eRBeFoWcEsRy1iB2MyBIpDDHVIziOWc8yq07onKHt/GYtHbka5HunUo+IPEnpIJ5/GlFl0G6ZLgjox8A5L990iM5hnLsIw96hEKDv1gE8YTVmQCkDIo9gZF7XA7gqaN1nyD75dM0TTVtEjfKQYzVLcvhvSC/wSC8as1YupT96L6KShnaXC+Ygcp+XStV+eYP4rvT7M8Q9Uqqdu1TgjRNGj//WDVks71aTzkUIeOkwbV9F1OTUPMei8/03MpSTyFsJAcs7+Fk9eLOqIDN8LsxFaR0yKYEwA/zvsoSuBuN5gveqnrULEcTBGVyvUXA6suwbqUNc6f/5oqBfY141dj810ez3ePuCDTz0LO5/VkuBfISiTsiLNoyjBwcYYyj5sLH3pP7wt2jF5S/Lxh77r/9ImSkUUPOTisnhvkn+UGTBS9uhEZhiyhlUiDx4xOnAAvQFjhrp4kmoekz+LuDZQc7gJ7Ys1+DXPyNmEYxK7SZ8NKCeQIw0hodutad1bbmtNyQcqW6xUSUtTgqb1MmcLnRk2lzxatSWFsRomw6LwesZDkH4oR+TSH5aul4XrzHVVqFNecVqnwL0Q0irP3/KA8ouDATwwz2I2nKqmB0WdRi/2kkB40rrh/zDgHRveuYRSbsTR/Hp8emnjG9JfXqm8Vc9bJcGMmUvG6V2fbKBWkP4aEqYeh9mwSHf2OTgp21j5A9W7liHNhoUorl4SKj/EDrNvMrpSg7QD7tgzhRc9Uj1B+F/TgES88DFooBxqLNG07Ojedhvwdbl2ZXDMCqJ0ZP4/JhNUg5y4NkX4/9vQ5yaB+WA+mywHYtibR2pS1+4i+vKS3RUG6BKV1Wbe/BjT5egQ/0fqQ4DQijzMtfqIc50hgFS+vV493wvd5Id/3XNfKjhu2UElWUR4737J3imjvco8hcXy3ioKKeEugA5TdmR6/CUPitY8kVCTUAgGOgedekd+VhD4vXdKXj6ireP7kLiuWn2JOIgyu5z+XDJFA8rKZc421c03/20593uT4BiZzeAPe6uRHf4AHk5ahPzInsJ4MGk5sMrJPRZQaCyK2lVCc1SKPJAHhiR90+UjSXYqCqdLUjuMgBY7oytaa9EuI8PdJxvPYk+Z/k3lofk9VMvHL3K3aPzn4SQGUqnvchXXAZwkO6I57umxsUQAq53QlZKQ5yGIU4usLwgxJSJZzpGZK4H4vA10pSo/aDUa9UlKOBWiZweg+UtTe4ndinuoFZpidaEMWLqHLNcIwMSk2/tlv0a2I0ArBVIhmVlaoBnoLIKyUmZecHT//jA1Y6+DApl6gSaQE9kcHiz3RpBR/m9GKOjqynH5UQwCh9Q3GyJXitMd8U2WjyqiJjZcgMkN4iMDUhwa3/X+8o3NUbrwniO61HgDpQGyjrbIlPxW1hPtyKK2swKnGSmc826tRtofjb8UY6eCUM43glLzIA9PBYUdxYIGqpZE7wQ6uFYucy9HzlZ6rx14RTv5ymAuPTSIhfSRhbNZs6lTeMmyZ36XkEClvKguDXkI1xlY4gZm9WPyiFvXg+QxWEWSIIrfyQWdqCbUUk3arcpB2CiqscmMXGkWmfHIWjTl7cuuwwrAugrlnsILL96fEUseA9wdbBrZRG3LX25S8tT9V6N4OIto+DhSoK7aJjG2lKIEQ+vWhH5zLSmKT/FbQxtW1uhyuHxb387wTNpZYwd19scnKUr9fcicZcGkUdPsn2MiF73Hb43knnSD3cbmeK5rtc7jwFcHzPzmO0e07fYAm70d6xoMoafUJ7tZ6850jdiagwRJpDSspoxmpFOSkVO0C9rdnpo7T2klDSZpiQXQkg/7o1Ra7JYtnw0WQKNDxR+RawulYP5gXZe7rO3gzXgf6MW1wjBZ+LSmKTL22fuemukhz3e9/OXX6KvTOH4yM1Zz1IcoKdC5KYtBSWBYRqAUy002taIVDJ/KzV/TFlJDvUBXwzWpuj90X0sfJ1BXwwEkl6K5uj8BJs9827d65zo4SkuVgg+mNWeqFDpQ0FnEVFPhK9XtNulRrUY9VerIVkdmGLn74+2NGO0Kyd4Mxb/+1RQtdGFnCpcLHLdjYbp8wptDnutTUxv7ZNuC8GnZOqbM316uRjaBcR8Su4oQFYqAbTN25JGBv5WGje0eIgvkbEYfTaoem0ZOYrLnRGy7WcTx7CZIpe16b/oJxaWN/jijeuYrT8zRgKplBJFr3i5lEYfaI3jBFODFCPr3gMNnKdyoEp5mIoAUQgJTGXCJO/BUJacYpRhfV9Hs96h3uwT4pEMGHxSZbLlMf7pm63nXMR73/+5EGL2thnVE0QMunPBASlGICOYUDz/pcrrXIc4qcyrdvuQ7SEzKnBOskR03GhWL14cXlIbNom95OosRAUGezTwR8rKvaUoDNRUGStRzA36h1vVzvaxzJ/wrBLvx2ZScNg7wdFPWIRBlpZkuPNphfroOyTUWO9G49PP1btQ3ESnGDYBcjZjBpYO2xd329VIEv/TRI1q/nYQz1x54TZJGAO0XufQyYSjFBY87DNkPaPMpelrQv6OEgydeUozINOaeFTGB7UijQcLD1ydkvKoqbUp+Gxu6kizVPM279cOwadn3Pb7wSpPeVM56AArjsMfWvJjyH4AKo1aMt2S/8gn0LnPCHoBGJIhlU+HoRQX8BFLh3vo4y6HPrgrMYd9SErdt6nn60UFsL64wuC/+HgdGGZAI+mTN1eMYPo/zEuEERHSW1UyW4dxCRY4N2wwRiOzR3epI9ABkiqMxX9Fa3DmwAG2rXLbgcKzqbuvcaT5kf409h/SqI4m9zz/KSvx8P5e6onkXnsAPF/rKS4efm07r7plaYqY7YPXne3igef/I8juFC0wdYQGp5Ng4OB8QW/Fmq50ItdNkH3JcRvn8dqaYy6tpYVoo20dmkv4y7B0a/b56mRV70k95Bdi0SAzdaRzcluk9gTe6Vre2YqQZ9rehiDbmedDxZVHIE3iEF4+tvd5TSraqd7yHYnHv/QeyKNSE3Q782qRSIVbQQh5SDo29iVXf6DZPk75CPzuYdLAyOFGZ25CCjND2uQJW8Ez9hAyius/8akLxhIph7OArsX0oruqtXhodnF1Wy4QoR8KPJTnasoDepCE/GFOXB7Zo1X6vHLJCrjUqP0CUZDk2URqvrc9ABkwm/nInQdwm4PrqSrV1GNn+fCbq0zGuhyFlpcyMS76wd/+lG/6CMLDdl6UwK8Wa8RLCFvcOdicNbSdOmjBjlYrXUXEXuRUqOo7K6YFBiDskokhyQTyJ2uS0DEeEhOO4THDK6hEbnk+igsaOxjT4zm0GMBxSEdvSlWAm1vP7Jry0+FlLFNZImQdkvz4nCYfzVxfPoejxCW0a/P4vCIc73dbraiYei7thE5Tqo2wCWods4ICMShw8b5QFn5vncppEtDrT3lXiAKG8r+dEWWUvhkdBmQAFUboA9eSzhR62ICSlKyRMHt6I9lQslEDy1BeeTLyO7c7CzWtyi7oFRF+WrQQEj/9JNkyVWEkMLb9QuaFDlWbXXy1zy00VibqwGwEHipGGE+Ht/Fyut9357lcg6dcpL46fAsAvkuhJFGiKhL6mzof8zYFw7YL7REuChY3gLsiCpRb4k9PIM0bbHXhTTas1yoBXdzLIkrlRqbjrt/pOxpCJ8eyNBC9Iw2/wlblQLDk0pf+86rwTgqdzqIWXdF3FdHWaCjrZfULvVasDZtws6A5MQC8nEbq0ukovkBeRUmZ4rGarPxBmm3uUIMc9w8WNxpA3ZZ2NStaT6R6YWEeLtjcf5SYmngL5vT4cHrCCC5VJGvKFn41ltDR5Zn4yII7aq29IaIWWnTIRRAFXbdfWkEZGI6xY7nCxirGEl+5JqebsfPu4pak47NfLxQXXh3naGzNs1vqMKpAgsjIPK/6di1huouX3eiGIySsuGmZfEMb0CmD4bEmwkmTR/RtGxl+Bg/3D9/IxdJ2khj4TP+XOr7NPuOEzR9OgLGxFKa1bJVHu5bOFAkIbyDd95UgdsGDVX9ZNCEe3HKb7TzrKclMgsCwhMlTHiIFjyQiNZkZpQI++YWnk2Ls6isIIoXwAlvClloY0/KnDOt5zJN+Glduy7FNdxWo6VC2bCFBsb1N84OPXnGfSF+eyPSxA43iUyXTMx25m0f6/3+T0RxqS/Z+GrELPjT6yIM4lwKJRpxkUeUjydmB/KVqOOHNUf4P9LHuVAh9+Oi6aQ0TEwNj+VN9v/KNUVbPoHhIxuwhhN61Rc9GjsBqH4z6Z94MTvkY1QEHvpL9LkmUdg1oDytSr/rp47u/6NR2iacsThIpT3qsvH9NpszLRq57d4mlJM0zhkvcktP3HSSg+OhzyRbtZ5sqQvbY3zPK9jCNU13oenYK/1Bk2fzLOXXL38ginAWGwsRuVMtmvcAnt3MHt2hs755cfcyIZfhAYjap1vgVZD/jEFENAUmlOZtXV2E33h8tKgspnouSsRpO0ddCeKrxe7Xdc0vhT0PrQYPwPqSoPrXVgFtV6oHaiPsFg4ZTqlU97hTuecyHARxTuPUdu8sK742uTnZCBHjhJIsPTP6+HtVSKjiX8rV0L45UiOSAx2G9H6WAd5srmSf9zN24ZqIBKL6yz9oHDqW4vZemBuhsumJ7npArIKorhrTKwZc/tOOid4l2N4avAx4Ke04TUNfIwRQve8cTKy+LB7bmbdiRaBpwTQm4/YCtLtm6/5204T90rn7/bW/8r4oFq0HfnOvQSPpoG4NMG7YGy2LpEXPbA9v+rnof0+1/CZ2fmdj6PjnlAFX5oZC9vXiWrLa7iPrx11RGO7EkF2amElsPwnMvxx2cIUAejP32Z0E8F3clIjzsdRmofrauufl2p595pFRnn3GGXcPsrUAg/jfMR+8Ers/WRdMZJz/G5avU5cy5N4E7vSrfSc5XweS3rDDLrgFsBxnYSfVJO+ZCGicV7ZxKj/wyV0cL2+ZtLFg8drYQ7fIgnmzARndjroEOTWTafY6WbjQ7Qf8E8LeoYVSfHKVcDeUJRsekRSHySip3IuROatXt1UM1hQVzUfrDL5GvnTrW4k0vAnV6ycctmBH9689DH88wE4QWCBIygbb1mTFqdUSOaWI6dt80M0zMIdP3qtXhyCGywtbQ2cjr+bl0EscOKuWpEon9zl+n1Yn5/1Y5+5Ca73Rc3rTrN5c63fz8f+fjlJss/7RSfixaMoIemx2RV7M0xUe9RKSeP5d666OhKU6+zkw6ZLUV11mescea5GJ8PjlDfN8IVSP9gD8OMp2FhecEqU0fmCOwNbQ0okQlZUmf5iUoB1L3tZM7osESkA3mfeBc2qfoJEswCY9x4onsXAeCUr0t/WcP2369/ZaWJJU65rAv1ONksMjYZVYW67/+h2MjEXdISicj2d5j3VdDZYEPHAvIUIy2UdcFCA2CJu/OHVBLIayIbsBQ7A11fpWIG+6E2Um/+GTWj1c44oom2jzKEVNOU9czchhdVcxITEGjcX/olPrMyDynsstuPbZnMd3a68MqGHSeh1CGiqF2p0yB9T6PYKADb5gZXvO48UE4L+loRN6GrSOHI7o1spJzg0CpbjQySmRaqqF7KymIo6TYO39Zd5aaExgG/eU7RUK9+78qJ+hNeR868h+fXHNvyyv3YlnbKDi0yu3g7K0s58mnjweFQby0/POfmD30yJbayTVMiemRruu/m27jUNv7MYF4cZlmg3f+1lWVGsufhdtEj7Iyr8xENCJCvTQTiyMHyOC1MSPOLjqQlnR/JOAyJDYtUfDLJM7OYiVsoc8oapYaFcyU6cwR7uxiYfn950LhVmJhQTmxuwT9S0qeIjWiwjtBOTpmn9J7A5L6PitoIWc3wsJ3ewgitZLDhsDVNBoBOzKRdfJQMd6dnhknrYYXSdblvyunX1Q45B+y/ppFAmTBQIDcSWoHyxVKdpu6XSQ2gLaNcjbWLCZgZi7m2FS9G1dJyxINnEGjdK4fFuCpzXpwR24ByL2lZBGbQ9ev2huLLWSMtBKy1ATvHyL9/6z9jJ+anVp9nCoVvIsHdFchPXVvjabLldedOcWN7wlF4+JpXB+4B1vaG7zn2AIv8pt7OW2M7E5sguW5RBa1vXM0sstznJrO5z8MlPwg0BHFBT+0JGAblPMRNyDTXMwk7DZM7vMInI0zW9pPJXsjRTzpK5O/mjJJAQ9FXWh6S2vuGVy3bjJCDv+53my2jPsjm82X5eKNEJieLCxfMFxQ6oIkpqOU36j7/HrrWZGwzSVnx8NLadzn+F1iNOw6SV1UUBOoB0LC9m3arCpFhCJdfhpP1jycwvYoxMTDSWWznLXxPVns4e4PIzcxew95Ae7gZ1lhauLJk8CLTaUs9RRltWuXTXRt7A/Mw+I7I9yoWOjENJ7dBAPd5NV4sFZ+u+EuDAFcBXiDuVKwvMSZEFwA+teAbh0EWDqNl0uu1n+7T+3X9/tRrzyv6KrJDtPj+e0U1/riXcnaTxVfuHyIKKO13Y5T/bB3GsZe4KddSV04HFuGCwhmc66oUdLgyRKqPjrE6sOloH0F4hnTev4GzRHuZ+JpaKzGO8X6GZyZAFwAbbkzmKTCSTR1HHPtd2HGx7Kn5vDqTBc3pDh3+mw1zjwKNDBAy8VutrALkZY8mHQUqmMPVYiTLaZGoArxpoBX2IWIEateEiitafOT0ad4qBrVFiW1RXra/K8rXXfn/aoQXSHCDqXbSjcB/9Mx/LqGqV2T+xKs4EOVxLVuykie6g0HzQshUCCcwh9K23tIhiwIEysWjiCq/nTRS/luF8YeMTWvMOqhNN3tCmbxhPiOb+oelmQ9tiTHJVrCqBr720Nw0fzpP53+HmVxdsBcvQMmxPmolDNHQokmFucpkYEfQ+qq0fV38xr+z7bMEnJLaEROF9ADOX2+Ha1t3a/2ZTiUtjj0jnrze/StOZJXIiu5XgW/M6h6wdI9IZ9CpwpB6jC4A1RqhUiid3Fd9KtSbUYnTMSFSJBODIPHAAqCOMyhy5khn2e8s0DjZwXG83CnekudgYVR3IqFs1SNwXbpJu7KaIVZgsNe/SIiDpPOEvN+nqWFgQox3vbZ27s2cHwUipyRtx6+Uv4FcHljsnl0SsDiufvsoB+ElTZn4kb0B1ldJQUOaX2DH+pOOGuHbmA0S9d+Cl23c9cPfM8GPqpGWk2Y6S+uIhkCp6uIOFUSt0SL1CY06lSFalaO6TzAvHIMH9H7A472mS3V/Sigdyi9RGZqRlCQLLGOUTTmI6F4qKE36eJkcfy/7fmfSsjvKVMRQhQqfSKps1EgL8kmqATCVU8ZKnvq+lBF2illJBvDJ4M/2vaQAAAA=="><span>Every contribution helps more songs, books and learning tools reach new people.</span></div>
+</div>
+<nav class="footer-links" aria-label="Projects, contact and funding">
+<a href="https://mrbmulti.com" rel="noopener noreferrer" target="_blank">Stories Songs Explorer<span>mrbmulti.com ↗</span></a>
+<a href="https://bmulti.github.io/portfolio/" rel="noopener noreferrer" target="_blank">Python AI Framework and Sample Applications<span>bmulti.github.io/portfolio ↗</span></a>
+<a href="https://oncotton.github.io/index/" rel="noopener noreferrer" target="_blank">Golang and JavaScript Shares<span>oncotton.github.io/index ↗</span></a>
+<a href="https://mrbmullti.github.io/index/" rel="noopener noreferrer" target="_blank">Gateway and few Wild ideas<span>mrbmullti.github.io/index ↗</span></a>
+<a href="https://x.com/Trumpocene" rel="noopener noreferrer" target="_blank">@Trumpocene<span>On X ↗</span></a>
+<a href="mailto:bmulti@gmail.com">Send an email<span>bmulti@gmail.com ↗</span></a>
+<a class="support-link" href="https://buymeacoffee.com/bmutli" rel="noopener noreferrer" target="_blank">Buy Me a Coffee<span>Support the learning projects ↗</span></a>
+<a class="support-link" href="https://www.paypal.com/ncp/payment/YTNE39LWA4WMN" rel="noopener noreferrer" target="_blank">PayPal<span>Contribute to future resources ↗</span></a>
+</nav></div>
+<div class="footer-bottom"><span>© <span id="footer-year"></span> Christopher Patrick Cotton · Mr Bmulti · A little museum of ideas</span><a href="#top">Back to the top ↑</a></div></div></footer>
+<dialog id="viewer" aria-label="Poster viewer">
+  <div class="v-bar"><strong id="v-title">Poster</strong>
+    <button type="button" id="v-out" aria-label="Zoom out">−</button><button type="button" id="v-fit">Fit</button><button type="button" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" class="close" id="v-close">Close ✕</button></div>
+  <div class="v-stage" id="v-stage"><a id="v-link" href="#" title="Open the repository index"><img id="v-img" alt="" src="data:,"></a></div>
+  <div class="v-hint">Click the poster to open its repository index · Esc or click outside to close · + − or Control and mouse wheel to zoom</div>
+</dialog>
+<script>
+
+var footerYear=document.getElementById("footer-year");
+if(footerYear&&!/^\d{4}$/.test(footerYear.textContent.trim()))footerYear.textContent=new Date().getFullYear();
+
+(function(){
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.from((r||document).querySelectorAll(s));};
+/* interface words follow the selected language; the documentation text itself comes from the language files */
+var T={
+"en":{menu:"Menu",close:"Close",lang:"Language",step:"Step {n} of {t}",steps:"{t} steps",min:"{m} min read",zoom:"Tap a screenshot to enlarge",next:"Next",prev:"Previous",onpage:"On this page",more:"More pages",start:"Start the tour"},
+"ceb":{menu:"Menu",close:"Isira",lang:"Pinulongan",step:"Lakang {n} sa {t}",steps:"{t} ka lakang",min:"{m} min nga basahon",zoom:"Pindota ang screenshot aron mapadako",next:"Sunod",prev:"Nauna",onpage:"Niining panid",more:"Dugang mga panid",start:"Sugdi ang tour"},
+"de":{menu:"Menü",close:"Schließen",lang:"Sprache",step:"Schritt {n} von {t}",steps:"{t} Schritte",min:"{m} Min. Lesezeit",zoom:"Screenshot antippen zum Vergrößern",next:"Weiter",prev:"Zurück",onpage:"Auf dieser Seite",more:"Weitere Seiten",start:"Tour starten"},
+"es":{menu:"Menú",close:"Cerrar",lang:"Idioma",step:"Paso {n} de {t}",steps:"{t} pasos",min:"{m} min de lectura",zoom:"Toca una captura para ampliarla",next:"Siguiente",prev:"Anterior",onpage:"En esta página",more:"Más páginas",start:"Empezar el recorrido"},
+"fr":{menu:"Menu",close:"Fermer",lang:"Langue",step:"Étape {n} sur {t}",steps:"{t} étapes",min:"{m} min de lecture",zoom:"Touchez une capture pour l’agrandir",next:"Suivant",prev:"Précédent",onpage:"Sur cette page",more:"Autres pages",start:"Commencer la visite"},
+"id":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} dari {t}",steps:"{t} langkah",min:"{m} mnt baca",zoom:"Ketuk tangkapan layar untuk memperbesar",next:"Berikutnya",prev:"Sebelumnya",onpage:"Di halaman ini",more:"Halaman lain",start:"Mulai tur"},
+"it":{menu:"Menu",close:"Chiudi",lang:"Lingua",step:"Passo {n} di {t}",steps:"{t} passi",min:"{m} min di lettura",zoom:"Tocca uno screenshot per ingrandirlo",next:"Avanti",prev:"Indietro",onpage:"In questa pagina",more:"Altre pagine",start:"Inizia il tour"},
+"ja":{menu:"メニュー",close:"閉じる",lang:"言語",step:"ステップ {n} / {t}",steps:"{t} ステップ",min:"読了目安 {m} 分",zoom:"スクリーンショットをタップすると拡大します",next:"次へ",prev:"前へ",onpage:"このページの内容",more:"その他のページ",start:"ツアーを始める"},
+"ko":{menu:"메뉴",close:"닫기",lang:"언어",step:"{t}단계 중 {n}단계",steps:"{t}단계",min:"읽는 시간 {m}분",zoom:"스크린샷을 누르면 확대됩니다",next:"다음",prev:"이전",onpage:"이 페이지 목차",more:"다른 페이지",start:"둘러보기 시작"},
+"ms":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} daripada {t}",steps:"{t} langkah",min:"{m} min bacaan",zoom:"Ketik tangkapan skrin untuk membesarkan",next:"Seterusnya",prev:"Sebelumnya",onpage:"Pada halaman ini",more:"Halaman lain",start:"Mulakan lawatan"},
+"nl":{menu:"Menu",close:"Sluiten",lang:"Taal",step:"Stap {n} van {t}",steps:"{t} stappen",min:"{m} min leestijd",zoom:"Tik op een schermafbeelding om te vergroten",next:"Volgende",prev:"Vorige",onpage:"Op deze pagina",more:"Andere pagina’s",start:"Start de rondleiding"},
+"pt":{menu:"Menu",close:"Fechar",lang:"Idioma",step:"Passo {n} de {t}",steps:"{t} passos",min:"{m} min de leitura",zoom:"Toque numa captura para ampliar",next:"Seguinte",prev:"Anterior",onpage:"Nesta página",more:"Outras páginas",start:"Iniciar o percurso"},
+"ru":{menu:"Меню",close:"Закрыть",lang:"Язык",step:"Шаг {n} из {t}",steps:"Шагов: {t}",min:"{m} мин чтения",zoom:"Нажмите на скриншот, чтобы увеличить",next:"Далее",prev:"Назад",onpage:"На этой странице",more:"Другие страницы",start:"Начать обзор"},
+"zh":{menu:"菜单",close:"关闭",lang:"语言",step:"第 {n} 步，共 {t} 步",steps:"共 {t} 步",min:"阅读约 {m} 分钟",zoom:"点击截图可放大",next:"下一步",prev:"上一步",onpage:"本页内容",more:"更多页面",start:"开始导览"}
+};
+T["es-mx"]=T.es;
+var sel=document.getElementById("doclang"),sel2=null,storageKey="mrbmulti.documentation.language";
+function code(){var v=String((sel&&sel.value)||document.documentElement.lang||"en").toLowerCase().replace("_","-");return T[v]?v:(T[v.split("-")[0]]?v.split("-")[0]:"en");}
+function t(k,o){var s=(T[code()]||T.en)[k]||T.en[k]||"";if(o)for(var x in o)s=s.replace("{"+x+"}",o[x]);return s;}
+function i18n(){$$("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i);});$$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.ia));});}
+function normal(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/\b(tab|screenshot|screen)\b/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+
+/* screenshots come from the gallery list, which stays at the end of the page */
+var shots=$$("#screenshots .gallery figure").map(function(f){var im=f.querySelector("img"),st=f.querySelector("strong"),cp=f.querySelector("figcaption");var title=st?st.textContent.trim():(im?im.alt:"");
+  return {src:im?im.getAttribute("src"):"",alt:im?im.alt:title,title:title,cap:cp?cp.textContent.replace(title,"").trim():"",key:normal(title)};});
+function find(name,used){if(!name)return -1;var i;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)return i;
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))return i;}
+  return -1;}
+function findAll(name,used){var r=[],i;if(!name)return r;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)r.push(i);
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(r.indexOf(i)<0&&!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))r.push(i);}
+  return r;}
+function makeShot(s){var f=document.createElement("figure");f.className="shot";
+  var bar=document.createElement("div");bar.className="bar";bar.innerHTML="<i></i><i></i><i></i>";var sp=document.createElement("span");sp.textContent=s.title;bar.appendChild(sp);
+  var im=document.createElement("img");im.src=s.src;im.alt=s.alt;im.loading="lazy";f.appendChild(bar);f.appendChild(im);
+  if(s.cap){var c=document.createElement("figcaption");c.textContent=s.cap;f.appendChild(c);}return f;}
+
+/* plain text blocks (description, features): screenshot directly after the matching heading */
+function placeInto(root){if(!root||root.dataset.placed)return;root.dataset.placed="1";var used={};
+  $$("h2,h3,h4,h5,h6",root).forEach(function(h){var i=find(normal(h.textContent),used);if(i>-1){used[i]=1;h.after(makeShot(shots[i]));}});}
+
+/* language text becomes a guided tour: one numbered step per heading, its screenshot after its text */
+function stepify(lt){if(lt.dataset.built)return;lt.dataset.built="1";
+  var c=code(),kids=Array.from(lt.childNodes),frag=document.createDocumentFragment(),cur=null,lead=null,n=0,used={},steps=[];
+  kids.forEach(function(node){
+    if(node.nodeType===1&&/^H[2-4]$/.test(node.tagName)){n++;
+      cur=document.createElement("section");cur.className="step";cur.dataset.n=n;
+      var num=document.createElement("div");num.className="step-n";num.textContent=n;num.setAttribute("aria-hidden","true");
+      var body=document.createElement("div");body.className="step-body";
+      cur.appendChild(num);cur.appendChild(body);if(!node.id)node.id="tour-"+c+"-"+n;body.appendChild(node);frag.appendChild(cur);steps.push({el:cur,body:body,h:node});}
+    else if(!cur){if(!lead){lead=document.createElement("div");lead.className="lead";frag.insertBefore(lead,frag.firstChild);}lead.appendChild(node);}
+    else steps[steps.length-1].body.appendChild(node);});
+  steps.forEach(function(s){findAll(normal(s.h.textContent),used).forEach(function(k){used[k]=1;s.body.appendChild(makeShot(shots[k]));});});
+  /* a screenshot with no matching heading goes after the first block of text that names it (the intro first) */
+  shots.forEach(function(s,k){if(used[k]||!s.key)return;var hosts=(lead?[lead]:[]).concat(steps.map(function(x){return x.body;}));
+    for(var j=0;j<hosts.length;j++)if(normal(hosts[j].textContent).indexOf(s.key)>-1){hosts[j].appendChild(makeShot(s));used[k]=1;break;}});
+  steps.forEach(function(s,i){
+    if(i<steps.length-1){var nx=steps[i+1],a=document.createElement("a");a.className="next";a.href="#"+nx.h.id;
+      var l=document.createElement("b");l.dataset.i="next";l.textContent=t("next");var sp=document.createElement("span");sp.textContent=nx.h.textContent;a.appendChild(l);a.appendChild(document.createTextNode("→"));a.appendChild(sp);s.body.appendChild(a);}});
+  lt.replaceChildren(frag);lt.dataset.steps=n;
+  var txt=lt.textContent||"",cjk=/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(txt);
+  lt.dataset.mins=Math.max(1,Math.round(cjk?txt.length/400:txt.split(/\s+/).length/200));}
+
+function meta(){var m=document.getElementById("tour-meta");if(!m)return;var lt=$(".langtext:not([hidden])");
+  if(!lt){m.textContent="";return;}var parts=[];if(+lt.dataset.steps)parts.push(t("steps",{t:lt.dataset.steps}));parts.push(t("min",{m:lt.dataset.mins||1}));if(shots.length)parts.push(t("zoom"));m.textContent=parts.join(" · ");}
+
+/* page index: sidebar (wide screens) and drawer (narrow screens) from the same headings */
+var items=[];
+function index(){var lists=[$("#toc"),$("#toc-m")].filter(Boolean);lists.forEach(function(l){l.replaceChildren();});items=[];
+  function add(el,id,text,sub,num){items.push({h:el,id:id});lists.forEach(function(l){var a=document.createElement("a");a.href="#"+id;a.className=sub?"lv2":"lv1";a.dataset.id=id;
+    if(num){var b=document.createElement("span");b.className="n";b.textContent=num;a.appendChild(b);}var s=document.createElement("span");s.textContent=text;a.appendChild(s);l.appendChild(a);});}
+  $$("#application h2,#application h3,#application h4,#application h5,#application h6").forEach(function(h,i){
+    if(h.closest("[hidden]"))return;if(!h.id)h.id="section-"+i;
+    var sub=!!h.closest(".langtext,#description-text,#features-body"),st=h.closest(".step");
+    add(h,h.id,h.textContent,sub,st?st.dataset.n:"");});
+  var f=document.getElementById("connect");if(f)add(f,"connect",t("contact")||"Contact and funding",false,"");}
+T.en.contact="Contact and funding";
+
+/* follow the reader: highlight in the index, step tracker on narrow screens */
+var raf=0,narrow=window.matchMedia("(max-width:999px)");
+function H(){var tb=document.getElementById("topbar");var h=tb?tb.offsetHeight:64;document.documentElement.style.setProperty("--hh",h+"px");return h;}
+function spy(){raf=0;var hh=H(),cur=null;
+  items.forEach(function(it){if(it.h.getBoundingClientRect().top<=hh+70)cur=it;});
+  $$(".toc a").forEach(function(a){a.classList.toggle("on",!!cur&&a.dataset.id===cur.id);});
+  var side=$(".side"),act=$("#toc a.on");
+  if(side&&act&&side.offsetParent!==null){var r=act.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30)side.scrollTop-=sr.top+30-r.top;else if(r.bottom>sr.bottom-10)side.scrollTop+=r.bottom-sr.bottom+10;}
+  var steps=$$(".langtext:not([hidden]) .step"),bar=document.getElementById("tourbar"),idx=-1;
+  steps.forEach(function(s,i){if(s.getBoundingClientRect().top<=hh+70)idx=i;s.classList.remove("cur");});
+  var on=narrow.matches&&steps.length&&idx>-1&&steps[steps.length-1].getBoundingClientRect().bottom>hh+10;
+  if(idx>-1)steps[idx].classList.add("cur");
+  bar.hidden=!on;if(on){$("#tb-step").textContent=t("step",{n:idx+1,t:steps.length});$("#tb-title").textContent=steps[idx].querySelector(".step-body>h2,.step-body>h3,.step-body>h4").textContent;
+    $("#tb-fill").style.width=((idx+1)/steps.length*100)+"%";$("#tb-prev").disabled=idx<1;$("#tb-next").disabled=idx>=steps.length-1;bar._steps=steps;bar._idx=idx;}}
+function req(){if(!raf)raf=requestAnimationFrame(spy);}
+function go(d){var bar=document.getElementById("tourbar"),s=bar._steps,i=bar._idx+d;if(s&&s[i])s[i].scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("tb-prev").onclick=function(){go(-1);};document.getElementById("tb-next").onclick=function(){go(1);};
+window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);
+
+/* hamburger drawer */
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),burger=document.getElementById("burger");
+function openMenu(){drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");burger.setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";document.getElementById("dr-close").focus();}
+function closeMenu(back){drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");burger.setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(back)burger.focus();}
+burger.onclick=function(){drawer.classList.contains("open")?closeMenu(true):openMenu();};
+document.getElementById("dr-close").onclick=function(){closeMenu(true);};scrim.onclick=function(){closeMenu(true);};
+drawer.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu(false);});
+document.addEventListener("keydown",function(e){if(!drawer.classList.contains("open"))return;
+  if(e.key==="Escape")closeMenu(true);
+  if(e.key==="Tab"){var f=$$("a[href],button,select",drawer).filter(function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+narrow.addEventListener&&narrow.addEventListener("change",function(){if(!narrow.matches)closeMenu(false);req();});
+
+/* language */
+function language(){
+  if(sel){$$(".langtext").forEach(function(d){d.hidden=d.dataset.lang!==sel.value;});document.documentElement.lang=sel.value;if(sel2)sel2.value=sel.value;}
+  $$(".langtext:not([hidden])").forEach(stepify);
+  i18n();meta();index();req();}
+placeInto(document.getElementById("description-text"));placeInto(document.getElementById("features-body"));
+if(sel){var saved="";try{saved=localStorage.getItem(storageKey)||"";}catch(e){}
+  var options=Array.from(sel.options);var choice=options.find(function(o){return o.value===saved;})||options.find(function(o){return /^en(?:[-_]|$)/i.test(o.value)||/^English$/i.test(o.textContent.trim());});if(choice)sel.value=choice.value;
+  var holder=document.getElementById("dr-sel");if(holder){sel2=sel.cloneNode(true);sel2.id="doclang2";sel2.value=sel.value;holder.replaceWith(sel2);}
+  function chosen(v){sel.value=v;try{localStorage.setItem(storageKey,sel.value);}catch(e){}language();}
+  sel.addEventListener("change",function(){chosen(sel.value);});
+  if(sel2)sel2.addEventListener("change",function(){chosen(sel2.value);});}
+
+var extra=document.getElementById("extra-links"),extraM=document.getElementById("extra-links-m"),seenPages=new Set();
+document.querySelectorAll("#repository-files a[href],#description-text a[href],#langtexts a[href],#features a[href]").forEach(function(a){
+  if(a.classList.contains("next"))return;
+  var url;try{url=new URL(a.getAttribute("href"),document.baseURI);}catch(e){return;}
+  if(!/\.html?$/i.test(url.pathname)||seenPages.has(url.href))return;seenPages.add(url.href);
+  [extra,extraM].forEach(function(box){if(!box)return;var copy=a.cloneNode(true);copy.className="lv1";box.appendChild(copy);});
+});
+if(extra&&extra.children.length){document.getElementById("extra-pages").hidden=false;document.getElementById("extra-m").hidden=false;}
+language();
+var description=document.getElementById("description-text").textContent.trim().replace(/\s+/g," ");if(description)document.getElementById("header-description").textContent=description.length>120?description.slice(0,117)+"…":description;
+H();req();
+})();
+var modal=document.getElementById("viewer"),img=document.getElementById("v-img"),link=document.getElementById("v-link"),stage=document.getElementById("v-stage"),vt=document.getElementById("v-title"),scale=1,fitW=0;
+function apply(){if(scale<=1){scale=1;img.style.maxWidth=img.style.maxHeight=img.style.width="";return;}img.style.maxWidth="none";img.style.maxHeight="none";img.style.width=Math.round(fitW*scale)+"px";}
+function zoom(f){if(scale===1)fitW=img.getBoundingClientRect().width;scale=Math.min(8,Math.max(1,scale*f));apply();}
+function shut(){modal.close();}
+document.getElementById("application").addEventListener("click",function(e){var picture=e.target.closest(".shot img,.gallery img,.posters img");if(!picture)return;e.preventDefault();scale=1;apply();img.src=picture.src;img.alt=picture.alt;link.href=picture.src;vt.textContent=picture.alt;modal.showModal();stage.scrollTop=stage.scrollLeft=0;});
+document.getElementById("v-in").onclick=function(){zoom(1.25);};document.getElementById("v-out").onclick=function(){zoom(.8);};document.getElementById("v-fit").onclick=function(){scale=1;apply();};document.getElementById("v-close").onclick=shut;
+modal.addEventListener("click",function(e){if(e.target===modal)shut();});stage.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:.83);}},{passive:false});
+
+</script>
+</body></html>

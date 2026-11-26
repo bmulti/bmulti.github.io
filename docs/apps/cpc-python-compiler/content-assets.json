@@ -1,0 +1,20 @@
+{
+  "splash": "images/splash-cpc-python-compiler-splash.webp",
+  "poster": "images/poster-cpc-python-compiler-workflow-poster.webp",
+  "logo": "images/logo-logo.png",
+  "favicon": "images/favicon-icon.png",
+  "poster:0": "images/poster-cpc-python-compiler-workflow-poster.webp",
+  "inventory-shot:0": "images/005-cpc-python-compiler-python-compiler-about-details.webp",
+  "inventory-shot:1": "images/006-cpc-python-compiler-python-compiler-about-overview.webp",
+  "inventory-shot:2": "images/007-cpc-python-compiler-python-compiler-code-browser.webp",
+  "inventory-shot:3": "images/008-cpc-python-compiler-python-compiler-compile-explorer.webp",
+  "inventory-shot:4": "images/009-cpc-python-compiler-python-compiler-config.webp",
+  "inventory-shot:5": "images/010-cpc-python-compiler-python-compiler-gateway-apps.webp",
+  "inventory-shot:6": "images/011-cpc-python-compiler-python-compiler-gateway-details.webp",
+  "inventory-shot:7": "images/012-cpc-python-compiler-python-compiler-gateway-edit-json.webp",
+  "inventory-shot:8": "images/013-cpc-python-compiler-python-compiler-log.webp",
+  "inventory-shot:9": "images/014-cpc-python-compiler-python-compiler-notes.webp",
+  "inventory-shot:10": "images/015-cpc-python-compiler-python-compiler-outputs.webp",
+  "inventory-shot:11": "images/016-cpc-python-compiler-python-compiler-ui-choices.webp",
+  "inventory-shot:12": "images/017-cpc-python-compiler-python-compiler-ui-choices-size-version.webp"
+}

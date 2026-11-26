@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_github_publisher-sorted.index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_github_publisher-sorted.index.html</h1><pre class="report">source_file = cpc_github_publisher.py
+source_modified = 2026-11-20 16:29:29
+name(parameters) -&gt; return  [decorators]    first line   (classes: first-last)
+
+add_repository_copies(folder, sources, stem)    3067
+app_dir()    513
+check_tools(log=None)    1113
+clean_version(v)    696
+compiler_output_slug(value)    357
+control_file_paths(folder)    3113
+copy_managed_files(generated, repository, log)    1178
+copy_selected_files(project, output)    828
+default_project(name=&#x27;New Application&#x27;)    665
+default_state()    683
+eligible_for_upload(project)    3132
+enable_pages(owner, portfolio, repository, log)    1247
+ensure_repo(owner, name, visibility, description, workspace, log)    1130
+file_image_size(path)    3100
+full_html(title, body, css_href=&#x27;styles.css&#x27;, root_prefix=&#x27;&#x27;)    761
+generate_portfolio(projects, owner, portfolio, workspace)    1073
+generate_project(project, owner, portfolio, workspace)    984
+git_publish(repository, message, log)    1207
+github_pages_url(owner, portfolio)    709
+image_paths(project, dest)    715
+load_uploads(workspace, projects=None)    549
+locate_compiler_executable(project)    872
+make_release(project, output)    931
+matching_associated_files(source)    363
+metadata_from_python(filename)    492
+notes_text(project, lang, info)    749
+paragraphs(s)    451
+part_a_directories(root)    3156
+part_a_file_inventory(folder, record)    3196
+part_a_file_type(path)    3178
+part_a_language(path)    3191
+part_a_matched_files(record, routes, mode=&#x27;starts_with&#x27;, recursive=False, needle=None)    3248
+project_url(owner, project)    701
+publish_application(project, owner, portfolio, workspace, log)    1219
+publish_portfolio(projects, owner, portfolio, workspace, log, portfolio_template=None)    1259
+publish_release(project, owner, generated, log)    1228
+release_url(owner, project)    705
+render_application(project, owner, portfolio, lang, images, site_prefix=&#x27;&#x27;)    768
+render_catalogue(projects, owner, portfolio)    1038
+render_local_template(project, template_file)    3144
+render_readme(project, owner, image_map)    810
+repository_file_counts(folder)    630
+repository_stem(project)    3059
+run_cmd(args, cwd=None, log=None)    1100
+safe_managed_target(repository, rel)    1160
+safe_url(value)    455
+scan_source_apps(folder, recursive=False, py_only=True)    379
+set_repository_enabled(folder, enabled)    587
+sha256(path)    466
+slugify(s)    442
+text_html(s)    447
+translation_info(project, lang)    740
+unique_path_name(name)    484
+update_progress(workspace, project, status, stage, percent, message=&#x27;&#x27;, error=&#x27;&#x27;)    646
+upload_folder(workspace, project)    520
+upload_path(workspace, project)    531
+uploaded_files(generated)    654
+valid_code(code)    488
+verify_visibility(owner, name, desired, log)    1122
+write_json(path, obj)    480
+write_text(path, data)    474
+write_upload(workspace, project)    536
+class PublisherApp(BaseWindow)    1291-2971
+    __init__(self)    1294
+    _config_browse(self, variable)    1336
+    _remove_recent(self)    1341
+    add_files(self, kind, paths=None)    1348
+    add_folder(self)    1368
+    add_language(self)    1397
+    add_matching_files(self)    1415
+        commit()    1461
+    add_project(self)    1468
+    add_screenshots(self, paths=None)    1484
+    apply_project_form(self)    1502
+    attach_notes(self)    1517
+    browse_project_file(self, key)    1528
+    browse_repository_root(self)    1534
+    browse_source_directory(self)    1540
+    build_ui(self)    1547
+    capture_screenshot(self)    1615
+    change_file_target(self)    1635
+    change_repository_root(self)    1647
+    check_github(self)    1658
+        task()    1659
+    clear_log(self)    1665
+    close_app(self)    1670
+    create_config_tab(self)    1677
+    create_docs_tab(self)    1793
+    create_files_tab(self)    1806
+    create_languages_tab(self)    1832
+    create_log_tab(self)    1862
+    create_portfolio_tab(self)    1868
+    create_projects_tab(self)    1882
+    create_publish_tab(self)    1947
+    create_shots_tab(self)    1968
+    create_source_apps_tab(self)    2009
+    current_project(self)    2050
+    delete_project(self)    2053
+    disable_repository(self)    2065
+    drop_files(self, event)    2080
+    drop_screenshots(self, event)    2088
+    enable_repository(self)    2092
+        enable()    2109
+    file_selection(self)    2118
+    import_python(self, filename=None)    2123
+    import_source_selected(self)    2152
+    load_project_form(self, project)    2164
+    load_publish_flags(self, project)    2175
+    load_shot_label(self)    2192
+    load_translation(self, lang)    2202
+    locale_change(self, _event=None)    2211
+    log(self, message)    2216
+    move_screenshot(self, change)    2219
+    on_project_selected(self, _event=None)    2233
+    open_folder(self, path)    2252
+    open_notes(self)    2260
+    open_site(self)    2267
+    open_upload_folder(self)    2273
+    open_workspace(self)    2279
+    paste_screenshot(self)    2282
+    populate_source_apps(self)    2299
+    prepare_portfolio(self)    2313
+    prepare_project(self)    2328
+    preview_application(self)    2341
+    preview_image(self, filename)    2352
+    preview_portfolio(self)    2364
+    preview_selected_file(self, _event=None)    2372
+    process_events(self)    2392
+    project_snapshot(self)    2473
+    refresh_files(self)    2483
+    refresh_languages(self)    2508
+    refresh_project_json(self)    2522
+    refresh_projects(self, keep_id=None)    2538
+    refresh_shots(self)    2566
+    refresh_source_apps(self)    2602
+        scan()    2621
+    remove_file(self)    2630
+    remove_language(self)    2637
+    remove_screenshot(self)    2648
+    save_captured_image(self, image)    2656
+    save_config_only(self)    2668
+    save_shot_label(self, quiet=False, lang=None)    2681
+    save_state(self)    2697
+    save_translation(self, quiet=False)    2747
+    select_shot(self, index)    2759
+    select_window_capture(self)    2765
+        capture_selected()    2793
+        each_window(hwnd, _)    2773
+    set_poster(self)    2812
+    shot_change_lang(self, _event=None)    2826
+    source_directory_default(self)    2831
+    source_directory_up(self)    2839
+    start_publish(self, action)    2845
+        operation()    2883
+    tab_changed(self, _event=None)    2930
+    toggle_file(self)    2942
+    worker(self, task)    2960
+        go()    2965
+class PublisherAppPartA(BaseWindow)    3280-4821
+    __init__(self)    3283
+    _attach_part_a_notes(self)    3335
+    _browse_manager_files(self)    3344
+    _build_config(self)    3350
+    _build_directories(self)    3423
+    _build_file_manager(self)    3445
+    _build_github(self)    3487
+    _build_github_controls(self)    3510
+    _build_github_pages(self)    3530
+    _build_github_publish(self)    3562
+    _build_github_upload(self)    3583
+    _build_part_a(self)    3601
+    _build_repo_edit(self)    3625
+    _build_repo_files(self, tab)    3652
+    _build_repositories(self)    3664
+    _config_browse(self, variable)    3712
+    _copy_files(self, paths)    3717
+    _file_choice(self)    3738
+    _filter_repositories(self, keep_id=None)    3743
+    _load_page_settings(self)    3776
+    _load_pages_template(self)    3787
+    _load_project(self, p)    3797
+    _manager_copy(self, paths)    3822
+    _manager_selected(self)    3835
+    _portfolio_selection(self)    3842
+    _remember_directory(self, path)    3851
+    _selected_directory(self)    3857
+    _selected_project(self)    3861
+    _show_contents(self, value)    3864
+    _start_upload_worker(self, checked)    3870
+        do_upload()    3875
+        pump()    3893
+        record(message)    3873
+    _tab_changed(self, _event=None)    3906
+    add_files(self)    3909
+    add_manager_files(self)    3914
+    browse_repository_root(self)    3954
+    change_repository_root(self)    3961
+    check_eligible_uploads(self)    3975
+    check_pages_eligible(self)    3980
+    clear_upload_checks(self)    3986
+    close_app(self)    3990
+    copy_manager_matches(self)    3994
+    copy_matched(self)    4002
+    current_project(self)    4007
+    delete_manager_files(self)    4010
+    disable_repository(self)    4037
+    drop_files(self, event)    4058
+    drop_manager_files(self, event)    4061
+    enable_repository(self)    4064
+    explore_directory(self)    4083
+    explore_manager(self)    4088
+    explore_repository(self)    4093
+    find_manager_files(self)    4098
+    find_matches(self)    4122
+    include_github_control(self)    4136
+    load_github_control(self, _event=None)    4140
+    log(self, message)    4152
+    new_github_text(self)    4160
+    on_project_selected(self, _event=None)    4182
+    open_folder(self, path)    4189
+    preview_manager_file(self, _event=None)    4198
+    preview_pages(self)    4222
+    preview_publish_page(self)    4246
+    preview_selected_file(self, _event=None)    4268
+    preview_selected_uploads(self)    4289
+    protect_local_json(self)    4303
+    refresh_directories(self)    4320
+    refresh_file_manager(self)    4336
+    refresh_files(self)    4356
+    refresh_github_controls(self)    4371
+    refresh_pages_list(self)    4385
+    refresh_portfolio_templates(self)    4403
+    refresh_project_json(self)    4415
+    refresh_repositories(self)    4423
+    refresh_selected_files(self)    4448
+    refresh_template_list(self)    4454
+    refresh_upload_list(self)    4468
+    remove_recent(self)    4480
+    rename_file(self)    4485
+    rename_manager_file(self)    4510
+    save_config_only(self)    4539
+        unique_lines(widget, current=&#x27;&#x27;)    4555
+    save_github_control(self)    4597
+    save_page_settings(self)    4613
+    save_portfolio_template(self)    4634
+    save_project_json(self)    4654
+    save_repository(self)    4671
+    select_github_repository(self)    4694
+    select_manager_repository(self)    4704
+    toggle_file(self)    4715
+    toggle_manager_files(self)    4729
+    toggle_pages_check(self, _event=None)    4733
+    toggle_portfolio_membership(self)    4743
+    toggle_upload_check(self, _event=None)    4756
+    upload_checked_repositories(self)    4767
+    upload_portfolio_pages(self)    4780
+        pump()    4807
+        work()    4799
+    use_recent(self)    4818
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

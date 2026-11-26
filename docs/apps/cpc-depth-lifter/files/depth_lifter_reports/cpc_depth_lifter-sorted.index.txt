@@ -1,0 +1,232 @@
+source_file = cpc_depth_lifter.py
+source_modified = 2026-11-23 10:35:51
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+_app_dir()    364
+_body_start(lines, node)    1748
+_code_view_config(theme='light', **override)    1374
+_dotted(node)    1158
+_flat(text)    685
+_header_floor(lines)    1655
+_is_def(node)    1744
+_is_real_import(node)    1665
+_load_html_template(filename, fallback)    1414
+_manifest_path()    613
+_preview(node, limit=50)    844
+_signature_parts(node)    689
+_sort_body(lines, body, lo, hi, module_level)    1759
+_target_names(target)    852
+_vars_counts(node, counts)    1302
+_vars_has_content(node)    933
+ai_attach_line(name)    551
+ai_block(title, first, last, text)    545
+ai_files_in(folder)    536
+attach(parent, context=None)    1905
+backup_file(path, reason='')    625
+build_index_block(records, source_file, modified, insert_at, lead_blank, cautions=())    1698
+    shift(number)    1711
+calls_count(node)    1260
+calls_lines(root)    1271
+    callee_lines(node, indent)    1274
+    render(node, level)    1278
+calls_text(root, source_file, modified)    1296
+calls_tree(tree)    1167
+    collect(statements)    1218
+    defs_in(statements)    1229
+    describe(call, class_methods, local_names)    1211
+    fill(owner, statements, class_methods, local_names)    1239
+    local_names_of(function)    1179
+    make(kind, name, node)    1174
+    origin(dotted, class_methods, local_names)    1193
+caution_lines(tree)    1086
+caution_summary(tree)    1100
+code_page_html(records, code, source_file, modified, selected_ids=None, theme='light')    1507
+deep_merge(base, update)    505
+duplicate_defs(tree)    1058
+    exempt(node)    1063
+    scan(statements, scope)    1070
+externals_lines(root, tree)    1112
+    names_of(where)    1128
+    walk(node, path)    1117
+externals_text(root, tree, source_file, modified)    1152
+find_insert_index(code, tree)    1671
+format_size(num_bytes)    815
+format_time(timestamp)    824
+friendly_age(seconds)    564
+html_page_shell(title, content, theme='light', extra_css='', extra_js='', **config)    1426
+import_info(tree)    984
+import_origin(item)    1016
+import_text(item)    1009
+imports_report(tree)    1025
+    row(item)    1035
+index_block_range(code)    831
+index_data(records, source_file, modified)    805
+index_entries(records, shift=None)    788
+index_text(records, source_file, modified)    800
+install_crash_log(root)    1918
+    handler(exc_type, exc, tb)    1922
+install_file_drop(window, callback)    1837
+    make_proc(previous)    1862
+        wndproc(handle, message, wparam, lparam)    1863
+lift_code(code, source_file, modified)    1722
+line_number_from_index_line(text)    425
+list_backups()    647
+load_config()    515
+log_exception(exc_type, exc, tb)    586
+log_message(text)    575
+main(argv=None)    1935
+name_key(name)    680
+ordered_records(records)    768
+    visit(pid, level)    775
+parse_args(argv=None)    1912
+prompt_file_name(name)    555
+python_html_lines(code)    1443
+python_source_page_html(code, title, theme='light', indexed=False)    1448
+read_backup_manifest()    617
+read_python_text(path)    590
+remove_index_block(code)    1633
+report_page_html(text, title, theme='light')    1438
+save_config(cfg)    530
+set_sort_flag(value)    675
+signature_text(record)    754
+sorted_code_from_ast(code)    1826
+statistics_lines(code, tree, records)    1312
+    add(label, value)    1326
+structure_records(tree)    704
+    walk(node, depth, parent, pid)    708
+vars_count(node)    937
+vars_lines(root)    941
+    entry(record, level)    945
+    render(node, level)    955
+vars_text(root, source_file, modified)    975
+vars_tree(tree, skip=None)    862
+    add(owner, name, kind, node, value='', annotation='')    872
+    make(kind, name, node=None)    867
+    self_attributes(owner, function)    882
+    walk(statements, owner)    895
+write_python_text(path, text, encoding, newline=None)    607
+write_report_index(directory, name='index.html', theme='light')    1565
+    entry(path, title, tag='')    1574
+    ordered(pattern)    1570
+class DepthLifterApp(cct.TreeviewMixin, ttk.Frame)    1947-3948
+    __init__(self, master, embedded=False, host_context=None, initial_path=None)    1948
+    _age_tick(self)    2024
+    _ai_current_label(self)    2028
+    _ai_insert(self, block)    2031
+    _ai_make_source(self, label, path=None)    2038
+    _ai_refresh_saved(self)    2050
+    _ai_refresh_uploads(self)    2063
+    _ai_rescan(self)    2073
+    _ai_shown(self)    2095
+    _ai_source_title(self, label)    2101
+    _ai_stage(self, label)    2107
+    _ai_sync(self, label)    2128
+    _ai_tab_changed(self, _event=None)    2147
+    _apply_theme(self)    2153
+    _attach_notes(self)    2165
+    _build_ai_tab(self)    2181
+    _build_all(self)    2247
+    _build_backups_tab(self)    2294
+    _build_config_tab(self)    2310
+    _build_gateway_tab(self)    2337
+    _build_publish_tab(self)    2347
+    _build_sorted(self, source_file, modified)    2388
+    _build_structure_tab(self)    2402
+    _build_text_tabs(self)    2421
+    _build_ui(self)    2454
+    _build_ui_choices_tab(self)    2541
+    _build_window(self)    2564
+    _busy_end(self)    2570
+    _busy_start(self, text)    2579
+    _clear_structure(self)    2592
+    _clear_tabs(self, keys)    2599
+    _confirm_discard(self)    2604
+    _copy_text(self, widget)    2613
+    _dir_chosen(self, _event=None)    2619
+    _dirty_tabs(self)    2627
+    _dropped(self, paths)    2632
+        run()    2637
+    _enable_drop(self)    2651
+    _error(self, title, message)    2665
+    _get_text(self, key)    2672
+    _goto_line(self, key, line)    2675
+    _hide_function(self)    2688
+    _index_paths(self, suffix='')    2693
+    _jump_from_index(self, event, key, target)    2697
+    _load_file(self, file_path)    2707
+    _on_close(self)    2729
+    _open_file(self, path)    2733
+    _open_folder(self, path)    2740
+    _process_one(self, path)    2751
+        step(label, action)    2763
+    _publish_code_page(self, directory, selected_only=False)    2790
+    _publish_directory_edited(self)    2811
+    _refresh_backup_list(self)    2815
+    _refresh_edit_marks(self)    2831
+    _refresh_report_list(self)    2841
+    _remember_dir(self, directory)    2867
+    _report_open(self, event)    2882
+    _restore_tab(self)    2888
+    _save_html_theme(self)    2898
+    _save_publish_directory(self, directory=None)    2902
+    _schedule_marks(self, _event=None)    2908
+    _scrolled_frame(self, parent, padding=0)    2917
+    _search_bar(self, bar, text)    2933
+        next_hit(_event=None)    2979
+        run(*_args)    2944
+    _select_tab(self, label)    2999
+    _set_text(self, key, value)    3009
+    _sort_flag_changed(self)    3019
+    _source_modified(self)    3027
+    _stage(self, text)    3035
+    _structure_clicked(self, event)    3044
+    _tab_changed(self, _event=None)    3055
+    _tab_label(self, tab_id, book=None)    3074
+    _text_widget(self, parent, editable=True, buttons=(), key=None)    3077
+        edited(_event=None)    3133
+        gutter_wheel(event)    3124
+        refresh_gutter()    3113
+        scrolled(first, last)    3094
+        sync_hidden()    3106
+    _update_age(self)    3148
+    _update_details(self, code)    3158
+    _write_report_html(self, path, text)    3168
+    about_text(self)    3181
+    ai_add_file(self, label)    3212
+    ai_add_selection(self, label)    3225
+    ai_clear(self)    3240
+    ai_clear_uploads(self)    3247
+    ai_load(self)    3261
+    ai_open_upload_folder(self)    3278
+    ai_remove_upload(self)    3282
+    ai_save(self)    3292
+    apply_ui_choices(self)    3312
+    browse_publish_directory(self)    3319
+    choose_file(self)    3325
+    explore_dir(self)    3335
+    export_html_reports(self)    3342
+    insert_index(self, key)    3391
+    load_file(self, file_path)    3417
+    make_about(self)    3430
+    make_calls(self)    3440
+    make_externals(self)    3459
+    make_index(self, key='index', write=True)    3476
+    make_vars(self)    3511
+    open_backups_folder(self)    3530
+    open_publish_folder(self)    3534
+    open_report_index(self)    3541
+    process_files(self, paths)    3556
+    publish_structure(self, update_index=False, quiet=False, selected_only=None)    3605
+    refresh_file(self)    3673
+    refresh_structure(self)    3681
+    restore_backup(self)    3709
+    save_about(self)    3737
+    save_calls(self)    3753
+    save_config_now(self)    3774
+    save_externals(self)    3791
+    save_index(self, key='index')    3812
+    save_vars(self)    3832
+    save_version(self, key, as_new=False)    3855
+    show_function(self, record)    3886
+    shutdown(self)    3922
+    sort_code(self)    3940

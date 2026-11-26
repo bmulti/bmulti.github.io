@@ -1,0 +1,84 @@
+Python Code Depth Lifter 4.7
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    X:\cc_lib\_pub\cpc_python_compiler\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_python_compiler.py
+Modified    2026-11-22 16:42:17
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 19 of 37 imports do not name the source file at the call: from pathlib import Path, from datetime import datetime, from pathlib import Path, from tkinter import filedialog, from tkinter import messagebox, from tkinter import ttk ...
+
+Statistics
+    Lines                         5535   (code 4981, comments 116, blank 438)
+    Classes                       1
+    Functions and methods         249   (module level 3, methods 226, nested 20, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 20.0   median 12   shortest 2 (_code_folder_entered)   longest 237 (__init__)
+    Longest functions             __init__ 237, _build_config_tab 218, _run_compile_job 205, _show_code_preview 102, rebuild_outputs 92
+    Over 50 lines                 19   (__init__, _build_config_tab, _run_compile_job, _show_code_preview, rebuild_outputs, _build_code_browser_tab, load_gateway, _explorer_update_gateway_json)
+    Parameters per function       average 0.8   most 7 (_package_inno)
+    With a docstring              77 of 249   (30%)   module docstring: no
+    With a return type            0 of 249   (0%)
+    Decorated                     21
+    Variables                     module 33, class 3, self attributes 127, in functions 872
+    Call sites                    3383   (1011 distinct callees)
+
+Imports
+    37 imports: 18 by module or alias, 19 by bare name, 0 star
+    The source file is named at the call for 48% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 263   used 22x
+    import ast                                     standard library               line 300   used 11x
+    import filecmp                                 standard library               line 301   used 1x
+    import json                                    standard library               line 302   used 16x
+    import os                                      standard library               line 303   used 65x
+    import queue                                   standard library               line 304   used 4x
+    import re                                      standard library               line 305   used 15x
+    import shutil                                  standard library               line 306   used 16x
+    import signal                                  standard library               line 307   used 1x
+    import subprocess                              standard library               line 308   used 26x
+    import sys                                     standard library               line 309   used 22x
+    import tempfile                                standard library               line 310   used 4x
+    import threading                               standard library               line 311   used 10x
+    import time                                    standard library               line 312   used 12x
+    import tkinter as tk                           standard library               line 313   used 76x
+    import zipfile                                 standard library               line 314   used 8x
+    import cpc_ui_choices as ui_choices            third party or your own file   line 322   used 2x
+    import gateway_controller                      third party or your own file   line 333   used 2x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 262   used 186x
+    from datetime import datetime                  standard library               line 315   used 4x
+    from pathlib import Path                       standard library               line 316   used 186x
+    from tkinter import filedialog                 standard library               line 317   used 12x
+    from tkinter import messagebox                 standard library               line 317   used 53x
+    from tkinter import ttk                        standard library               line 317   used 151x
+    from cpc_ui_theme import apply_theme           third party or your own file   line 326   used 2x
+    from cpc_ui_theme import normalize_theme_name  third party or your own file   line 326   used 3x
+    from cpc_ui_theme import theme_names           third party or your own file   line 326   used 1x
+    from cpc_ui_theme import density_names         third party or your own file   line 326   used 1x
+    from cpc_ui_theme import normalize_density_name third party or your own file   line 326   used 3x
+    from cpc_ui_theme import apply_app_icon        third party or your own file   line 326   used 1x
+    from cpc_ui_theme import theme_palette         third party or your own file   line 326   used 2x
+    from cpc_ui_state import select_tab_by_text    third party or your own file   line 330   used 2x
+    from cpc_ui_state import current_tab_text      third party or your own file   line 330   used 2x
+    from cpc_treeviews import build_treeview       third party or your own file   line 331   used 5x
+    from cpc_treeviews import insert_row           third party or your own file   line 331   used 6x
+    from cpc_treeviews import add_export_buttons   third party or your own file   line 331   used 5x
+    from gateway_controller import GatewayController third party or your own file   line 335   used 1x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    none

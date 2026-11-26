@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Six Mathematical Concepts in Artificial Intelligence and Nature | Mr Bmulti</title>
+<meta content="An illustrated-form mathematical essay comparing six neural-network phenomena with biological and physical systems, with a chapter index, relevant resources, and a searchable ESOL dictionary." name="description"/>
+<meta content="#0d2531" name="theme-color"/>
+
+<style>
+:root{color-scheme:light;--ink:#172733;--muted:#52616a;--paper:#fffaf1;--cream:#f4ebda;--line:#ded6c6;--deep:#0d1e2b;--gold:#d7a555;--sea:#317f83;--accent:#166c78}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:linear-gradient(120deg,#0a1a26,#163243 60%,#0a1a26);font-family:Georgia,'Times New Roman',serif;color:var(--ink);text-rendering:optimizeLegibility}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid #d7a555;outline-offset:4px}
+.progress{position:fixed;z-index:40;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#49bac5,#e5b86c)}
+.topbar{position:sticky;z-index:30;top:0;background:rgba(8,27,39,.97);border-bottom:1px solid rgba(222,197,145,.28);color:#fff;backdrop-filter:blur(12px)}
+.topbar-inner{max-width:1400px;margin:auto;min-height:65px;padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:43px;height:43px;object-fit:contain;border-radius:10px;border:1px solid #57616b}
+.brand-name{font:700 19px/1.06 system-ui,sans-serif;letter-spacing:.01em}.brand small{display:block;font:500 10px/1.5 system-ui,sans-serif;color:#d3dfdf;text-transform:uppercase;letter-spacing:.21em;margin-top:4px}
+.top-links{display:flex;align-items:center;gap:25px;font:600 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.top-links a{text-decoration:none;color:#dae5e2}.top-links a:hover{color:#fff}
+.top-links .site-link{border:1px solid #a98d5d;border-radius:4px;padding:9px 14px;color:#f3d6a4}
+.hero{background:radial-gradient(ellipse at 85% 24%,rgba(65,144,162,.34),transparent 50%),linear-gradient(135deg,#092034 10%,#172e35 62%,#1d3d48);color:#fff;overflow:hidden;border-bottom:3px solid #b9935b}
+.hero-shell{max-width:1400px;margin:auto;padding:76px 48px 76px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.85fr);gap:clamp(28px,5vw,85px);align-items:center}
+.eyebrow{font:700 11px/1.6 system-ui,sans-serif;color:#b7e0de;text-transform:uppercase;letter-spacing:.27em;margin:0 0 24px}
+.hero h1{font-size:clamp(49px,6vw,85px);font-weight:600;letter-spacing:-.046em;line-height:1.07;margin:0 0 20px;text-wrap:balance;color:#fff7e9}
+.hero-sub{font-size:clamp(18px,2.3vw,27px);font-style:italic;line-height:1.44;color:#e8c891;max-width:650px;margin:0 0 32px}
+.hero-blurb{color:#e7eded;line-height:1.8;font-size:17px;max-width:660px}.hero-blurb p{margin:0 0 18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;font:600 11px/1.45 system-ui,sans-serif;color:#cbdedb;letter-spacing:.1em;text-transform:uppercase}
+.hero-meta span{padding:8px 11px;border:1px solid rgba(201,224,218,.3);border-radius:3px}
+.hero-art{margin:0;position:relative;text-align:center}.hero-art:before{content:'';position:absolute;inset:5% -7% 0 4%;border:1px solid rgba(229,194,127,.32);transform:rotate(3deg);border-radius:5px;pointer-events:none}
+.hero-art img{position:relative;display:block;width:100%;max-width:480px;margin:auto;height:auto;max-height:650px;object-fit:contain;border:7px solid rgba(243,235,216,.13);box-shadow:0 28px 65px #07151cab;border-radius:5px}
+.hero-art figcaption{color:#c8d0d0;font:12px/1.5 system-ui,sans-serif;margin-top:14px;letter-spacing:.04em}
+.hero-art a{display:block}
+.page{max-width:1400px;margin:0 auto;background:var(--paper);box-shadow:0 20px 90px #0005;min-height:100vh}
+.page-layout{display:grid;grid-template-columns:minmax(195px,252px) minmax(0,1fr);gap:clamp(32px,4vw,70px);padding:60px clamp(28px,4vw,70px) 110px}
+.side{align-self:stretch}.toc-box{position:sticky;top:95px;max-height:calc(100vh - 120px);overflow:auto;padding:21px 18px;background:#f5ecdd;border-top:4px solid #bd9554;border-bottom:1px solid #d5c4aa;scrollbar-width:thin}
+.toc-title{margin:0 0 18px;font:700 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#806c4a}
+.toc-box nav{display:flex;flex-direction:column;gap:3px}.toc-box nav a{display:grid;grid-template-columns:28px 1fr;gap:7px;text-decoration:none;padding:8px 5px;font:500 12px/1.48 system-ui,sans-serif;color:#33444a;border-bottom:1px solid #e3d7c5}
+.toc-box nav a:hover,.toc-box nav a:focus{color:#07657a;background:#e9dccb}.toc-n{color:#9e7d4c;font-weight:700}
+.toc-bottom{font:italic 14px/1.6 Georgia,serif;margin:21px 4px 0;color:#6c5d47}
+.mobile-index{display:none}
+.article{min-width:0;max-width:900px}.article-intro{padding-bottom:12px}.article-intro .preface-tag{display:block;font:700 11px system-ui,sans-serif;letter-spacing:.2em;color:#b17c43;text-transform:uppercase;margin-bottom:22px}
+.article-intro .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.8;color:#2c3b42}
+.chapter{padding-top:52px;margin-top:43px;clear:both;border-top:1px solid var(--line);display:flow-root}.chapter:first-of-type{margin-top:30px}
+.chapter-line{display:flex;align-items:center;gap:16px}.chapter-number{font:700 11px system-ui,sans-serif;letter-spacing:.16em;color:#a97940;white-space:nowrap}.chapter-rule{height:1px;background:linear-gradient(90deg,#d1b989,transparent);width:92px}
+h2{margin:19px 0 25px;font-size:clamp(33px,3.4vw,48px);line-height:1.19;letter-spacing:-.027em;max-width:820px;font-weight:600;color:#182b35;text-wrap:balance}
+.chapter-body p{font-size:18px;line-height:1.88;margin:0 0 21px;color:#26353d;hyphens:auto}
+.chapter-body p:first-child::first-letter{font-size:1em}
+.chapter-body strong{color:#1a4852;font-weight:700}.chapter-body em{font-style:italic}
+.chapter-body a{color:#056b75;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.illustration{margin:24px 0 28px;background:#e9dfcc;border:1px solid #d8cbb8;padding:10px;box-shadow:0 14px 30px #19252a1c;break-inside:avoid;max-width:100%}
+.illustration img{width:100%;height:auto;display:block;object-fit:contain;max-height:none}.illustration .image-link{display:block;cursor:zoom-in;overflow:hidden}.illustration .image-link img{transition:transform .25s ease}.illustration .image-link:hover img{transform:scale(1.015)}
+.illustration figcaption{font:12px/1.6 system-ui,sans-serif;color:#596367;padding:10px 6px 3px;border-top:1px solid #d4c6b2;margin-top:9px}
+.illustration.is-right{float:right;width:min(44%,360px);margin:7px 0 28px 30px}.illustration.is-left{float:left;width:min(44%,360px);margin:7px 30px 28px 0}
+.illustration.is-wide{clear:both;width:100%;margin:35px 0 36px}.illustration.is-wide img{max-height:710px;object-fit:contain}
+.illustration--portrait.is-right{width:min(42%,355px)}
+.illustration--poster.is-right,.illustration--poster.is-left{width:min(43%,370px)}
+.chapter:nth-of-type(odd) h2{color:#1e3e46}
+.closing-quote{margin:64px 0 20px;border-top:1px solid #c8aa77;border-bottom:1px solid #c8aa77;padding:33px 4%;text-align:center;color:#21474f;font:italic clamp(23px,2.5vw,32px)/1.52 Georgia,serif}
+.footer{background:#0d2531;color:#f2ecdf;text-align:center;padding:55px 25px 50px;border-top:5px solid #c09b62}
+.footer img{width:62px;height:62px;object-fit:contain;border-radius:10px;margin-bottom:18px}
+.footer h2{color:#fff1d4;font-size:27px;margin:0 auto 12px}.footer p{max-width:600px;margin:12px auto;font:15px/1.7 system-ui,sans-serif;color:#c8d4d3}
+.footer a{color:#f3d09c}.footer small{font:12px system-ui,sans-serif;color:#93a5aa;display:block;margin-top:24px}
+.back{display:inline-block;color:#bce1de;text-decoration:none;margin-top:17px;font:600 12px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+@media(max-width:1050px){.hero-shell{grid-template-columns:minmax(0,1fr) minmax(300px,.76fr);padding:56px 32px}.page-layout{grid-template-columns:210px minmax(0,1fr);gap:30px;padding:45px 27px 85px}.chapter-body p{font-size:17px}.illustration.is-left,.illustration.is-right{width:min(47%,310px)}}
+@media(max-width:760px){.topbar-inner{padding:8px 15px}.brand-name{font-size:17px}.top-links{gap:10px}.top-links a:not(.site-link){display:none}.top-links .site-link{padding:8px;font-size:10px}.hero-shell{display:flex;flex-direction:column;padding:44px 23px 55px;gap:23px}.hero h1{font-size:clamp(43px,9vw,65px)}.hero-sub{font-size:21px}.hero-blurb{font-size:16px}.hero-art{max-width:470px}.hero-art img{max-height:none}.page-layout{display:block;padding:34px 24px 75px}.side{display:none}.mobile-index{display:block;margin-bottom:35px}.mobile-index details{border:1px solid #d6be97;background:#f1e4cf;padding:13px 18px}.mobile-index summary{cursor:pointer;font:700 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.mobile-index nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:18px}.mobile-index nav a{text-decoration:none;font:13px/1.5 system-ui,sans-serif;color:#285660}.mobile-index .toc-n{margin-right:6px}.chapter{padding-top:35px;margin-top:36px}.chapter h2{font-size:clamp(30px,7vw,40px)}.chapter-body p{font-size:17px;line-height:1.84}.illustration.is-right,.illustration.is-left{float:none;width:100%;max-width:440px;margin:24px auto 28px}.illustration.is-wide{margin:27px 0}.closing-quote{font-size:24px}}
+@media(max-width:480px){.page-layout{padding:28px 18px 55px}.hero-shell{padding:30px 18px 44px}.hero h1{font-size:43px}.hero-sub{font-size:18px}.hero-blurb p{font-size:15px}.hero-meta span{font-size:9px}.top-links .site-link{letter-spacing:0}.mobile-index nav{grid-template-columns:1fr}.chapter-body p{font-size:16.4px;line-height:1.78}.chapter{padding-top:30px}.chapter h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.illustration .image-link img{transition:none}}
+@media print{.topbar,.side,.mobile-index,.progress,.back{display:none!important}.hero{background:#fff!important;color:#222!important}.hero h1,.hero-sub,.hero-blurb,.eyebrow{color:#222!important}.hero-shell{padding:20px;display:block}.hero-art{width:240px;float:right;margin:0 0 20px 25px}.hero-art img{max-height:300px}.page{box-shadow:none}.page-layout{display:block;padding:0 25px}.article{max-width:100%}.chapter{page-break-before:auto}.illustration,.chapter h2{break-inside:avoid}.illustration{box-shadow:none}.footer{background:#fff;color:#222}.footer p,.footer h2{color:#222}}
+
+/* Editorial supplements: external directory and an accessible ESOL learning dictionary */
+#external-links,#dictionary{scroll-margin-top:92px}
+.page-index-anchor{scroll-margin-top:88px}
+.toc-special{font-weight:750!important;color:#0c6872!important;border-top:1px solid #bdac90!important;margin-top:8px!important}
+.vocab-toc{margin:14px 0 0;border:1px solid #d9c8af;background:#faf5eb;padding:7px 8px 10px}
+.vocab-toc summary{cursor:pointer;font:700 11px/1.55 system-ui,sans-serif;color:#2e6973;letter-spacing:.055em}
+.vocab-toc-inner{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.vocab-toc-inner a{padding:3px 6px;font:11px/1.45 system-ui,sans-serif;text-decoration:none;color:#2b4b50;background:#fff;border:1px solid #e4d9c7;border-radius:2px}
+.vocab-toc-inner a:hover{background:#e2efef;color:#064d5a}
+.supplement{padding-top:60px;margin-top:72px;border-top:2px solid #b7a27f;clear:both;display:flow-root}
+.supplement h2{font-size:clamp(33px,4vw,48px);line-height:1.15;letter-spacing:-.035em;color:#203e46;margin:0 0 22px}
+.supplement-lead{font:18px/1.85 Georgia,serif;color:#354b54;margin:0 0 27px}
+.resource-grid{list-style:none;padding:0;margin:22px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.resource-card{border:1px solid #d5c7b2;border-radius:4px;background:linear-gradient(165deg,#fffdf8,#f5ecdf);padding:22px;box-shadow:0 10px 21px #28404912;min-width:0}
+.resource-type{font:750 10px/1.5 system-ui,sans-serif;color:#867049;letter-spacing:.15em;text-transform:uppercase}
+.resource-card h3{font:700 20px/1.35 Georgia,serif;margin:11px 0 10px}.resource-card h3 a{color:#0b5b6b;text-decoration-thickness:1px;text-underline-offset:4px}
+.resource-card h3 a:hover{color:#af7236}.resource-card p{font:14px/1.66 system-ui,sans-serif;color:#4a5d62;margin:0 0 15px}
+.resource-card code{font:11px/1.5 ui-monospace,monospace;color:#6f6960;overflow-wrap:anywhere}
+.dictionary-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0;background:#eef2ee;border:1px solid #cbd8cf;padding:15px 17px}
+.dictionary-controls label{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.03em;color:#31525a}
+.dictionary-controls input{flex:1;min-width:170px;min-height:42px;border-radius:3px;border:1px solid #adc4bd;padding:10px 12px;font:15px system-ui,sans-serif;background:#fff;color:#153544}
+.dictionary-controls input:focus{outline:3px solid #d3a95f;outline-offset:1px}
+#dictionary-count{white-space:nowrap;font:700 12px/1.3 system-ui,sans-serif;color:#2c6e71}
+.dictionary-jumps{margin:8px 0 22px;background:#f4eadb;border:1px solid #dfc9a7;padding:14px 17px}
+.dictionary-jumps summary{font:700 13px/1.5 system-ui,sans-serif;color:#22535d;cursor:pointer}.dictionary-jumps nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.dictionary-jumps nav a{font:13px/1.4 system-ui,sans-serif;text-decoration:none;background:#fff;border:1px solid #d7cbbb;padding:6px 10px;border-radius:2px;color:#235f65}
+.dictionary-jumps nav a:hover{background:#e0efed}
+.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.word-card{scroll-margin-top:95px;background:#fffdf7;border:1px solid #d9d2c4;border-left:4px solid #3c8d8f;padding:20px 21px;min-width:0;box-shadow:0 6px 17px #1b33380e}
+.word-card:target{outline:3px solid #b88946;outline-offset:3px;background:#fff7df}
+.word-card[hidden]{display:none}.word-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.word-head h3{font:700 23px/1.2 Georgia,serif;color:#154b55;margin:0;overflow-wrap:anywhere}
+.word-type{font:italic 12px/1.5 Georgia,serif;color:#846c4c}
+.word-card p{font:14px/1.63 system-ui,sans-serif;color:#344b51;margin:0 0 11px}
+.word-card p span{font:800 10px/1.4 system-ui,sans-serif;color:#876b44;letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:3px}
+.word-card .word-example{font-style:italic;border-top:1px solid #e5ded0;padding-top:10px}
+.word-card .word-note{color:#446067}.word-up{font:700 10px/1.4 system-ui,sans-serif;color:#3a7478;text-decoration:none;letter-spacing:.02em}
+.word-no-results{font:16px/1.6 system-ui,sans-serif;color:#8c483c}
+.return-line{clear:both;margin:30px 0 0;text-align:right;font:700 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#226574}
+.return-line a{text-decoration:none}.return-line a:hover{text-decoration:underline}
+@media(max-width:920px){.resource-grid,.word-grid{grid-template-columns:1fr}.resource-card{padding:19px}}
+@media(max-width:760px){.vocab-toc{margin-top:14px}.vocab-toc-inner{gap:6px}.mobile-index nav a.toc-special{padding-top:7px}.supplement{padding-top:40px;margin-top:50px}.supplement h2{font-size:34px}.supplement-lead{font-size:16px}.resource-grid,.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dictionary-controls{align-items:stretch}.dictionary-controls label{width:100%}}
+@media(max-width:610px){.resource-grid,.word-grid{grid-template-columns:1fr}.dictionary-controls input{width:100%;flex-basis:100%}.dictionary-controls{gap:8px}.word-card{padding:17px}}
+@media print{.vocab-toc,.dictionary-controls,.dictionary-jumps,.word-up,.return-line{display:none!important}.word-grid{grid-template-columns:1fr 1fr}.resource-grid{grid-template-columns:1fr 1fr}.word-card{break-inside:avoid}.supplement{break-before:page}}
+.external-toc .vocab-toc-inner{display:flex;flex-direction:column;align-items:stretch}.external-toc .vocab-toc-inner a{display:block;overflow-wrap:anywhere}
+
+/* Mathematical content and self-contained visual elements */
+.brand-emblem{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;border:1px solid #8aabaf;background:#173c4a;color:#efd4a4;font:700 29px/1 Georgia,serif}
+.hero-art .equation-art{position:relative;max-width:480px;margin:auto;text-align:left;border:7px solid rgba(243,235,216,.13);background:linear-gradient(145deg,#102c38,#122936);border-radius:5px;padding:clamp(21px,3vw,38px);box-shadow:0 28px 65px #07151cab;color:#f7eddb}
+.equation-art .art-heading{font:700 11px/1.6 system-ui,sans-serif;color:#b7d3d4;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+.equation-art .art-row{display:grid;grid-template-columns:32px 1fr;gap:13px;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(245,222,178,.17)}
+.equation-art .art-row:last-child{border:0}
+.equation-art .art-n{color:#d3a05c;font:700 12px system-ui,sans-serif}
+.equation-art .art-eq{font:clamp(17px,2vw,23px)/1.5 Georgia,serif;letter-spacing:.006em;overflow-wrap:anywhere}
+.equation-art .art-foot{border-top:1px solid rgba(245,222,178,.2);padding-top:16px;margin-top:10px;font:12px/1.6 system-ui,sans-serif;color:#b7d3d4}
+.math-panel{clear:both;margin:25px 0 30px;padding:21px 26px;background:linear-gradient(135deg,#eef3ef,#f6f0e6);border-left:4px solid #3e8587;border-top:1px solid #d8dfd6;border-bottom:1px solid #d8dfd6;overflow-x:auto}
+.math-label{margin:0 0 12px;font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#346a74}
+.math-row{font:clamp(17px,2vw,23px)/1.6 Georgia,serif;color:#1e4149;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+.math-row sub,.math-row sup{font-size:.68em}
+.math-note{margin:10px 0 0!important;color:#506469!important;font:13px/1.7 system-ui,sans-serif!important}
+.chapter-body strong.lead-key{color:#205e66}
+@media(max-width:760px){.hero-art .equation-art{padding:25px}.math-panel{padding:17px 17px}.math-row{font-size:18px}}
+@media print{.hero-art .equation-art{box-shadow:none;border-color:#ccc;background:#fff;color:#222}.equation-art .art-row,.equation-art .art-heading,.equation-art .art-n,.equation-art .art-eq,.equation-art .art-foot{color:#222!important}.math-panel{break-inside:avoid}}
+</style>
+</head><body id="top"><div aria-hidden="true" class="progress" id="progress"></div>
+<header class="topbar"><div class="topbar-inner">
+<a aria-label="Back to the beginning" class="brand" href="#top"><span aria-hidden="true" class="brand-emblem">Σ</span><span><span class="brand-name">Mr Bmulti</span><small>Mathematics · Nature · Learning</small></span></a>
+<div class="top-links"><a href="#article">Read the essay</a><a href="#chapter-06">The final concept</a><a class="site-link" href="https://mrbmulti.com" rel="noopener" target="_blank">MrBmulti.com</a></div>
+</div></header>
+<div class="page"><section aria-labelledby="page-title" class="hero">
+<div class="hero-shell">
+<div class="hero-copy"><div class="eyebrow">A mathematical series of concepts · Christopher Patrick Cotton</div>
+<h1 id="page-title">Six Mathematical Concepts in Artificial Intelligence and Nature</h1>
+<p class="hero-sub">Unexplained regularities in learning, biology, and physics</p>
+<div class="hero-blurb"><p>Six apparently surprising behaviours of neural networks, considered alongside biological redundancy, energy landscapes, scaling laws, structural transformations, and physical phase transitions.</p></div>
+<div class="hero-meta"><span>Mathematics and AI</span><span>Biology and physics</span><span>Six open questions</span></div>
+</div>
+<figure class="hero-art"><div aria-label="Six connected mathematical concepts" class="equation-art" role="img">
+<div class="art-heading">A series of observations</div>
+<div class="art-row"><span class="art-n">01</span><span class="art-eq">P &gt; n</span></div>
+<div class="art-row"><span class="art-n">02</span><span class="art-eq">θ<sub>t+1</sub> = θ<sub>t</sub> − η∇L</span></div>
+<div class="art-row"><span class="art-n">03</span><span class="art-eq">L(N) ∝ N<sup>−α</sup></span></div>
+<div class="art-row"><span class="art-n">04</span><span class="art-eq">t<sub>generalize</sub> ≫ t<sub>fit</sub></span></div>
+<div class="art-row"><span class="art-n">05</span><span class="art-eq">θ<sup>*</sup> ∈ {θ : L(θ) ≈ 0}</span></div>
+<div class="art-row"><span class="art-n">06</span><span class="art-eq">N → N<sub>c</sub></span></div>
+<div class="art-foot">Each expression introduces a separate research question, not a proven universal law.</div>
+</div><figcaption>Mathematical observations and natural analogies</figcaption></figure>
+</div></section>
+<div class="page-layout">
+<aside class="side"><div class="toc-box"><p class="toc-title">Inside this essay</p><nav aria-label="Essay chapters and learning resources" id="page-index"><a href="#chapter-01"><span class="toc-n">01</span><span>Generalization Despite Overparameterization</span></a><a href="#chapter-02"><span class="toc-n">02</span><span>Optimization in a Landscape That Should Trap It</span></a><a href="#chapter-03"><span class="toc-n">03</span><span>Scaling Laws</span></a><a href="#chapter-04"><span class="toc-n">04</span><span>Grokking</span></a><a href="#chapter-05"><span class="toc-n">05</span><span>Implicit Regularization</span></a><a href="#chapter-06"><span class="toc-n">06</span><span>Emergent Abilities and Phase Transitions</span></a><a class="toc-special" href="#external-links"><span class="toc-n">↗</span><span>External learning links</span></a><a class="toc-special" href="#dictionary"><span class="toc-n">A–Z</span><span>ESOL dictionary · 42 terms</span></a></nav><details class="vocab-toc"><summary>ESOL word index</summary><div class="vocab-toc-inner"><a href="#word-adaptability">adaptability</a><a href="#word-algorithm">algorithm</a><a href="#word-analogy">analogy</a><a href="#word-capacity">capacity</a><a href="#word-configuration">configuration</a><a href="#word-convergence">convergence</a><a href="#word-crystallization">crystallization</a><a href="#word-descent">descent</a><a href="#word-dimension">dimension</a><a href="#word-double-descent">double descent</a><a href="#word-emergent-ability">emergent ability</a><a href="#word-energy-landscape">energy landscape</a><a href="#word-exponent">exponent</a><a href="#word-generalization">generalization</a><a href="#word-genome">genome</a><a href="#word-gradient-descent">gradient descent</a><a href="#word-grokking">grokking</a><a href="#word-implicit-regularization">implicit regularization</a><a href="#word-interpolation">interpolation</a><a href="#word-local-minimum">local minimum</a><a href="#word-loss-function">loss function</a><a href="#word-memorization">memorization</a><a href="#word-metabolic-rate">metabolic rate</a><a href="#word-model">model</a><a href="#word-non-convex">non-convex</a><a href="#word-nucleation">nucleation</a><a href="#word-optimization">optimization</a><a href="#word-overfitting">overfitting</a><a href="#word-overparameterization">overparameterization</a><a href="#word-parameter">parameter</a><a href="#word-phase-transition">phase transition</a><a href="#word-power-law">power law</a><a href="#word-protein-folding">protein folding</a><a href="#word-redundancy">redundancy</a><a href="#word-regularization">regularization</a><a href="#word-robustness">robustness</a><a href="#word-saddle-point">saddle point</a><a href="#word-scaling-law">scaling law</a><a href="#word-stationary-point">stationary point</a><a href="#word-threshold">threshold</a><a href="#word-uncertainty">uncertainty</a><a href="#word-weight">weight</a></div></details><details class="vocab-toc external-toc"><summary>External links · 8 sources</summary><div class="vocab-toc-inner"><a href="https://arxiv.org/abs/1912.02292" rel="noopener noreferrer" target="_blank">Deep Double Descent ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/9348663/" rel="noopener noreferrer" target="_blank">Protein Folding: The Energy Landscape Perspective ↗</a><a href="https://arxiv.org/abs/2001.08361" rel="noopener noreferrer" target="_blank">Scaling Laws for Neural Language Models ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC539293/" rel="noopener noreferrer" target="_blank">Metabolic Scaling: Consensus or Controversy? ↗</a><a href="https://arxiv.org/abs/2201.02177" rel="noopener noreferrer" target="_blank">Grokking: Generalization Beyond Overfitting ↗</a><a href="https://arxiv.org/abs/1710.10345" rel="noopener noreferrer" target="_blank">The Implicit Bias of Gradient Descent ↗</a><a href="https://arxiv.org/abs/2206.07682" rel="noopener noreferrer" target="_blank">Emergent Abilities of Large Language Models ↗</a><a href="https://arxiv.org/abs/2304.15004" rel="noopener noreferrer" target="_blank">Are Emergent Abilities a Mirage? ↗</a></div></details><p class="toc-bottom">Knowledge demands curiosity. Truth demands evidence. Wisdom demands humanity.</p></div></aside>
+<div class="article" id="article">
+<div class="mobile-index"><details id="mobile-page-index"><summary>Explore the chapters</summary><nav aria-label="Essay chapters and learning resources"><a href="#chapter-01"><span class="toc-n">01</span><span>Generalization Despite Overparameterization</span></a><a href="#chapter-02"><span class="toc-n">02</span><span>Optimization in a Landscape That Should Trap It</span></a><a href="#chapter-03"><span class="toc-n">03</span><span>Scaling Laws</span></a><a href="#chapter-04"><span class="toc-n">04</span><span>Grokking</span></a><a href="#chapter-05"><span class="toc-n">05</span><span>Implicit Regularization</span></a><a href="#chapter-06"><span class="toc-n">06</span><span>Emergent Abilities and Phase Transitions</span></a><a class="toc-special" href="#external-links"><span class="toc-n">↗</span><span>External learning links</span></a><a class="toc-special" href="#dictionary"><span class="toc-n">A–Z</span><span>ESOL dictionary · 42 terms</span></a></nav><details class="vocab-toc"><summary>ESOL word index</summary><div class="vocab-toc-inner"><a href="#word-adaptability">adaptability</a><a href="#word-algorithm">algorithm</a><a href="#word-analogy">analogy</a><a href="#word-capacity">capacity</a><a href="#word-configuration">configuration</a><a href="#word-convergence">convergence</a><a href="#word-crystallization">crystallization</a><a href="#word-descent">descent</a><a href="#word-dimension">dimension</a><a href="#word-double-descent">double descent</a><a href="#word-emergent-ability">emergent ability</a><a href="#word-energy-landscape">energy landscape</a><a href="#word-exponent">exponent</a><a href="#word-generalization">generalization</a><a href="#word-genome">genome</a><a href="#word-gradient-descent">gradient descent</a><a href="#word-grokking">grokking</a><a href="#word-implicit-regularization">implicit regularization</a><a href="#word-interpolation">interpolation</a><a href="#word-local-minimum">local minimum</a><a href="#word-loss-function">loss function</a><a href="#word-memorization">memorization</a><a href="#word-metabolic-rate">metabolic rate</a><a href="#word-model">model</a><a href="#word-non-convex">non-convex</a><a href="#word-nucleation">nucleation</a><a href="#word-optimization">optimization</a><a href="#word-overfitting">overfitting</a><a href="#word-overparameterization">overparameterization</a><a href="#word-parameter">parameter</a><a href="#word-phase-transition">phase transition</a><a href="#word-power-law">power law</a><a href="#word-protein-folding">protein folding</a><a href="#word-redundancy">redundancy</a><a href="#word-regularization">regularization</a><a href="#word-robustness">robustness</a><a href="#word-saddle-point">saddle point</a><a href="#word-scaling-law">scaling law</a><a href="#word-stationary-point">stationary point</a><a href="#word-threshold">threshold</a><a href="#word-uncertainty">uncertainty</a><a href="#word-weight">weight</a></div></details><details class="vocab-toc external-toc"><summary>External links · 8 sources</summary><div class="vocab-toc-inner"><a href="https://arxiv.org/abs/1912.02292" rel="noopener noreferrer" target="_blank">Deep Double Descent ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/9348663/" rel="noopener noreferrer" target="_blank">Protein Folding: The Energy Landscape Perspective ↗</a><a href="https://arxiv.org/abs/2001.08361" rel="noopener noreferrer" target="_blank">Scaling Laws for Neural Language Models ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC539293/" rel="noopener noreferrer" target="_blank">Metabolic Scaling: Consensus or Controversy? ↗</a><a href="https://arxiv.org/abs/2201.02177" rel="noopener noreferrer" target="_blank">Grokking: Generalization Beyond Overfitting ↗</a><a href="https://arxiv.org/abs/1710.10345" rel="noopener noreferrer" target="_blank">The Implicit Bias of Gradient Descent ↗</a><a href="https://arxiv.org/abs/2206.07682" rel="noopener noreferrer" target="_blank">Emergent Abilities of Large Language Models ↗</a><a href="https://arxiv.org/abs/2304.15004" rel="noopener noreferrer" target="_blank">Are Emergent Abilities a Mirage? ↗</a></div></details></details></div>
+<div class="article-intro"><span class="preface-tag">Six observations · six natural parallels</span>
+<p class="lead">Artificial intelligence presents several mathematical behaviours that appear to challenge simple expectations from classical statistics and optimization. Biology and physics contain their own examples of redundancy, structured search, scaling relationships, delayed transitions, process-driven selection, and emergent collective behaviour.</p>
+<p class="lead">This essay presents the six concepts as a sequence of mathematical observations. Each section states a compact relationship, explains the neural-network phenomenon, compares it with a natural process, and identifies the unanswered question. The parallels offer ways to think about these problems; they are not proofs of a common underlying cause.</p></div><section aria-labelledby="heading-01" class="chapter" id="chapter-01">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 01 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-01">Generalization Despite Overparameterization</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">P &gt; n</div><div class="math-row">L<sub>train</sub>(θ) ≈ 0</div><div class="math-row">E<sub>test</sub>(P) may fall again beyond the interpolation threshold</div>
+<p class="math-note">P is the number of model parameters; n is the number of training examples; E denotes prediction error.</p></div>
+<p>Classical statistical reasoning often warns that a model with more adjustable parameters than observations can fit random noise rather than discover a useful pattern. In an overparameterized neural network, the number of weights may greatly exceed the number of training examples, and the training loss can approach zero.</p><p>The surprising observation is <strong>double descent</strong>. As model complexity grows, test error can rise near the point where the model first fits the training data perfectly, then decline again as complexity increases further. The second fall is a measured phenomenon in some training settings, not a guarantee for every model or dataset.</p><p><strong class="lead-key">Natural parallel.</strong> Living systems have redundancy. Genomes, pathways, and neural circuits can contain overlapping functions, and different biological configurations may preserve similar outcomes. Such surplus can support robustness and adaptability when components fail or conditions change.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> Why does additional capacity sometimes improve predictions on unseen examples rather than simply increase memorization? Biological redundancy offers a comparison, but it does not by itself explain the neural-network mechanism.</p></div></section><section aria-labelledby="heading-02" class="chapter" id="chapter-02">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 02 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-02">Optimization in a Landscape That Should Trap It</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">θ<sub>t+1</sub> = θ<sub>t</sub> − η∇L(θ<sub>t</sub>)</div><div class="math-row">L : ℝ<sup>P</sup> → ℝ</div><div class="math-row">∇L(θ<sup>*</sup>) = 0 does not imply a global minimum</div>
+<p class="math-note">θ is the collection of weights; η is the learning rate; ∇L is the gradient of the loss.</p></div>
+<p>Training a neural network means repeatedly adjusting its weights to reduce a loss function. For a large network this happens in a non-convex, high-dimensional space, with many stationary points and potentially many local minima. Nevertheless, gradient-based optimization often finds solutions that perform well.</p><p><strong class="lead-key">Natural parallel.</strong> Levinthal’s paradox considers the astronomical number of possible protein shapes. A protein cannot ordinarily discover its folded structure by random sampling of every configuration, yet many proteins fold rapidly. Energy-landscape theory describes a biased, funnel-like organization that guides many possible folding routes toward stable structures.</p><p>Protein folding follows molecular physics rather than the gradient-descent algorithm used to train networks. The useful comparison is that an apparently impossible search can become manageable when the underlying landscape has exploitable structure.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> What geometric and dynamical properties make high-dimensional network optimization more effective than a naive count of possible traps would suggest? Results involving saddle points provide partial insight but do not give a complete theory for practical deep networks.</p></div></section><section aria-labelledby="heading-03" class="chapter" id="chapter-03">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 03 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-03">Scaling Laws</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">L(N) ≈ L<sub>∞</sub> + aN<sup>−α</sup></div><div class="math-row">L(D) ≈ L<sub>∞</sub> + bD<sup>−β</sup></div><div class="math-row">B(M) ≈ kM<sup>3/4</sup></div>
+<p class="math-note">N is model size; D is dataset size; M is body mass; B is metabolic rate. Exponents are empirical and context-dependent.</p></div>
+<p>Across substantial ranges of model size, training data, and computational resources, neural-network loss often follows smooth power-law trends. This makes scaling behaviour useful for estimating the results of larger training runs, even though the fitted exponents vary with the architecture, data, and experimental regime.</p><p><strong class="lead-key">Natural parallel.</strong> Kleiber’s law describes an approximate three-quarter-power relationship between metabolic rate and body mass in many biological comparisons. It is striking because organisms of very different sizes can exhibit systematic scaling rather than an arbitrary increase in energy use.</p><p>Network-based explanations of biological scaling have been developed, including models involving branching transport systems. Their scope and the universality of the three-quarter exponent remain disputed. Likewise, no single accepted derivation determines all empirical neural-network scaling exponents.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> Why do highly complex systems show stable power-law relationships across broad ranges of scale, and which assumptions determine the exponents in each domain? The resemblance is mathematical; the mechanisms need not be identical.</p></div></section><section aria-labelledby="heading-04" class="chapter" id="chapter-04">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 04 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-04">Grokking</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">A<sub>train</sub>(t<sub>fit</sub>) ≈ 1</div><div class="math-row">A<sub>test</sub>(t<sub>fit</sub>) ≪ A<sub>train</sub>(t<sub>fit</sub>)</div><div class="math-row">t<sub>generalize</sub> ≫ t<sub>fit</sub></div>
+<p class="math-note">A denotes accuracy; t_fit is the time when training accuracy becomes high; t_generalize is the later time when test accuracy improves.</p></div>
+<p>In certain controlled experiments, a neural network first reaches near-perfect training accuracy without performing well on unfamiliar examples. Training then continues with little visible change in that training metric. Much later, test accuracy can improve sharply as the system discovers a more general rule.</p><p><strong class="lead-key">Natural parallel.</strong> Supercooled water can remain liquid below its normal freezing temperature until nucleation initiates rapid crystallization. During metamorphosis, a caterpillar can undergo extensive internal reorganization while external observations reveal comparatively little. These are different processes, but each illustrates the difference between hidden structural changes and a visible transition.</p><p>In grokking, researchers investigate how learned representations and internal circuits evolve between memorization and generalization. A flat training-accuracy curve therefore need not mean that the network has stopped changing.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> Which measurable internal changes determine whether delayed generalization occurs, and can its timing be predicted from the optimization dynamics before test accuracy rises?</p></div></section><section aria-labelledby="heading-05" class="chapter" id="chapter-05">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 05 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-05">Implicit Regularization</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">𝒮 = {θ : L<sub>train</sub>(θ) = 0}</div><div class="math-row">θ<sub>GD</sub> ∈ 𝒮</div><div class="math-row">The optimization path influences which θ<sub>GD</sub> is selected</div>
+<p class="math-note">𝒮 is the set of exact training-data solutions; θ_GD denotes a solution reached by gradient descent.</p></div>
+<p>An overparameterized model may admit many distinct weight configurations that all fit the training set. The training objective alone therefore does not specify which of those solutions will be selected. Yet optimization algorithms can display consistent preferences for some types of solutions, even without an explicit penalty for complexity.</p><p><strong class="lead-key">Natural parallel.</strong> Stones on a beach often become smoother through repeated tumbling and abrasion. No instruction tells the process to create rounded stones; the resulting shapes reflect the selection pressure created by the physical dynamics.</p><p>In mathematics, this preference is called <strong>implicit regularization</strong> or implicit bias. Particular linear and simplified network models permit precise characterizations, but those results do not automatically extend to every deep architecture or training procedure.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> How do initialization, gradients, batch selection, and the geometry of the parameter space determine which fitting solution is reached, and why does that solution sometimes generalize well?</p></div></section><section aria-labelledby="heading-06" class="chapter" id="chapter-06">
+<div class="chapter-line"><span class="chapter-number">CHAPTER 06 / 06</span><span class="chapter-rule"></span></div>
+<h2 id="heading-06">Emergent Abilities and Phase Transitions</h2>
+<div class="chapter-body"><div aria-label="Mathematical relationships" class="math-panel" role="group"><div class="math-label">Mathematical sequence</div>
+<div class="math-row">A(N) may change sharply near N<sub>c</sub></div><div class="math-row">N<sub>c</sub> = an apparent scale threshold</div><div class="math-row">Observed sharpness may depend on the evaluation metric</div>
+<p class="math-note">A is measured task performance; N is model scale; N_c is a proposed threshold, not a universal constant.</p></div>
+<p>Some evaluated abilities of large neural networks appear to become visible only after model size crosses a particular threshold. A model that seems incapable at one scale can appear successful at a slightly larger one. However, a sharp jump in a reported score does not necessarily mean that the underlying ability changed discontinuously.</p><p><strong class="lead-key">Natural parallel.</strong> Physical phase transitions include water boiling and a magnet losing its ordered magnetism above the Curie temperature. Coordinated movement in a flock also illustrates how collective behaviour can depend on interactions and density. In physics, an order parameter can make a transition measurable.</p><p>For neural networks, some reported transitions become smoother when performance is measured differently. The analogy to thermodynamic phases is therefore a research question rather than evidence of an established shared mechanism.</p><p><strong class="lead-key">Unresolved mathematical question.</strong> Can a meaningful order parameter be defined for a learning capability, can genuine critical behaviour be distinguished from evaluation artifacts, and can any transition scale be predicted in advance?</p></div></section>
+<section aria-labelledby="external-heading" class="supplement external-section" id="external-links">
+<div class="chapter-line"><span class="chapter-number">FURTHER EXPLORATION</span><span class="chapter-rule"></span></div>
+<h2 id="external-heading">External Learning Links</h2>
+<p class="supplement-lead">The resources below provide further reading on the six mathematical concepts. They are selected research materials and reviews, not evidence that the biological parallels and neural-network phenomena share a single mechanism. External links require an internet connection.</p>
+<ul class="resource-grid"><li class="resource-card"><span class="resource-type">Deep learning</span><h3><a href="https://arxiv.org/abs/1912.02292" rel="noopener noreferrer" target="_blank">Deep Double Descent <span aria-hidden="true">↗</span></a></h3><p>Empirical study of a second decline in test error</p><code>arxiv.org</code></li><li class="resource-card"><span class="resource-type">Biophysics</span><h3><a href="https://pubmed.ncbi.nlm.nih.gov/9348663/" rel="noopener noreferrer" target="_blank">Protein Folding: The Energy Landscape Perspective <span aria-hidden="true">↗</span></a></h3><p>A review of folding through structured energy landscapes</p><code>pubmed.ncbi.nlm.nih.gov</code></li><li class="resource-card"><span class="resource-type">Neural scaling</span><h3><a href="https://arxiv.org/abs/2001.08361" rel="noopener noreferrer" target="_blank">Scaling Laws for Neural Language Models <span aria-hidden="true">↗</span></a></h3><p>Empirical power-law relationships for model scale, data, and compute</p><code>arxiv.org</code></li><li class="resource-card"><span class="resource-type">Biological scaling</span><h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC539293/" rel="noopener noreferrer" target="_blank">Metabolic Scaling: Consensus or Controversy? <span aria-hidden="true">↗</span></a></h3><p>An overview of the debate over biological scaling exponents</p><code>pmc.ncbi.nlm.nih.gov</code></li><li class="resource-card"><span class="resource-type">Learning dynamics</span><h3><a href="https://arxiv.org/abs/2201.02177" rel="noopener noreferrer" target="_blank">Grokking: Generalization Beyond Overfitting <span aria-hidden="true">↗</span></a></h3><p>The original controlled experiments describing delayed generalization</p><code>arxiv.org</code></li><li class="resource-card"><span class="resource-type">Optimization theory</span><h3><a href="https://arxiv.org/abs/1710.10345" rel="noopener noreferrer" target="_blank">The Implicit Bias of Gradient Descent <span aria-hidden="true">↗</span></a></h3><p>A mathematical study of algorithm-dependent selection in a simplified setting</p><code>arxiv.org</code></li><li class="resource-card"><span class="resource-type">Emergence</span><h3><a href="https://arxiv.org/abs/2206.07682" rel="noopener noreferrer" target="_blank">Emergent Abilities of Large Language Models <span aria-hidden="true">↗</span></a></h3><p>An early account of reported scale-dependent capabilities</p><code>arxiv.org</code></li><li class="resource-card"><span class="resource-type">Measurement</span><h3><a href="https://arxiv.org/abs/2304.15004" rel="noopener noreferrer" target="_blank">Are Emergent Abilities a Mirage? <span aria-hidden="true">↗</span></a></h3><p>A study of how evaluation metrics can create apparent abrupt transitions</p><code>arxiv.org</code></li></ul>
+<p class="return-line"><a href="#page-index">Back to the page index ↑</a></p>
+</section>
+<section aria-labelledby="dictionary-heading" class="supplement dictionary-section" id="dictionary">
+<div class="chapter-line"><span class="chapter-number">ENGLISH FOR SPEAKERS OF OTHER LANGUAGES</span><span class="chapter-rule"></span></div>
+<h2 id="dictionary-heading">ESOL Dictionary</h2>
+<p class="supplement-lead">A practical guide to 42 mathematical and scientific terms used in this essay. Read the meaning, study the example, and use the learning note to practise the concept. Each word has a direct link in the chapter index.</p>
+<div class="dictionary-controls"><label for="word-search">Search the dictionary</label><input aria-controls="word-grid" autocomplete="off" id="word-search" placeholder="Type a word or a meaning" type="search"/><span aria-live="polite" id="dictionary-count">42 terms</span></div>
+<details class="dictionary-jumps"><summary>Jump to a word · alphabetical index</summary><nav aria-label="Dictionary words"><a href="#word-adaptability">adaptability</a><a href="#word-algorithm">algorithm</a><a href="#word-analogy">analogy</a><a href="#word-capacity">capacity</a><a href="#word-configuration">configuration</a><a href="#word-convergence">convergence</a><a href="#word-crystallization">crystallization</a><a href="#word-descent">descent</a><a href="#word-dimension">dimension</a><a href="#word-double-descent">double descent</a><a href="#word-emergent-ability">emergent ability</a><a href="#word-energy-landscape">energy landscape</a><a href="#word-exponent">exponent</a><a href="#word-generalization">generalization</a><a href="#word-genome">genome</a><a href="#word-gradient-descent">gradient descent</a><a href="#word-grokking">grokking</a><a href="#word-implicit-regularization">implicit regularization</a><a href="#word-interpolation">interpolation</a><a href="#word-local-minimum">local minimum</a><a href="#word-loss-function">loss function</a><a href="#word-memorization">memorization</a><a href="#word-metabolic-rate">metabolic rate</a><a href="#word-model">model</a><a href="#word-non-convex">non-convex</a><a href="#word-nucleation">nucleation</a><a href="#word-optimization">optimization</a><a href="#word-overfitting">overfitting</a><a href="#word-overparameterization">overparameterization</a><a href="#word-parameter">parameter</a><a href="#word-phase-transition">phase transition</a><a href="#word-power-law">power law</a><a href="#word-protein-folding">protein folding</a><a href="#word-redundancy">redundancy</a><a href="#word-regularization">regularization</a><a href="#word-robustness">robustness</a><a href="#word-saddle-point">saddle point</a><a href="#word-scaling-law">scaling law</a><a href="#word-stationary-point">stationary point</a><a href="#word-threshold">threshold</a><a href="#word-uncertainty">uncertainty</a><a href="#word-weight">weight</a></nav></details>
+<div class="word-grid" id="word-grid"><article class="word-card" data-definition="the ability to change successfully in new conditions" data-word="adaptability" id="word-adaptability">
+<div class="word-head"><h3>adaptability</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the ability to change successfully in new conditions</p>
+<p class="word-example"><span>Example</span>Biological redundancy may improve adaptability</p>
+<p class="word-note"><span>Why learn it</span>Use this word to discuss how living or learning systems respond to change</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a sequence of steps used to solve a problem" data-word="algorithm" id="word-algorithm">
+<div class="word-head"><h3>algorithm</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a sequence of steps used to solve a problem</p>
+<p class="word-example"><span>Example</span>A network may eventually learn an algorithm instead of memorizing examples</p>
+<p class="word-note"><span>Why learn it</span>Recognize the difference between a procedure and a collection of facts</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a comparison that helps explain an idea" data-word="analogy" id="word-analogy">
+<div class="word-head"><h3>analogy</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a comparison that helps explain an idea</p>
+<p class="word-example"><span>Example</span>Protein folding offers an analogy for difficult optimization</p>
+<p class="word-note"><span>Why learn it</span>An analogy can be useful without proving that two systems are identical</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the amount of information or complexity a system can represent" data-word="capacity" id="word-capacity">
+<div class="word-head"><h3>capacity</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the amount of information or complexity a system can represent</p>
+<p class="word-example"><span>Example</span>A larger network has greater representational capacity</p>
+<p class="word-note"><span>Why learn it</span>This helps explain why increasing parameters can change model behaviour</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a particular arrangement of parts or settings" data-word="configuration" id="word-configuration">
+<div class="word-head"><h3>configuration</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a particular arrangement of parts or settings</p>
+<p class="word-example"><span>Example</span>Several weight configurations can fit the same data</p>
+<p class="word-note"><span>Why learn it</span>Use this term when discussing alternative designs that produce similar results</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the movement of a process toward a stable result" data-word="convergence" id="word-convergence">
+<div class="word-head"><h3>convergence</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the movement of a process toward a stable result</p>
+<p class="word-example"><span>Example</span>Gradient descent often reaches a useful solution</p>
+<p class="word-note"><span>Why learn it</span>This term describes progress toward a target rather than random movement</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the formation of an ordered solid structure" data-word="crystallization" id="word-crystallization">
+<div class="word-head"><h3>crystallization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the formation of an ordered solid structure</p>
+<p class="word-example"><span>Example</span>Rapid crystallization can follow a long period of supercooling</p>
+<p class="word-note"><span>Why learn it</span>Use this word for physical changes that create organized structures</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="movement toward lower values of a quantity" data-word="descent" id="word-descent">
+<div class="word-head"><h3>descent</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>movement toward lower values of a quantity</p>
+<p class="word-example"><span>Example</span>Gradient descent reduces a loss by following local slopes</p>
+<p class="word-note"><span>Why learn it</span>This word helps connect the mathematical method with its physical metaphor</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="an independent direction or variable in a mathematical space" data-word="dimension" id="word-dimension">
+<div class="word-head"><h3>dimension</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>an independent direction or variable in a mathematical space</p>
+<p class="word-example"><span>Example</span>A network with many weights has a high-dimensional parameter space</p>
+<p class="word-note"><span>Why learn it</span>Understanding dimensions helps make sense of large mathematical models</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a pattern in which test error falls again after rising near perfect training fit" data-word="double descent" id="word-double-descent">
+<div class="word-head"><h3>double descent</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a pattern in which test error falls again after rising near perfect training fit</p>
+<p class="word-example"><span>Example</span>Some networks exhibit double descent as they grow larger</p>
+<p class="word-note"><span>Why learn it</span>This phrase names an important exception to a simple overfitting picture</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a capability reported to appear at a particular scale" data-word="emergent ability" id="word-emergent-ability">
+<div class="word-head"><h3>emergent ability</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a capability reported to appear at a particular scale</p>
+<p class="word-example"><span>Example</span>An emergent ability may depend on the evaluation method</p>
+<p class="word-note"><span>Why learn it</span>Learn to distinguish observed measurements from assumptions about hidden mechanisms</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a representation of energy across possible configurations" data-word="energy landscape" id="word-energy-landscape">
+<div class="word-head"><h3>energy landscape</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a representation of energy across possible configurations</p>
+<p class="word-example"><span>Example</span>A folding protein moves through an energy landscape</p>
+<p class="word-note"><span>Why learn it</span>This image helps explain why many possible states need not require random search</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a number that indicates a power in a mathematical expression" data-word="exponent" id="word-exponent">
+<div class="word-head"><h3>exponent</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a number that indicates a power in a mathematical expression</p>
+<p class="word-example"><span>Example</span>The exponent in a scaling law controls how quickly a quantity changes</p>
+<p class="word-note"><span>Why learn it</span>Exponents allow different growth relationships to be compared</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="successful performance on examples not used during training" data-word="generalization" id="word-generalization">
+<div class="word-head"><h3>generalization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>successful performance on examples not used during training</p>
+<p class="word-example"><span>Example</span>Generalization improves when a network learns a reusable pattern</p>
+<p class="word-note"><span>Why learn it</span>Use this term to separate learning a rule from memorizing examples</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the complete set of genetic information in an organism" data-word="genome" id="word-genome">
+<div class="word-head"><h3>genome</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the complete set of genetic information in an organism</p>
+<p class="word-example"><span>Example</span>A genome may support overlapping biological functions</p>
+<p class="word-note"><span>Why learn it</span>This word connects heredity with the structure of living systems</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="an optimization method that adjusts values in the direction of lower loss" data-word="gradient descent" id="word-gradient-descent">
+<div class="word-head"><h3>gradient descent</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>an optimization method that adjusts values in the direction of lower loss</p>
+<p class="word-example"><span>Example</span>Gradient descent repeatedly updates model weights</p>
+<p class="word-note"><span>Why learn it</span>Understanding the method makes learning dynamics less mysterious</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a delayed improvement in generalization after training data has already been fitted" data-word="grokking" id="word-grokking">
+<div class="word-head"><h3>grokking</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a delayed improvement in generalization after training data has already been fitted</p>
+<p class="word-example"><span>Example</span>Grokking can appear long after training accuracy becomes high</p>
+<p class="word-note"><span>Why learn it</span>This term distinguishes a delayed learning transition from ordinary immediate progress</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a preference for certain solutions created by a training process without an explicit penalty" data-word="implicit regularization" id="word-implicit-regularization">
+<div class="word-head"><h3>implicit regularization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a preference for certain solutions created by a training process without an explicit penalty</p>
+<p class="word-example"><span>Example</span>Implicit regularization can affect which fitting solution is found</p>
+<p class="word-note"><span>Why learn it</span>This phrase explains why the optimization procedure itself matters</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="fitting the observed training examples exactly" data-word="interpolation" id="word-interpolation">
+<div class="word-head"><h3>interpolation</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>fitting the observed training examples exactly</p>
+<p class="word-example"><span>Example</span>At the interpolation threshold a model first fits its training data perfectly</p>
+<p class="word-note"><span>Why learn it</span>Use this term to understand where double descent can occur</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a point whose value is no greater than nearby values" data-word="local minimum" id="word-local-minimum">
+<div class="word-head"><h3>local minimum</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a point whose value is no greater than nearby values</p>
+<p class="word-example"><span>Example</span>A non-convex loss landscape can have many local minima</p>
+<p class="word-note"><span>Why learn it</span>This phrase helps describe why optimization initially looks difficult</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a numerical measure of prediction error or training mismatch" data-word="loss function" id="word-loss-function">
+<div class="word-head"><h3>loss function</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a numerical measure of prediction error or training mismatch</p>
+<p class="word-example"><span>Example</span>The loss function guides the updates of a neural network</p>
+<p class="word-note"><span>Why learn it</span>It identifies what is being minimized during training</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the retention of training examples without necessarily learning a useful rule" data-word="memorization" id="word-memorization">
+<div class="word-head"><h3>memorization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the retention of training examples without necessarily learning a useful rule</p>
+<p class="word-example"><span>Example</span>Memorization can precede grokking</p>
+<p class="word-note"><span>Why learn it</span>Learn this distinction to understand why training accuracy is insufficient</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the speed at which an organism uses energy" data-word="metabolic rate" id="word-metabolic-rate">
+<div class="word-head"><h3>metabolic rate</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the speed at which an organism uses energy</p>
+<p class="word-example"><span>Example</span>Metabolic rate often scales systematically with body mass</p>
+<p class="word-note"><span>Why learn it</span>This phrase helps connect mathematics with biological energy use</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a simplified or mathematical representation used to make predictions" data-word="model" id="word-model">
+<div class="word-head"><h3>model</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a simplified or mathematical representation used to make predictions</p>
+<p class="word-example"><span>Example</span>A large neural model can have billions of parameters</p>
+<p class="word-note"><span>Why learn it</span>Use this word to discuss systems without confusing them with the things represented</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="describing a mathematical surface that may have several valleys and peaks" data-word="non-convex" id="word-non-convex">
+<div class="word-head"><h3>non-convex</h3><span class="word-type">adjective</span></div>
+<p class="word-meaning"><span>Meaning</span>describing a mathematical surface that may have several valleys and peaks</p>
+<p class="word-example"><span>Example</span>Neural-network loss is generally non-convex</p>
+<p class="word-note"><span>Why learn it</span>This term explains why optimization guarantees can be difficult</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the first formation of a small stable region of a new physical phase" data-word="nucleation" id="word-nucleation">
+<div class="word-head"><h3>nucleation</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the first formation of a small stable region of a new physical phase</p>
+<p class="word-example"><span>Example</span>Nucleation can trigger freezing in supercooled water</p>
+<p class="word-note"><span>Why learn it</span>Understanding this word explains why visible transitions may be delayed</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the process of finding values that improve a chosen objective" data-word="optimization" id="word-optimization">
+<div class="word-head"><h3>optimization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the process of finding values that improve a chosen objective</p>
+<p class="word-example"><span>Example</span>Optimization adjusts weights to reduce loss</p>
+<p class="word-note"><span>Why learn it</span>It helps connect a mathematical target with the process used to reach it</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="learning training details that do not help with unseen examples" data-word="overfitting" id="word-overfitting">
+<div class="word-head"><h3>overfitting</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>learning training details that do not help with unseen examples</p>
+<p class="word-example"><span>Example</span>A network can overfit even when training accuracy is perfect</p>
+<p class="word-note"><span>Why learn it</span>Use this term to avoid confusing good training performance with good predictions</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="using more adjustable parameters than a minimal fit appears to require" data-word="overparameterization" id="word-overparameterization">
+<div class="word-head"><h3>overparameterization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>using more adjustable parameters than a minimal fit appears to require</p>
+<p class="word-example"><span>Example</span>Overparameterization can coexist with strong generalization</p>
+<p class="word-note"><span>Why learn it</span>This term names the capacity puzzle at the start of the essay</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="an adjustable numerical quantity in a model" data-word="parameter" id="word-parameter">
+<div class="word-head"><h3>parameter</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>an adjustable numerical quantity in a model</p>
+<p class="word-example"><span>Example</span>A weight is one type of parameter in a neural network</p>
+<p class="word-note"><span>Why learn it</span>Parameters are the values changed during training</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a change in the organization or state of a system at a threshold" data-word="phase transition" id="word-phase-transition">
+<div class="word-head"><h3>phase transition</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a change in the organization or state of a system at a threshold</p>
+<p class="word-example"><span>Example</span>Boiling is a familiar phase transition</p>
+<p class="word-note"><span>Why learn it</span>Use this concept when evaluating claims of sudden collective change</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a relationship in which one quantity varies as a power of another" data-word="power law" id="word-power-law">
+<div class="word-head"><h3>power law</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a relationship in which one quantity varies as a power of another</p>
+<p class="word-example"><span>Example</span>A power law can describe loss or metabolic rate across scale</p>
+<p class="word-note"><span>Why learn it</span>Recognize this form when a pattern repeats over many sizes</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the process by which a protein develops a three-dimensional structure" data-word="protein folding" id="word-protein-folding">
+<div class="word-head"><h3>protein folding</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the process by which a protein develops a three-dimensional structure</p>
+<p class="word-example"><span>Example</span>Protein folding is influenced by molecular energy landscapes</p>
+<p class="word-note"><span>Why learn it</span>This phrase connects biological structure with constrained physical search</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the presence of extra or overlapping parts that can perform similar functions" data-word="redundancy" id="word-redundancy">
+<div class="word-head"><h3>redundancy</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the presence of extra or overlapping parts that can perform similar functions</p>
+<p class="word-example"><span>Example</span>Redundancy can make biological systems more robust</p>
+<p class="word-note"><span>Why learn it</span>The term helps explain why more components are not always wasteful</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a method or effect that favors particular solutions during learning" data-word="regularization" id="word-regularization">
+<div class="word-head"><h3>regularization</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a method or effect that favors particular solutions during learning</p>
+<p class="word-example"><span>Example</span>Regularization may help a model generalize</p>
+<p class="word-note"><span>Why learn it</span>Use this word to describe biases that limit or shape a learned solution</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the ability to keep functioning despite errors or disturbance" data-word="robustness" id="word-robustness">
+<div class="word-head"><h3>robustness</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the ability to keep functioning despite errors or disturbance</p>
+<p class="word-example"><span>Example</span>Redundant systems can show robustness after component failure</p>
+<p class="word-note"><span>Why learn it</span>This word is useful for judging reliability under changing conditions</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a stationary point that rises in some directions and falls in others" data-word="saddle point" id="word-saddle-point">
+<div class="word-head"><h3>saddle point</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a stationary point that rises in some directions and falls in others</p>
+<p class="word-example"><span>Example</span>A saddle point need not stop optimization permanently</p>
+<p class="word-note"><span>Why learn it</span>This word helps explain the geometry of high-dimensional loss landscapes</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a mathematical relationship between system size and another quantity" data-word="scaling law" id="word-scaling-law">
+<div class="word-head"><h3>scaling law</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a mathematical relationship between system size and another quantity</p>
+<p class="word-example"><span>Example</span>A scaling law links model size with measured loss</p>
+<p class="word-note"><span>Why learn it</span>Use it to examine what may be predictable as a system becomes larger</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a point where the gradient of a function is zero" data-word="stationary point" id="word-stationary-point">
+<div class="word-head"><h3>stationary point</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a point where the gradient of a function is zero</p>
+<p class="word-example"><span>Example</span>A stationary point can be a minimum or a saddle point</p>
+<p class="word-note"><span>Why learn it</span>Recognize why a zero gradient does not guarantee the best solution</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a value at which a measured change or event becomes noticeable" data-word="threshold" id="word-threshold">
+<div class="word-head"><h3>threshold</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a value at which a measured change or event becomes noticeable</p>
+<p class="word-example"><span>Example</span>A test score may jump at a model-size threshold</p>
+<p class="word-note"><span>Why learn it</span>Use this word to distinguish gradual change from a chosen cutoff</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="the condition of not knowing a result or explanation completely" data-word="uncertainty" id="word-uncertainty">
+<div class="word-head"><h3>uncertainty</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>the condition of not knowing a result or explanation completely</p>
+<p class="word-example"><span>Example</span>Uncertainty remains about why certain networks generalize</p>
+<p class="word-note"><span>Why learn it</span>This word helps students describe limits of current scientific knowledge</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article><article class="word-card" data-definition="a numerical value adjusted as a model learns" data-word="weight" id="word-weight">
+<div class="word-head"><h3>weight</h3><span class="word-type">noun</span></div>
+<p class="word-meaning"><span>Meaning</span>a numerical value adjusted as a model learns</p>
+<p class="word-example"><span>Example</span>Training changes the weights of a neural network</p>
+<p class="word-note"><span>Why learn it</span>This is a basic term for understanding neural-network parameters</p>
+<a class="word-up" href="#dictionary">Dictionary index ↑</a></article></div>
+<p class="word-no-results" hidden="" id="no-results">No matching words. Try a shorter search.</p>
+<p class="return-line"><a href="#page-index">Back to the page index ↑</a></p>
+</section>
+<div class="closing-quote">A mathematical resemblance is an invitation to investigate, not a demonstration of a shared cause.</div>
+</div>
+</div>
+<footer class="footer"><h2>Mr Bmulti</h2><p>An educational essay exploring mathematical patterns in artificial intelligence and natural systems.</p>
+<p><a href="https://mrbmulti.com" rel="noopener" target="_blank">MrBmulti.com</a></p><a class="back" href="#top">Return to the beginning ↑</a>
+<small>© 2026 Christopher Patrick Cotton · Mr Bmulti</small></footer></div>
+<script>(function(){const bar=document.getElementById('progress');let queued=false;function update(){const doc=document.documentElement;const full=doc.scrollHeight-innerHeight;bar.style.width=(full>0?Math.min(100,100*scrollY/full):0)+'%';queued=false}window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});window.addEventListener('resize',update);update()})();</script>
+<script>(function(){
+const search=document.getElementById('word-search');
+const cards=Array.from(document.querySelectorAll('.word-card'));
+const count=document.getElementById('dictionary-count');
+const noResults=document.getElementById('no-results');
+if(!search)return;
+search.addEventListener('input',function(){
+const q=this.value.trim().toLocaleLowerCase();let visible=0;
+for(const card of cards){const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)visible++}
+count.textContent=visible+' of '+cards.length+' terms';noResults.hidden=visible!==0;
+});
+for(const link of document.querySelectorAll('a[href^="#word-"]')){link.addEventListener('click',function(){
+if(search.value){search.value='';search.dispatchEvent(new Event('input'))}
+});}
+})();</script>
+</body></html>

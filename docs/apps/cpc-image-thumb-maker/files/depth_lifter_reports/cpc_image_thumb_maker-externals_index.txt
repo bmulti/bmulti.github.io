@@ -1,0 +1,106 @@
+source_file = cpc_image_thumb_maker.py
+source_modified = 2026-11-19 17:37:55
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 83    CAUTION: source file not named at the call
+        Path    x22    called by (module level), lower_output_name, open_in_explorer, same_file, save_thumbnail, ThumbMaker.__init__, ThumbMaker._add_to_list, ThumbMaker._dir_entered, ThumbMaker._external_directory_from_argv, ThumbMaker._on_tree_double, ThumbMaker._on_tree_select, ThumbMaker._open_dir, ThumbMaker._refresh_dir_lists, ThumbMaker._set_current_image, ThumbMaker._set_dir, ThumbMaker._start_process, ThumbMaker.browse_dir, ThumbMaker.navigate_full_image, ThumbMaker.process_all, ThumbMaker.process_selected, ThumbMaker.refresh_side
+        Path.home    x1    called by ThumbMaker.browse_dir
+import sys    standard library    line 84
+        sys.path.insert    x2    called by (module level)
+import json    standard library    line 100
+        json.dumps    x1    called by ThumbMaker.save_config
+        json.loads    x1    called by ThumbMaker._load_config
+import os    standard library    line 101
+        os.path.abspath    x2    called by same_file
+        os.path.normcase    x9    called by same_file, ThumbMaker._add_to_list, ThumbMaker._finish_process, ThumbMaker.remove_selected_dirs
+        os.path.samefile    x1    called by same_file
+        os.remove    x1    called by save_thumbnail
+        os.replace    x1    called by save_thumbnail
+import queue    standard library    line 102
+        queue.Queue    x2    called by ThumbMaker.__init__
+import subprocess    standard library    line 103
+        subprocess.Popen    x4    called by open_in_explorer
+import sys    standard library    line 104
+        sys.path.insert    x2    called by (module level)
+import threading    standard library    line 105
+        threading.Event    x1    called by ThumbMaker.__init__
+        threading.Thread    x2    called by ThumbMaker._start_process, ThumbMaker.refresh_side
+import tkinter as tk    standard library    line 106
+        tk.BooleanVar    x1    called by ThumbMaker.__init__
+        tk.Canvas    x1    called by ThumbMaker._build_full_image_tab
+        tk.DoubleVar    x1    called by ThumbMaker.__init__
+        tk.StringVar    x19    called by ThumbMaker.__init__
+        tk.Tk    x1    called by main
+from datetime import datetime    standard library    line 107    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x1    called by ThumbMaker._poll_scan
+from pathlib import Path    standard library    line 108    CAUTION: source file not named at the call
+        Path    x22    called by (module level), lower_output_name, open_in_explorer, same_file, save_thumbnail, ThumbMaker.__init__, ThumbMaker._add_to_list, ThumbMaker._dir_entered, ThumbMaker._external_directory_from_argv, ThumbMaker._on_tree_double, ThumbMaker._on_tree_select, ThumbMaker._open_dir, ThumbMaker._refresh_dir_lists, ThumbMaker._set_current_image, ThumbMaker._set_dir, ThumbMaker._start_process, ThumbMaker.browse_dir, ThumbMaker.navigate_full_image, ThumbMaker.process_all, ThumbMaker.process_selected, ThumbMaker.refresh_side
+        Path.home    x1    called by ThumbMaker.browse_dir
+from tkinter import filedialog    standard library    line 117    CAUTION: source file not named at the call
+        filedialog.askdirectory    x1    called by ThumbMaker.browse_dir
+from tkinter import messagebox    standard library    line 117    CAUTION: source file not named at the call
+        messagebox.askyesno    x2    called by ThumbMaker._dir_entered, ThumbMaker._start_process
+        messagebox.showerror    x4    called by ThumbMaker._open_dir, ThumbMaker._start_process, ThumbMaker.open_current_image_in_explorer, ThumbMaker.save_config
+        messagebox.showinfo    x3    called by ThumbMaker._start_process, ThumbMaker.process_selected
+        messagebox.showwarning    x5    called by ThumbMaker._dir_entered, ThumbMaker._finish_process, ThumbMaker._open_dir, ThumbMaker._start_process
+from tkinter import ttk    standard library    line 117    CAUTION: source file not named at the call
+        ttk.Button    x16    called by ThumbMaker._build_config_tab, ThumbMaker._build_dir_bar, ThumbMaker._build_full_image_tab, ThumbMaker._build_images_tab, ThumbMaker._build_ui_choices_tab
+        ttk.Checkbutton    x1    called by ThumbMaker._build_images_tab
+        ttk.Combobox    x4    called by ThumbMaker._build_dir_bar, ThumbMaker._build_images_tab, ThumbMaker._build_ui_choices_tab
+        ttk.Entry    x3    called by ThumbMaker._build_config_tab, ThumbMaker._build_ui_choices_tab
+        ttk.Frame    x16    called by ThumbMaker._build_config_tab, ThumbMaker._build_dir_bar, ThumbMaker._build_full_image_tab, ThumbMaker._build_images_tab, ThumbMaker._build_ui, ThumbMaker._build_ui_choices_tab
+        ttk.Label    x18    called by ThumbMaker._build_config_tab, ThumbMaker._build_full_image_tab, ThumbMaker._build_images_tab, ThumbMaker._build_ui_choices_tab
+        ttk.LabelFrame    x6    called by ThumbMaker._build_config_tab, ThumbMaker._build_images_tab, ThumbMaker._build_ui_choices_tab
+        ttk.Notebook    x1    called by ThumbMaker._build_ui
+        ttk.Panedwindow    x1    called by ThumbMaker._build_images_tab
+        ttk.Progressbar    x1    called by ThumbMaker._build_images_tab
+        ttk.Radiobutton    x2    called by ThumbMaker._build_images_tab, ThumbMaker._build_ui_choices_tab
+        ttk.Spinbox    x2    called by ThumbMaker._build_config_tab
+from PIL import Image    third party or your own file    line 119    CAUTION: source file not named at the call
+        Image.Exif    x2    called by save_thumbnail
+        Image.new    x3    called by render_thumbnail
+        Image.open    x3    called by render_thumbnail, ThumbMaker._ensure_full_loaded, ThumbMaker.refresh_side.worker
+from PIL import ImageOps    third party or your own file    line 119    CAUTION: source file not named at the call
+        ImageOps.contain    x1    called by render_thumbnail
+        ImageOps.exif_transpose    x2    called by render_thumbnail, ThumbMaker._ensure_full_loaded
+        ImageOps.fit    x1    called by render_thumbnail
+from PIL import ImageTk    third party or your own file    line 119    CAUTION: source file not named at the call
+        ImageTk.PhotoImage    x1    called by ThumbMaker._resize_full_image
+from PIL import PngImagePlugin    third party or your own file    line 119    CAUTION: source file not named at the call
+        PngImagePlugin.PngInfo    x1    called by save_thumbnail
+from cc_treeviews import build_treeview    third party or your own file    line 121    CAUTION: source file not named at the call
+        build_treeview    x2    called by ThumbMaker._build_config_tab, ThumbMaker._build_images_tab
+from cc_treeviews import insert_row    third party or your own file    line 121    CAUTION: source file not named at the call
+        insert_row    x2    called by ThumbMaker._poll_scan, ThumbMaker._refresh_dir_lists
+from gateway_controller import GatewayController    third party or your own file    line 124    CAUTION: source file not named at the call
+        GatewayController    x1    called by ThumbMaker._build_ui
+import ui_choices    third party or your own file    line 128
+        ui_choices.attach    x1    called by ThumbMaker._build_ui_choices_tab
+from ui_theme import apply_theme    third party or your own file    line 132    CAUTION: source file not named at the call
+        apply_theme    x2    called by ThumbMaker.__init__, ThumbMaker._apply_ui_choices
+from ui_theme import normalize_theme_name    third party or your own file    line 132    CAUTION: source file not named at the call
+        normalize_theme_name    x3    called by ThumbMaker.__init__, ThumbMaker._apply_ui_choices, ThumbMaker.save_config
+from ui_theme import theme_names    third party or your own file    line 132    CAUTION: source file not named at the call
+        theme_names    x1    called by ThumbMaker._build_ui_choices_tab
+from ui_theme import density_names    third party or your own file    line 132    CAUTION: source file not named at the call
+        density_names    x1    called by ThumbMaker._build_ui_choices_tab
+from ui_theme import normalize_density_name    third party or your own file    line 132    CAUTION: source file not named at the call
+        normalize_density_name    x3    called by ThumbMaker.__init__, ThumbMaker._apply_ui_choices, ThumbMaker.save_config
+from ui_theme import apply_app_icon    third party or your own file    line 132    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by ThumbMaker.__init__
+from ui_theme import theme_palette    third party or your own file    line 132    CAUTION: source file not named at the call
+        theme_palette    x2    called by ThumbMaker.__init__, ThumbMaker._apply_ui_choices
+from ui_theme import show_app_splash    third party or your own file    line 132    CAUTION: source file not named at the call
+        show_app_splash    x1    called by main
+from ui_state import select_tab_by_text    third party or your own file    line 136    CAUTION: source file not named at the call
+        select_tab_by_text    x1    called by ThumbMaker._build_ui
+from ui_state import current_tab_text    third party or your own file    line 136    CAUTION: source file not named at the call
+        current_tab_text    x1    called by ThumbMaker.save_config
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        __file__.replace    x1    called by (module level)
+        cancel.is_set    x1    called by ThumbMaker._start_process.worker
+        directory.iterdir    x1    called by ThumbMaker.refresh_side.worker
+        root.deiconify    x1    called by main.start
+        SIDE_KEYS.items    x1    called by ThumbMaker.save_config

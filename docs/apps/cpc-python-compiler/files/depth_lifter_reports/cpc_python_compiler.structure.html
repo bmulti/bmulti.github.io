@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_python_compiler structure</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css">.structure-table{overflow-x:auto;margin-top:16px}.structure-table table{border-collapse:collapse;width:100%;font-size:13px}.structure-table th,.structure-table td{border:1px solid var(--border);padding:5px 9px;text-align:left;vertical-align:top}.structure-table th{background:var(--panel);white-space:nowrap}.structure-table tbody tr:nth-child(even){background:var(--panel)}</style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_python_compiler structure</h1><div class="structure-table"><table><thead><tr><th>Depth</th><th>Type</th><th>Name</th><th>Parameters</th><th>Returns</th><th>Decorators</th><th>Line</th><th>End</th><th>Parent</th></tr></thead><tbody><tr><td>1</td><td>def</td><td>__init__</td><td>self, master, embedded=False, host_context=None</td><td></td><td></td><td>461</td><td>697</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_active_job_apps</td><td>self</td><td></td><td></td><td>3213</td><td>3221</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_add_common_menu_items</td><td>self, menu, source</td><td></td><td></td><td>2322</td><td>2328</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_add_job_controls</td><td>self, parent</td><td></td><td></td><td>2537</td><td>2548</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_app_details</td><td>app</td><td></td><td>@staticmethod</td><td>3500</td><td>3505</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_app_icon_file</td><td>self, source</td><td></td><td></td><td>5165</td><td>5175</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_app_output_paths</td><td>self, app</td><td></td><td></td><td>3179</td><td>3189</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_append_log</td><td>self, lines</td><td></td><td></td><td>3098</td><td>3116</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_ui_theme_choice</td><td>self</td><td></td><td></td><td>3005</td><td>3057</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_available_executable</td><td>row</td><td></td><td>@staticmethod</td><td>3553</td><td>3558</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_code_directory</td><td>self</td><td></td><td></td><td>2009</td><td>2015</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_common_code_dir</td><td>self</td><td></td><td></td><td>2248</td><td>2255</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_common_dir</td><td>self</td><td></td><td></td><td>2264</td><td>2271</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_default_directory</td><td>self</td><td></td><td></td><td>2059</td><td>2068</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_exe_directory</td><td>self</td><td></td><td></td><td>3310</td><td>3318</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_gateway_file</td><td>self</td><td></td><td></td><td>969</td><td>979</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_output_directory</td><td>self</td><td></td><td></td><td>3191</td><td>3207</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_package_folder</td><td>self</td><td></td><td></td><td>4167</td><td>4174</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_python_exe</td><td>self</td><td></td><td></td><td>3275</td><td>3283</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_browse_settings_folder</td><td>self</td><td></td><td></td><td>861</td><td>868</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_code_browser_tab</td><td>self</td><td></td><td></td><td>1201</td><td>1291</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_compile_explorer_tab</td><td>self</td><td></td><td></td><td>1441</td><td>1495</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_compiler_tab</td><td>self</td><td></td><td></td><td>1111</td><td>1162</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_config_tab</td><td>self</td><td></td><td></td><td>2730</td><td>2947</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_gateway_tab</td><td>self</td><td></td><td></td><td>2987</td><td>2995</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_in</td><td>self, container</td><td></td><td></td><td>1025</td><td>1087</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_log_tab</td><td>self</td><td></td><td></td><td>2550</td><td>2590</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_output_tab</td><td>self</td><td></td><td></td><td>2592</td><td>2617</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_package_tab</td><td>self</td><td></td><td></td><td>4204</td><td>4229</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui_choices_tab</td><td>self</td><td></td><td></td><td>2949</td><td>2985</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_bundle_files</td><td>self, source</td><td></td><td></td><td>4186</td><td>4202</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_cancel_everything</td><td>self, log=True</td><td></td><td></td><td>5513</td><td>5519</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_capture_current_window_size</td><td>self</td><td></td><td></td><td>2997</td><td>3003</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_clean_temp_build</td><td>self, job, paths</td><td></td><td></td><td>3252</td><td>3260</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_clear_output_results</td><td>self</td><td></td><td></td><td>3775</td><td>3785</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_clear_tree_holder</td><td>holder, export_bar</td><td></td><td>@staticmethod</td><td>1165</td><td>1176</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_close_app_logs</td><td>self, job</td><td></td><td></td><td>4777</td><td>4782</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_compile_alert</td><td>self, records</td><td></td><td></td><td>4059</td><td>4073</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_directory_default</td><td>self</td><td></td><td></td><td>2050</td><td>2055</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_directory_up</td><td>self</td><td></td><td></td><td>2017</td><td>2023</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_filter_changed</td><td>self</td><td></td><td></td><td>2112</td><td>2114</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_folder_entered</td><td>self</td><td></td><td></td><td>2006</td><td>2007</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_name_clashes</td><td>self, records</td><td></td><td></td><td>4042</td><td>4057</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_open_row</td><td>self, event=None</td><td></td><td></td><td>2034</td><td>2048</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_python_records</td><td>self, iids</td><td></td><td></td><td>4002</td><td>4040</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_right_click</td><td>self, event</td><td></td><td></td><td>2202</td><td>2237</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_selected_records</td><td>self</td><td></td><td></td><td>4075</td><td>4079</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_subdirs_only_view</td><td>self</td><td></td><td></td><td>2025</td><td>2027</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_code_subdirs_toggled</td><td>self</td><td></td><td></td><td>2029</td><td>2032</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_commit_gateway_field</td><td>self</td><td></td><td></td><td>944</td><td>950</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_commit_path_field</td><td>self, shown_var, current_text, apply</td><td></td><td></td><td>931</td><td>942</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_commit_registry_field</td><td>self</td><td></td><td></td><td>961</td><td>967</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_commit_settings_field</td><td>self</td><td></td><td></td><td>952</td><td>959</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_common_code_dir</td><td>self</td><td></td><td></td><td>2241</td><td>2246</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_common_dir</td><td>self</td><td></td><td></td><td>2257</td><td>2262</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_compile_apps</td><td>self, apps</td><td></td><td></td><td>4682</td><td>4711</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_compiler_right_click</td><td>self, event</td><td></td><td></td><td>2508</td><td>2535</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>_copy_all</td><td></td><td></td><td></td><td>2483</td><td>2485</td><td>_show_code_preview</td></tr>
+<tr><td>1</td><td>def</td><td>_copy_associated_files</td><td>self, job, source, target</td><td></td><td></td><td>5183</td><td>5224</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_copy_common_files</td><td>self, job, target</td><td></td><td></td><td>2273</td><td>2292</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_copy_selected_log</td><td>self</td><td></td><td></td><td>3139</td><td>3149</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_copy_to_apps_folder</td><td>self, job, app, exe, layout, apps_folder</td><td></td><td></td><td>5125</td><td>5141</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_default_temp_root</td><td>self</td><td></td><td></td><td>3209</td><td>3211</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_delete_selected_from_gateway</td><td>self</td><td></td><td></td><td>3455</td><td>3483</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_deploy_both_alert</td><td>self, items, missing, unfinished</td><td></td><td></td><td>5102</td><td>5123</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_deploy_selected</td><td>self, kind</td><td></td><td></td><td>5057</td><td>5100</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_edit_feedback_notes</td><td>self, source</td><td></td><td></td><td>2301</td><td>2320</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_english_help_file</td><td>self, source</td><td></td><td></td><td>5143</td><td>5149</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_ensure_local_gateway_copy</td><td>self</td><td></td><td></td><td>1005</td><td>1023</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_ensure_worker</td><td>self, kind=&#x27;compile&#x27;</td><td></td><td></td><td>4745</td><td>4757</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_exe_folder</td><td>self</td><td></td><td></td><td>3285</td><td>3291</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_existing_file_conflicts</td><td>self, apps</td><td></td><td></td><td>4615</td><td>4628</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_browse_directory</td><td>self</td><td></td><td></td><td>1518</td><td>1526</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_choose_registry</td><td>self</td><td></td><td></td><td>1349</td><td>1360</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_compile_outdated</td><td>self</td><td></td><td></td><td>1829</td><td>1839</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_compile_records</td><td>self, records</td><td></td><td></td><td>1791</td><td>1820</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_compile_selected</td><td>self</td><td></td><td></td><td>1822</td><td>1827</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_default_registry</td><td>self</td><td></td><td></td><td>1362</td><td>1363</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_delete_all</td><td>self</td><td></td><td></td><td>1878</td><td>1889</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_delete_selected</td><td>self</td><td></td><td></td><td>1862</td><td>1876</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_finish_scan</td><td>self, matches, errors, folder</td><td></td><td></td><td>1630</td><td>1653</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_is_compiled_path</td><td>path, compiled_folder</td><td></td><td>@staticmethod</td><td>1562</td><td>1566</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_load_registry</td><td>self</td><td></td><td></td><td>1394</td><td>1424</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_open_editor</td><td>self</td><td></td><td></td><td>1891</td><td>1905</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_populate</td><td>self</td><td></td><td></td><td>1665</td><td>1709</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_record_compile</td><td>self, app</td><td></td><td></td><td>1939</td><td>1964</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_registry_path</td><td>self</td><td></td><td></td><td>1341</td><td>1347</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_remove_selected</td><td>self</td><td></td><td></td><td>1841</td><td>1850</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_right_click</td><td>self, event</td><td></td><td></td><td>1907</td><td>1937</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_save_registry</td><td>self</td><td></td><td></td><td>1426</td><td>1439</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_scan_worker</td><td>self, folder, recursive, compiled_folder, excluded_subdirs, include_prefix</td><td></td><td></td><td>1568</td><td>1628</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_search_new</td><td>self</td><td></td><td></td><td>1528</td><td>1559</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_selected_records</td><td>self</td><td></td><td></td><td>1711</td><td>1713</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_set_registry_path</td><td>self, path</td><td></td><td></td><td>1365</td><td>1392</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_source_fields</td><td>path</td><td></td><td>@staticmethod</td><td>1321</td><td>1339</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_status</td><td>self, record</td><td></td><td></td><td>1655</td><td>1663</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_unhide_selected</td><td>self</td><td></td><td></td><td>1852</td><td>1860</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_update_gateway_json</td><td>self</td><td></td><td></td><td>1715</td><td>1789</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_explorer_visibility_changed</td><td>self</td><td></td><td></td><td>1514</td><td>1516</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_format_size</td><td>num_bytes</td><td></td><td>@staticmethod</td><td>2117</td><td>2123</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_format_time</td><td>timestamp</td><td></td><td>@staticmethod</td><td>2126</td><td>2130</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_gateway_exe_path</td><td>self</td><td></td><td></td><td>997</td><td>999</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_gateway_path</td><td>self</td><td></td><td></td><td>1001</td><td>1003</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_gateway_source_path</td><td>self</td><td></td><td></td><td>984</td><td>995</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_gateway_update</td><td>self, job, app, deployed</td><td></td><td></td><td>5226</td><td>5272</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_go_to_code_directory</td><td>self, folder, subdir_parent=None</td><td></td><td></td><td>1994</td><td>2004</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_has_runtime_hooks_module</td><td>app_path, common_code_dir=&#x27;&#x27;</td><td></td><td>@staticmethod</td><td>4631</td><td>4636</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_host_tag</td><td></td><td></td><td>@staticmethod</td><td>4145</td><td>4148</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_is_config_json</td><td>path</td><td></td><td>@staticmethod</td><td>5178</td><td>5181</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_job_log</td><td>self, job, text</td><td></td><td></td><td>4805</td><td>4814</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_kill_current_process</td><td>self</td><td></td><td></td><td>5493</td><td>5496</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_kill_tree</td><td>self, proc</td><td></td><td></td><td>4816</td><td>4832</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_load_config</td><td>self</td><td></td><td></td><td>730</td><td>746</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_log</td><td>self, text</td><td></td><td></td><td>3091</td><td>3096</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_make_code_tree</td><td>self</td><td></td><td></td><td>1293</td><td>1316</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_make_compiler_tree</td><td>self</td><td></td><td></td><td>1178</td><td>1197</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_make_explorer_tree</td><td>self</td><td></td><td></td><td>1497</td><td>1512</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_make_output_tree</td><td>self</td><td></td><td></td><td>2619</td><td>2642</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_make_package_tree</td><td>self</td><td></td><td></td><td>4231</td><td>4238</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_mark_published</td><td>self, app, tag</td><td></td><td></td><td>3709</td><td>3723</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_move_settings_to</td><td>self, folder</td><td></td><td></td><td>821</td><td>859</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_norm_path</td><td>text</td><td></td><td>@staticmethod</td><td>5043</td><td>5045</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_on_tab_changed</td><td>self, event=None</td><td></td><td></td><td>1103</td><td>1109</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_open_app_logs</td><td>self, job, app, paths</td><td></td><td></td><td>4784</td><td>4803</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>_open_file</td><td></td><td></td><td></td><td>2487</td><td>2498</td><td>_show_code_preview</td></tr>
+<tr><td>1</td><td>def</td><td>_open_folder</td><td>self, folder</td><td></td><td></td><td>4559</td><td>4575</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_open_source_editor</td><td>self, path</td><td></td><td></td><td>2371</td><td>2385</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_other_language_help_files</td><td>self, source</td><td></td><td></td><td>5151</td><td>5163</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_description_motion</td><td>self, event</td><td></td><td></td><td>2685</td><td>2715</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_description_tip_hide</td><td>self, event=None</td><td></td><td></td><td>2675</td><td>2683</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_right_click</td><td>self, event</td><td></td><td></td><td>2644</td><td>2670</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_root</td><td>self</td><td></td><td></td><td>3161</td><td>3177</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_slug</td><td>value</td><td></td><td>@staticmethod</td><td>3157</td><td>3159</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_output_values</td><td>self, source, row</td><td></td><td></td><td>3725</td><td>3745</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_app_files</td><td>self, source, exe</td><td></td><td></td><td>4346</td><td>4364</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_deb</td><td>self, app, exe, slug, version, outdir</td><td></td><td></td><td>4494</td><td>4535</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_dmg</td><td>self, app, exe, slug, base, outdir</td><td></td><td></td><td>4537</td><td>4555</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_folder</td><td>self</td><td></td><td></td><td>4160</td><td>4165</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_formats</td><td>self</td><td></td><td></td><td>4150</td><td>4158</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_inno</td><td>self, app, exe, slug, base, version, outdir, start_folder</td><td></td><td></td><td>4445</td><td>4492</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_one</td><td>self, item, content, fmt, outdir, start_folder</td><td></td><td></td><td>4385</td><td>4443</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_right_click</td><td>self, event</td><td></td><td></td><td>4261</td><td>4283</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_tree_files</td><td>root</td><td></td><td>@staticmethod</td><td>4319</td><td>4324</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_package_worker</td><td>self, items, content, fmt, outdir, start_folder</td><td></td><td></td><td>4366</td><td>4383</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_code_tree</td><td>self</td><td></td><td></td><td>2178</td><td>2200</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_prepare_app_metadata</td><td>self, app</td><td></td><td></td><td>3485</td><td>3497</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_project_changed</td><td>self, event=None</td><td></td><td></td><td>3916</td><td>3918</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_projects</td><td>app</td><td></td><td>@staticmethod</td><td>3060</td><td>3077</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_pump</td><td>self</td><td></td><td></td><td>5399</td><td>5456</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_pyinstaller_available</td><td>self, python</td><td></td><td></td><td>4584</td><td>4596</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_python_exe</td><td>self</td><td></td><td></td><td>3262</td><td>3273</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_read_json_file</td><td>self, path</td><td></td><td></td><td>720</td><td>728</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_rebuild_treeviews</td><td>self</td><td></td><td></td><td>2717</td><td>2728</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_recent_add</td><td>self</td><td></td><td></td><td>2083</td><td>2090</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_recent_open</td><td>self</td><td></td><td></td><td>2105</td><td>2110</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_recent_remove</td><td>self</td><td></td><td></td><td>2092</td><td>2103</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_record_output_result</td><td>self, app, executable, result</td><td></td><td></td><td>3689</td><td>3707</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_record_test_result</td><td>self, app, kind, success, detail</td><td></td><td></td><td>3560</td><td>3571</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_log_search</td><td>self</td><td></td><td></td><td>3118</td><td>3137</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_output_results</td><td>self</td><td></td><td></td><td>3760</td><td>3773</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_package_list</td><td>self</td><td></td><td></td><td>4240</td><td>4259</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_recent_widgets</td><td>self</td><td></td><td></td><td>1984</td><td>1992</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_source_fields</td><td>self, paths, gateway_save=False</td><td></td><td></td><td>3387</td><td>3453</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_remember_directory</td><td>self, folder, save=True</td><td></td><td></td><td>1966</td><td>1982</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_reset_exe_directory</td><td>self</td><td></td><td></td><td>3320</td><td>3322</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_reset_gateway_file</td><td>self</td><td></td><td></td><td>981</td><td>982</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_restore_output_results</td><td>self</td><td></td><td></td><td>3526</td><td>3550</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_root_app</td><td>source</td><td></td><td>@staticmethod</td><td>4182</td><td>4184</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_run_compile_job</td><td>self, job</td><td></td><td></td><td>4834</td><td>5038</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_run_deploy_job</td><td>self, job</td><td></td><td></td><td>5327</td><td>5391</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_run_source_python</td><td>self, paths</td><td></td><td></td><td>2387</td><td>2403</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_same_path</td><td>a, b</td><td></td><td>@staticmethod</td><td>717</td><td>718</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_save_default_directory</td><td>self</td><td></td><td></td><td>2075</td><td>2081</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_save_settings_clicked</td><td>self</td><td></td><td></td><td>877</td><td>886</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_select_tab_path</td><td>self, path</td><td></td><td></td><td>1094</td><td>1101</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_selected_apps</td><td>self</td><td></td><td></td><td>3954</td><td>3976</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_serialize_output_results</td><td>self</td><td></td><td></td><td>3507</td><td>3524</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_set_gateway_file</td><td>self, path</td><td></td><td></td><td>910</td><td>929</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_set_status</td><td>self, text</td><td></td><td></td><td>3079</td><td>3089</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_settings_to_default</td><td>self</td><td></td><td></td><td>874</td><td>875</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_settings_to_exe_folder</td><td>self</td><td></td><td></td><td>870</td><td>872</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_show_code_preview</td><td>self, path</td><td></td><td></td><td>2405</td><td>2506</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_show_last_log</td><td>self, source</td><td></td><td></td><td>2330</td><td>2369</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_show_output_log</td><td>self, source</td><td></td><td></td><td>2672</td><td>2673</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_source_fields</td><td>path</td><td></td><td>@staticmethod</td><td>3358</td><td>3385</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_source_folder</td><td>source</td><td></td><td>@staticmethod</td><td>2297</td><td>2299</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_source_from_spec</td><td>folder, slug</td><td></td><td>@staticmethod</td><td>3574</td><td>3594</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_source_package_files</td><td>self, source</td><td></td><td></td><td>4326</td><td>4344</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_start_menu_add</td><td>self, job, app, deployed</td><td></td><td></td><td>5274</td><td>5325</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_start_menu_dir</td><td>self</td><td></td><td></td><td>3293</td><td>3308</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_start_pump</td><td>self</td><td></td><td></td><td>5395</td><td>5397</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_stem_files_for_copy</td><td>self, source</td><td></td><td></td><td>4598</td><td>4613</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_subdir_entry_script</td><td>folder</td><td></td><td>@staticmethod</td><td>3979</td><td>4000</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_submit_job</td><td>self, kind, items, opts</td><td></td><td></td><td>4713</td><td>4743</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_sync_output_row</td><td>self, source</td><td></td><td></td><td>3747</td><td>3758</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_tab_path_current</td><td>self</td><td></td><td></td><td>1089</td><td>1092</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_test_targets</td><td>self</td><td></td><td></td><td>4105</td><td>4117</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_update_job_status</td><td>self</td><td></td><td></td><td>5458</td><td>5491</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_use_current_as_default</td><td>self</td><td></td><td></td><td>2070</td><td>2073</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_validated_window_size</td><td>self</td><td></td><td></td><td>699</td><td>714</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_worker_loop</td><td>self, job_queue=None</td><td></td><td></td><td>4759</td><td>4775</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>_write_runtime_hook</td><td>self, paths, app_path</td><td></td><td></td><td>4638</td><td>4680</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>_yset</td><td>first, last</td><td></td><td></td><td>2463</td><td>2465</td><td>_show_code_preview</td></tr>
+<tr><td>2</td><td>def</td><td>_yview</td><td>*args</td><td></td><td></td><td>2459</td><td>2461</td><td>_show_code_preview</td></tr>
+<tr><td>1</td><td>def</td><td>add_start_menu_selected</td><td>self</td><td></td><td></td><td>5050</td><td>5051</td><td>PythonCompiler</td></tr>
+<tr><td>0</td><td>def</td><td>app_dir</td><td></td><td></td><td></td><td>291</td><td>298</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>apply</td><td>text</td><td></td><td></td><td>945</td><td>949</td><td>_commit_gateway_field</td></tr>
+<tr><td>2</td><td>def</td><td>apply</td><td>text</td><td></td><td></td><td>953</td><td>958</td><td>_commit_settings_field</td></tr>
+<tr><td>2</td><td>def</td><td>apply</td><td>text</td><td></td><td></td><td>962</td><td>966</td><td>_commit_registry_field</td></tr>
+<tr><td>0</td><td>def</td><td>attach</td><td>parent, context=None</td><td></td><td></td><td>5522</td><td>5523</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>bind_scrolling</td><td>widget</td><td></td><td></td><td>2776</td><td>2781</td><td>_build_config_tab</td></tr>
+<tr><td>2</td><td>def</td><td>block</td><td>row, title</td><td></td><td></td><td>2783</td><td>2789</td><td>_build_config_tab</td></tr>
+<tr><td>2</td><td>def</td><td>button</td><td>frame, row, column, text, command</td><td></td><td></td><td>2812</td><td>2816</td><td>_build_config_tab</td></tr>
+<tr><td>1</td><td>def</td><td>cancel_all_jobs</td><td>self</td><td></td><td></td><td>5509</td><td>5511</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>cancel_job</td><td>self</td><td></td><td></td><td>5498</td><td>5507</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>clear_log</td><td>self</td><td></td><td></td><td>3151</td><td>3154</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>clear_temp_compile</td><td>self</td><td></td><td></td><td>3223</td><td>3250</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>close_app</td><td>self</td><td></td><td></td><td>899</td><td>908</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>colors</td><td>self</td><td></td><td>@property</td><td>457</td><td>459</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>compile_all_shown</td><td>self</td><td></td><td></td><td>4130</td><td>4138</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>compile_code_selected</td><td>self</td><td></td><td></td><td>4081</td><td>4092</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>compile_code_shown</td><td>self</td><td></td><td></td><td>4094</td><td>4103</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>compile_selected</td><td>self</td><td></td><td></td><td>4119</td><td>4128</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>exclusive_list_changed</td><td>edited, other</td><td></td><td></td><td>2910</td><td>2916</td><td>_build_config_tab</td></tr>
+<tr><td>2</td><td>def</td><td>field</td><td>frame, row, label, variable, readonly=False, commit=None</td><td></td><td></td><td>2796</td><td>2810</td><td>_build_config_tab</td></tr>
+<tr><td>1</td><td>def</td><td>load_gateway</td><td>self</td><td></td><td></td><td>3832</td><td>3914</td><td>PythonCompiler</td></tr>
+<tr><td>0</td><td>def</td><td>main</td><td></td><td></td><td></td><td>5526</td><td>5531</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>mark_rest_cancelled</td><td>from_index</td><td></td><td></td><td>4845</td><td>4848</td><td>_run_compile_job</td></tr>
+<tr><td>2</td><td>def</td><td>note</td><td>frame, row, text</td><td></td><td></td><td>2791</td><td>2794</td><td>_build_config_tab</td></tr>
+<tr><td>1</td><td>def</td><td>open_exe_folder</td><td>self</td><td></td><td></td><td>3324</td><td>3338</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>open_output_root</td><td>self</td><td></td><td></td><td>3340</td><td>3355</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>open_package_folder</td><td>self</td><td></td><td></td><td>4176</td><td>4179</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>package_selected</td><td>self</td><td></td><td></td><td>4285</td><td>4316</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>progress</td><td>force=False</td><td></td><td></td><td>1576</td><td>1581</td><td>_explorer_scan_worker</td></tr>
+<tr><td>0</td><td>class</td><td>PythonCompiler</td><td></td><td></td><td></td><td>419</td><td>5519</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>rebuild_outputs</td><td>self</td><td></td><td></td><td>3596</td><td>3687</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>record_path</td><td>item</td><td></td><td></td><td>1750</td><td>1752</td><td>_explorer_update_gateway_json</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_code_list</td><td>self</td><td></td><td></td><td>2132</td><td>2176</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_list</td><td>self</td><td></td><td></td><td>3920</td><td>3952</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>save_config</td><td>self</td><td></td><td></td><td>801</td><td>819</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>scroll_linux_down</td><td>_event</td><td></td><td></td><td>2772</td><td>2774</td><td>_build_config_tab</td></tr>
+<tr><td>2</td><td>def</td><td>scroll_linux_up</td><td>_event</td><td></td><td></td><td>2768</td><td>2770</td><td>_build_config_tab</td></tr>
+<tr><td>2</td><td>def</td><td>scroll_wheel</td><td>event</td><td></td><td></td><td>2761</td><td>2766</td><td>_build_config_tab</td></tr>
+<tr><td>1</td><td>def</td><td>shutdown</td><td>self</td><td></td><td></td><td>888</td><td>897</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>sync_config_to_dict</td><td>self</td><td></td><td></td><td>748</td><td>799</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>test_selected_executable</td><td>self</td><td></td><td></td><td>3803</td><td>3830</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>test_selected_python</td><td>self</td><td></td><td></td><td>3787</td><td>3801</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>update_gateway_and_start_menu_selected</td><td>self</td><td></td><td></td><td>5053</td><td>5055</td><td>PythonCompiler</td></tr>
+<tr><td>1</td><td>def</td><td>update_gateway_selected</td><td>self</td><td></td><td></td><td>5047</td><td>5048</td><td>PythonCompiler</td></tr>
+<tr><td>2</td><td>def</td><td>visit</td><td>current, included</td><td></td><td></td><td>1583</td><td>1624</td><td>_explorer_scan_worker</td></tr></tbody></table></div></main><div id="bottom-nav" hidden></div><script></script></body></html>

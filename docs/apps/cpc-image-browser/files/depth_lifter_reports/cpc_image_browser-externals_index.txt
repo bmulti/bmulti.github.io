@@ -1,0 +1,159 @@
+source_file = cpc_image_browser.py
+source_modified = 2026-11-22 15:21:06
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 237    CAUTION: source file not named at the call
+        Path    x79    called by (module level), ImageBrowser.__init__, ImageBrowser._after_files_removed, ImageBrowser._all_image_paths, ImageBrowser._apply_rename_results, ImageBrowser._browser_file_mouse_click, ImageBrowser._build_list_rows, ImageBrowser._cache_is_current, ImageBrowser._directory_changed, ImageBrowser._directory_entered, ImageBrowser._ensure_cached_thumbnail_file, ImageBrowser._external_directory_from_argv, ImageBrowser._filtered_image_paths, ImageBrowser._find_app_icon, ImageBrowser._folder_stats, ImageBrowser._full_image_paths, ImageBrowser._image_type_counts, ImageBrowser._is_stared, ImageBrowser._list_check, ImageBrowser._list_selection_changed, ImageBrowser._load_window_icon, ImageBrowser._metadata_for_path, ImageBrowser._move_cache, ImageBrowser._open_list_image, ImageBrowser._open_selected_browser_directory, ImageBrowser._open_selected_file_full, ImageBrowser._paint_thumbnail_from_cache, ImageBrowser._remember_selected_tree_image, ImageBrowser._rename_current_star, ImageBrowser._replace_browser_rows, ImageBrowser._request_photo.work, ImageBrowser._restart_cache_if_running, ImageBrowser._restore_last_image, ImageBrowser._rewrite_image_without_metadata, ImageBrowser._run_name_cleanup, ImageBrowser._run_rename, ImageBrowser._scan_directory, ImageBrowser._scan_images_raw, ImageBrowser._set_current_image, ImageBrowser._set_list_display_mode, ImageBrowser._show_browser_preview, ImageBrowser._source_is_small_for_cache, ImageBrowser._start_cache_directory, ImageBrowser._start_cache_directory.worker, ImageBrowser._thumbnail_cache_path, ImageBrowser._thumbnail_open_full, ImageBrowser._thumbnail_toggle_selected, ImageBrowser._thumbs_check, ImageBrowser._update_full_image_info, ImageBrowser._update_last_selected_info, ImageBrowser.browser_go_up, ImageBrowser.choose_browser_directory, ImageBrowser.choose_full_image_file, ImageBrowser.clean_selected_image_metadata, ImageBrowser.copy_browser_image_to_clipboard, ImageBrowser.delete_current_image, ImageBrowser.delete_selected_thumbnails, ImageBrowser.duplicate_current_image, ImageBrowser.open_current_image_in_explorer, ImageBrowser.refresh_file_browser, ImageBrowser.refresh_list, ImageBrowser.refresh_thumbnails, ImageBrowser.rename_list_selected, ImageBrowser.rename_list_stared
+        Path.home    x3    called by ImageBrowser.choose_browser_directory, ImageBrowser.choose_full_image_file, ImageBrowser.refresh_file_browser
+import sys    standard library    line 238
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+import hashlib    standard library    line 260
+        hashlib.sha1    x1    called by ImageBrowser._thumbnail_cache_path
+import itertools    standard library    line 261
+        itertools.count    x1    called by BackgroundLoader.__init__
+import json    standard library    line 262
+        json.dumps    x1    called by ImageBrowser.save_config
+        json.loads    x1    called by ImageBrowser._load_config
+import os    standard library    line 263
+        os.getpid    x1    called by ImageBrowser.copy_browser_image_to_clipboard
+        os.path.splitext    x1    called by ImageBrowser._scan_images_raw
+        os.replace    x1    called by ImageBrowser._ensure_cached_thumbnail_file
+        os.scandir    x5    called by ImageBrowser._folder_stats, ImageBrowser._image_type_counts, ImageBrowser._scan_directory, ImageBrowser._scan_images_raw, ImageBrowser._start_cache_directory.worker
+        os.utime    x1    called by ImageBrowser._ensure_cached_thumbnail_file
+import queue    standard library    line 264
+        queue.Queue    x3    called by BackgroundLoader.__init__, ImageBrowser.__init__
+import re    standard library    line 265
+        re.compile    x1    called by ImageBrowser.replace_in_selected
+        re.escape    x1    called by ImageBrowser.replace_in_selected
+        re.split    x1    called by ImageBrowser._parse_settings
+        re.sub    x6    called by ImageBrowser._clean_name_chars, ImageBrowser._remove_brackets, ImageBrowser._spaces_to_underscore
+import shutil    standard library    line 266
+        shutil.copy2    x2    called by ImageBrowser.copy_browser_image_to_clipboard, ImageBrowser.duplicate_current_image
+import subprocess    standard library    line 267
+        subprocess.Popen    x1    called by ImageBrowser.open_current_image_in_explorer
+        subprocess.run    x1    called by ImageBrowser.copy_browser_image_to_clipboard
+import sys    standard library    line 268
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+import tempfile    standard library    line 269
+        tempfile.gettempdir    x1    called by ImageBrowser.copy_browser_image_to_clipboard
+import threading    standard library    line 270
+        threading.get_ident    x1    called by ImageBrowser._ensure_cached_thumbnail_file
+        threading.Lock    x1    called by BackgroundLoader.__init__
+        threading.Thread    x2    called by BackgroundLoader.submit, ImageBrowser._start_cache_directory
+import time    standard library    line 271
+        time.monotonic    x1    called by ImageBrowser._image_type_counts
+        time.perf_counter    x4    called by BackgroundLoader._poll, ImageBrowser._chunked.run
+        time.sleep    x2    called by ImageBrowser._start_cache_directory.worker
+import tkinter as tk    standard library    line 272
+        tk.Button    x2    called by ImageBrowser._build_full_image_tab
+        tk.Canvas    x3    called by ImageBrowser._build_browser_preview, ImageBrowser._build_full_image_tab, ImageBrowser._build_thumbnails_tab
+        tk.Frame    x1    called by ImageBrowser._build_full_image_tab
+        tk.Label    x1    called by ImageBrowser._build_full_image_tab
+        tk.StringVar    x30    called by ImageBrowser.__init__, ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_ui
+        tk.Tk    x1    called by main
+        tk.Toplevel    x1    called by ImageBrowser._confirm_rename_dialog
+import traceback    standard library    line 273
+        traceback.print_exc    x2    called by BackgroundLoader._poll, ImageBrowser._fb_run_callbacks
+from collections import OrderedDict    standard library    line 274    CAUTION: source file not named at the call
+        OrderedDict    x1    called by ImageBrowser.__init__
+from datetime import datetime    standard library    line 275    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x4    called by ImageBrowser._folder_stats, ImageBrowser._format_mtime, ImageBrowser._update_full_image_info, ImageBrowser._update_last_selected_info
+from pathlib import Path    standard library    line 276    CAUTION: source file not named at the call
+        Path    x79    called by (module level), ImageBrowser.__init__, ImageBrowser._after_files_removed, ImageBrowser._all_image_paths, ImageBrowser._apply_rename_results, ImageBrowser._browser_file_mouse_click, ImageBrowser._build_list_rows, ImageBrowser._cache_is_current, ImageBrowser._directory_changed, ImageBrowser._directory_entered, ImageBrowser._ensure_cached_thumbnail_file, ImageBrowser._external_directory_from_argv, ImageBrowser._filtered_image_paths, ImageBrowser._find_app_icon, ImageBrowser._folder_stats, ImageBrowser._full_image_paths, ImageBrowser._image_type_counts, ImageBrowser._is_stared, ImageBrowser._list_check, ImageBrowser._list_selection_changed, ImageBrowser._load_window_icon, ImageBrowser._metadata_for_path, ImageBrowser._move_cache, ImageBrowser._open_list_image, ImageBrowser._open_selected_browser_directory, ImageBrowser._open_selected_file_full, ImageBrowser._paint_thumbnail_from_cache, ImageBrowser._remember_selected_tree_image, ImageBrowser._rename_current_star, ImageBrowser._replace_browser_rows, ImageBrowser._request_photo.work, ImageBrowser._restart_cache_if_running, ImageBrowser._restore_last_image, ImageBrowser._rewrite_image_without_metadata, ImageBrowser._run_name_cleanup, ImageBrowser._run_rename, ImageBrowser._scan_directory, ImageBrowser._scan_images_raw, ImageBrowser._set_current_image, ImageBrowser._set_list_display_mode, ImageBrowser._show_browser_preview, ImageBrowser._source_is_small_for_cache, ImageBrowser._start_cache_directory, ImageBrowser._start_cache_directory.worker, ImageBrowser._thumbnail_cache_path, ImageBrowser._thumbnail_open_full, ImageBrowser._thumbnail_toggle_selected, ImageBrowser._thumbs_check, ImageBrowser._update_full_image_info, ImageBrowser._update_last_selected_info, ImageBrowser.browser_go_up, ImageBrowser.choose_browser_directory, ImageBrowser.choose_full_image_file, ImageBrowser.clean_selected_image_metadata, ImageBrowser.copy_browser_image_to_clipboard, ImageBrowser.delete_current_image, ImageBrowser.delete_selected_thumbnails, ImageBrowser.duplicate_current_image, ImageBrowser.open_current_image_in_explorer, ImageBrowser.refresh_file_browser, ImageBrowser.refresh_list, ImageBrowser.refresh_thumbnails, ImageBrowser.rename_list_selected, ImageBrowser.rename_list_stared
+        Path.home    x3    called by ImageBrowser.choose_browser_directory, ImageBrowser.choose_full_image_file, ImageBrowser.refresh_file_browser
+from types import SimpleNamespace    standard library    line 277    CAUTION: source file not named at the call
+        SimpleNamespace    x1    called by ImageBrowser._presort_rows
+from tkinter import filedialog    standard library    line 286    CAUTION: source file not named at the call
+        filedialog.askdirectory    x1    called by ImageBrowser.choose_browser_directory
+        filedialog.askopenfilename    x1    called by ImageBrowser.choose_full_image_file
+from tkinter import messagebox    standard library    line 286    CAUTION: source file not named at the call
+        messagebox.askyesno    x2    called by ImageBrowser.clean_selected_image_metadata, ImageBrowser.delete_selected_thumbnails
+        messagebox.showerror    x7    called by ImageBrowser._commit_browser_rename, ImageBrowser._rename_current_star, ImageBrowser.copy_browser_image_to_clipboard, ImageBrowser.delete_current_image, ImageBrowser.duplicate_current_image, ImageBrowser.open_current_image_in_explorer, ImageBrowser.save_config
+        messagebox.showinfo    x10    called by ImageBrowser._run_name_cleanup, ImageBrowser._run_rename, ImageBrowser._validated_new_base, ImageBrowser.clean_selected_image_metadata, ImageBrowser.clean_selected_image_metadata.finish, ImageBrowser.delete_selected_thumbnails, ImageBrowser.replace_in_selected
+        messagebox.showwarning    x11    called by ImageBrowser._commit_browser_rename, ImageBrowser._directory_entered, ImageBrowser._rename_current_star, ImageBrowser._run_name_cleanup, ImageBrowser._run_rename, ImageBrowser._validated_new_base, ImageBrowser.clean_selected_image_metadata, ImageBrowser.clean_selected_image_metadata.finish, ImageBrowser.delete_selected_thumbnails, ImageBrowser.replace_in_selected, ImageBrowser.save_settings
+from tkinter import ttk    standard library    line 286    CAUTION: source file not named at the call
+        ttk.Button    x42    called by ImageBrowser._build_browser_preview, ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_full_image_tab, ImageBrowser._build_list_tab, ImageBrowser._build_rename_bar, ImageBrowser._build_thumbnails_tab, ImageBrowser._build_ui_choices_tab, ImageBrowser._confirm_rename_dialog
+        ttk.Combobox    x1    called by ImageBrowser._build_ui_choices_tab
+        ttk.Entry    x12    called by ImageBrowser._build_browser_preview, ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_list_tab, ImageBrowser._build_rename_bar, ImageBrowser._build_ui_choices_tab
+        ttk.Frame    x33    called by ImageBrowser._build_browser_preview, ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_full_image_tab, ImageBrowser._build_list_tab, ImageBrowser._build_rename_bar, ImageBrowser._build_thumbnails_tab, ImageBrowser._build_ui, ImageBrowser._build_ui_choices_tab, ImageBrowser._confirm_rename_dialog
+        ttk.Label    x28    called by ImageBrowser._build_browser_preview, ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_full_image_tab, ImageBrowser._build_list_tab, ImageBrowser._build_rename_bar, ImageBrowser._build_thumbnails_tab, ImageBrowser._build_ui, ImageBrowser._build_ui_choices_tab, ImageBrowser._confirm_rename_dialog
+        ttk.LabelFrame    x7    called by ImageBrowser._build_config_tab, ImageBrowser._build_file_browser_tab, ImageBrowser._build_ui_choices_tab
+        ttk.Notebook    x1    called by ImageBrowser._build_ui
+        ttk.Radiobutton    x1    called by ImageBrowser._build_ui_choices_tab
+        ttk.Scrollbar    x3    called by ImageBrowser._build_thumbnails_tab, ImageBrowser._confirm_rename_dialog
+        ttk.Treeview    x1    called by ImageBrowser._confirm_rename_dialog
+from PIL import Image    third party or your own file    line 288    CAUTION: source file not named at the call
+        Image.Exif    x1    called by ImageBrowser._rewrite_image_without_metadata
+        Image.frombytes    x2    called by ImageBrowser._rewrite_image_without_metadata
+        Image.open    x7    called by ImageBrowser._decode_thumbnail, ImageBrowser._ensure_cached_thumbnail_file, ImageBrowser._load_full_image_if_visible.work, ImageBrowser._load_window_icon, ImageBrowser._read_dims_many, ImageBrowser._rewrite_image_without_metadata, ImageBrowser._show_browser_preview.work
+from PIL import ImageOps    third party or your own file    line 288    CAUTION: source file not named at the call
+        ImageOps.exif_transpose    x5    called by ImageBrowser._decode_thumbnail, ImageBrowser._ensure_cached_thumbnail_file, ImageBrowser._load_full_image_if_visible.work, ImageBrowser._rewrite_image_without_metadata, ImageBrowser._show_browser_preview.work
+from PIL import ImageTk    third party or your own file    line 288    CAUTION: source file not named at the call
+        ImageTk.PhotoImage    x4    called by ImageBrowser._load_window_icon, ImageBrowser._photo_ready, ImageBrowser._render_browser_preview, ImageBrowser._resize_full_image
+from PIL import PngImagePlugin    third party or your own file    line 288    CAUTION: source file not named at the call
+        PngImagePlugin.PngInfo    x1    called by ImageBrowser._rewrite_image_without_metadata
+from gateway_controller import GatewayController    third party or your own file    line 289    CAUTION: source file not named at the call
+        GatewayController    x1    called by ImageBrowser._build_gateway_tab
+import cpc_ui_choices as ui_choices    third party or your own file    line 291
+        ui_choices.attach    x1    called by ImageBrowser._build_ui_choices_tab
+import cpc_notes    third party or your own file    line 296
+        cpc_notes.attach    x1    called by ImageBrowser._attach_notes
+from cpc_ui_theme import apply_theme    third party or your own file    line 300    CAUTION: source file not named at the call
+        apply_theme    x2    called by ImageBrowser.__init__, ImageBrowser._apply_ui_choices
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 300    CAUTION: source file not named at the call
+        normalize_theme_name    x3    called by ImageBrowser.__init__, ImageBrowser._apply_ui_choices, ImageBrowser.save_config
+from cpc_ui_theme import theme_names    third party or your own file    line 300    CAUTION: source file not named at the call
+        theme_names    x1    called by ImageBrowser._build_ui_choices_tab
+from cpc_ui_theme import density_names    third party or your own file    line 300    CAUTION: source file not named at the call
+        density_names    x1    called by ImageBrowser._build_ui_choices_tab
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 300    CAUTION: source file not named at the call
+        normalize_density_name    x3    called by ImageBrowser.__init__, ImageBrowser._apply_ui_choices, ImageBrowser.save_config
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 300    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by ImageBrowser.__init__
+from cpc_ui_theme import theme_palette    third party or your own file    line 300    CAUTION: source file not named at the call
+        theme_palette    x2    called by ImageBrowser.__init__, ImageBrowser._apply_ui_choices
+from cpc_ui_state import get_ui_state    third party or your own file    line 301    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_ui_state import update_ui_state    third party or your own file    line 301    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_ui_state import select_tab_by_text    third party or your own file    line 301    CAUTION: source file not named at the call
+        select_tab_by_text    x2    called by ImageBrowser._build_ui
+from cpc_ui_state import current_tab_text    third party or your own file    line 301    CAUTION: source file not named at the call
+        current_tab_text    x1    called by ImageBrowser.save_config
+from cpc_treeviews import add_export_buttons    third party or your own file    line 302    CAUTION: source file not named at the call
+        add_export_buttons    x2    called by ImageBrowser._build_file_browser_tab, ImageBrowser._build_list_tab
+from cpc_treeviews import build_treeview    third party or your own file    line 302    CAUTION: source file not named at the call
+        build_treeview    x1    called by ImageBrowser._make_tree
+from cpc_treeviews import sort_treeview    third party or your own file    line 302    CAUTION: source file not named at the call
+        sort_treeview    x2    called by ImageBrowser._heading_sort, ImageBrowser._reapply_sort
+from cc_treeviews import _datetime_value    third party or your own file    line 305    CAUTION: source file not named at the call
+        _datetime_value    x1    called by ImageBrowser._presort_rows.key
+from cc_treeviews import _infer_sort_mode    third party or your own file    line 305    CAUTION: source file not named at the call
+        _infer_sort_mode    x1    called by ImageBrowser._presort_rows
+from cc_treeviews import _number_value    third party or your own file    line 305    CAUTION: source file not named at the call
+        _number_value    x1    called by ImageBrowser._presort_rows.key
+from cc_treeviews import _size_value    third party or your own file    line 305    CAUTION: source file not named at the call
+        _size_value    x1    called by ImageBrowser._presort_rows.key
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        alive    x1    called by ImageBrowser._chunked.run
+        counts.get    x1    called by ImageBrowser._insert_batched.step
+        dialog.destroy    x2    called by ImageBrowser._confirm_rename_dialog.cancel, ImageBrowser._confirm_rename_dialog.confirm
+        finished    x1    called by ImageBrowser._chunked.run
+        ftree.selection    x1    called by ImageBrowser._fb_scanned.finished
+        line1.configure    x1    called by ImageBrowser._build_browser_preview.wrap_details
+        line2.configure    x1    called by ImageBrowser._build_browser_preview.wrap_details
+        meta.get    x1    called by ImageBrowser._sorted_by_mode.info
+        on_done    x2    called by ImageBrowser._list_built.finished, ImageBrowser.refresh_all.after_browser
+        p.name.lower    x10    called by ImageBrowser._scan_directory, ImageBrowser._sort_paths, ImageBrowser._sorted_by_mode, ImageBrowser._start_cache_directory.worker
+        progress    x1    called by ImageBrowser._chunked.run
+        step    x1    called by ImageBrowser._chunked.run
+        tree.exists    x2    called by ImageBrowser._fill_dims.make.done, ImageBrowser._start_dir_stats.make.done
+        tree.item    x1    called by ImageBrowser._start_dir_stats.make.done
+        tree.selection_set    x1    called by ImageBrowser._list_built.finished
+        tree.set    x3    called by ImageBrowser._fill_dims.make.done
+        tree.yview_moveto    x1    called by ImageBrowser._list_built.finished
+        x_path.is_dir    x1    called by (module level)

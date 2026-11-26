@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_image_browser-vars_index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_image_browser-vars_index.html</h1><pre class="report">source_file = cpc_image_browser.py
+source_modified = 2026-11-22 15:21:06
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+_datetime_value = None    307
+_infer_sort_mode = None    307
+_number_value = None    307
+_size_value = None    307
+APP_TITLE = &#x27;Image Browser&#x27;    310
+CONFIG_FILE = &#x27;image_browser.json&#x27;    312
+cpc_notes = None    298
+DEFAULT_SETTINGS = {&#x27;app_title&#x27;: APP_TITLE, &#x27;image_suffixes&#x27;: sorted…    321
+description = &#x27;Image Browser&#x27;    256
+IMAGE_SUFFIXES = {&#x27;.jpg&#x27;, &#x27;.jpeg&#x27;, &#x27;.png&#x27;}    313
+INVALID_NAME_CHARS = set(&#x27;&lt;&gt;:&quot;/\\|?*,&#x27;)    316
+LAST_TAB = &#x27;File Browser&#x27;    311
+MARKER_CHAR = MARKER_TOKEN[:1]    315
+MARKER_TOKEN = &#x27;@_&#x27;    314
+named = &#x27;Image Browser&#x27;    257
+PHOTO_CACHE_LIMIT = 8000    317
+project = &#x27;Image&#x27;    255
+shared_path = Path(__file__).resolve().parent.parent    244
+TV_BROWSER_DIRS = {&#x27;title&#x27;: &#x27;image_browser_folders&#x27;, &#x27;columns&#x27;: (&#x27;f…    329
+TV_BROWSER_FILES = {&#x27;title&#x27;: &#x27;image_browser_files&#x27;, &#x27;columns&#x27;: (&#x27;nam…    340
+TV_IMAGE_LIST = {&#x27;title&#x27;: &#x27;image_browser_list&#x27;, &#x27;columns&#x27;: (&#x27;name…    351
+ui_choices = None    293
+version = &#x27;45&#x27;    258
+x_path = Path(&#x27;X:\\cc_lib&#x27;)    240
+main()
+    root
+class BackgroundLoader    363-437
+    self._counter = itertools.count(1)    380
+    self._jobs = queue.Queue()    375
+    self._latest = {}    377
+    self._lock = threading.Lock()    379
+    self._name = name    374
+    self._pending = 0    378
+    self._poll_after = None    382, 416, 418, 421
+    self._results = queue.Queue()    376
+    self._thread = None    381, 392
+    self.root = root    373
+    _poll()
+        busy
+        deadline
+        done
+        error
+        result
+    _run()
+        done
+        error
+        key
+        latest_only
+        result
+        stale
+        token
+        work
+    submit()
+        token
+class ImageBrowser    440-4064
+    self._built_tabs = set()    654
+    self._cache_created = 0    611, 2260
+    self._cache_directory = None    614, 2255
+    self._cache_done = 0    609, 2258, 2325
+    self._cache_failed = 0    612, 2261
+    self._cache_generation = 0    605
+    self._cache_hits = 0    610, 2259
+    self._cache_listing = False    646, 2257, 2322
+    self._cache_paused = False    634, 711, 1027, 1034
+    self._cache_poll_after = None    578, 2300, 2310
+    self._cache_queue = queue.Queue()    606
+    self._cache_skipped_small = 0    613, 2262
+    self._cache_thread = None    607, 2293
+    self._cache_total = 0    608, 2256, 2321
+    self._dims_cache = {}    632
+    self._dims_loader = BackgroundLoader(master, &#x27;ImageBrowserDims&#x27;)    631
+    self._dir_stats_generation = 0    579
+    self._display_selected_snapshot = set()    564, 2508
+    self._fb_callbacks = []    640, 1397
+    self._fb_edit_path = None    584, 1559, 1566, 1650, 2594
+    self._fb_filling = False    639, 1428, 1445, 1463
+    self._fb_generation = 0    638
+    self._fb_loader = BackgroundLoader(master, &#x27;ImageBrowserScan&#x27;)    625
+    self._fb_preview_after = None    588, 1605, 1608
+    self._fb_preview_loading = False    650, 1563, 1571, 1575, 1593
+    self._fb_preview_ref = None    587, 1625
+    self._fb_preview_source = None    586, 1562, 1570, 1594
+    self._file_metadata = {}    561, 1452
+    self._full_loaded_path = None    647, 2577, 3414, 3443, 3447
+    self._full_loading_path = None    648, 2579, 3416, 3433, 3440
+    self._full_resize_after = None    649, 3458, 3461
+    self._full_source_image = None    616, 3413, 3442, 3446, 3597, 3637
+    self._last_mouse_selected_path = None    562, 1118, 1131
+    self._last_tab_var = last_tab_var    3821
+    self._list_busy = False    633, 3204, 3231, 3243
+    self._list_display_snapshot = set()    575, 3278
+    self._list_generation = 0    641
+    self._list_loader = BackgroundLoader(master, &#x27;ImageBrowserList&#x27;)    629
+    self._list_search_after = None    576, 3075, 3197
+    self._list_signature = None    580, 2601, 3235
+    self._list_watch_after = None    581, 2984, 3047, 3054
+    self._photo_cache = OrderedDict()    567
+    self._photo_generation = 0    643
+    self._photo_state = {}    642
+    self._save_after = None    651, 729, 731, 734, 933
+    self._settings_vars = {key: tk.StringVar(master=self.master) for key in…    3816
+    self._sig_loader = BackgroundLoader(master, &#x27;ImageBrowserFolderWatch…    630
+    self._stage_queue = []    656, 689
+    self._startup_done = False    655, 710
+    self._stats_loader = BackgroundLoader(master, &#x27;ImageBrowserFolderStats…    626
+    self._tab_builders = {}    653, 983
+    self._thumb_check_busy = False    637, 3027, 3033
+    self._thumb_known = set()    636, 1932
+    self._thumb_loader = BackgroundLoader(master, &#x27;ImageBrowserThumbs&#x27;)    628
+    self._thumb_redraw_after = None    644, 2498, 2501
+    self._thumb_signature = None    635, 1931
+    self._thumbnail_cache_created = 0    602
+    self._thumbnail_cache_hits = 0    601
+    self._thumbnail_card_height = 166    554, 1751
+    self._thumbnail_card_width = 172    553, 1750
+    self._thumbnail_columns = 1    555, 1752, 1986
+    self._thumbnail_directory = None    603, 2232, 2376
+    self._thumbnail_failed = 0    600, 2391
+    self._thumbnail_filter_signature = None    604, 1089, 2233, 2246, 2377, 2512, 2600, 3039 …
+    self._thumbnail_generation = 0    596
+    self._thumbnail_loaded = 0    599, 2080, 2390
+    self._thumbnail_paths = []    598, 2387
+    self._thumbnail_reflow_after = None    597, 1781, 1982
+    self._thumbnail_visible_paths = set()    556, 1753, 2001, 2030, 2385
+    self._tree_sorts = {}    577
+    self._type_counts_cache = None    645, 2131, 2222, 2242, 2602, 3547
+    self._view_loader = BackgroundLoader(master, &#x27;ImageBrowserViews&#x27;)    627
+    self._window_icon_ref = None    546, 872
+    self.browser_directory_var = tk.StringVar(master=master, value=initial_directo…    511
+    self.browser_dirs_tree = None    548, 1199
+    self.browser_files_tree = None    549, 1206
+    self.browser_status_var = tk.StringVar(master=master, value=&#x27;No folder load…    515
+    self.config = dict(self.DEFAULTS)    481, 885
+    self.config_path = self.script_dir / CONFIG_FILE    480
+    self.config_tab = None    541, 968
+    self.copyright_notice_var = tk.StringVar(master=master, value=str(self.config…    516
+    self.current_image_path = None    615, 2411, 2416, 2590, 3417, 3596, 3636
+    self.dark_colors = dict(self.host_context.get(&#x27;colors&#x27;) or theme_pal…    495, 3923, 3928
+    DEFAULTS = {&#x27;browser_directory&#x27;: &#x27;&#x27;, &#x27;copyright_notice&#x27;: &#x27;&#x27;,…    441
+    self.display_mode = &#x27;all&#x27;    563, 2227, 2506
+    self.display_mode_var = tk.StringVar(master=master, value=&#x27;Showing: All&#x27;)    565
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    466
+    self.fb_ext_var = tk.StringVar(master=master, value=&#x27;&#x27;)    583
+    self.fb_find_var = tk.StringVar(master=self.master, value=&#x27;&#x27;)    1150
+    self.fb_name_var = tk.StringVar(master=master, value=&#x27;&#x27;)    582
+    self.fb_preview_canvas = None    585, 1550
+    self.fb_replace_var = tk.StringVar(master=self.master, value=&#x27;&#x27;)    1151
+    self.file_browser_tab = None    538, 963
+    self.full_canvas = None    560, 3336
+    self.full_hover_dim_var = tk.StringVar(master=master, value=&#x27;&#x27;)    622
+    self.full_hover_frame = None    620, 3351
+    self.full_hover_window = None    621, 3505, 3516
+    self.full_image_ref = None    617, 3484, 3598, 3638
+    self.full_image_tab = None    540, 966
+    self.full_info_line1_var = tk.StringVar(master=master, value=&#x27;No image selec…    618
+    self.full_info_line2_var = tk.StringVar(master=master, value=&#x27;&#x27;)    619
+    self.full_status_var = tk.StringVar(master=master, value=&#x27;No image selec…    523
+    self.gateway_container = None    545
+    self.gateway_controller = None    652, 996, 1016
+    self.gateway_tab = None    542, 967
+    self.host_context = host_context or {}    470
+    self.host_frame = master    469
+    self.info_var = tk.StringVar(master=self.master, value=&#x27;&#x27;)    952
+    self.jpg_toggle_button = None    557, 1707
+    self.last_selected_line1_var = tk.StringVar(master=master, value=&#x27;&#x27;)    524
+    self.last_selected_line2_var = tk.StringVar(master=master, value=&#x27;&#x27;)    525
+    self.list_display_mode = &#x27;all&#x27;    573, 2230, 3276
+    self.list_display_mode_var = tk.StringVar(master=master, value=&#x27;Showing: All&#x27;)    574
+    self.list_rename_name_var = tk.StringVar(master=master, value=&#x27;&#x27;)    572
+    self.list_search_var = tk.StringVar(master=master, value=&#x27;&#x27;)    570
+    self.list_status_var = tk.StringVar(master=master, value=&#x27;&#x27;)    571
+    self.list_tab = None    568, 965
+    self.list_tree = None    569, 2979
+    self.master = master    462
+    self.notebook = None    537, 957
+    self.notes_tab = ttk.Frame(self.notebook) if cpc_notes is None els…    962
+    self.png_toggle_button = None    558, 1709
+    self.refresh_notes = None    544, 1009
+    self.rename_name_var = tk.StringVar(master=master, value=&#x27;&#x27;)    566
+    self.script_dir = Path(__file__).resolve().parent    479
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    471
+    self.show_jpg = bool(self.config.get(&#x27;show_jpg&#x27;, True))    520, 1756
+    self.show_png = bool(self.config.get(&#x27;show_png&#x27;, True))    521, 1762
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    475
+    self.sort_buttons = []    559
+    self.sort_mode = str(self.config.get(&#x27;sort_mode&#x27;, &#x27;last&#x27;)).strip()…    533, 535, 1086
+    self.status_var = tk.StringVar(master=self.master, value=&#x27;Ready&#x27;)    951
+    self.thumb_status_var = tk.StringVar(master=master, value=&#x27;No thumbnails …    522
+    self.thumbnail_cache_min_kb_var = tk.StringVar(master=master, value=str(self.config…    526
+    self.thumbnail_canvas = None    550, 1731
+    self.thumbnail_canvas_by_path = {}    593
+    self.thumbnail_frames = []    592
+    self.thumbnail_inner = None    551
+    self.thumbnail_photo_by_path = {}    594
+    self.thumbnail_photo_refs = []    590
+    self.thumbnail_selected_paths = set()    595
+    self.thumbnail_widgets = []    591
+    self.thumbnail_window = None    552
+    self.thumbnails_tab = None    539, 964
+    self.ui_choices_controller = ui_choices.attach(self.ui_choices_tab, window=sel…    3848, 3865
+    self.ui_choices_tab = None    543, 969
+    self.ui_density = normalize_density_name(self.config.get(&#x27;ui_densit…    492, 3916
+    self.ui_density_var = tk.StringVar(master=master, value=self.ui_density)    530, 3860
+    self.ui_theme_name = normalize_theme_name(self.config.get(&#x27;ui_theme_na…    491, 3915
+    self.ui_theme_var = tk.StringVar(master=master, value=self.ui_theme_n…    529, 3859
+    self.window_height_var = tk.StringVar(master=master, value=str(height))    532, 3862
+    self.window_width_var = tk.StringVar(master=master, value=str(width))    531, 3861
+    __init__()
+        external_dir
+        height
+        initial_directory
+        key
+        value
+        width
+    _after_files_removed()
+        p
+        removed
+    _all_image_paths()
+        current
+    _apply_rename_results()
+        active
+        iid
+        list_selected
+        new
+        old
+        p
+    _apply_settings()
+        APP_TITLE
+        c
+        error
+        IMAGE_SUFFIXES
+        INVALID_NAME_CHARS
+        MARKER_CHAR
+        MARKER_TOKEN
+        PHOTO_CACHE_LIMIT
+        settings
+    _apply_ui_choices()
+        height
+        width
+    _browser_file_mouse_click()
+        iid
+        path
+        selected_count
+    _build_browser_preview()
+        buttons
+        edit
+        entry
+        last_wrap
+        line1
+        line2
+        wrap_details()
+            wrap
+    _build_config_tab()
+        browser_frame
+        buttons
+        editable
+        i
+        label
+        last_tab_var
+        meta_frame
+        note
+        rows
+        settings_frame
+        tab
+        var
+    _build_file_browser_tab()
+        actions
+        body
+        dirs_frame
+        entry
+        files_export
+        files_frame
+        files_header
+        find_entry
+        frame
+        left_split
+        preview_frame
+        replace_entry
+        tab
+        top
+    _build_full_image_tab()
+        bar
+        compact
+        info
+        tab
+        top
+    _build_list_rows()
+        applied
+        meta
+        missing
+        mtime
+        path
+        paths
+        raw
+        rows
+        signature
+        size
+        cached_dims()
+            dims
+            mtime
+            size
+    _build_list_tab()
+        holder
+        list_export
+        search
+        tab
+        top
+    _build_rename_bar()
+        bar
+    _build_tabs_staged()
+        frame
+        order
+        seen
+    _build_thumbnails_tab()
+        holder
+        info
+        sort_button
+        tab
+        top
+        y_scroll
+    _build_ui()
+        bar
+        restored
+    _build_ui_choices_tab()
+        actions
+        combo
+        density_frame
+        size_frame
+        tab
+        theme_frame
+        value
+    _cache_is_current()
+        cache_path
+        source_path
+        stat
+    _cached_photo()
+        entry
+        meta
+    _chunked()
+        state
+        total
+        run()
+            deadline
+    _clean_name_chars()
+        stem
+    _commit_browser_rename()
+        done
+        errors
+        new_stem
+        path
+        target
+    _confirm_rename_dialog()
+        buttons
+        dialog
+        frame
+        height
+        parent
+        result
+        source
+        target
+        tree
+        width
+        x
+        xsb
+        y
+        ysb
+    _cycle_sort_mode()
+        index
+        modes
+    _decode_thumbnail()
+        cached
+        image
+    _directory_changed()
+        current
+    _directory_entered()
+        current
+    _ensure_cached_thumbnail_file()
+        cache_path
+        image
+        limit
+        source
+        source_path
+        stat
+        temp
+    _ensure_tab_built()
+        builder
+    _external_directory_from_argv()
+        args
+        candidate
+        path
+    _fb_run_callbacks()
+        callback
+        callbacks
+    _fb_scanned()
+        dirs
+        dtree
+        files
+        ftree
+        jobs
+        finished()
+            col
+            reverse
+    _fill_dims()
+        batch
+        batches
+        done
+        state
+        tree
+        work
+        make()
+            done()
+                dims
+                iid
+                path
+                saved
+    _filtered_image_paths()
+        _ns
+        allowed
+        current
+        mtime
+        path
+        paths
+        raw
+        size
+    _find_app_icon()
+        app_path
+        candidate
+        candidates
+        folder
+        folders
+        icons
+        seen
+        stem
+    _folder_stats()
+        child
+        count
+        modified
+        scan
+        size
+    _format_file_size()
+        size
+        unit
+    _full_image_motion()
+        source
+        x
+        y
+    _full_image_paths()
+        current_dir
+        p
+        paths
+    _heading_sort()
+        reverse
+    _image_type_counts()
+        cached
+        current
+        entry
+        jpg_count
+        now
+        png_count
+        result
+        scan
+        suffix
+    _insert_batched()
+        counts
+        step()
+            iid
+            n
+            tree
+            values
+    _list_built()
+        jobs
+        paths
+        tree
+        finished()
+            col
+            restore
+            reverse
+    _list_check()
+        current
+    _list_row_values()
+        height
+        width
+    _list_selection_changed()
+        path
+        selection
+    _list_watch_tick()
+        tab
+    _load_config()
+        data
+    _load_full_image_if_visible()
+        path
+        work()
+            source
+    _load_window_icon()
+        icon
+        icon_path
+        img
+    _make_tree()
+        col
+        tv
+    _metadata_for_path()
+        meta
+        path
+        stat
+    _move_cache()
+        old_cache
+        size
+    _on_tab_changed()
+        name
+        tab_text
+        tree
+    _open_list_image()
+        iid
+        tree
+    _open_selected_browser_directory()
+        selection
+        target
+    _open_selected_file_full()
+        path
+        selection
+    _parse_settings()
+        found
+        invalid
+        limit
+        marker
+        title
+    _perform_renames()
+        done
+        errors
+        source
+        target
+    _photo_ready()
+        image
+        key
+        kind
+        payload
+    _plan_renames()
+        _
+        n
+        name
+        plan
+        source
+        tail
+        taken
+        target
+    _poll_cache_queue()
+        active_thumb_tab
+        cache_path
+        error
+        generation
+        hit
+        path
+        processed
+        skipped_small
+        state
+    _presort_rows()
+        col
+        index
+        mode
+        reverse
+        key()
+            value
+    _read_dims_many()
+        height
+        image
+        mtime
+        orientation
+        path
+        size
+        width
+    _reapply_sort()
+        col
+        reverse
+        saved
+    _redraw_visible_thumbnails()
+        bottom_y
+        c
+        col
+        display_name
+        first_index
+        first_row
+        grid_width
+        index
+        jpg_count
+        last_index
+        last_row
+        message
+        outline
+        path
+        photo
+        png_count
+        rect
+        row
+        selected
+        state
+        top_y
+        total
+        width
+        x0
+        x1
+        x_offset
+        y0
+        y1
+    _reflow_thumbnail_grid()
+        rows
+        total_height
+        total_width
+        width
+    _remember_selected_tree_image()
+        focus
+        path
+        selection
+        total_files
+    _remove_brackets()
+        stem
+    _rename_current_star()
+        done
+        errors
+        new_stem
+        path
+        target
+    _render_browser_preview()
+        c
+        height
+        image
+        source
+        text
+        width
+    _replace_browser_rows()
+        focus
+        index
+        keep
+        new
+        old
+        old_iid
+        selected
+        tags
+        tree
+        values
+    _request_photo()
+        generation
+        min_bytes
+        state
+        work()
+            _hit
+            _small
+            display
+            stat
+    _resize_full_image()
+        height
+        image
+        scale
+        size
+        source
+        width
+    _restart_cache_if_running()
+        current
+    _restore_last_image()
+        path
+        raw
+    _restyle_treeviews()
+        colors
+        even
+        odd
+        tv
+    _rewrite_image_without_metadata()
+        clean
+        exif
+        img
+        pnginfo
+        save_args
+        source
+        suffix
+        temp
+    _run_name_cleanup()
+        base
+        done
+        errors
+        new_base
+        new_suffix
+        new_tail
+        plan
+        selected
+        source
+        sources
+        tail
+        taken
+        target
+        tree
+    _run_rename()
+        base
+        done
+        errors
+        ordered_sources
+        plan
+        sources
+    _safe_window_size_from_config()
+        default_h
+        default_w
+        h
+        height
+        raw
+        size
+        w
+        width
+    _say()
+        var
+    _scan_directory()
+        applied
+        dirs
+        entry
+        files
+        meta
+        mtime
+        path
+        rows
+        scan
+        size
+        stat
+        total
+    _scan_images()
+        _ns
+        mtime
+        path
+        paths
+        size
+    _scan_images_raw()
+        entry
+        found
+        scan
+        stat
+    _selected_tab_frame()
+        frame
+    _set_current_image()
+        path
+    _set_display_mode()
+        label
+    _set_list_display_mode()
+        keep
+        label
+    _set_title_status()
+        info
+        title
+    _settings_to_fields()
+        v
+    _show_browser_preview()
+        path
+        work()
+            img
+            source
+    _signature_of()
+        entries
+    _sort_paths()
+        paths
+    _source_is_small_for_cache()
+        limit
+    _split_stem()
+        index
+    _start_cache_directory()
+        directory
+        generation
+        min_bytes
+        worker()
+            cache_path
+            entry
+            hit
+            path
+            paths
+            scan
+            skipped_small
+    _start_dir_stats()
+        done
+        folder
+        remaining
+        tree
+        work
+        make()
+            done()
+                count
+                iid
+                modified
+                size
+    _thumbnail_cache_min_bytes()
+        kb
+    _thumbnail_cache_path()
+        cache_dir
+        digest
+        safe_stem
+        size
+        source_path
+    _thumbnail_canvas_click()
+        index
+        path
+    _thumbnail_canvas_double_click()
+        index
+        path
+    _thumbnail_index_from_event()
+        col
+        grid_width
+        index
+        row
+        x
+        x_offset
+        y
+    _thumbnail_open_full()
+        path
+    _thumbnail_toggle_selected()
+        path
+    _thumbs_check()
+        current
+        done()
+            top
+    _tree_select_all()
+        tv
+    _unique_target()
+        base
+        key
+        n
+        name
+        suffix
+        tail
+        taken
+        target
+    _update_full_image_info()
+        modified
+        path
+        selected_count
+        selected_text
+        size_text
+        stat
+    _update_last_selected_info()
+        extra
+        modified
+        path
+        selected_count
+        size_text
+        stat
+    _update_list_status()
+        selected
+        shown
+        tree
+    _update_sort_buttons()
+        button
+        text
+    _update_thumbnail_title()
+        cache_state
+        jpg_count
+        png_count
+        selected
+        shown_total
+        text
+        total
+    _validated_new_base()
+        base
+    browser_go_up()
+        current
+        parent
+    choose_browser_directory()
+        chosen
+        current
+    choose_full_image_file()
+        current
+        path
+    clean_selected_image_metadata()
+        action
+        cleaned
+        errors
+        label
+        notice
+        number
+        paths
+        selected
+        source
+        finish()
+            keep
+            tree
+    copy_browser_image_to_clipboard()
+        path
+        quoted
+        result
+        script
+        tmp
+    delete_current_image()
+        cache_path
+        next_paths
+        path
+    delete_selected_thumbnails()
+        cache_path
+        deleted
+        deleted_set
+        errors
+        path
+        paths
+    duplicate_current_image()
+        candidate
+        index
+        path
+    navigate_full_image()
+        current
+        index
+        new_path
+        paths
+    open_current_image_in_explorer()
+        path
+    refresh_all()
+        after_browser()
+            files
+    refresh_file_browser()
+        current
+        generation
+        path_text
+        saved_sort
+        sort_mode
+    refresh_list()
+        current
+        generation
+        keep
+        mode
+        saved
+        select
+        snapshot
+        sort_mode
+        terms
+        top_fraction
+        tree
+    refresh_thumbnails()
+        current
+        signature
+    rename_list_selected()
+        ordered
+        selected
+        tree
+    rename_list_stared()
+        order
+        stared
+    rename_stared()
+        stared
+    replace_in_selected()
+        find
+        pattern
+        replacement
+    save_config()
+        current_h
+        current_w
+        min_kb
+    save_settings()
+        error
+        settings
+        suffixes_changed
+        v
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

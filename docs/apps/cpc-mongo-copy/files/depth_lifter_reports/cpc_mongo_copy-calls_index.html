@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_mongo_copy-calls_index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_mongo_copy-calls_index.html</h1><pre class="report">source_file = cpc_mongo_copy.py
+source_modified = 2026-11-18 13:21:18
+function()    first line;  -&gt; what it calls    (where that comes from)    xN = times
+
+_current_tab_text()    299
+    -&gt; nb.select    (local variable or parameter)
+    -&gt; nb.tab    (local variable or parameter)
+_load_app_config()    275
+    -&gt; data.get    (local variable or parameter)    x2
+    -&gt; data.update    (local variable or parameter)
+    -&gt; dict    (builtin)
+    -&gt; isinstance    (builtin)
+    -&gt; json.loads    (import json)
+    -&gt; normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+    -&gt; normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; path.is_file    (local variable or parameter)
+    -&gt; path.read_text    (local variable or parameter)
+_safe_window_size()    287
+    -&gt; config.get    (local variable or parameter)    x2
+    -&gt; int    (builtin)    x2
+    -&gt; max    (builtin)    x2
+    -&gt; min    (builtin)    x2
+_select_tab_by_text()    292
+    -&gt; nb.select    (local variable or parameter)
+    -&gt; nb.tab    (local variable or parameter)
+    -&gt; nb.tabs    (local variable or parameter)
+apply_app_icon()    214
+apply_theme()    213
+attach()    2752
+    -&gt; _load_app_config    (this file, line 275)
+    -&gt; CopyMongoDB    (this file, line 362)
+    -&gt; EmbeddedVC    (local variable or parameter)
+    -&gt; getattr    (builtin)
+    -&gt; isinstance    (builtin)    x2
+    -&gt; parent.winfo_toplevel    (local variable or parameter)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; Path(__file__).resolve    (method or call on an expression)
+    -&gt; private_nb.pack    (local variable or parameter)
+    -&gt; setattr    (builtin)
+    -&gt; source.items    (local variable or parameter)
+    -&gt; ttk.Notebook    (from tkinter import ttk)
+    class EmbeddedVC    2760-2765
+        -&gt; list    (builtin)
+attach_tab()    2736
+    -&gt; AttributeError    (builtin)
+    -&gt; CopyMongoDB    (this file, line 362)
+    -&gt; hasattr    (builtin)    x2
+    -&gt; vc.notebook.winfo_toplevel    (local variable or parameter)
+density_names()    215
+insert_row()    231
+    -&gt; tuple    (builtin)
+    -&gt; tv.insert    (local variable or parameter)
+normalize_density_name()    216
+    -&gt; density_names    (from cpc_ui_theme import density_names)
+    -&gt; str    (builtin)
+    -&gt; str(value or &#x27;Normal&#x27;).title    (method or call on an expression)
+normalize_theme_name()    218
+    -&gt; str    (builtin)
+open_window()    2784
+    -&gt; CopyMongoDB    (this file, line 362)
+    -&gt; host.__dict__.update    (local variable or parameter)
+    -&gt; nb.pack    (local variable or parameter)
+    -&gt; tk.Toplevel    (import tkinter as tk)
+    -&gt; ttk.Notebook    (from tkinter import ttk)
+    -&gt; win.title    (local variable or parameter)
+    -&gt; WindowVC    (local variable or parameter)
+    class WindowVC    2790-2791
+process()    340
+    -&gt; _load_app_config    (this file, line 275)
+    -&gt; CopyMongoDB    (this file, line 362)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; Path(__file__).resolve    (method or call on an expression)
+    -&gt; setattr    (builtin)
+    -&gt; shell.attach_app    (local variable or parameter)
+    -&gt; shell.finish_startup    (local variable or parameter)
+    -&gt; Tk_Root    (this file, line 2613)
+    -&gt; VC    (local variable or parameter)
+    -&gt; vc.app_config.get    (local variable or parameter)    x4
+    -&gt; vc.root.mainloop    (local variable or parameter)
+    class VC    341-346
+        -&gt; list    (builtin)
+standalone()    2801
+    -&gt; process    (this file, line 340)
+theme_names()    219
+class CopyMongoDB    362-2610
+    __init__()    363
+        -&gt; _load_app_config    (this file, line 275)
+        -&gt; getattr    (builtin)    x5
+        -&gt; hasattr    (builtin)    x2
+        -&gt; isinstance    (builtin)
+        -&gt; list    (builtin)
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; Path(__file__).resolve    (method or call on an expression)
+        -&gt; queue.Queue    (import queue)    x2
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x4
+        -&gt; self.start    (this class, line 727)
+        -&gt; threading.local    (import threading)
+        -&gt; tk.BooleanVar    (import tkinter as tk)
+    _append_job_activity()    1336
+        -&gt; hasattr    (builtin)
+        -&gt; self.job_activity_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.job_activity_text.see    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _append_job_history()    1371
+        -&gt; bool    (builtin)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().isoformat    (method or call on an expression)
+        -&gt; history.append    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; list    (builtin)    x2
+        -&gt; self.job_store.upsert    (attribute of self (inherited or set at run time))
+        -&gt; self.ui_call    (this class, line 584)
+    _append_mirror_activity()    1940
+        -&gt; hasattr    (builtin)
+        -&gt; self.mirror_activity_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_activity_text.see    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _append_server_report()    2111
+        -&gt; hasattr    (builtin)
+        -&gt; self.server_report_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.see    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _build_explorer_side()    898
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)    x2
+        -&gt; collections.bind    (local variable or parameter)
+        -&gt; collections.heading    (local variable or parameter)    x2
+        -&gt; collections.pack    (local variable or parameter)
+        -&gt; db.grid    (local variable or parameter)
+        -&gt; db.insert    (local variable or parameter)
+        -&gt; detail.pack    (local variable or parameter)
+        -&gt; documents.bind    (local variable or parameter)
+        -&gt; documents.heading    (local variable or parameter)    x2
+        -&gt; documents.pack    (local variable or parameter)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self._explorer_collection_selected    (this class, line 988)
+        -&gt; self._explorer_document_selected    (this class, line 1032)
+        -&gt; self._explorer_load    (this class, line 947)
+        -&gt; self._mongo_url_entries    (this class, line 515)
+        -&gt; server.grid    (local variable or parameter)
+        -&gt; split.add    (local variable or parameter)    x2
+        -&gt; split.pack    (local variable or parameter)
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; top.columnconfigure    (local variable or parameter)
+        -&gt; top.pack    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)
+        -&gt; ttk.Button(top, text=&#x27;Load&#x27;, command=la…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Entry    (from tkinter import ttk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x3
+        -&gt; ttk.Label    (from tkinter import ttk)    x3
+        -&gt; ttk.Label(top, text=&#x27;Database&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(top, text=&#x27;Server&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(top, textvariable=status_var)…    (method or call on an expression)
+        -&gt; ttk.LabelFrame    (from tkinter import ttk)
+        -&gt; ttk.PanedWindow    (from tkinter import ttk)
+        -&gt; ttk.Treeview    (from tkinter import ttk)    x2
+    _build_job_editor()    1722
+        -&gt; add_entry    (local variable or parameter)    x6
+        -&gt; buttons.grid    (local variable or parameter)
+        -&gt; c.grid    (local variable or parameter)
+        -&gt; ef.grid    (local variable or parameter)
+        -&gt; form.columnconfigure    (local variable or parameter)
+        -&gt; form.pack    (local variable or parameter)
+        -&gt; mf.grid    (local variable or parameter)
+        -&gt; self._job_url_entries    (this class, line 527)
+        -&gt; self._toggle_job_editor_scope    (this class, line 1783)    x2
+        -&gt; self.job_edit_vars[&#x27;scope&#x27;].trace_add    (method or call on an expression)
+        -&gt; self.open_job_editor    (this class, line 1789)
+        -&gt; sf.grid    (local variable or parameter)
+        -&gt; tk.BooleanVar    (import tkinter as tk)
+        -&gt; tk.StringVar    (import tkinter as tk)    x11
+        -&gt; ttk.Button    (from tkinter import ttk)    x2
+        -&gt; ttk.Button(buttons, text=&#x27;New / Clear&#x27;,…    (method or call on an expression)
+        -&gt; ttk.Button(buttons, text=&#x27;Save Job&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Checkbutton    (from tkinter import ttk)
+        -&gt; ttk.Checkbutton(form, text=&#x27;Rename exis…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x5
+        -&gt; ttk.Label    (from tkinter import ttk)    x5
+        -&gt; ttk.Label(form, text=&#x27;Mode&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(form, text=&#x27;On Overwrite&#x27;).gr…    (method or call on an expression)
+        -&gt; ttk.Label(form, text=&#x27;Scope&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(form, text=&#x27;Server Mirror Ext…    (method or call on an expression)
+        -&gt; ttk.Label(form, text=label).grid    (method or call on an expression)
+        -&gt; ttk.Radiobutton    (from tkinter import ttk)    x6
+        -&gt; ttk.Radiobutton(ef, text=&#x27;Clear destina…    (method or call on an expression)
+        -&gt; ttk.Radiobutton(ef, text=&#x27;Leave destina…    (method or call on an expression)
+        -&gt; ttk.Radiobutton(mf, text=text, variable…    (method or call on an expression)
+        -&gt; ttk.Radiobutton(sf, text=&#x27;Collection&#x27;, …    (method or call on an expression)
+        -&gt; ttk.Radiobutton(sf, text=&#x27;Database&#x27;, va…    (method or call on an expression)
+        -&gt; ttk.Radiobutton(sf, text=&#x27;Server Mirror…    (method or call on an expression)
+        add_entry()    1741
+            -&gt; e.grid    (local variable or parameter)
+            -&gt; ttk.Entry    (from tkinter import ttk)
+            -&gt; ttk.Label    (from tkinter import ttk)
+            -&gt; ttk.Label(form, text=label).grid    (method or call on an expression)
+    _clear_job_activity()    1325
+        -&gt; hasattr    (builtin)
+        -&gt; self.job_activity_text.delete    (attribute of self (inherited or set at run time))
+    _col_copy_worker()    657
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; self._record_action    (this class, line 1066)    x2
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.core_copy_collection    (this class, line 2212)
+        -&gt; self.log_message    (this class, line 411)    x3
+        -&gt; stats.get    (local variable or parameter)    x5
+    _compare_collection()    1576
+        -&gt; (unique_key or &#x27;_id&#x27;).strip    (method or call on an expression)
+        -&gt; changed.append    (local variable or parameter)
+        -&gt; dst_col.find    (local variable or parameter)
+        -&gt; index_docs    (local variable or parameter)    x2
+        -&gt; len    (builtin)    x4
+        -&gt; list    (builtin)    x2
+        -&gt; self._doc_changes    (this class, line 1564)
+        -&gt; set    (builtin)    x2
+        -&gt; sorted    (builtin)    x3
+        -&gt; src_col.find    (local variable or parameter)
+        index_docs()    1580
+            -&gt; missing.append    (local variable or parameter)
+            -&gt; str    (builtin)    x2
+    _compare_job_worker()    1609
+        -&gt; dst_client.close    (local variable or parameter)
+        -&gt; dst_client.list_database_names    (local variable or parameter)
+        -&gt; dst_client[name].list_collection_names    (method or call on an expression)
+        -&gt; dst_client[name][c].count_documents    (method or call on an expression)
+        -&gt; dst_db.list_collection_names    (local variable or parameter)    x2
+        -&gt; dst_db[dst_name].count_documents    (method or call on an expression)
+        -&gt; enumerate    (builtin)    x2
+        -&gt; job.get    (local variable or parameter)    x9
+        -&gt; len    (builtin)    x5
+        -&gt; results.append    (local variable or parameter)    x3
+        -&gt; self._compare_collection    (this class, line 1576)
+        -&gt; self._job_endpoints    (this class, line 1470)
+        -&gt; self._make_client    (this class, line 444)    x2
+        -&gt; self._require_connection    (this class, line 458)    x2
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x8
+        -&gt; self.ui_call    (this class, line 584)    x2
+        -&gt; server_rows.append    (local variable or parameter)
+        -&gt; set    (builtin)    x4
+        -&gt; sorted    (builtin)    x2
+        -&gt; src_client.close    (local variable or parameter)
+        -&gt; src_client.list_database_names    (local variable or parameter)
+        -&gt; src_client[name].list_collection_names    (method or call on an expression)
+        -&gt; src_client[name][c].count_documents    (method or call on an expression)
+        -&gt; src_db.list_collection_names    (local variable or parameter)    x2
+        -&gt; src_db[src_name].count_documents    (method or call on an expression)
+        -&gt; str    (builtin)
+        -&gt; sum    (builtin)    x2
+        -&gt; type    (builtin)
+    _connection_check_worker()    492
+        -&gt; enumerate    (builtin)
+        -&gt; len    (builtin)
+        -&gt; list    (builtin)
+        -&gt; self._test_connection    (this class, line 470)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.log_message    (this class, line 411)    x5
+        -&gt; self.ui_call    (this class, line 584)
+    _days_ago()    1053
+        -&gt; datetime.fromisoformat    (from datetime import datetime)
+        -&gt; datetime.now    (from datetime import datetime)    x2
+        -&gt; max    (builtin)
+        -&gt; str    (builtin)
+        -&gt; str(stamp).replace    (method or call on an expression)
+    _db_copy_worker()    711
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; self._record_action    (this class, line 1066)    x2
+        -&gt; self.core_copy_db    (this class, line 2427)
+        -&gt; self.log_message    (this class, line 411)    x3
+        -&gt; stats.get    (local variable or parameter)    x7
+    _display_server_report()    2172
+        -&gt; self.server_report_text.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.insert    (attribute of self (inherited or set at run time))
+    _doc_changes()    1564
+        -&gt; changes.append    (local variable or parameter)
+        -&gt; dst_doc.get    (local variable or parameter)
+        -&gt; set    (builtin)    x2
+        -&gt; sorted    (builtin)
+        -&gt; src_doc.get    (local variable or parameter)
+    _explorer_collection_selected()    988
+        -&gt; self._explorer_selected_url    (this class, line 943)
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; side[&#x27;collections&#x27;].item    (method or call on an expression)
+        -&gt; side[&#x27;collections&#x27;].selection    (method or call on an expression)
+        -&gt; side[&#x27;db&#x27;].get    (method or call on an expression)
+        -&gt; side[&#x27;db&#x27;].get().strip    (method or call on an expression)
+        -&gt; side[&#x27;status&#x27;].set    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._explorer_…    (method or call on an expression)
+    _explorer_docs_worker()    1000
+        -&gt; client.close    (local variable or parameter)
+        -&gt; client[db_name][collection].find    (method or call on an expression)
+        -&gt; client[db_name][collection].find({}).li…    (method or call on an expression)
+        -&gt; len    (builtin)    x2
+        -&gt; list    (builtin)
+        -&gt; self._make_client    (this class, line 444)
+        -&gt; self._require_connection    (this class, line 458)
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x3
+        -&gt; self.ui_call    (this class, line 584)    x3
+        -&gt; type    (builtin)
+    _explorer_document_selected()    1032
+        -&gt; json.dumps    (import json)
+        -&gt; side[&#x27;detail&#x27;].delete    (method or call on an expression)
+        -&gt; side[&#x27;detail&#x27;].insert    (method or call on an expression)
+        -&gt; side[&#x27;docs&#x27;].get    (method or call on an expression)
+        -&gt; side[&#x27;documents&#x27;].selection    (method or call on an expression)
+    _explorer_load()    947
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self._explorer_selected_url    (this class, line 943)
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; side[&#x27;db&#x27;].get    (method or call on an expression)
+        -&gt; side[&#x27;db&#x27;].get().strip    (method or call on an expression)
+        -&gt; side[&#x27;status&#x27;].set    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._explorer_…    (method or call on an expression)
+    _explorer_load_worker()    957
+        -&gt; client.close    (local variable or parameter)
+        -&gt; db.list_collection_names    (local variable or parameter)
+        -&gt; db[name].count_documents    (method or call on an expression)
+        -&gt; enumerate    (builtin)
+        -&gt; len    (builtin)    x4
+        -&gt; rows.append    (local variable or parameter)
+        -&gt; self._make_client    (this class, line 444)
+        -&gt; self._require_connection    (this class, line 458)
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x4
+        -&gt; self.ui_call    (this class, line 584)    x3
+        -&gt; sorted    (builtin)
+        -&gt; type    (builtin)
+    _explorer_selected_url()    943
+        -&gt; side[&#x27;server&#x27;].get    (method or call on an expression)
+        -&gt; side[&#x27;server&#x27;].get().strip    (method or call on an expression)
+        -&gt; value.split    (local variable or parameter)
+    _explorer_set_endpoint()    1045
+        -&gt; list    (builtin)
+        -&gt; next    (builtin)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; side[&#x27;db&#x27;].delete    (method or call on an expression)
+        -&gt; side[&#x27;db&#x27;].insert    (method or call on an expression)
+        -&gt; side[&#x27;server&#x27;].set    (method or call on an expression)
+        -&gt; x.endswith    (local variable or parameter)
+    _explorer_show_collections()    980
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; side[&#x27;detail&#x27;].delete    (method or call on an expression)
+        -&gt; side[&#x27;documents&#x27;].delete    (method or call on an expression)
+        -&gt; side[&#x27;documents&#x27;].get_children    (method or call on an expression)
+        -&gt; tree.delete    (local variable or parameter)
+        -&gt; tree.get_children    (local variable or parameter)
+    _explorer_show_docs()    1018
+        -&gt; doc.get    (local variable or parameter)    x2
+        -&gt; enumerate    (builtin)
+        -&gt; json.dumps    (import json)
+        -&gt; len    (builtin)    x2
+        -&gt; side[&#x27;detail&#x27;].delete    (method or call on an expression)
+        -&gt; side[&#x27;detail&#x27;].insert    (method or call on an expression)
+        -&gt; str    (builtin)
+        -&gt; tree.delete    (local variable or parameter)
+        -&gt; tree.get_children    (local variable or parameter)
+        -&gt; tree.insert    (local variable or parameter)
+    _inspect_job_worker()    1489
+        -&gt; dst_client.close    (local variable or parameter)
+        -&gt; dst_client.list_database_names    (local variable or parameter)
+        -&gt; dst_client[name].list_collection_names    (method or call on an expression)
+        -&gt; dst_client[name][c].count_documents    (method or call on an expression)
+        -&gt; dst_db.list_collection_names    (local variable or parameter)    x2
+        -&gt; dst_db[dst_name].find    (method or call on an expression)
+        -&gt; dst_db[dst_name].find().limit    (method or call on an expression)
+        -&gt; enumerate    (builtin)
+        -&gt; job.get    (local variable or parameter)    x6
+        -&gt; len    (builtin)    x3
+        -&gt; list    (builtin)    x2
+        -&gt; payload.append    (local variable or parameter)
+        -&gt; self._job_endpoints    (this class, line 1470)
+        -&gt; self._make_client    (this class, line 444)    x2
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x4
+        -&gt; self.ui_call    (this class, line 584)    x2
+        -&gt; server_rows.append    (local variable or parameter)
+        -&gt; set    (builtin)    x3
+        -&gt; sorted    (builtin)
+        -&gt; src_client.close    (local variable or parameter)
+        -&gt; src_client.list_database_names    (local variable or parameter)
+        -&gt; src_client[name].list_collection_names    (method or call on an expression)
+        -&gt; src_client[name][c].count_documents    (method or call on an expression)
+        -&gt; src_db.list_collection_names    (local variable or parameter)
+        -&gt; src_db[src_name].find    (method or call on an expression)
+        -&gt; src_db[src_name].find().limit    (method or call on an expression)
+        -&gt; str    (builtin)
+        -&gt; sum    (builtin)    x2
+    _job_endpoints()    1470
+        -&gt; job.get    (local variable or parameter)    x2
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; ValueError    (builtin)
+    _job_url_display_for_name()    531
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+    _job_url_entries()    527
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+    _job_url_name_from_display()    536
+        -&gt; str    (builtin)
+        -&gt; str(value or &#x27;&#x27;).strip    (method or call on an expression)
+        -&gt; value.split    (local variable or parameter)
+        -&gt; value.split(&#x27;: &#x27;, 1)[0].strip    (method or call on an expression)
+    _make_client()    444
+        -&gt; MongoClient    (from pymongo import MongoClient)
+        -&gt; self.log_message    (this class, line 411)
+    _mongo_url_entries()    515
+        -&gt; entries.append    (local variable or parameter)
+        -&gt; self._url_status.get    (attribute of self (inherited or set at run time))
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+    _populate_url_listbox()    548
+        -&gt; listbox.delete    (local variable or parameter)
+        -&gt; listbox.insert    (local variable or parameter)
+        -&gt; self._mongo_url_entries    (this class, line 515)
+    _record_action()    1066
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().isoformat    (method or call on an expression)
+        -&gt; hasattr    (builtin)
+        -&gt; history.append    (local variable or parameter)
+        -&gt; list    (builtin)    x2
+        -&gt; self._save_local_config    (this class, line 432)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.ui_call    (this class, line 584)    x2
+        -&gt; str    (builtin)    x4
+    _remember_job()    1344
+        -&gt; hasattr    (builtin)
+        -&gt; isinstance    (builtin)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; self._save_local_config    (this class, line 432)
+        -&gt; self.vc.app_shell.schedule_save    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _require_connection()    458
+        -&gt; client.admin.command    (local variable or parameter)
+        -&gt; ConnectionError    (builtin)
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; type    (builtin)
+    _resolved_server_label()    543
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+    _run_job_worker()    1385
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().isoformat    (method or call on an expression)
+        -&gt; job.get    (local variable or parameter)    x26
+        -&gt; lines.append    (local variable or parameter)
+        -&gt; list    (builtin)    x5
+        -&gt; self._append_job_history    (this class, line 1371)    x4
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.core_copy_collection    (this class, line 2212)
+        -&gt; self.core_copy_db    (this class, line 2427)
+        -&gt; self.core_copy_server    (this class, line 1999)
+        -&gt; self.log_message    (this class, line 411)    x9
+        -&gt; self.ui_call    (this class, line 584)    x4
+        -&gt; stats.get    (local variable or parameter)    x11
+        -&gt; type    (builtin)
+    _save_job_editor()    1817
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().isoformat    (method or call on an expression)
+        -&gt; dict    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; new_job.get    (local variable or parameter)    x2
+        -&gt; old.get    (local variable or parameter)    x8
+        -&gt; self._append_job_activity    (this class, line 1336)
+        -&gt; self._job_url_name_from_display    (this class, line 536)    x2
+        -&gt; self._select_job_activity    (this class, line 1329)
+        -&gt; self.job_edit_vars[&#x27;backup_before&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;dest_collection&#x27;].g…    (method or call on an expression)    x2
+        -&gt; self.job_edit_vars[&#x27;dest_db&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;dest_db&#x27;].get().str…    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;dest_url_name&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;extra_db_mode&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;mode&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;name&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;name&#x27;].get().strip    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;scope&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;source_collection&#x27;]…    (method or call on an expression)    x2
+        -&gt; self.job_edit_vars[&#x27;source_db&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;source_db&#x27;].get().s…    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;source_url_name&#x27;].g…    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;unique_key&#x27;].get    (method or call on an expression)
+        -&gt; self.job_edit_vars[&#x27;unique_key&#x27;].get().…    (method or call on an expression)
+        -&gt; self.job_store.upsert    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.select    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.render_job_cards    (this class, line 1240)
+        -&gt; str    (builtin)
+        -&gt; uuid.uuid4    (import uuid)
+    _save_local_config()    432
+        -&gt; getattr    (builtin)
+        -&gt; json.dumps    (import json)
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; Path(__file__).resolve    (method or call on an expression)
+        -&gt; path.with_suffix    (local variable or parameter)
+        -&gt; tmp.replace    (local variable or parameter)
+        -&gt; tmp.write_text    (local variable or parameter)
+        -&gt; type    (builtin)
+    _select_job_activity()    1329
+        -&gt; hasattr    (builtin)
+        -&gt; isinstance    (builtin)
+        -&gt; job.get    (local variable or parameter)    x2
+        -&gt; self._clear_job_activity    (this class, line 1325)
+        -&gt; self.job_activity_title.config    (attribute of self (inherited or set at run time))
+    _server_mirror_worker()    1980
+        -&gt; self._record_action    (this class, line 1066)    x2
+        -&gt; self.core_copy_server    (this class, line 1999)
+        -&gt; self.log_message    (this class, line 411)    x3
+        -&gt; stats.get    (local variable or parameter)    x7
+    _server_report_worker()    2116
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; client.close    (local variable or parameter)
+        -&gt; client.list_databases    (local variable or parameter)
+        -&gt; client.server_info    (local variable or parameter)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().strftime    (method or call on an expression)
+        -&gt; db.list_collection_names    (local variable or parameter)
+        -&gt; db[cname].count_documents    (method or call on an expression)
+        -&gt; db[cname].index_information    (method or call on an expression)
+        -&gt; dbinfo.get    (local variable or parameter)    x2
+        -&gt; enumerate    (builtin)
+        -&gt; idef.get    (local variable or parameter)
+        -&gt; index_info.items    (local variable or parameter)
+        -&gt; info.get    (local variable or parameter)    x2
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)    x4
+        -&gt; list    (builtin)
+        -&gt; report_lines.append    (local variable or parameter)    x12
+        -&gt; self._make_client    (this class, line 444)
+        -&gt; self.log_message    (this class, line 411)    x4
+        -&gt; self.ui_call    (this class, line 584)    x6
+        -&gt; type    (builtin)    x2
+    _show_compare_window()    1683
+        -&gt; dlg.geometry    (local variable or parameter)
+        -&gt; dlg.title    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; len    (builtin)    x3
+        -&gt; result.get    (local variable or parameter)    x2
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; tk.Toplevel    (import tkinter as tk)
+        -&gt; txt.configure    (local variable or parameter)
+        -&gt; txt.insert    (local variable or parameter)    x14
+        -&gt; txt.pack    (local variable or parameter)
+    _show_error_threadsafe()    576
+        -&gt; self.ui_call    (this class, line 584)
+    _show_inspection_window()    1530
+        -&gt; combo.bind    (local variable or parameter)
+        -&gt; combo.pack    (local variable or parameter)
+        -&gt; dlg.geometry    (local variable or parameter)
+        -&gt; dlg.title    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; panes.add    (local variable or parameter)    x2
+        -&gt; panes.pack    (local variable or parameter)
+        -&gt; render    (local variable or parameter)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)    x2
+        -&gt; tk.Frame    (import tkinter as tk)
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(top, text=&#x27;Collection:&#x27;).pack    (method or call on an expression)
+        -&gt; tk.PanedWindow    (import tkinter as tk)
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; tk.Toplevel    (import tkinter as tk)
+        -&gt; top.pack    (local variable or parameter)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        render()    1545
+            -&gt; by_name.get    (unknown, not imported or defined here)
+            -&gt; dst_txt.delete    (unknown, not imported or defined here)
+            -&gt; dst_txt.insert    (unknown, not imported or defined here)    x2
+            -&gt; job.get    (unknown, not imported or defined here)    x2
+            -&gt; json.dumps    (import json)    x2
+            -&gt; len    (builtin)    x2
+            -&gt; selected.get    (unknown, not imported or defined here)
+            -&gt; src_txt.delete    (unknown, not imported or defined here)
+            -&gt; src_txt.insert    (unknown, not imported or defined here)    x2
+    _show_server_compare_window()    1666
+        -&gt; dlg.geometry    (local variable or parameter)
+        -&gt; dlg.title    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; result.get    (local variable or parameter)    x6
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; tk.Toplevel    (import tkinter as tk)
+        -&gt; txt.configure    (local variable or parameter)
+        -&gt; txt.insert    (local variable or parameter)
+        -&gt; txt.pack    (local variable or parameter)
+    _summary_rows()    1105
+        -&gt; entry.get    (local variable or parameter)    x4
+        -&gt; job.get    (local variable or parameter)    x3
+        -&gt; rows.append    (local variable or parameter)
+        -&gt; rows.extend    (local variable or parameter)
+        -&gt; rows.sort    (local variable or parameter)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.job_store.load    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; x.get    (unknown, not imported or defined here)
+    _summary_selected()    1134
+        -&gt; entry.get    (local variable or parameter)    x6
+        -&gt; hasattr    (builtin)
+        -&gt; self._summary_entries.get    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_log_text.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_log_text.insert    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.summary_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _test_connection()    470
+        -&gt; client.admin.command    (local variable or parameter)
+        -&gt; client.close    (local variable or parameter)
+        -&gt; self._make_client    (this class, line 444)
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; type    (builtin)
+    _toggle_job_editor_scope()    1783
+        -&gt; self.job_dst_col_entry.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.job_edit_vars[&#x27;scope&#x27;].get    (method or call on an expression)
+        -&gt; self.job_src_col_entry.configure    (attribute of self (inherited or set at run time))
+    build_job_card()    1275
+        -&gt; btns.pack    (local variable or parameter)
+        -&gt; card.pack    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)    x18
+        -&gt; self._resolved_server_label    (this class, line 543)    x2
+        -&gt; self.compare_job    (this class, line 1557)
+        -&gt; self.delete_job    (this class, line 1354)
+        -&gt; self.inspect_job    (this class, line 1477)
+        -&gt; self.open_job_editor    (this class, line 1789)
+        -&gt; self.run_job    (this class, line 1359)    x2
+        -&gt; self.show_job_log    (this class, line 1453)
+        -&gt; tk.Button    (import tkinter as tk)    x7
+        -&gt; tk.Button(btns, text=&#x27;Compare&#x27;, command…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Delete&#x27;, command=…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Edit&#x27;, command=la…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Inspect&#x27;, command…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Job Log&#x27;, command…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Run Again&#x27;, comma…    (method or call on an expression)
+        -&gt; tk.Button(btns, text=&#x27;Simulate&#x27;, comman…    (method or call on an expression)
+        -&gt; tk.Frame    (import tkinter as tk)
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(card, text=info, justify=&#x27;left…    (method or call on an expression)
+        -&gt; tk.LabelFrame    (import tkinter as tk)
+    check_connections()    481
+        -&gt; self.log_message    (this class, line 411)    x2
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._connectio…    (method or call on an expression)
+    compare_job()    1557
+        -&gt; dict    (builtin)
+        -&gt; job.get    (local variable or parameter)    x2
+        -&gt; self._append_job_activity    (this class, line 1336)
+        -&gt; self._remember_job    (this class, line 1344)
+        -&gt; self._select_job_activity    (this class, line 1329)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._compare_j…    (method or call on an expression)
+    copy_col_data()    2176
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; selected_dest_string.split    (local variable or parameter)
+        -&gt; selected_source_string.split    (local variable or parameter)
+        -&gt; self.backup_before_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.core_copy_collection    (this class, line 2212)
+        -&gt; self.destination_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mode_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_coll_name_entry.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.new_coll_name_entry.get().strip    (method or call on an expression)    x2
+        -&gt; self.old_col_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.old_col_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.simulate_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_col_key_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_col_key_entry.get().strip    (method or call on an expression)
+    copy_db_data()    2396
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; selected_dest_string.split    (local variable or parameter)
+        -&gt; selected_source_string.split    (local variable or parameter)
+        -&gt; self.backup_before_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.core_copy_db    (this class, line 2427)
+        -&gt; self.destination_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mode_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.new_db_name_entry.get().strip    (method or call on an expression)    x2
+        -&gt; self.old_db_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.old_db_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.simulate_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_key_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_key_entry.get().strip    (method or call on an expression)
+    core_copy_collection()    2212
+        -&gt; (unique_key or &#x27;&#x27;).strip    (method or call on an expression)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().strftime    (method or call on an expression)
+        -&gt; dest_client.close    (local variable or parameter)
+        -&gt; dest_collection.drop    (local variable or parameter)
+        -&gt; dest_collection.find_one    (local variable or parameter)
+        -&gt; dest_collection.insert_many    (local variable or parameter)    x2
+        -&gt; dest_collection.insert_one    (local variable or parameter)
+        -&gt; dest_collection.replace_one    (local variable or parameter)
+        -&gt; dest_db.list_collection_names    (local variable or parameter)    x2
+        -&gt; dest_db[dest_collection_name].rename    (method or call on an expression)
+        -&gt; doc.get    (local variable or parameter)
+        -&gt; getattr    (builtin)
+        -&gt; len    (builtin)    x7
+        -&gt; list    (builtin)
+        -&gt; self._make_client    (this class, line 444)    x2
+        -&gt; self._require_connection    (this class, line 458)    x2
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x27
+        -&gt; source_client.close    (local variable or parameter)
+        -&gt; source_collection.find    (local variable or parameter)
+        -&gt; str    (builtin)
+        -&gt; type    (builtin)    x2
+    core_copy_db()    2427
+        -&gt; (unique_key or &#x27;&#x27;).strip    (method or call on an expression)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().strftime    (method or call on an expression)
+        -&gt; dest_client.close    (local variable or parameter)
+        -&gt; dest_collection.drop    (local variable or parameter)
+        -&gt; dest_collection.find_one    (local variable or parameter)
+        -&gt; dest_collection.insert_many    (local variable or parameter)    x2
+        -&gt; dest_collection.insert_one    (local variable or parameter)
+        -&gt; dest_collection.replace_one    (local variable or parameter)
+        -&gt; dest_db.list_collection_names    (local variable or parameter)    x2
+        -&gt; dest_db[collection_name].rename    (method or call on an expression)
+        -&gt; doc.get    (local variable or parameter)
+        -&gt; getattr    (builtin)
+        -&gt; len    (builtin)    x8
+        -&gt; list    (builtin)
+        -&gt; self._make_client    (this class, line 444)    x2
+        -&gt; self._require_connection    (this class, line 458)    x2
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.log_message    (this class, line 411)    x27
+        -&gt; source_client.close    (local variable or parameter)
+        -&gt; source_collection.find    (local variable or parameter)
+        -&gt; source_db.list_collection_names    (local variable or parameter)
+        -&gt; str    (builtin)
+        -&gt; type    (builtin)    x2
+    core_copy_server()    1999
+        -&gt; dest_client.close    (local variable or parameter)
+        -&gt; dest_client.drop_database    (local variable or parameter)
+        -&gt; dest_client.list_database_names    (local variable or parameter)
+        -&gt; len    (builtin)    x2
+        -&gt; RuntimeError    (builtin)
+        -&gt; self._make_client    (this class, line 444)    x2
+        -&gt; self._require_connection    (this class, line 458)    x2
+        -&gt; self._show_error_threadsafe    (this class, line 576)
+        -&gt; self.core_copy_db    (this class, line 2427)
+        -&gt; self.log_message    (this class, line 411)    x9
+        -&gt; source_client.close    (local variable or parameter)
+        -&gt; source_client.list_database_names    (local variable or parameter)
+        -&gt; stats.get    (local variable or parameter)    x3
+        -&gt; str    (builtin)
+        -&gt; type    (builtin)    x2
+    del_log()    616
+        -&gt; self.progress_text.delete    (attribute of self (inherited or set at run time))
+    delete_job()    1354
+        -&gt; job.get    (local variable or parameter)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; self.job_store.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.render_job_cards    (this class, line 1240)
+    explorer_refresh_both()    1041
+        -&gt; self._explorer_load    (this class, line 947)    x2
+    get_progress()    613
+        -&gt; self.progress_text.get    (attribute of self (inherited or set at run time))
+    init_ui()    736
+        -&gt; button_frame.pack    (local variable or parameter)
+        -&gt; button_frame2.pack    (local variable or parameter)
+        -&gt; check_frame.pack    (local variable or parameter)
+        -&gt; destination_frame.pack    (local variable or parameter)
+        -&gt; left_frame.pack    (local variable or parameter)
+        -&gt; len    (builtin)    x2
+        -&gt; options_frame.pack    (local variable or parameter)
+        -&gt; options_frame2.pack    (local variable or parameter)
+        -&gt; right_frame.pack    (local variable or parameter)
+        -&gt; row0.pack    (local variable or parameter)
+        -&gt; row1.pack    (local variable or parameter)
+        -&gt; row2.pack    (local variable or parameter)
+        -&gt; row3.pack    (local variable or parameter)
+        -&gt; row3b.pack    (local variable or parameter)
+        -&gt; row4.pack    (local variable or parameter)
+        -&gt; row5.pack    (local variable or parameter)
+        -&gt; row6.pack    (local variable or parameter)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self._populate_url_listbox    (this class, line 548)    x2
+        -&gt; self.destination_listbox.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.new_coll_name_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.new_coll_name_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.old_col_name_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.old_col_name_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.old_db_name_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.old_db_name_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.progress_text.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.start_col_copy    (this class, line 619)    x2
+        -&gt; self.start_db_copy    (this class, line 674)    x2
+        -&gt; self.tab_explorer    (this class, line 882)
+        -&gt; self.tab_guide    (this class, line 1144)
+        -&gt; self.tab_job_editor    (this class, line 1715)
+        -&gt; self.tab_jobs    (this class, line 1185)
+        -&gt; self.tab_server_mirror    (this class, line 1861)
+        -&gt; self.tab_summary    (this class, line 1082)
+        -&gt; self.unique_col_key_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_col_key_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_key_entry.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_key_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; source_frame.pack    (local variable or parameter)
+        -&gt; tk.BooleanVar    (import tkinter as tk)
+        -&gt; tk.Button    (import tkinter as tk)    x6
+        -&gt; tk.Button(button_frame, text=&#x27;Simulate …    (method or call on an expression)
+        -&gt; tk.Button(button_frame, text=&#x27;Start DB …    (method or call on an expression)
+        -&gt; tk.Button(button_frame2, text=&#x27;Clear Lo…    (method or call on an expression)
+        -&gt; tk.Button(button_frame2, text=&#x27;Simulate…    (method or call on an expression)
+        -&gt; tk.Button(button_frame2, text=&#x27;Start Co…    (method or call on an expression)
+        -&gt; tk.Button(check_frame, text=&#x27;Check Conn…    (method or call on an expression)
+        -&gt; tk.Checkbutton    (import tkinter as tk)
+        -&gt; tk.Checkbutton(row3b, text=&#x27;On Overwrit…    (method or call on an expression)
+        -&gt; tk.Entry    (import tkinter as tk)    x6
+        -&gt; tk.Frame    (import tkinter as tk)    x13
+        -&gt; tk.Label    (import tkinter as tk)    x7
+        -&gt; tk.Label(check_frame, text=&#x27;✔ reachable…    (method or call on an expression)
+        -&gt; tk.Label(row0, text=&#x27;Source Database Na…    (method or call on an expression)
+        -&gt; tk.Label(row1, text=&#x27;Unique Key:&#x27;).pack    (method or call on an expression)
+        -&gt; tk.Label(row2, text=&#x27;New Database Name:…    (method or call on an expression)
+        -&gt; tk.Label(row4, text=&#x27;Source Collection …    (method or call on an expression)
+        -&gt; tk.Label(row5, text=&#x27;Collection Key:&#x27;).…    (method or call on an expression)
+        -&gt; tk.Label(row6, text=&#x27;New Collection Nam…    (method or call on an expression)
+        -&gt; tk.LabelFrame    (import tkinter as tk)    x5
+        -&gt; tk.Listbox    (import tkinter as tk)    x2
+        -&gt; tk.Radiobutton    (import tkinter as tk)    x3
+        -&gt; tk.Radiobutton(row3, text=&#x27;Add New&#x27;, va…    (method or call on an expression)
+        -&gt; tk.Radiobutton(row3, text=&#x27;Overwrite&#x27;, …    (method or call on an expression)
+        -&gt; tk.Radiobutton(row3, text=&#x27;Update&#x27;, var…    (method or call on an expression)
+        -&gt; tk.StringVar    (import tkinter as tk)
+    inspect_job()    1477
+        -&gt; _select_tab_by_text    (this file, line 292)
+        -&gt; job.get    (local variable or parameter)    x6
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; self._explorer_set_endpoint    (this class, line 1045)    x2
+        -&gt; self.explorer_refresh_both    (this class, line 1041)
+    log_message()    411
+        -&gt; capture.append    (local variable or parameter)
+        -&gt; getattr    (builtin)    x3
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; LogOk    (unknown, not imported or defined here)
+        -&gt; message.lower    (local variable or parameter)
+        -&gt; self.log_queue.put    (attribute of self (inherited or set at run time))
+        -&gt; self.ui_call    (this class, line 584)    x2
+        -&gt; str    (builtin)
+    make_server_report()    2100
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; sel.split    (local variable or parameter)
+        -&gt; self.report_server_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._server_re…    (method or call on an expression)
+    open_job_dialog()    1851
+        -&gt; self.open_job_editor    (this class, line 1789)
+    open_job_editor()    1789
+        -&gt; bool    (builtin)
+        -&gt; dict    (builtin)
+        -&gt; list    (builtin)
+        -&gt; self._job_editor_job.get    (attribute of self (inherited or set at run time))    x12
+        -&gt; self._job_url_display_for_name    (this class, line 531)    x2
+        -&gt; self._job_url_entries    (this class, line 527)
+        -&gt; self._toggle_job_editor_scope    (this class, line 1783)
+        -&gt; self.job_edit_vars[key].set    (method or call on an expression)
+        -&gt; self.job_name_entry.focus_set    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.select    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.tab    (attribute of self (inherited or set at run time))
+        -&gt; values.items    (local variable or parameter)
+    poll_log_queue()    602
+        -&gt; print    (builtin)
+        -&gt; self.log_queue.empty    (attribute of self (inherited or set at run time))
+        -&gt; self.log_queue.get_nowait    (attribute of self (inherited or set at run time))
+        -&gt; self.progress.append    (attribute of self (inherited or set at run time))
+        -&gt; self.progress_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.progress_text.see    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.root.after    (attribute of self (inherited or set at run time))
+    poll_ui_queue()    588
+        -&gt; fn    (local variable or parameter)
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; self.ui_queue.get_nowait    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.root.after    (attribute of self (inherited or set at run time))
+    refresh_summary()    1117
+        -&gt; entry.get    (local variable or parameter)    x6
+        -&gt; enumerate    (builtin)
+        -&gt; hasattr    (builtin)
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; last_success.get    (local variable or parameter)    x3
+        -&gt; next    (builtin)
+        -&gt; r.get    (local variable or parameter)
+        -&gt; rows[0].get    (method or call on an expression)    x3
+        -&gt; self._days_ago    (this class, line 1053)    x3
+        -&gt; self._summary_rows    (this class, line 1105)
+        -&gt; self.summary_last_var.set    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.summary_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_tree.get_children    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; str(r.get(&#x27;status&#x27;, &#x27;&#x27;)).upper    (method or call on an expression)
+    refresh_url_displays()    553
+        -&gt; hasattr    (builtin)    x9
+        -&gt; self._job_url_entries    (this class, line 527)
+        -&gt; self._mongo_url_entries    (this class, line 515)
+        -&gt; self._populate_url_listbox    (this class, line 548)    x2
+    render_job_cards()    1240
+        -&gt; jobs.sort    (local variable or parameter)
+        -&gt; self.build_job_card    (this class, line 1275)
+        -&gt; self.job_sort_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.job_store.load    (attribute of self (inherited or set at run time))
+        -&gt; self.jobs_cards_frame.winfo_children    (attribute of self (inherited or set at run time))
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(self.jobs_cards_frame, text=&quot;N…    (method or call on an expression)
+        -&gt; w.destroy    (local variable or parameter)
+        keyf()    1247
+            -&gt; (j.get(&#x27;name&#x27;) or &#x27;&#x27;).lower    (method or call on an expression)    x2
+            -&gt; f&quot;{j.get(&#x27;dest_url_name&#x27;, &#x27;&#x27;)}|{j.get(&#x27;…    (method or call on an expression)
+            -&gt; f&quot;{j.get(&#x27;source_url_name&#x27;, &#x27;&#x27;)}|{j.get…    (method or call on an expression)
+            -&gt; j.get    (local variable or parameter)    x10
+    run_job()    1359
+        -&gt; dict    (builtin)
+        -&gt; job.get    (local variable or parameter)    x3
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; self._append_job_activity    (this class, line 1336)    x2
+        -&gt; self._remember_job    (this class, line 1344)
+        -&gt; self._select_job_activity    (this class, line 1329)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._run_job_w…    (method or call on an expression)
+        -&gt; type    (builtin)
+    show_job_log()    1453
+        -&gt; _select_tab_by_text    (this file, line 292)
+        -&gt; entry.get    (local variable or parameter)    x4
+        -&gt; job.get    (local variable or parameter)    x5
+        -&gt; reversed    (builtin)
+        -&gt; self._append_job_activity    (this class, line 1336)    x4
+        -&gt; self._remember_job    (this class, line 1344)
+        -&gt; self._select_job_activity    (this class, line 1329)
+    start()    727
+        -&gt; self.init_ui    (this class, line 736)
+        -&gt; self.vc.root.after    (attribute of self (inherited or set at run time))    x3
+    start_col_copy()    619
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self.backup_before_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get(selected_d…    (method or call on an expression)
+        -&gt; self.log_message    (this class, line 411)    x2
+        -&gt; self.mode_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_coll_name_entry.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.new_coll_name_entry.get().strip    (method or call on an expression)    x2
+        -&gt; self.old_col_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.old_col_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.simulate_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get(selected_source…    (method or call on an expression)
+        -&gt; self.unique_col_key_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_col_key_entry.get().strip    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._col_copy_…    (method or call on an expression)
+    start_db_copy()    674
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self.backup_before_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.destination_listbox.get(selected_d…    (method or call on an expression)
+        -&gt; self.log_message    (this class, line 411)    x2
+        -&gt; self.mode_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.old_db_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.old_db_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.simulate_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.curselection    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get    (attribute of self (inherited or set at run time))
+        -&gt; self.source_listbox.get(selected_source…    (method or call on an expression)
+        -&gt; self.unique_key_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.unique_key_entry.get().strip    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._db_copy_w…    (method or call on an expression)
+    start_db_copy_old()    2386
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; self.copy_db_data    (this class, line 2396)
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; self.new_db_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.new_db_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.old_db_name_entry.get    (attribute of self (inherited or set at run time))
+        -&gt; self.old_db_name_entry.get().strip    (method or call on an expression)
+        -&gt; self.progress_text.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.simulate_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.simulate_var.set    (attribute of self (inherited or set at run time))
+    start_server_mirror()    1945
+        -&gt; dst_sel.split    (local variable or parameter)
+        -&gt; hasattr    (builtin)
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self._append_mirror_activity    (this class, line 1940)    x2
+        -&gt; self.log_message    (this class, line 411)
+        -&gt; self.mirror_activity_text.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_backup_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_dst_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_extra_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_mode_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_src_var.get    (attribute of self (inherited or set at run time))
+        -&gt; src_sel.split    (local variable or parameter)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._server_mi…    (method or call on an expression)
+        -&gt; type    (builtin)
+    tab_explorer()    882
+        -&gt; panes.add    (local variable or parameter)    x2
+        -&gt; panes.pack    (local variable or parameter)
+        -&gt; self._build_explorer_side    (this class, line 898)    x2
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; toolbar.pack    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)
+        -&gt; ttk.Button(toolbar, text=&#x27;Refresh Both&#x27;…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x2
+        -&gt; ttk.Label    (from tkinter import ttk)
+        -&gt; ttk.Label(toolbar, text=&#x27;Manual verific…    (method or call on an expression)
+        -&gt; ttk.PanedWindow    (from tkinter import ttk)
+    tab_guide()    1144
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; text.configure    (local variable or parameter)
+        -&gt; text.insert    (local variable or parameter)
+        -&gt; text.pack    (local variable or parameter)
+        -&gt; ttk.Frame    (from tkinter import ttk)
+    tab_job_editor()    1715
+        -&gt; self._build_job_editor    (this class, line 1722)
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; ttk.Frame    (from tkinter import ttk)
+    tab_jobs()    1185
+        -&gt; jobs_panes.add    (local variable or parameter)    x2
+        -&gt; jobs_panes.pack    (local variable or parameter)
+        -&gt; jobs_scrollbar.pack    (local variable or parameter)
+        -&gt; JobStore    (this file, line 304)
+        -&gt; log_toolbar.pack    (local variable or parameter)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self.job_activity_text.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.job_activity_title.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.jobs_canvas.bbox    (attribute of self (inherited or set at run time))
+        -&gt; self.jobs_canvas.configure    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.jobs_canvas.create_window    (attribute of self (inherited or set at run time))
+        -&gt; self.jobs_canvas.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.jobs_cards_frame.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; self.open_job_editor    (this class, line 1789)
+        -&gt; self.render_job_cards    (this class, line 1240)    x2
+        -&gt; sort_menu.bind    (local variable or parameter)
+        -&gt; sort_menu.pack    (local variable or parameter)
+        -&gt; tk.Button    (import tkinter as tk)    x2
+        -&gt; tk.Button(toolbar, text=&#x27;+ New Job&#x27;, co…    (method or call on an expression)
+        -&gt; tk.Button(toolbar, text=&#x27;Refresh&#x27;, comm…    (method or call on an expression)
+        -&gt; tk.Canvas    (import tkinter as tk)
+        -&gt; tk.Frame    (import tkinter as tk)    x3
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(toolbar, text=&#x27;Sort by:&#x27;).pack    (method or call on an expression)
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; toolbar.pack    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)
+        -&gt; ttk.Button(log_toolbar, text=&#x27;Clear Vie…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x2
+        -&gt; ttk.Label    (from tkinter import ttk)
+        -&gt; ttk.LabelFrame    (from tkinter import ttk)
+        -&gt; ttk.PanedWindow    (from tkinter import ttk)
+        -&gt; ttk.Scrollbar    (from tkinter import ttk)
+    tab_mirror_controls()    1872
+        -&gt; activity.pack    (local variable or parameter)
+        -&gt; backup_frame.pack    (local variable or parameter)
+        -&gt; btn_frame.pack    (local variable or parameter)
+        -&gt; dst_frame.pack    (local variable or parameter)
+        -&gt; extra_frame.pack    (local variable or parameter)
+        -&gt; mode_frame.pack    (local variable or parameter)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self._mongo_url_entries    (this class, line 515)
+        -&gt; self.mirror_activity_text.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_dst_combo.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.mirror_src_combo.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.server_mirror_subnotebook.add    (attribute of self (inherited or set at run time))
+        -&gt; self.start_server_mirror    (this class, line 1945)    x2
+        -&gt; src_frame.pack    (local variable or parameter)
+        -&gt; tk.BooleanVar    (import tkinter as tk)
+        -&gt; tk.Button    (import tkinter as tk)    x2
+        -&gt; tk.Button(btn_frame, text=&#x27;Simulate Ser…    (method or call on an expression)
+        -&gt; tk.Button(btn_frame, text=&#x27;Start Server…    (method or call on an expression)
+        -&gt; tk.Checkbutton    (import tkinter as tk)
+        -&gt; tk.Checkbutton(backup_frame, text=&#x27;On O…    (method or call on an expression)
+        -&gt; tk.Frame    (import tkinter as tk)    x3
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(extra_frame, text=&#x27;admin / loc…    (method or call on an expression)
+        -&gt; tk.LabelFrame    (import tkinter as tk)    x4
+        -&gt; tk.Radiobutton    (import tkinter as tk)    x5
+        -&gt; tk.Radiobutton(extra_frame, text=&#x27;Clear…    (method or call on an expression)
+        -&gt; tk.Radiobutton(extra_frame, text=&#x27;Leave…    (method or call on an expression)
+        -&gt; tk.Radiobutton(mode_frame, text=&#x27;Add Ne…    (method or call on an expression)
+        -&gt; tk.Radiobutton(mode_frame, text=&#x27;Overwr…    (method or call on an expression)
+        -&gt; tk.Radiobutton(mode_frame, text=&#x27;Update…    (method or call on an expression)
+        -&gt; tk.StringVar    (import tkinter as tk)    x4
+        -&gt; ttk.Combobox    (from tkinter import ttk)    x2
+        -&gt; ttk.LabelFrame    (from tkinter import ttk)
+    tab_server_mirror()    1861
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; self.server_mirror_subnotebook.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.tab_mirror_controls    (this class, line 1872)
+        -&gt; self.tab_server_report    (this class, line 2072)
+        -&gt; ttk.Frame    (from tkinter import ttk)
+        -&gt; ttk.Notebook    (from tkinter import ttk)
+    tab_server_report()    2072
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self._mongo_url_entries    (this class, line 515)
+        -&gt; self.report_server_combo.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.server_mirror_subnotebook.add    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.insert    (attribute of self (inherited or set at run time))
+        -&gt; self.server_report_text.pack    (attribute of self (inherited or set at run time))
+        -&gt; tk.Button    (import tkinter as tk)
+        -&gt; tk.Button(top, text=&#x27;Generate Report&#x27;, …    (method or call on an expression)
+        -&gt; tk.Frame    (import tkinter as tk)    x2
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(top, text=&#x27;Server:&#x27;).pack    (method or call on an expression)
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; top.pack    (local variable or parameter)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+    tab_summary()    1082
+        -&gt; body.add    (local variable or parameter)    x2
+        -&gt; body.pack    (local variable or parameter)
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)
+        -&gt; ScrolledText    (from tkinter.scrolledtext import ScrolledText)
+        -&gt; self.mongo_tabs.add    (attribute of self (inherited or set at run time))
+        -&gt; self.refresh_summary    (this class, line 1117)
+        -&gt; self.summary_log_text.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_tree.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_tree.heading    (attribute of self (inherited or set at run time))
+        -&gt; self.summary_tree.pack    (attribute of self (inherited or set at run time))
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; top.pack    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)
+        -&gt; ttk.Button(top, text=&#x27;Refresh&#x27;, command…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x3
+        -&gt; ttk.Label    (from tkinter import ttk)
+        -&gt; ttk.Label(top, textvariable=self.summar…    (method or call on an expression)
+        -&gt; ttk.LabelFrame    (from tkinter import ttk)
+        -&gt; ttk.PanedWindow    (from tkinter import ttk)
+        -&gt; ttk.Treeview    (from tkinter import ttk)
+        -&gt; zip    (builtin)
+    ui_call()    584
+        -&gt; self.ui_queue.put    (attribute of self (inherited or set at run time))
+class JobStore    304-338
+    __init__()    309
+        -&gt; os.path.abspath    (import os)
+        -&gt; os.path.dirname    (import os)
+        -&gt; os.path.join    (import os)
+    delete()    336
+        -&gt; j.get    (local variable or parameter)
+        -&gt; self.load    (this class, line 313)
+        -&gt; self.save    (this class, line 322)
+    load()    313
+        -&gt; json.load    (import json)
+        -&gt; open    (builtin)
+        -&gt; os.path.exists    (import os)
+    save()    322
+        -&gt; json.dump    (import json)
+        -&gt; open    (builtin)
+    upsert()    326
+        -&gt; enumerate    (builtin)
+        -&gt; existing.get    (local variable or parameter)
+        -&gt; job.get    (local variable or parameter)
+        -&gt; jobs.append    (local variable or parameter)
+        -&gt; self.load    (this class, line 313)
+        -&gt; self.save    (this class, line 322)    x2
+class Tk_Root    2613-2733
+    __init__()    2614
+        -&gt; _safe_window_size    (this file, line 287)
+        -&gt; apply_app_icon    (from cpc_ui_theme import apply_app_icon)
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; self.root.geometry    (attribute of self (inherited or set at run time))
+        -&gt; self.root.protocol    (attribute of self (inherited or set at run time))
+        -&gt; self.root.title    (attribute of self (inherited or set at run time))
+        -&gt; self.root.withdraw    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.app_config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.vc.notebook.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.notebook.pack    (attribute of self (inherited or set at run time))
+        -&gt; tk.Tk    (import tkinter as tk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x3
+        -&gt; ttk.Notebook    (from tkinter import ttk)
+    _build_config_tab()    2636
+        -&gt; DEFAULT_APP_CONFIG.get    (unknown, not imported or defined here)
+        -&gt; enumerate    (builtin)
+        -&gt; len    (builtin)    x2
+        -&gt; self.vc.app_config.get    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; tk.StringVar    (import tkinter as tk)
+        -&gt; ttk.Button    (from tkinter import ttk)
+        -&gt; ttk.Button(tab, text=&#x27;Apply + Save Conf…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)
+        -&gt; ttk.Entry(tab, textvariable=v).grid    (method or call on an expression)
+        -&gt; ttk.Label    (from tkinter import ttk)    x2
+        -&gt; ttk.Label(tab, text=&#x27;Jobs remain in cc_…    (method or call on an expression)
+        -&gt; ttk.Label(tab, text=label).grid    (method or call on an expression)
+    _build_gateway_tab()    2708
+        -&gt; GatewayController    (from gateway_controller import GatewayController)
+        -&gt; ttk.Label    (from tkinter import ttk)
+        -&gt; ttk.Label(self.gateway_tab, text=&#x27;Gatew…    (method or call on an expression)
+    _build_ui_choices_tab()    2671
+        -&gt; _safe_window_size    (this file, line 287)
+        -&gt; b.grid    (local variable or parameter)
+        -&gt; density_names    (from cpc_ui_theme import density_names)
+        -&gt; row.grid    (local variable or parameter)
+        -&gt; self.vc.app_config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; str    (builtin)    x2
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; theme_names    (from cpc_ui_theme import theme_names)
+        -&gt; tk.StringVar    (import tkinter as tk)    x4
+        -&gt; ttk.Button    (from tkinter import ttk)    x2
+        -&gt; ttk.Button(b, text=&#x27;Apply + Save&#x27;, comm…    (method or call on an expression)
+        -&gt; ttk.Button(b, text=&#x27;Use Current Size&#x27;, …    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Combobox(tab, textvariable=self.the…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)    x2
+        -&gt; ttk.Entry(tab, textvariable=self.height…    (method or call on an expression)
+        -&gt; ttk.Entry(tab, textvariable=self.width_…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x2
+        -&gt; ttk.Label    (from tkinter import ttk)    x4
+        -&gt; ttk.Label(tab, text=&#x27;Density&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(tab, text=&#x27;Theme&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(tab, text=&#x27;Window height&#x27;).gr…    (method or call on an expression)
+        -&gt; ttk.Label(tab, text=&#x27;Window width&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Radiobutton    (from tkinter import ttk)
+        -&gt; ttk.Radiobutton(row, text=value, value=…    (method or call on an expression)
+        -&gt; ui_choices.attach    (import cpc_ui_choices as ui_choices)
+    _gateway_status()    2711
+        -&gt; _current_tab_text    (this file, line 299)
+        -&gt; self.root.title    (attribute of self (inherited or set at run time))
+    _on_mongo_subtab_changed()    2713
+        -&gt; self._on_outer_tab_changed    (this class, line 2712)
+    _on_outer_tab_changed()    2712
+        -&gt; _current_tab_text    (this file, line 299)
+        -&gt; self._update_title    (this class, line 2714)
+        -&gt; self.schedule_save    (this class, line 2716)
+    _update_title()    2714
+        -&gt; _current_tab_text    (this file, line 299)
+        -&gt; self.root.title    (attribute of self (inherited or set at run time))
+    apply_ui_choices()    2703
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; int    (builtin)    x2
+        -&gt; max    (builtin)    x2
+        -&gt; min    (builtin)    x2
+        -&gt; normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -&gt; normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -&gt; self.density_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.height_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.height_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.root.geometry    (attribute of self (inherited or set at run time))
+        -&gt; self.save_state    (this class, line 2721)
+        -&gt; self.theme_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.app_config.update    (attribute of self (inherited or set at run time))
+        -&gt; self.width_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.width_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)    x2
+    attach_app()    2628
+        -&gt; self._build_config_tab    (this class, line 2636)
+        -&gt; self._build_gateway_tab    (this class, line 2708)
+        -&gt; self._build_ui_choices_tab    (this class, line 2671)
+        -&gt; self.vc.notebook.add    (attribute of self (inherited or set at run time))    x3
+    finish_startup()    2728
+        -&gt; _select_tab_by_text    (this file, line 292)
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; self._update_title    (this class, line 2714)
+        -&gt; self.root.deiconify    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.app_config.get    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.vc.notebook.select    (attribute of self (inherited or set at run time))
+    on_close()    2733
+        -&gt; self.root.destroy    (attribute of self (inherited or set at run time))
+        -&gt; self.save_state    (this class, line 2721)
+    save_operational_config()    2648
+        -&gt; app._url_status.clear    (local variable or parameter)
+        -&gt; app.check_connections    (local variable or parameter)
+        -&gt; app.config.get    (local variable or parameter)    x3
+        -&gt; app.log_message    (local variable or parameter)
+        -&gt; app.refresh_url_displays    (local variable or parameter)
+        -&gt; app.server_report_text.configure    (local variable or parameter)
+        -&gt; hasattr    (builtin)    x2
+        -&gt; int    (builtin)    x2
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; max    (builtin)
+        -&gt; min    (builtin)
+        -&gt; self.config_vars.items    (attribute of self (inherited or set at run time))
+        -&gt; self.save_state    (this class, line 2721)
+        -&gt; self.vc.app_config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; str    (builtin)
+        -&gt; var.get    (local variable or parameter)
+        -&gt; var.get().strip    (method or call on an expression)
+    save_state()    2721
+        -&gt; _current_tab_text    (this file, line 299)
+        -&gt; json.dumps    (import json)
+        -&gt; LogErr    (unknown, not imported or defined here)
+        -&gt; max    (builtin)    x2
+        -&gt; self.root.winfo_height    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_width    (attribute of self (inherited or set at run time))
+        -&gt; self.vc.app_config_path.with_suffix    (attribute of self (inherited or set at run time))
+        -&gt; tmp.replace    (local variable or parameter)
+        -&gt; tmp.write_text    (local variable or parameter)
+    schedule_save()    2716
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    use_current_size()    2702
+        -&gt; self.height_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_height    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_width    (attribute of self (inherited or set at run time))
+        -&gt; self.width_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)    x2
+(module level)
+    -&gt; os.path.basename    (import os)
+    -&gt; os.path.splitext    (import os)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; Path(__file__).resolve    (method or call on an expression)
+    -&gt; standalone    (this file, line 2801)
+    -&gt; str    (builtin)    x2
+    -&gt; sys.path.insert    (import sys)
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

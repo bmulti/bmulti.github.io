@@ -1,0 +1,2724 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeClutter</title>
+<link rel="icon" href="images/favicon-icon.png">
+<style>
+/* Shared portfolio header and footer */
+:root{color-scheme:light dark;--bg:#f4f7fa;--ink:#17212f;--muted:#566779;--card:#fff;--line:#d6dfe8;--a1:#146c77;--on:#fff;--soft:#e6f2f4;--shadow:0 3px 10px #1e3a5a1a;--hh:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141c;--ink:#e8eef6;--muted:#9fb0c4;--card:#18212d;--line:#2a374a;--a1:#7cc8d0;--on:#0b1b1f;--soft:#1c2c38;--shadow:0 3px 12px #0009}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--a1)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8f40;outline-offset:2px}
+
+/* top bar: brand, funding badge, language (wide screens), hamburger (narrow screens) */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 4px 22px #28444c10}
+.top-inner{max-width:1280px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0;font-weight:850;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.02em}
+.brand span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:11px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 13px #17394615;flex:none;background:#fff}
+.funding-alert{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.funding-flash{background:#c81729;color:#fff;border:1px solid #9c1023;box-shadow:0 0 0 2px #ffffffa1;letter-spacing:.07em;border-radius:7px;padding:6px 9px;font:900 11px/1.1 system-ui,sans-serif;animation:fund-flash 1.6s ease-in-out infinite}
+.funding-status{display:none;color:#b3202d;font:740 11px/1.25 system-ui,sans-serif;max-width:190px}
+@media (prefers-color-scheme:dark){.funding-status{color:#ff9aa6}}
+@keyframes fund-flash{0%,100%{background:#bb1126;box-shadow:0 0 0 2px #ffffffa1}50%{background:#ff304b;box-shadow:0 0 0 3px #ffb0bb}}
+.lang{display:none;align-items:center;gap:6px;font-size:13px}
+.lang select,.dr-lang select{font:inherit;padding:7px 9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.burger{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* step tracker: sits under the top bar on narrow screens while the tour is on screen */
+.tourbar{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 14px #0000001a}
+.tb-row{display:flex;align-items:center;gap:8px;padding:5px 10px;max-width:1280px;margin:auto}
+.tb-row button{flex:none;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.tb-row button:disabled{opacity:.35;cursor:default}
+.tb-txt{flex:1;min-width:0;line-height:1.25;font-size:13px}
+.tb-txt b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--a1)}
+.tb-txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tb-prog{height:3px;background:var(--line)}.tb-prog i{display:block;height:100%;width:0;background:var(--a1);transition:width .25s}
+
+/* hamburger drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dr-head strong{font-size:16px}
+.dr-head button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:12px 14px 24px;overscroll-behavior:contain}
+.dr-body h2,.side h2{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.dr-lang{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}.dr-lang select{font-size:16px;width:100%;padding:10px}
+.dr-fund{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px;border:1px solid #c8162933;border-radius:10px;text-decoration:none;color:#b3202d;font:740 12px/1.3 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.dr-fund{color:#ff9aa6}}
+.dr-body>.btn{margin-top:18px}
+
+/* page index (sidebar on wide screens, drawer on narrow screens) */
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:8px;border-left:3px solid transparent;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+.toc a.lv2{margin-left:10px;color:var(--muted)}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--a1);color:var(--ink);font-weight:700}
+.toc .n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--a1);color:var(--on);font:800 11px/20px system-ui,sans-serif;text-align:center}
+.side{display:none}
+
+/* page layout */
+.layout{max-width:1280px;margin:auto;padding:14px 14px 24px;display:block}
+.hero,.panel{display:flow-root;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{border-top:4px solid var(--a1)}
+.hero h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}.pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.hero h2,.panel>h2{font-size:1.1rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.panel>h2{margin-top:0}
+.hero p,.panel p{margin:6px 0}.panel ul,.panel ol{margin:6px 0;padding-left:22px}.panel pre{overflow:auto;background:var(--bg);padding:8px;border-radius:8px}.panel table{max-width:100%;display:block;overflow:auto}
+.splash{float:right;width:30%;max-width:190px;margin:0 0 8px 14px}.splash img{width:100%;max-height:110px;object-fit:contain;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--a1);border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--a1);background:transparent}
+.btn.pri{background:var(--a1);color:var(--on)}
+.btn:hover{background:var(--soft)}.btn.pri:hover{filter:brightness(1.1);background:var(--a1)}
+
+/* guided tour: numbered steps, screenshot between the text blocks */
+.tour-meta{margin:2px 0 14px!important;font-size:12.5px;color:var(--muted)}
+.langtext{display:flow-root}
+.langtext img{max-width:100%;height:auto}
+.lead{margin:0 0 16px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;position:relative;scroll-margin-top:calc(var(--hh) + 56px)}
+.step-n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--a1);color:var(--on);font:800 15px/36px system-ui,sans-serif;text-align:center;margin-top:1px;transition:box-shadow .2s}
+.step::before{content:"";position:absolute;left:17px;top:40px;bottom:-4px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step.cur .step-n{box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 28%,transparent)}
+.step-body{min-width:0;padding-bottom:26px}
+.step-body>h2,.step-body>h3,.step-body>h4{margin:5px 0 6px;font-size:1.15rem;line-height:1.3;border:0;padding:0}
+.step-body>p:first-of-type{margin-top:4px}
+.shot{margin:12px 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);max-width:880px}
+.shot .bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:color-mix(in srgb,var(--ink) 7%,var(--card));font-size:12px;color:var(--muted)}
+.shot .bar i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.shot .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langtext .shot img,.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff;cursor:zoom-in}
+.shot figcaption{padding:6px 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.next{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;text-decoration:none;max-width:100%}
+.next:hover{background:var(--soft)}.next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* gallery, posters, files */
+.gallery,.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gallery figure,.posters a{margin:0;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0;background:var(--bg)}
+.gallery img,.posters img{display:block;width:100%;height:100px;object-fit:contain;cursor:zoom-in}.posters img{height:150px}
+figcaption{font-size:11px;line-height:1.35;color:var(--muted)}
+#features-body:empty{display:none}
+#repository-files ul{columns:2 250px;column-gap:28px;list-style:none;padding-left:0}#repository-files li{break-inside:avoid;padding:2px 0}
+#repository-files a{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+
+@media (min-width:700px){.funding-status{display:block}}
+@media (min-width:1000px){
+  .burger,.tourbar{display:none!important}.lang{display:flex}.side{display:block}
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding-top:18px}
+  .side{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;padding:2px 4px 14px 0}
+  .side h2:first-child{margin-top:0}
+  .hero,.panel{padding:20px 26px}
+  .hero h1{font-size:1.8rem}
+}
+@media (max-width:560px){
+  .layout{padding:10px 10px 18px}.hero,.panel{padding:13px 13px;border-radius:12px}
+  .splash{float:none;width:100%;max-width:none;margin:0 0 10px}.splash img{max-height:130px}
+  .step{grid-template-columns:28px minmax(0,1fr);column-gap:10px}
+  .step-n{width:28px;height:28px;font-size:13px;line-height:28px}.step::before{left:13px;top:32px}
+  .brand small{display:none}.brand-logo{width:36px;height:36px}
+}
+@media (max-width:360px){.funding-flash{padding:5px 6px;font-size:10px}}
+/* bottom: funding and links */
+.footer{background:#16434d;color:#fff5e8;padding:46px 0 34px;border-top:6px solid #efb75f;margin-top:10px}
+.footer .wrap{padding-top:0;padding-bottom:0}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.footer .kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850;margin:0 0 7px;color:#e9bb7d}
+.footer h2{font:650 clamp(26px,3.2vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#fff6e7;margin:0 0 13px}
+.footer p{color:#d4e4e1;max-width:500px;font-size:15px}
+.footer-brand-logo{display:block;width:78px;height:78px;object-fit:contain;border-radius:15px;border:1px solid #8cb6b2;margin-bottom:18px;background:#fff}
+.footer .funding-note{margin-top:20px;padding:16px 18px;border-left:4px solid #efb75f;background:#ffffff12;border-radius:0 9px 9px 0;color:#f3e5cc;max-width:520px}
+.footer .funding-note strong{color:#fff8e7}
+.support-art{display:flex;align-items:center;gap:12px;max-width:450px;font-size:13px;color:#e2ead9;margin-top:16px}
+.support-art img{width:65px;flex:0 0 65px;height:65px;border-radius:9px;object-fit:cover}
+.support-art span{line-height:1.55}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-links a{display:block;border:1px solid #668d90;padding:14px;border-radius:10px;text-decoration:none;background:#ffffff0c;color:#ebf7f3;font-weight:720;font-size:13px;overflow-wrap:anywhere}
+.footer-links a:hover{background:#ffffff1e}
+.footer-links a span{display:block;font-size:11px;color:#b3ccca;font-weight:500;margin-top:3px}
+.footer-links a.support-link{border-color:#e5b874;background:#ecb75a15}.footer-links a.support-link:hover{background:#ecb75a30}
+.footer-bottom{border-top:1px solid #5b8183;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#c1d4d0}
+.footer-bottom a{color:#ffdc9b}
+
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.funding-flash{animation:none}.drawer,.scrim,.burger span,.tb-prog i{transition:none}}
+@media print{.funding-flash{animation:none}.topbar{position:static}.burger,.drawer,.scrim,.tourbar,.side{display:none!important}.layout{display:block}}
+.footer .wrap{max-width:1280px;margin:auto;padding:0 16px}.footer{text-align:left;padding:20px 0 16px}.footer-top{gap:20px}.footer h2{font-size:24px}.footer p{font-size:13px}.footer-brand-logo{width:44px;height:44px;margin-bottom:8px}.footer-links a{padding:7px}.footer-bottom{margin-top:14px;padding-top:10px}
+/* poster overlay: 95% of the screen, zoomable, easy to leave */
+dialog#viewer{width:95vw;height:95vh;max-width:95vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:12px;background:#0a1418;color:#fff;overflow:hidden}
+dialog#viewer::backdrop{background:#000b}
+dialog#viewer[open]{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000a;flex:none}
+.v-bar strong{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{cursor:pointer;color:#fff;font:700 14px/1 system-ui,sans-serif;background:#fff2;border:1px solid #fff7;border-radius:18px;padding:8px 13px}
+.v-bar button:hover{background:#fff4}.v-bar .close{background:#b91c1c;border-color:#fff9}
+.v-stage{flex:1;overflow:auto;display:flex;padding:10px}
+.v-stage a{display:block;margin:auto;flex:none;cursor:pointer}
+.v-stage img{display:block;max-width:calc(95vw - 20px);max-height:calc(95vh - 76px);width:auto;height:auto;object-fit:contain}
+.v-hint{flex:none;text-align:center;font-size:12px;color:#c3d4d8;padding:4px 8px 7px}
+
+
+</style>
+</head><body id="top">
+<header class="topbar" id="topbar"><div class="top-inner">
+  <a class="brand" href="../../index.html" aria-label="Return to portfolio">
+    <img class="brand-logo" src="images/logo-logo.png" alt="" width="40" height="40">
+    <span>DeClutter<small id="header-description">Util</small></span>
+  </a>
+  <a class="funding-alert" href="#connect" aria-label="Funding request and support links"><strong class="funding-flash">FUNDING</strong><span class="funding-status">Nov 2026 sites and links will work with funding</span></a>
+  <div class="lang"><label for="doclang" data-i="lang">Language</label><select id="doclang"><option value="en" selected>EN</option><option value="ar">AR</option><option value="ceb">CEB</option><option value="de">DE</option><option value="es">ES</option><option value="es-mx">ES-MX</option><option value="fr">FR</option><option value="id">ID</option><option value="it">IT</option><option value="ja">JA</option><option value="ko">KO</option><option value="ms">MS</option><option value="nl">NL</option><option value="pt">PT</option><option value="ru">RU</option><option value="zh">ZH</option></select></div>
+  <button type="button" class="burger" id="burger" aria-label="Menu" data-ia="menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</div>
+<div class="tourbar" id="tourbar" hidden><div class="tb-row"><button type="button" id="tb-prev" aria-label="Previous" data-ia="prev">‹</button><div class="tb-txt"><b id="tb-step"></b><span id="tb-title"></span></div><button type="button" id="tb-next" aria-label="Next" data-ia="next">›</button></div><div class="tb-prog"><i id="tb-fill"></i></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" data-ia="menu" aria-hidden="true">
+  <div class="dr-head"><strong data-i="menu">Menu</strong><button type="button" id="dr-close" aria-label="Close" data-ia="close">✕</button></div>
+  <div class="dr-body">
+    <div class="dr-lang"><label for="doclang2" data-i="lang">Language</label><span id="dr-sel"></span></div>
+    <a class="dr-fund" href="#connect"><strong class="funding-flash">FUNDING</strong><span>Nov 2026 sites and links will work with funding</span></a>
+    <h2 data-i="onpage">On this page</h2><div class="toc" id="toc-m"></div>
+    <div id="extra-m" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links-m"></div></div>
+    <a class="btn" href="../../index.html">Portfolio</a>
+  </div>
+</aside>
+<div class="layout">
+<nav class="side" id="page-index" aria-label="Page index"><h2 data-i="onpage">On this page</h2><div class="toc" id="toc"></div><div id="extra-pages" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links"></div></div></nav>
+<main id="application">
+  <section class="hero" id="description">
+    <a class="splash" href="../../index.html"><img src="images/splash-cpc-files-declutter-spash.webp" alt="Application title image"></a>
+    <h1>DeClutter</h1><span class="pill">Util · v23</span>
+    <h2>Description</h2><div id="description-text"><p>Catalogue stored file scans, find checksum duplicates, show changed files, and provide recoverable cleanup</p></div>
+    <p class="actions"><a class="btn pri" href="#about" data-i="start">Start the tour</a><a class="btn" href="https://github.com/bmulti/declutter">Repository</a><a class="btn" href="../../index.html">Portfolio</a></p>
+  </section>
+  
+  <section class="panel tour" id="about"><h2>About this application (16 languages)</h2>
+    <p class="tour-meta" id="tour-meta"></p>
+    <div id="langtexts"><div class="langtext" data-lang="en"><p style="white-space:pre-wrap">[intro]
+# DeClutter — what this application does
+DeClutter catalogs files in a selected directory and saves the results of
+scans for later use. It calculates SHA256 checksums to identify matching
+file contents, reports new or changed files on later scans, and keeps a
+history of scan jobs in a local SQLite database. The Files, Duplicates,
+Changed and Jobs tabs use stored scan results, so opening them does not
+require another scan.
+
+Start in Introduction, choose a directory and file type, set any filters,
+and click Scan / Refresh. Use Files to inspect the catalogue, Duplicates
+to review exact checksum matches, Changed to compare with the preceding
+stored scan, and Jobs to return to previous scan settings. Use Deleted to
+restore files that DeClutter has moved into its recoverable holding folder.
+
+Please make a separate backup of important files before cleanup. Moving a
+file to Deleted changes its original location. Really Delete permanently
+removes the held copy, and DeClutter cannot restore it afterward. Keep the
+last remaining copy of any important file. Large scans and checksum checks
+may take time; please be patient.
+
+[tab:introduction]
+# Introduction
+Introduction shows the current directory, active scan filters and details
+of the last matching stored scan. Choose Browse to select a directory, or
+enter its path. File type selects ALL or one known extension. Recursive
+includes subdirectories. Starts matches the beginning of the filename;
+Contains matches text anywhere in the filename. Scan / Refresh starts a
+new scan using the current settings.
+
+The Scan panel links to Files and Jobs. Discovery shows files marked New
+or Changed by the selected scan; use Change and File Type to narrow this
+list, then Files to open the Changed tab. The Publishing panel shows the
+publishing directory and the latest HTML output; Create Index makes an
+index of published files. Setup links to Config, scans, stored jobs,
+duplicates, deleted files and publishing.
+
+Scanning runs in the background. Results are saved in declutter.db.
+A file is classed as New when it was not present in that stored scan job;
+Changed means its size, modification time or checksum differs from the
+previous record. A first scan therefore marks newly found files as New.
+
+[tab:files]
+# Files
+Files displays the current stored scan with checksum, reference number,
+filename, extension, size, created time, modified time and full path.
+Choose a directory and filters at the top and click Scan / Refresh only
+when a new scan is wanted. Search filters the displayed results without
+changing the saved catalogue. The X beside Search clears that filter.
+
+Click a column heading to sort. Select a file and use Launch to open it
+with its system application; selecting more than three files prompts for
+confirmation. Double-click a file to inspect it in Viewer. CSV and HTML
+export the currently displayed table to the configured publishing folder.
+
+[tab:duplicates]
+# Duplicates
+Duplicates lists files whose SHA256 checksum matches another file in the
+same stored scan job. Matching checksums indicate identical file contents
+for the purposes of duplicate detection, even when filenames differ.
+Search narrows the displayed list. The table can be sorted by its columns.
+
+Select First Duplicates selects all but the last displayed file in each
+visible checksum group. Select Last Duplicates selects all but the first
+displayed file in each group. Review actual paths and selections carefully,
+especially after sorting or filtering. Ignore Extension adds the chosen
+file type to the excluded extension list for future scans.
+
+Move Selected to Deleted asks for confirmation, verifies that each file
+still exists and has the expected checksum, and checks that another
+matching file remains in the stored job before moving it. Files are moved
+to the _declutter_deleted folder beside the application and can be
+restored from Deleted. The operation is not an immediate permanent delete.
+
+[tab:changed]
+# Changed
+Changed shows files marked New or Changed during the latest scan of the
+current stored job. A New file has no earlier record for that job. A
+Changed file differs in size, modification time or SHA256 checksum.
+The table shows status, checksum, filename, type, size, modified time and
+path. Search filters the results without rescanning.
+
+Select an entry and click Launch to open it with its system application,
+or double-click it to view supported text content in Viewer. CSV and HTML
+save the displayed results to the publishing directory. Changing the
+chosen directory or filters selects a different stored job; use Scan /
+Refresh to produce a new comparison for those settings.
+
+[tab:jobs]
+# Jobs
+Jobs lists saved scan jobs with directory, file mask, Recursive setting,
+size restrictions, last scan time, file count, duplicate count, new count
+and changed count. A job is identified by its directory and scan settings.
+Scanning with another setting creates a separate stored job rather than
+replacing the earlier catalogue.
+
+Select a row and click Use Selected Job, or double-click the row, to load
+its stored results from SQLite without scanning the folder again. The
+application restores the directory, file type, Recursive setting and size
+limits and opens Files. Stored results describe the last completed scan,
+not necessarily the files currently present on disk.
+
+[tab:viewer]
+# Viewer
+Viewer displays the path of the selected file and its contents when the
+file is a supported text format, such as txt, md, py, json, csv, html,
+log, ini, cfg or xml. Double-click a file in Files, Duplicates or Changed
+to open this view. The internal text preview reads at most the first
+one million characters and replaces invalid UTF-8 sequences.
+
+For other file types, or to use the associated application, click Open
+with System. Opening a file this way runs the corresponding external
+application and is separate from scanning its contents.
+
+[tab:deleted]
+# Deleted
+Deleted lists files moved out of their original folders by DeClutter,
+including the original location, stored location, size and deletion time.
+The files are held in _declutter_deleted beside the application, and the
+SQLite database keeps the information needed to restore them. Search and
+its X control filter or clear the displayed entries.
+
+Select one or more entries and click Restore to move them back to their
+original paths. Restoration is refused when the original destination is
+already occupied. Really Delete asks for confirmation before permanently
+removing the held copies and their recovery records. That operation
+cannot be undone through DeClutter, so keep a separate backup.
+
+[tab:publish]
+# Publish
+Publish lists files already present in the configured publishing folder,
+with their type, modified time, size and path. Refresh rereads the folder.
+Double-click an entry to open it with its system application. Create Index
+writes index.htm containing links to the other files in that folder.
+
+The CSV and HTML buttons on Files, Duplicates and Changed export the
+currently displayed table as a timestamped file. Exports are placed in
+the publishing folder, and the index is refreshed afterward. Change the
+folder location in Config before exporting if another destination is
+required.
+
+[tab:config]
+# Config
+Config controls the scan directory, whether to include subdirectories,
+Starts with and Contains filename filters, and lower or upper size limits
+in kilobytes. None means no size restriction. The File type selector on
+Introduction, Files, Duplicates and Changed uses the Known File Types list.
+Use ALL to include all types except excluded extensions.
+
+Known File Types defines choices for the file type selector. Excluded File
+Types lists extensions to skip during scans; Add Defaults includes common
+temporary and backup extensions. Excluded Directories lists folder names
+to omit during recursive scans, including the recoverable deletion folder.
+Discovered File Types shows extensions found by scanning; Add Discovered
+to Known makes them available in the file type selector.
+
+Set Publishing Dir to control where CSV, HTML and index.htm are written.
+Click Save Config to keep the edits in declutter.json. Scan catalogues are
+stored separately in declutter.db. A change to scan settings does not
+itself start a new scan.
+
+[tab:ui-choices]
+# UI Choices
+When the shared UI Choices component is available, use it to select the
+application theme, interface density and window dimensions. Appearance
+settings do not change scanned files, saved checksum records or the
+contents of the publishing folder.
+
+[tab:gateway]
+# Gateway
+When available, Gateway provides the shared launcher for registered
+applications, files, folders and links. It operates independently of
+DeClutter scanning, duplicate review, restoration and publishing.
+</p></div><div class="langtext" data-lang="ar" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — وظيفة هذا التطبيق
+يقوم DeClutter بفهرسة الملفات في المجلد المحدد ويحفظ نتائج عمليات الفحص لاستخدامها لاحقًا. ويحسب قيم
+التحقق SHA256 لتحديد الملفات المتطابقة في المحتوى، ويبلغ عن الملفات الجديدة أو المعدلة في عمليات
+الفحص اللاحقة، ويحتفظ بسجل مهام الفحص في قاعدة بيانات SQLite محلية. تستخدم علامات التبويب Files
+وDuplicates وChanged وJobs النتائج المخزنة، لذلك لا يتطلب فتحها إجراء فحص جديد.
+
+ابدأ من Introduction، واختر المجلد ونوع الملف واضبط المرشحات المطلوبة، ثم انقر على Scan / Refresh.
+استخدم Files لمراجعة فهرس الملفات، وDuplicates للتحقق من التطابق التام لقيم التحقق، وChanged
+للمقارنة مع الفحص السابق المحفوظ، وJobs لاستعادة إعدادات عمليات الفحص السابقة. استخدم Deleted
+لاستعادة الملفات التي نقلها DeClutter إلى مجلد الحفظ القابل للاستعادة.
+
+أنشئ نسخة احتياطية منفصلة للملفات المهمة قبل التنظيف. يؤدي نقل الملف إلى Deleted إلى تغيير موقعه
+الأصلي. يحذف Really Delete النسخة المحفوظة نهائيًا، ولا يستطيع DeClutter استعادتها بعد ذلك. احتفظ
+بآخر نسخة متبقية من كل ملف مهم. قد تستغرق عمليات الفحص الكبيرة ومقارنات قيم التحقق وقتًا، لذا يرجى
+التحلي بالصبر.
+
+[tab:introduction]
+# مقدمة
+تعرض Introduction المجلد الحالي ومرشحات الفحص النشطة وتفاصيل آخر فحص محفوظ يطابق الإعدادات الحالية.
+انقر على Browse لاختيار مجلد، أو أدخل مساره. يحدد File type الخيار ALL أو امتدادًا معروفًا. يشمل
+Recursive المجلدات الفرعية. يطابق Starts بداية اسم الملف، بينما يبحث Contains عن النص في أي موضع من
+الاسم. يبدأ Scan / Refresh فحصًا جديدًا بالإعدادات الحالية.
+
+تتضمن لوحة Scan روابط إلى Files وJobs. تعرض Discovery الملفات المحددة بالحالتين New أو Changed في
+الفحص المختار؛ استخدم Change وFile Type لتضييق القائمة، ثم Files لفتح علامة التبويب Changed. تعرض
+لوحة Publishing مجلد النشر وأحدث ناتج HTML، وينشئ Create Index فهرسًا للملفات المنشورة. يوفر Setup
+روابط إلى Config وعمليات الفحص والمهام المحفوظة والنسخ المكررة والملفات المحذوفة والنشر.
+
+يعمل الفحص في الخلفية، وتُحفظ النتائج في declutter.db. يصنّف الملف New عندما لا يوجد في السجل السابق
+لتلك المهمة. وتعني Changed أن حجمه أو وقت تعديله أو قيمة التحقق الخاصة به تختلف عن السجل السابق.
+ولذلك يضع الفحص الأول علامة New على الملفات المكتشفة حديثًا.
+
+[tab:files]
+# الملفات
+تعرض Files نتائج الفحص المحفوظ الحالي، بما في ذلك قيمة التحقق والرقم المرجعي واسم الملف وامتداده
+وحجمه ووقت إنشائه ووقت تعديله ومساره الكامل. اختر المجلد والمرشحات في الأعلى، ولا تنقر على Scan /
+Refresh إلا عند الحاجة إلى فحص جديد. يقوم Search بتصفية النتائج المعروضة دون تعديل الفهرس المحفوظ.
+يزيل زر X بجانب Search هذا المرشح.
+
+انقر على عنوان العمود للفرز. حدد ملفًا واستخدم Launch لفتحه بالتطبيق المرتبط به في النظام؛ وعند
+تحديد أكثر من ثلاثة ملفات، سيُطلب التأكيد. انقر نقرًا مزدوجًا على الملف لفحصه في Viewer. يصدر الزران
+CSV وHTML الجدول المعروض إلى مجلد النشر المحدد.
+
+[tab:duplicates]
+# الملفات المكررة
+تعرض Duplicates الملفات التي تتطابق قيمة التحقق SHA256 الخاصة بها مع ملف آخر في مهمة الفحص المحفوظة
+نفسها. تشير قيم التحقق المتطابقة إلى محتوى متطابق لأغراض كشف النسخ المكررة، حتى إذا اختلفت أسماء
+الملفات. يضيّق Search القائمة المعروضة، ويمكن فرز الجدول بحسب الأعمدة.
+
+يحدد Select First Duplicates جميع الملفات باستثناء آخر ملف ظاهر في كل مجموعة مرئية ذات قيمة تحقق
+متطابقة. ويحدد Select Last Duplicates الجميع باستثناء أول ملف. راجع المسارات والعناصر المحددة بدقة،
+خاصة بعد الفرز أو التصفية. يضيف Ignore Extension نوع الملف المحدد إلى قائمة الامتدادات المستبعدة من
+عمليات الفحص القادمة.
+
+يطلب Move Selected to Deleted التأكيد، ويتحقق من أن كل ملف ما زال موجودًا وأن قيمة التحقق الخاصة به
+كما هو متوقع، ويتأكد قبل نقله من بقاء ملف مطابق آخر في المهمة المحفوظة. تُنقل الملفات إلى المجلد
+_declutter_deleted بجوار التطبيق، ويمكن استعادتها من Deleted. هذه العملية ليست حذفًا نهائيًا فوريًا.
+
+[tab:changed]
+# الملفات المعدلة
+تعرض Changed الملفات المحددة بالحالتين New أو Changed أثناء أحدث فحص للمهمة الحالية. لا يتوفر سجل
+سابق للملف New في تلك المهمة. أما الملف Changed فيختلف حجمه أو وقت تعديله أو قيمة SHA256 الخاصة به.
+يعرض الجدول الحالة وقيمة التحقق والاسم والنوع والحجم ووقت التعديل والمسار. يقوم Search بالتصفية دون
+إعادة الفحص.
+
+حدد عنصرًا وانقر على Launch لفتحه بتطبيق النظام، أو انقر عليه نقرًا مزدوجًا لعرض محتوى النص المدعوم
+في Viewer. يحفظ CSV وHTML النتائج المعروضة في مجلد النشر. يؤدي تغيير المجلد المختار أو المرشحات إلى
+اختيار مهمة محفوظة مختلفة؛ استخدم Scan / Refresh لإنشاء مقارنة جديدة بهذه الإعدادات.
+
+[tab:jobs]
+# مهام الفحص
+تعرض Jobs مهام الفحص المحفوظة مع المجلد ونمط الملفات وإعداد Recursive وحدود الحجم ووقت آخر فحص
+وأعداد الملفات والنسخ المكررة والجديدة والمعدلة. تُحدد المهمة وفق المجلد وإعدادات الفحص الخاصة بها.
+يؤدي الفحص بإعدادات مختلفة إلى إنشاء مهمة محفوظة منفصلة بدلًا من استبدال الفهرس السابق.
+
+حدد صفًا وانقر على Use Selected Job أو انقر عليه نقرًا مزدوجًا لتحميل نتائجه من SQLite دون إعادة فحص
+المجلد. يستعيد التطبيق المجلد ونوع الملف وإعداد Recursive وحدود الحجم ثم يفتح Files. تصف النتائج
+المحفوظة آخر فحص اكتمل، وليس بالضرورة الملفات الموجودة حاليًا على القرص.
+
+[tab:viewer]
+# عارض الملفات
+يعرض Viewer مسار الملف المحدد ومحتواه إذا كان بتنسيق نصي مدعوم، مثل txt أو md أو py أو json أو csv
+أو html أو log أو ini أو cfg أو xml. انقر نقرًا مزدوجًا على ملف في Files أو Duplicates أو Changed
+لفتح هذا العرض. تقرأ المعاينة النصية الداخلية أول مليون حرف على الأكثر وتستبدل تسلسلات UTF-8 غير
+الصالحة.
+
+لأنواع الملفات الأخرى، أو لاستخدام التطبيق المرتبط بالملف، انقر على Open with System. يؤدي ذلك إلى
+تشغيل التطبيق الخارجي المناسب، وهي عملية منفصلة عن فحص محتويات الملف.
+
+[tab:deleted]
+# الملفات المحذوفة
+تعرض Deleted الملفات التي نقلها DeClutter من مجلداتها الأصلية، مع الموقع الأصلي وموقع التخزين والحجم
+ووقت الحذف. تُحفظ الملفات في _declutter_deleted بجوار التطبيق، وتحتفظ قاعدة بيانات SQLite بالمعلومات
+اللازمة لاستعادتها. يسمح Search والزر X بتصفية العناصر المعروضة أو مسح التصفية.
+
+حدد عنصرًا أو أكثر ثم انقر على Restore لإعادته إلى مساره الأصلي. تُرفض الاستعادة إذا كان الموقع
+الأصلي مشغولًا بالفعل. يطلب Really Delete التأكيد قبل الحذف النهائي للنسخ المحفوظة وسجلات استعادتها.
+لا يستطيع DeClutter التراجع عن ذلك، لذا احتفظ بنسخة احتياطية منفصلة.
+
+[tab:publish]
+# النشر
+تعرض Publish الملفات الموجودة بالفعل في مجلد النشر المحدد مع نوعها ووقت تعديلها وحجمها ومسارها. يعيد
+Refresh قراءة المجلد. انقر نقرًا مزدوجًا على عنصر لفتحه بتطبيق النظام. ينشئ Create Index الملف
+index.htm الذي يحتوي على روابط إلى الملفات الأخرى في ذلك المجلد.
+
+يصدّر الزران CSV وHTML في Files وDuplicates وChanged الجدول المعروض إلى ملف يحمل طابعًا زمنيًا.
+تُحفظ الملفات المصدّرة في مجلد النشر ويُحدّث الفهرس بعد ذلك. غيّر موقع المجلد في Config قبل التصدير
+إذا كنت تحتاج إلى وجهة أخرى.
+
+[tab:config]
+# الإعدادات
+يتحكم Config في مجلد الفحص وإدراج المجلدات الفرعية ومرشحي أسماء الملفات Starts with وContains وحدي
+الحجم الأدنى والأقصى بالكيلوبايت. تعني None عدم وجود حد للحجم. يستخدم محدد File type في Introduction
+وFiles وDuplicates وChanged قائمة Known File Types. استخدم ALL لتضمين جميع الأنواع باستثناء
+الامتدادات المستبعدة.
+
+تحدد Known File Types خيارات نوع الملف. تسرد Excluded File Types الامتدادات التي يتم تجاهلها أثناء
+الفحص؛ ويضيف Add Defaults امتدادات شائعة للملفات المؤقتة والنسخ الاحتياطية. تعرض Excluded
+Directories أسماء المجلدات المستبعدة من الفحص المتكرر، ومنها مجلد الحذف القابل للاستعادة. تعرض
+Discovered File Types الامتدادات المكتشفة، ويضيف Add Discovered to Known هذه الامتدادات إلى خيارات
+التحديد.
+
+حدد Publishing Dir للتحكم في مكان كتابة CSV وHTML وindex.htm. انقر على Save Config لحفظ التعديلات في
+declutter.json. تُحفظ فهارس الفحص بصورة منفصلة في declutter.db. لا يؤدي تغيير إعدادات الفحص وحده إلى
+بدء فحص جديد.
+
+[tab:ui-choices]
+# خيارات الواجهة
+عندما يكون المكون المشترك UI Choices متاحًا، استخدمه لاختيار سمة التطبيق وكثافة الواجهة وأبعاد
+النافذة. لا تغير إعدادات المظهر الملفات التي فُحصت أو سجلات قيم التحقق المحفوظة أو محتويات مجلد
+النشر.
+
+[tab:gateway]
+# مشغل التطبيقات
+عند توفر Gateway، فإنه يوفر مشغلًا مشتركًا للتطبيقات والملفات والمجلدات والروابط المسجلة. يعمل بمعزل
+عن فحص DeClutter ومراجعة النسخ المكررة والاستعادة والنشر.
+</p></div><div class="langtext" data-lang="ceb" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — unsay buhaton niini nga aplikasyon
+Ang DeClutter naghimo og katalogo sa mga file sa napiling direktoryo ug nagtipig sa resulta sa scan
+aron magamit pag-usab. Nagkalkula kini sa SHA256 checksum aron mailhan ang mga file nga parehas ang
+sulod, nagreport sa bag-o o nausab nga mga file sa sunod nga mga scan, ug nagtipig sa kasaysayan sa
+mga scan job sa lokal nga SQLite database. Ang mga tab nga Files, Duplicates, Changed ug Jobs
+naggamit sa natipig nga resulta, busa dili kinahanglan ang laing scan kon ablihan kini.
+
+Sugdi sa Introduction, pilia ang direktoryo ug klase sa file, ipahimutang ang mga filter ug i-klik
+ang Scan / Refresh. Gamita ang Files aron tan-awon ang katalogo, Duplicates aron susihon ang
+eksaktong kaparehas nga checksum, Changed aron itandi sa miaging natipig nga scan, ug Jobs aron
+mabalik ang daang mga setting. Gamita ang Deleted aron ibalik ang mga file nga gibalhin sa DeClutter
+ngadto sa folder nga mahimo pang makuha.
+
+Paghimo og laing backup sa importanteng mga file sa dili pa manglimpyo. Ang pagbalhin og file ngadto
+sa Deleted mag-usab sa orihinal nga nahimutangan niini. Ang Really Delete mopapas sa gitipig nga
+kopya sa permanente ug dili na kini maibalik sa DeClutter. Ayaw papasa ang kataposang kopya sa
+importanteng file. Ang dagkong scan ug pagtandi sa checksum mahimong molungtad; palihog pagpailob.
+
+[tab:introduction]
+# Pasiuna
+Ang Introduction nagpakita sa kasamtangang direktoryo, aktibong mga filter ug detalye sa kataposang
+natipig nga scan nga mohaom sa setting. Pilia ang direktoryo pinaagi sa Browse o isulat ang path
+niini. Ang File type mopili sa ALL o nailhang extension. Ang Recursive moapil sa mga subfolder. Ang
+Starts motandi sa sinugdanan sa ngalan sa file; ang Contains mangita sa teksto bisan asa sa ngalan.
+Ang Scan / Refresh magsugod og bag-ong scan gamit ang kasamtangang setting.
+
+Ang Scan panel adunay mga link ngadto sa Files ug Jobs. Ang Discovery nagpakita sa mga file nga
+gimarkahan og New o Changed sa napiling scan; gamita ang Change ug File Type aron mapagamay ang
+listahan, dayon ang Files aron maablihan ang Changed tab. Ang Publishing panel nagpakita sa folder
+sa pagmantala ug pinakabag-ong HTML; ang Create Index mohimo og indeks sa mga gimantala nga file.
+Ang Setup adunay mga link sa Config, mga scan, natipig nga job, duplicate, napapas nga file ug
+pagmantala.
+
+Ang pag-scan nagdagan sa background. Ang resulta gitipig sa declutter.db. Ang file tawgon og New kon
+wala kini sa miaging rekord sa maong job; Changed kon lahi ang gidak-on, oras sa pag-usab o checksum
+gikan sa miaging rekord. Busa ang unang scan magmarka sa bag-ong nakit-an nga mga file isip New.
+
+[tab:files]
+# Mga file
+Ang Files nagpakita sa kasamtangang natipig nga scan uban sa checksum, reference number, ngalan sa
+file, extension, gidak-on, oras sa paghimo, oras sa pag-usab ug tibuok path. Pilia sa taas ang
+direktoryo ug mga filter; i-klik lang ang Scan / Refresh kon gusto og bag-ong scan. Ang Search
+magfilter sa makita nga resulta nga dili usbon ang natipig nga katalogo. Ang X tapad sa Search
+motangtang sa maong filter.
+
+I-klik ang ulohan sa kolum aron mausab ang pagkahan-ay. Pilia ang file ug gamita ang Launch aron
+ablihan kini sa nakasumpay nga aplikasyon sa sistema; kon labaw sa tulo ka file ang gipili, mangayo
+og kumpirmasyon. I-double-click ang file aron tan-awon sa Viewer. Ang CSV ug HTML mo-export sa
+gipakitang lamesa ngadto sa gitakdang folder sa pagmantala.
+
+[tab:duplicates]
+# Dobleng mga file
+Ang Duplicates naglista sa mga file nga ang SHA256 checksum parehas sa laing file sa samang natipig
+nga scan job. Ang parehas nga checksum nagpasabot og parehas nga sulod alang sa pagpangita og
+duplicate, bisan lahi ang mga ngalan. Ang Search mopagamay sa listahan; mahimong han-ay-hanayon ang
+lamesa pinaagi sa mga kolum.
+
+Ang Select First Duplicates mopili sa tanan gawas sa kataposang gipakitang file sa matag makita nga
+grupo sa parehas nga checksum. Ang Select Last Duplicates mopili sa tanan gawas sa unang file.
+Susihon pag-ayo ang mga path ug gipili, labi na human sa sorting o filtering. Ang Ignore Extension
+modugang sa gipiling tipo sa listahan sa mga extension nga dili apilon sa umaabot nga scan.
+
+Ang Move Selected to Deleted mangayo og kumpirmasyon, mosusi kon anaa pa ang matag file ug sakto ang
+gipaabot nga checksum, ug mokumpirma nga adunay laing parehas nga file nga nahibilin sa natipig nga
+job sa dili pa mobalhin. Ang mga file ibalhin sa _declutter_deleted tapad sa aplikasyon ug mahimong
+ibalik pinaagi sa Deleted. Dili pa kini diha-diha nga permanenteng pagpangpapas.
+
+[tab:changed]
+# Nausab
+Ang Changed nagpakita sa mga file nga gimarkahan og New o Changed sa labing bag-ong scan sa
+kasamtangang job. Ang New walay miaging rekord sa maong job. Ang Changed lahi ang gidak-on, oras sa
+pag-usab o SHA256 checksum. Ang lamesa nagpakita sa status, checksum, ngalan, tipo, gidak-on, oras
+sa pag-usab ug path. Ang Search magfilter nga dili mag-scan pag-usab.
+
+Pilia ang entry ug i-klik ang Launch aron ablihan sa aplikasyon sa sistema, o i-double-click aron
+mabasa ang suportadong teksto sa Viewer. Ang CSV ug HTML motipig sa gipakitang resulta ngadto sa
+folder sa pagmantala. Ang pag-usab sa direktoryo o filter mopili og laing natipig nga job; gamita
+ang Scan / Refresh aron makahimo og bag-ong pagtandi niini nga setting.
+
+[tab:jobs]
+# Mga scan job
+Ang Jobs naglista sa natipig nga mga job uban sa direktoryo, file mask, setting nga Recursive,
+limitasyon sa gidak-on, oras sa kataposang scan ug gidaghanon sa file, duplicate, bag-o ug nausab.
+Ang direktoryo ug setting sa scan maoy nag-ila sa usa ka job. Ang laing setting mohimo og laing
+natipig nga job imbes mopuli sa miaging katalogo.
+
+Pilia ang usa ka row ug i-klik ang Use Selected Job, o i-double-click, aron makuha ang natipig nga
+resulta gikan sa SQLite nga dili na usbon ang scan sa folder. Ibalik sa aplikasyon ang direktoryo,
+klase sa file, Recursive ug limitasyon sa gidak-on ug ablihan ang Files. Ang natipig nga resulta
+naghulagway sa kataposang nahuman nga scan, dili kinahanglan nga mao gihapon ang naa karon sa disk.
+
+[tab:viewer]
+# Tigpakita sa file
+Ang Viewer nagpakita sa path ug sulod sa napiling file kon suportadong text format kini, sama sa
+txt, md, py, json, csv, html, log, ini, cfg o xml. I-double-click ang file sa Files, Duplicates o
+Changed aron ablihan kining view. Ang sulod nga preview mobasa lamang sa unang usa ka milyon ka
+karakter ug mopuli sa dili balidong UTF-8 sequences.
+
+Alang sa ubang tipo sa file, o aron gamiton ang nakasumpay nga aplikasyon, i-klik ang Open with
+System. Modagan niini ang angay nga gawasnong aplikasyon; lahi kini sa pag-scan sa sulod sa file.
+
+[tab:deleted]
+# Gitipig nga mga gipapas
+Ang Deleted naglista sa mga file nga gibalhin sa DeClutter gikan sa ilang orihinal nga folder, apil
+ang orihinal nga lokasyon, gitipigan nga lokasyon, gidak-on ug oras sa pagtangtang. Gitipigan kini
+sa _declutter_deleted tapad sa aplikasyon; ang SQLite database adunay impormasyon aron maibalik
+kini. Ang Search ug iyang X magfilter o motangtang sa filter sa makita nga mga entry.
+
+Pilia ang usa o daghang entry ug i-klik ang Restore aron ibalik sa orihinal nga path. Dili motugot
+sa pagbalik kon adunay file na sa orihinal nga destinasyon. Ang Really Delete mangayo og
+kumpirmasyon sa dili pa permanente nga papason ang mga gitipig nga kopya ug rekord sa pagbawi. Dili
+na kini mabalik pinaagi sa DeClutter; pagtipig og laing backup.
+
+[tab:publish]
+# Pagmantala
+Ang Publish naglista sa mga file nga anaa na sa gitakdang folder sa pagmantala uban sa tipo, oras sa
+pag-usab, gidak-on ug path. Ang Refresh mobasa pag-usab sa folder. I-double-click ang entry aron
+ablihan sa aplikasyon sa sistema. Ang Create Index mosulat og index.htm nga adunay mga link sa ubang
+file sa samang folder.
+
+Ang mga buton nga CSV ug HTML sa Files, Duplicates ug Changed mo-export sa gipakitang lamesa isip
+file nga adunay petsa ug oras. Ang mga export ibutang sa folder sa pagmantala ug ang indeks i-update
+dayon. Usba ang lokasyon sa folder sa Config sa dili pa mag-export kon gusto og laing destinasyon.
+
+[tab:config]
+# Mga setting
+Ang Config mokontrol sa scan directory, pag-apil sa subfolder, mga filter sa ngalan nga Starts with
+ug Contains ug pinakagamay ug pinakadakong gidak-on sa kilobytes. Ang None nagpasabot nga walay
+limitasyon sa gidak-on. Ang File type selector sa Introduction, Files, Duplicates ug Changed
+naggamit sa Known File Types. Ang ALL moapil sa tanan gawas sa gidili nga extension.
+
+Ang Known File Types maoy mga opsyon sa klase sa file. Ang Excluded File Types naglista sa extension
+nga dili iapil sa scan; ang Add Defaults modugang sa kasagarang temporaryo ug backup nga extension.
+Ang Excluded Directories naglista sa mga folder nga dili iapil sa recursive scan, lakip ang folder
+sa mga file nga mahimo pang ibalik. Ang Discovered File Types nagpakita sa nakit-ang extension; ang
+Add Discovered to Known modugang niini sa pagpili.
+
+Itakda ang Publishing Dir aron pilion asa isulat ang CSV, HTML ug index.htm. I-klik ang Save Config
+aron matipig ang mga kausaban sa declutter.json. Ang mga scan catalog gitipig sa lain nga file nga
+declutter.db. Ang pag-usab sa scan settings dili awtomatikong magsugod og bag-ong scan.
+
+[tab:ui-choices]
+# Mga kapilian sa interface
+Kon anaa ang gipaambit nga UI Choices, gamita kini sa pagpili sa tema sa aplikasyon, kadensidad sa
+interface ug gidak-on sa bintana. Ang mga setting sa dagway dili mousab sa gi-scan nga file, natipig
+nga checksum record o sulod sa folder sa pagmantala.
+
+[tab:gateway]
+# Tiglusad
+Kon anaa, ang Gateway mao ang gipaambit nga tiglusad sa narehistrong mga aplikasyon, file, folder ug
+link. Lahi ang iyang pagdagan gikan sa scan, pagsusi sa duplicate, pagpabalik ug pagmantala sa
+DeClutter.
+</p></div><div class="langtext" data-lang="de" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — Zweck dieser Anwendung
+DeClutter erfasst Dateien in einem ausgewählten Verzeichnis und speichert die Scanergebnisse für die
+spätere Verwendung. Das Programm berechnet SHA256-Prüfsummen, um gleiche Dateiinhalte zu erkennen,
+meldet bei späteren Scans neue oder geänderte Dateien und speichert die Historie der Scanaufträge in
+einer lokalen SQLite-Datenbank. Die Registerkarten Files, Duplicates, Changed und Jobs verwenden
+gespeicherte Ergebnisse und erfordern beim Öffnen keinen erneuten Scan.
+
+Beginnen Sie unter Introduction, wählen Sie ein Verzeichnis und einen Dateityp, setzen Sie die
+gewünschten Filter und klicken Sie auf Scan / Refresh. Unter Files prüfen Sie den Dateikatalog,
+unter Duplicates genaue Prüfsummenübereinstimmungen, unter Changed Unterschiede zum vorherigen
+gespeicherten Scan und unter Jobs frühere Scaneinstellungen. Mit Deleted stellen Sie Dateien wieder
+her, die DeClutter in seinen wiederherstellbaren Ablageordner verschoben hat.
+
+Sichern Sie wichtige Dateien vor dem Aufräumen zusätzlich an einem anderen Ort. Das Verschieben nach
+Deleted verändert den ursprünglichen Speicherort. Really Delete löscht die abgelegte Kopie
+dauerhaft; anschließend kann DeClutter sie nicht wiederherstellen. Bewahren Sie stets die letzte
+Kopie wichtiger Dateien auf. Große Scans und Prüfsummenvergleiche können länger dauern. Bitte haben
+Sie Geduld.
+
+[tab:introduction]
+# Einführung
+Introduction zeigt das aktuelle Verzeichnis, die aktiven Scanfilter und Angaben zum letzten
+passenden gespeicherten Scan. Wählen Sie mit Browse ein Verzeichnis oder geben Sie seinen Pfad ein.
+File type wählt ALL oder eine bekannte Erweiterung. Recursive schließt Unterverzeichnisse ein.
+Starts vergleicht den Anfang des Dateinamens, Contains sucht Text an beliebiger Stelle im Namen.
+Scan / Refresh startet mit den aktuellen Einstellungen einen neuen Scan.
+
+Das Feld Scan verweist auf Files und Jobs. Discovery zeigt Dateien mit dem Status New oder Changed
+aus dem gewählten Scan. Mit Change und File Type begrenzen Sie die Liste; anschließend öffnen Sie
+über Files die Registerkarte Changed. Das Feld Publishing zeigt das Veröffentlichungsverzeichnis und
+die letzte HTML-Ausgabe; Create Index erstellt einen Index der veröffentlichten Dateien. Setup
+verlinkt Config, Scans, gespeicherte Aufträge, Duplikate, gelöschte Dateien und die
+Veröffentlichung.
+
+Scans laufen im Hintergrund. Ergebnisse werden in declutter.db gespeichert. Eine Datei gilt als New,
+wenn sie im vorherigen Eintrag dieses Scanauftrags nicht vorkam. Changed bedeutet, dass Dateigröße,
+Änderungszeit oder Prüfsumme vom vorherigen Eintrag abweicht. Beim ersten Scan werden daher neu
+gefundene Dateien als New markiert.
+
+[tab:files]
+# Dateien
+Files zeigt den aktuellen gespeicherten Scan mit Prüfsumme, Referenznummer, Dateiname, Erweiterung,
+Größe, Erstellungszeit, Änderungszeit und vollständigem Pfad. Wählen Sie oben Verzeichnis und
+Filter; klicken Sie nur dann auf Scan / Refresh, wenn ein neuer Scan gewünscht ist. Search filtert
+die angezeigten Ergebnisse, ohne den gespeicherten Katalog zu verändern. Das X neben Search entfernt
+den Filter.
+
+Klicken Sie auf eine Spaltenüberschrift, um zu sortieren. Wählen Sie eine Datei und öffnen Sie sie
+mit Launch in der zugeordneten Systemanwendung; bei mehr als drei ausgewählten Dateien wird eine
+Bestätigung angefordert. Doppelklicken Sie eine Datei zur Ansicht in Viewer. CSV und HTML
+exportieren die sichtbare Tabelle in den konfigurierten Veröffentlichungsordner.
+
+[tab:duplicates]
+# Duplikate
+Duplicates listet Dateien, deren SHA256-Prüfsumme mit der einer anderen Datei im selben
+gespeicherten Scanauftrag übereinstimmt. Gleiche Prüfsummen weisen bei der Duplikatsuche auf
+identische Inhalte hin, auch wenn die Dateinamen unterschiedlich sind. Search beschränkt die
+angezeigte Liste. Die Tabelle lässt sich nach Spalten sortieren.
+
+Select First Duplicates wählt in jeder sichtbaren Prüfsummengruppe alle bis auf die letzte
+angezeigte Datei. Select Last Duplicates wählt alle bis auf die erste. Prüfen Sie Pfade und
+Markierungen sorgfältig, insbesondere nach Sortieren oder Filtern. Ignore Extension fügt den
+gewählten Dateityp zur Liste der bei künftigen Scans ausgeschlossenen Erweiterungen hinzu.
+
+Move Selected to Deleted fordert eine Bestätigung an, prüft, ob jede Datei noch existiert und die
+erwartete Prüfsumme hat, und stellt vor dem Verschieben sicher, dass im gespeicherten Auftrag eine
+weitere übereinstimmende Datei bleibt. Die Dateien werden in den Ordner _declutter_deleted neben der
+Anwendung verschoben und können unter Deleted wiederhergestellt werden. Es handelt sich nicht um
+eine sofortige dauerhafte Löschung.
+
+[tab:changed]
+# Geänderte Dateien
+Changed zeigt Dateien, die beim letzten Scan des aktuellen Auftrags als New oder Changed markiert
+wurden. Eine New-Datei hat für diesen Auftrag keinen früheren Eintrag. Bei Changed unterscheiden
+sich Größe, Änderungszeit oder SHA256-Prüfsumme. Die Tabelle zeigt Status, Prüfsumme, Dateiname,
+Typ, Größe, Änderungszeit und Pfad. Search filtert ohne erneutes Scannen.
+
+Wählen Sie einen Eintrag und klicken Sie auf Launch, um ihn mit der Systemanwendung zu öffnen, oder
+doppelklicken Sie zur Ansicht unterstützter Textinhalte in Viewer. CSV und HTML speichern die
+sichtbaren Ergebnisse im Veröffentlichungsverzeichnis. Ein anderes Verzeichnis oder andere Filter
+wählen einen anderen gespeicherten Auftrag; mit Scan / Refresh erstellen Sie einen neuen Vergleich
+für diese Einstellungen.
+
+[tab:jobs]
+# Scanaufträge
+Jobs listet gespeicherte Scanaufträge mit Verzeichnis, Dateimaske, Recursive-Einstellung,
+Größenbegrenzungen, Zeitpunkt des letzten Scans sowie Anzahlen der Dateien, Duplikate, neuen und
+geänderten Dateien. Ein Auftrag wird durch Verzeichnis und Scaneinstellungen bestimmt. Andere
+Einstellungen erzeugen einen eigenen gespeicherten Auftrag, statt den früheren Katalog zu ersetzen.
+
+Markieren Sie eine Zeile und klicken Sie auf Use Selected Job oder doppelklicken Sie, um die
+Ergebnisse aus SQLite zu laden, ohne den Ordner erneut zu scannen. Die Anwendung stellt Verzeichnis,
+Dateityp, Recursive und Größenlimits wieder her und öffnet Files. Gespeicherte Ergebnisse zeigen den
+letzten abgeschlossenen Scan und nicht unbedingt den aktuellen Inhalt des Datenträgers.
+
+[tab:viewer]
+# Dateiansicht
+Viewer zeigt Pfad und Inhalt der ausgewählten Datei, sofern das Textformat unterstützt wird, etwa
+txt, md, py, json, csv, html, log, ini, cfg oder xml. Doppelklicken Sie in Files, Duplicates oder
+Changed auf eine Datei, um diese Ansicht zu öffnen. Die interne Vorschau liest höchstens die erste
+Million Zeichen und ersetzt ungültige UTF-8-Sequenzen.
+
+Für andere Dateitypen oder zur Verwendung der zugeordneten Anwendung klicken Sie auf Open with
+System. Dadurch wird die passende externe Anwendung gestartet; dies ist unabhängig von der
+Inhaltsanalyse.
+
+[tab:deleted]
+# Gelöschte Dateien
+Deleted listet Dateien, die DeClutter aus ihren ursprünglichen Ordnern verschoben hat, mit
+ursprünglichem Pfad, Ablageort, Größe und Löschzeit. Sie liegen in _declutter_deleted neben der
+Anwendung; die SQLite-Datenbank speichert die für die Wiederherstellung benötigten Angaben. Mit
+Search und dem X filtern oder löschen Sie den Anzeigefilter.
+
+Wählen Sie einen oder mehrere Einträge und klicken Sie auf Restore, um sie an ihre ursprünglichen
+Pfade zurückzuschieben. Ist das ursprüngliche Ziel bereits belegt, wird die Wiederherstellung
+verweigert. Really Delete fordert vor dem endgültigen Löschen der abgelegten Kopien und
+Wiederherstellungsdaten eine Bestätigung an. DeClutter kann dies nicht rückgängig machen. Erstellen
+Sie eine separate Sicherung.
+
+[tab:publish]
+# Veröffentlichung
+Publish listet bereits im konfigurierten Veröffentlichungsordner vorhandene Dateien mit Typ,
+Änderungszeit, Größe und Pfad. Refresh liest den Ordner erneut ein. Ein Doppelklick öffnet einen
+Eintrag mit seiner Systemanwendung. Create Index schreibt die Datei index.htm mit Links zu den
+anderen Dateien in diesem Ordner.
+
+Die Schaltflächen CSV und HTML unter Files, Duplicates und Changed exportieren die angezeigte
+Tabelle in eine Datei mit Zeitstempel. Die Exporte werden im Veröffentlichungsordner abgelegt;
+anschließend wird der Index aktualisiert. Falls ein anderes Ziel benötigt wird, ändern Sie den
+Ordner vor dem Export in Config.
+
+[tab:config]
+# Konfiguration
+Config steuert das Scanverzeichnis, die Einbeziehung von Unterverzeichnissen, die Dateinamenfilter
+Starts with und Contains sowie untere und obere Größengrenzen in Kilobyte. None bedeutet ohne
+Größenbeschränkung. Die Auswahl File type unter Introduction, Files, Duplicates und Changed
+verwendet Known File Types. ALL nimmt alle Typen außer ausgeschlossenen Erweiterungen auf.
+
+Known File Types definiert die verfügbaren Dateitypen. Excluded File Types listet Erweiterungen, die
+beim Scannen übersprungen werden; Add Defaults ergänzt typische temporäre Dateien und
+Sicherungsdateien. Excluded Directories führt Ordnernamen auf, die bei rekursiven Scans ausgelassen
+werden, einschließlich des Ordners für wiederherstellbare Löschungen. Discovered File Types zeigt
+gefundene Erweiterungen; Add Discovered to Known übernimmt sie in die Auswahl.
+
+Mit Publishing Dir legen Sie fest, wohin CSV, HTML und index.htm geschrieben werden. Save Config
+speichert Änderungen in declutter.json. Scankataloge werden getrennt in declutter.db abgelegt. Das
+Ändern von Scaneinstellungen startet für sich genommen keinen neuen Scan.
+
+[tab:ui-choices]
+# Oberflächeneinstellungen
+Wenn die gemeinsame Komponente UI Choices verfügbar ist, können Sie Design, Dichte der
+Benutzeroberfläche und Fenstergröße wählen. Diese Einstellungen verändern weder gescannte Dateien
+noch gespeicherte Prüfsummen oder den Inhalt des Veröffentlichungsordners.
+
+[tab:gateway]
+# Programmstarter
+Falls verfügbar, stellt Gateway den gemeinsamen Starter für registrierte Anwendungen, Dateien,
+Ordner und Links bereit. Er arbeitet unabhängig von den DeClutter-Scans, der Duplikatprüfung, der
+Wiederherstellung und der Veröffentlichung.
+</p></div><div class="langtext" data-lang="es" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — qué hace esta aplicación
+DeClutter cataloga los archivos de un directorio seleccionado y guarda los resultados de los
+análisis para utilizarlos posteriormente. Calcula sumas de verificación SHA256 para identificar
+contenidos idénticos, informa de archivos nuevos o modificados en análisis posteriores y conserva un
+historial de tareas de análisis en una base de datos SQLite local. Las pestañas Files, Duplicates,
+Changed y Jobs utilizan los resultados almacenados, por lo que abrirlas no requiere otro análisis.
+
+Empiece en Introduction, elija un directorio y un tipo de archivo, establezca los filtros necesarios
+y pulse Scan / Refresh. Utilice Files para examinar el catálogo, Duplicates para revisar
+coincidencias exactas de sumas de verificación, Changed para comparar con el análisis anterior
+almacenado y Jobs para recuperar configuraciones de análisis previas. Utilice Deleted para restaurar
+archivos que DeClutter haya trasladado a su carpeta de recuperación.
+
+Haga una copia de seguridad independiente de los archivos importantes antes de limpiar. Mover un
+archivo a Deleted cambia su ubicación original. Really Delete elimina definitivamente la copia
+almacenada y DeClutter ya no podrá restaurarla. Conserve la última copia de cualquier archivo
+importante. Los análisis grandes y las comparaciones de sumas de verificación pueden tardar; tenga
+paciencia.
+
+[tab:introduction]
+# Introducción
+Introduction muestra el directorio actual, los filtros activos y los detalles del último análisis
+almacenado que coincide con la configuración. Pulse Browse para elegir un directorio o escriba su
+ruta. File type permite seleccionar ALL o una extensión conocida. Recursive incluye subdirectorios.
+Starts busca al principio del nombre de archivo; Contains busca texto en cualquier parte del nombre.
+Scan / Refresh inicia un nuevo análisis con la configuración actual.
+
+El panel Scan contiene enlaces a Files y Jobs. Discovery muestra los archivos marcados New o Changed
+por el análisis elegido; use Change y File Type para limitar la lista y luego Files para abrir la
+pestaña Changed. El panel Publishing muestra el directorio de publicación y el último resultado
+HTML; Create Index genera un índice de los archivos publicados. Setup ofrece enlaces a Config,
+análisis, tareas guardadas, duplicados, archivos eliminados y publicación.
+
+El análisis se ejecuta en segundo plano. Los resultados se guardan en declutter.db. Un archivo se
+clasifica como New cuando no aparecía en el registro anterior de esa tarea; Changed significa que su
+tamaño, fecha de modificación o suma de verificación difiere del registro anterior. Por ello, el
+primer análisis marca los archivos recién encontrados como New.
+
+[tab:files]
+# Archivos
+Files muestra el análisis almacenado actual con suma de verificación, número de referencia, nombre,
+extensión, tamaño, fecha de creación, fecha de modificación y ruta completa. Seleccione el
+directorio y los filtros en la parte superior y pulse Scan / Refresh únicamente si desea un análisis
+nuevo. Search filtra los resultados visibles sin modificar el catálogo guardado. La X situada junto
+a Search borra ese filtro.
+
+Pulse el encabezado de una columna para ordenar. Seleccione un archivo y use Launch para abrirlo con
+su aplicación del sistema; si selecciona más de tres archivos se solicitará confirmación. Haga doble
+clic en un archivo para examinarlo en Viewer. CSV y HTML exportan la tabla visible a la carpeta de
+publicación configurada.
+
+[tab:duplicates]
+# Duplicados
+Duplicates enumera los archivos cuya suma de verificación SHA256 coincide con la de otro archivo de
+la misma tarea almacenada. Las sumas coincidentes indican contenidos idénticos a efectos de
+detección de duplicados, aunque los nombres sean distintos. Search restringe la lista visible. Puede
+ordenar la tabla por sus columnas.
+
+Select First Duplicates selecciona todos salvo el último archivo visible de cada grupo de sumas
+coincidentes. Select Last Duplicates selecciona todos salvo el primero de cada grupo. Revise con
+atención las rutas y selecciones, especialmente después de ordenar o filtrar. Ignore Extension añade
+el tipo elegido a la lista de extensiones excluidas de análisis futuros.
+
+Move Selected to Deleted solicita confirmación, comprueba que cada archivo existe y tiene la suma
+esperada y verifica que queda otro archivo coincidente en la tarea guardada antes de trasladarlo.
+Los archivos se trasladan a la carpeta _declutter_deleted junto a la aplicación y pueden restaurarse
+desde Deleted. Esta operación no los elimina definitivamente de inmediato.
+
+[tab:changed]
+# Modificados
+Changed muestra los archivos marcados New o Changed durante el último análisis de la tarea actual.
+Un archivo New no tiene registro anterior en esa tarea. Un archivo Changed difiere en tamaño, fecha
+de modificación o suma SHA256. La tabla muestra estado, suma, nombre, tipo, tamaño, fecha de
+modificación y ruta. Search filtra los resultados sin repetir el análisis.
+
+Seleccione una entrada y pulse Launch para abrirla con su aplicación del sistema, o haga doble clic
+para ver el texto compatible en Viewer. CSV y HTML guardan los resultados visibles en el directorio
+de publicación. Cambiar el directorio o los filtros selecciona otra tarea almacenada; use Scan /
+Refresh para crear una nueva comparación con esa configuración.
+
+[tab:jobs]
+# Tareas
+Jobs muestra las tareas guardadas con directorio, máscara de archivo, ajuste Recursive, límites de
+tamaño, fecha del último análisis y números de archivos, duplicados, nuevos y modificados. Cada
+tarea se identifica por su directorio y configuración. Analizar con otros ajustes crea una tarea
+independiente en lugar de sustituir el catálogo anterior.
+
+Seleccione una fila y pulse Use Selected Job, o haga doble clic, para cargar sus resultados de
+SQLite sin volver a analizar la carpeta. La aplicación restablece directorio, tipo de archivo,
+Recursive y límites de tamaño, y abre Files. Los resultados guardados describen el último análisis
+terminado, no necesariamente los archivos presentes actualmente en el disco.
+
+[tab:viewer]
+# Visor
+Viewer muestra la ruta y el contenido del archivo seleccionado cuando tiene un formato de texto
+compatible, como txt, md, py, json, csv, html, log, ini, cfg o xml. Haga doble clic en un archivo de
+Files, Duplicates o Changed para abrir esta vista. La vista previa interna lee como máximo el primer
+millón de caracteres y sustituye las secuencias UTF-8 no válidas.
+
+Para otros tipos de archivo, o para utilizar la aplicación asociada, pulse Open with System. Al
+abrir así un archivo se ejecuta la aplicación externa correspondiente; esto es independiente del
+análisis de su contenido.
+
+[tab:deleted]
+# Eliminados
+Deleted enumera los archivos que DeClutter trasladó de sus carpetas originales, con ubicación
+original, ubicación de almacenamiento, tamaño y fecha de eliminación. Se conservan en
+_declutter_deleted junto a la aplicación y la base de datos SQLite guarda los datos necesarios para
+restaurarlos. Search y su X permiten filtrar o borrar el filtro de las entradas visibles.
+
+Seleccione una o varias entradas y pulse Restore para devolverlas a sus rutas originales. Se rechaza
+la restauración si el destino original ya está ocupado. Really Delete solicita confirmación antes de
+eliminar definitivamente las copias conservadas y sus registros de recuperación. DeClutter no puede
+deshacerlo; mantenga otra copia de seguridad.
+
+[tab:publish]
+# Publicación
+Publish enumera los archivos existentes en la carpeta de publicación configurada, con tipo, fecha de
+modificación, tamaño y ruta. Refresh vuelve a leer la carpeta. Haga doble clic en una entrada para
+abrirla con la aplicación del sistema. Create Index escribe index.htm con enlaces a los demás
+archivos de esa carpeta.
+
+Los botones CSV y HTML de Files, Duplicates y Changed exportan la tabla visible a un archivo con
+marca de fecha y hora. Los archivos exportados se guardan en la carpeta de publicación y después se
+actualiza el índice. Cambie la carpeta en Config antes de exportar si necesita otro destino.
+
+[tab:config]
+# Configuración
+Config controla el directorio de análisis, la inclusión de subdirectorios, los filtros de nombre
+Starts with y Contains y los límites mínimo y máximo de tamaño en kilobytes. None significa que no
+hay límite de tamaño. El selector File type de Introduction, Files, Duplicates y Changed utiliza la
+lista Known File Types. Use ALL para incluir todos los tipos salvo las extensiones excluidas.
+
+Known File Types define las opciones del selector de tipo de archivo. Excluded File Types enumera
+las extensiones que se omiten en los análisis; Add Defaults incorpora extensiones habituales de
+archivos temporales y copias de seguridad. Excluded Directories contiene los nombres de carpetas
+excluidas de los análisis recursivos, incluida la carpeta de eliminación recuperable. Discovered
+File Types muestra las extensiones encontradas; Add Discovered to Known las añade al selector.
+
+Configure Publishing Dir para determinar dónde se escriben CSV, HTML e index.htm. Pulse Save Config
+para guardar los cambios en declutter.json. Los catálogos de análisis se almacenan por separado en
+declutter.db. Modificar los ajustes de análisis no inicia un análisis automáticamente.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Cuando está disponible el componente compartido UI Choices, permite seleccionar el tema, la densidad
+de la interfaz y las dimensiones de la ventana. Los ajustes de apariencia no modifican los archivos
+analizados, los registros de sumas guardados ni el contenido de la carpeta de publicación.
+
+[tab:gateway]
+# Lanzador
+Cuando está disponible, Gateway proporciona el lanzador compartido de aplicaciones, archivos,
+carpetas y enlaces registrados. Funciona con independencia del análisis de DeClutter, la revisión de
+duplicados, la restauración y la publicación.
+</p></div><div class="langtext" data-lang="es-mx" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — para qué sirve esta aplicación
+DeClutter cataloga los archivos de un directorio seleccionado y guarda los resultados de los
+análisis para utilizarlos posteriormente. Calcula sumas de verificación SHA256 para identificar
+contenidos idénticos, informa de archivos nuevos o modificados en análisis posteriores y conserva un
+historial de tareas de análisis en una base de datos SQLite local. Las pestañas Files, Duplicates,
+Changed y Jobs utilizan los resultados almacenados, por lo que abrirlas no requiere otro análisis.
+
+Empiece en Introduction, elija un directorio y un tipo de archivo, establezca los filtros necesarios
+y haga clic en Scan / Refresh. Utilice Files para examinar el catálogo, Duplicates para revisar
+coincidencias exactas de sumas de verificación, Changed para comparar con el análisis anterior
+almacenado y Jobs para recuperar configuraciones de análisis previas. Utilice Deleted para restaurar
+archivos que DeClutter haya trasladado a su carpeta de recuperación temporal.
+
+Realice un respaldo independiente de los archivos importantes antes de limpiar. Mover un archivo a
+Deleted cambia su ubicación original. Really Delete elimina definitivamente la copia almacenada y
+DeClutter ya no podrá restaurarla. Conserve la última copia de cualquier archivo importante. Los
+análisis grandes y las comparaciones de sumas de verificación pueden tardar; tenga paciencia.
+
+[tab:introduction]
+# Introducción
+Introduction muestra el directorio actual, los filtros activos y los detalles del último análisis
+almacenado que coincide con la configuración. Haga clic en Browse para elegir un directorio o
+escriba su ruta. File type permite seleccionar ALL o una extensión conocida. Recursive incluye
+subdirectorios. Starts busca al principio del nombre de archivo; Contains busca texto en cualquier
+parte del nombre. Scan / Refresh inicia un nuevo análisis con la configuración actual.
+
+El panel Scan contiene enlaces a Files y Jobs. Discovery muestra los archivos marcados New o Changed
+por el análisis elegido; use Change y File Type para limitar la lista y luego Files para abrir la
+pestaña Changed. El panel Publishing muestra el directorio de publicación y el último resultado
+HTML; Create Index genera un índice de los archivos publicados. Setup ofrece enlaces a Config,
+análisis, tareas guardadas, duplicados, archivos borrados y publicación.
+
+El análisis se ejecuta en segundo plano. Los resultados se guardan en declutter.db. Un archivo se
+clasifica como New cuando no aparecía en el registro anterior de esa tarea; Changed significa que su
+tamaño, fecha de modificación o suma de verificación difiere del registro anterior. Por ello, el
+primer análisis marca los archivos recién encontrados como New.
+
+[tab:files]
+# Archivos
+Files muestra el análisis almacenado actual con suma de verificación, número de referencia, nombre,
+extensión, tamaño, fecha de creación, fecha de modificación y ruta completa. Seleccione el
+directorio y los filtros en la parte superior y haga clic en Scan / Refresh únicamente si desea un
+análisis nuevo. Search filtra los resultados visibles sin modificar el catálogo guardado. La X
+situada junto a Search borra ese filtro.
+
+Haga clic en el encabezado de una columna para ordenar. Seleccione un archivo y use Launch para
+abrirlo con su aplicación del sistema; si selecciona más de tres archivos se solicitará
+confirmación. Haga doble clic en un archivo para examinarlo en Viewer. CSV y HTML exportan la tabla
+visible a la carpeta de publicación configurada.
+
+[tab:duplicates]
+# Duplicados
+Duplicates enumera los archivos cuya suma de verificación SHA256 coincide con la de otro archivo de
+la misma tarea almacenada. Las sumas coincidentes indican contenidos idénticos a efectos de
+detección de duplicados, aunque los nombres sean distintos. Search restringe la lista visible. Puede
+ordenar la tabla por sus columnas.
+
+Select First Duplicates selecciona todos salvo el último archivo visible de cada grupo de sumas
+coincidentes. Select Last Duplicates selecciona todos salvo el primero de cada grupo. Revise con
+atención las rutas y selecciones, especialmente después de ordenar o filtrar. Ignore Extension añade
+el tipo elegido a la lista de extensiones excluidas de análisis futuros.
+
+Move Selected to Deleted solicita confirmación, comprueba que cada archivo existe y tiene la suma
+esperada y verifica que queda otro archivo coincidente en la tarea guardada antes de trasladarlo.
+Los archivos se trasladan a la carpeta _declutter_deleted junto a la aplicación y pueden restaurarse
+desde Deleted. Esta operación no los elimina definitivamente de inmediato.
+
+[tab:changed]
+# Modificados
+Changed muestra los archivos marcados New o Changed durante el último análisis de la tarea actual.
+Un archivo New no tiene registro anterior en esa tarea. Un archivo Changed difiere en tamaño, fecha
+de modificación o suma SHA256. La tabla muestra estado, suma, nombre, tipo, tamaño, fecha de
+modificación y ruta. Search filtra los resultados sin repetir el análisis.
+
+Seleccione una entrada y haga clic en Launch para abrirla con su aplicación del sistema, o haga
+doble clic para ver el texto compatible en Viewer. CSV y HTML guardan los resultados visibles en el
+directorio de publicación. Cambiar el directorio o los filtros selecciona otra tarea almacenada; use
+Scan / Refresh para crear una nueva comparación con esa configuración.
+
+[tab:jobs]
+# Tareas
+Jobs muestra las tareas guardadas con directorio, máscara de archivo, ajuste Recursive, límites de
+tamaño, fecha del último análisis y números de archivos, duplicados, nuevos y modificados. Cada
+tarea se identifica por su directorio y configuración. Analizar con otros ajustes crea una tarea
+independiente en lugar de sustituir el catálogo anterior.
+
+Seleccione una fila y haga clic en Use Selected Job, o haga doble clic, para cargar sus resultados
+de SQLite sin volver a analizar la carpeta. La aplicación restablece directorio, tipo de archivo,
+Recursive y límites de tamaño, y abre Files. Los resultados guardados describen el último análisis
+terminado, no necesariamente los archivos presentes actualmente en el disco.
+
+[tab:viewer]
+# Visor
+Viewer muestra la ruta y el contenido del archivo seleccionado cuando tiene un formato de texto
+compatible, como txt, md, py, json, csv, html, log, ini, cfg o xml. Haga doble clic en un archivo de
+Files, Duplicates o Changed para abrir esta vista. La vista previa interna lee como máximo el primer
+millón de caracteres y sustituye las secuencias UTF-8 no válidas.
+
+Para otros tipos de archivo, o para utilizar la aplicación asociada, haga clic en Open with System.
+Al abrir así un archivo se ejecuta la aplicación externa correspondiente; esto es independiente del
+análisis de su contenido.
+
+[tab:deleted]
+# Eliminados
+Deleted enumera los archivos que DeClutter trasladó de sus carpetas originales, con ubicación
+original, ubicación de almacenamiento, tamaño y fecha de eliminación. Se conservan en
+_declutter_deleted junto a la aplicación y la base de datos SQLite guarda los datos necesarios para
+restaurarlos. Search y su X permiten filtrar o borrar el filtro de las entradas visibles.
+
+Seleccione una o varias entradas y haga clic en Restore para devolverlas a sus rutas originales. Se
+rechaza la restauración si el destino original ya está ocupado. Really Delete solicita confirmación
+antes de eliminar definitivamente las copias conservadas y sus registros de recuperación. DeClutter
+no puede deshacerlo; mantenga otra respaldo.
+
+[tab:publish]
+# Publicación
+Publish enumera los archivos existentes en la carpeta de publicación configurada, con tipo, fecha de
+modificación, tamaño y ruta. Refresh vuelve a leer la carpeta. Haga doble clic en una entrada para
+abrirla con la aplicación del sistema. Create Index escribe index.htm con enlaces a los demás
+archivos de esa carpeta.
+
+Los botones CSV y HTML de Files, Duplicates y Changed exportan la tabla visible a un archivo con
+marca de fecha y hora. Los archivos exportados se guardan en la carpeta de publicación y después se
+actualiza el índice. Cambie la carpeta en Config antes de exportar si necesita otro destino.
+
+[tab:config]
+# Configuración
+Config controla el directorio de análisis, la inclusión de subdirectorios, los filtros de nombre
+Starts with y Contains y los límites mínimo y máximo de tamaño en kilobytes. None significa que no
+hay límite de tamaño. El selector File type de Introduction, Files, Duplicates y Changed utiliza la
+lista Known File Types. Use ALL para incluir todos los tipos salvo las extensiones excluidas.
+
+Known File Types define las opciones del selector de tipo de archivo. Excluded File Types enumera
+las extensiones que se omiten en los análisis; Add Defaults incorpora extensiones habituales de
+archivos temporales y respaldos. Excluded Directories contiene los nombres de carpetas excluidas de
+los análisis recursivos, incluida la carpeta de eliminación recuperable. Discovered File Types
+muestra las extensiones encontradas; Add Discovered to Known las añade al selector.
+
+Configure Publishing Dir para determinar dónde se escriben CSV, HTML e index.htm. Haga clic en Save
+Config para guardar los cambios en declutter.json. Los catálogos de análisis se almacenan por
+separado en declutter.db. Modificar los ajustes de análisis no inicia un análisis automáticamente.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Cuando está disponible el componente compartido UI Choices, permite seleccionar el tema, la densidad
+de la interfaz y las dimensiones de la ventana. Los ajustes de apariencia no modifican los archivos
+analizados, los registros de sumas guardados ni el contenido de la carpeta de publicación.
+
+[tab:gateway]
+# Lanzador
+Cuando está disponible, Gateway proporciona el lanzador compartido de aplicaciones, archivos,
+carpetas y enlaces registrados. Funciona con independencia del análisis de DeClutter, la revisión de
+duplicados, la restauración y la publicación.
+</p></div><div class="langtext" data-lang="fr" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — rôle de cette application
+DeClutter répertorie les fichiers d&#x27;un dossier choisi et conserve les résultats des analyses pour
+une utilisation ultérieure. Il calcule les sommes de contrôle SHA256 afin de repérer les contenus
+identiques, signale les fichiers nouveaux ou modifiés lors des analyses suivantes et conserve
+l&#x27;historique des tâches d&#x27;analyse dans une base SQLite locale. Les onglets Files, Duplicates,
+Changed et Jobs utilisent ces résultats enregistrés : leur ouverture ne déclenche pas une nouvelle
+analyse.
+
+Commencez dans Introduction, choisissez un dossier et un type de fichier, définissez les filtres
+nécessaires, puis cliquez sur Scan / Refresh. Files permet d&#x27;examiner le catalogue, Duplicates de
+vérifier les correspondances exactes des sommes de contrôle, Changed de comparer avec l&#x27;analyse
+précédente, et Jobs de retrouver d&#x27;anciens paramètres d&#x27;analyse. Utilisez Deleted pour restaurer les
+fichiers que DeClutter a déplacés vers son dossier de récupération.
+
+Effectuez une sauvegarde indépendante des fichiers importants avant le nettoyage. Déplacer un
+fichier dans Deleted change son emplacement d&#x27;origine. Really Delete supprime définitivement la
+copie conservée ; DeClutter ne pourra plus la restaurer. Gardez la dernière copie de tout fichier
+important. Les analyses volumineuses et les comparaisons de sommes de contrôle peuvent prendre du
+temps : soyez patient.
+
+[tab:introduction]
+# Introduction
+Introduction affiche le dossier actuel, les filtres actifs et les détails de la dernière analyse
+enregistrée correspondant aux paramètres. Cliquez sur Browse pour choisir un dossier, ou saisissez
+son chemin. File type sélectionne ALL ou une extension connue. Recursive inclut les sous-dossiers.
+Starts recherche le début du nom de fichier ; Contains recherche du texte à n&#x27;importe quelle
+position. Scan / Refresh lance une nouvelle analyse selon les réglages actuels.
+
+Le panneau Scan donne accès à Files et Jobs. Discovery affiche les fichiers marqués New ou Changed
+dans l&#x27;analyse choisie ; utilisez Change et File Type pour réduire cette liste, puis Files pour
+ouvrir l&#x27;onglet Changed. Le panneau Publishing affiche le dossier de publication et le dernier
+résultat HTML ; Create Index génère un index des fichiers publiés. Setup donne accès à Config, aux
+analyses, aux tâches enregistrées, aux doublons, aux fichiers supprimés et à la publication.
+
+L&#x27;analyse s&#x27;exécute en arrière-plan. Les résultats sont enregistrés dans declutter.db. Un fichier
+est marqué New s&#x27;il était absent de l&#x27;enregistrement précédent de cette tâche ; Changed signifie que
+sa taille, sa date de modification ou sa somme de contrôle a changé. La première analyse marque donc
+comme New les fichiers nouvellement trouvés.
+
+[tab:files]
+# Fichiers
+Files affiche l&#x27;analyse enregistrée actuelle avec somme de contrôle, numéro de référence, nom de
+fichier, extension, taille, date de création, date de modification et chemin complet. Choisissez le
+dossier et les filtres en haut, puis cliquez sur Scan / Refresh uniquement si une nouvelle analyse
+est souhaitée. Search filtre les résultats affichés sans modifier le catalogue enregistré. Le X près
+de Search efface ce filtre.
+
+Cliquez sur un en-tête de colonne pour trier. Sélectionnez un fichier et utilisez Launch pour
+l&#x27;ouvrir avec l&#x27;application du système ; sélectionner plus de trois fichiers demande confirmation.
+Double-cliquez sur un fichier pour le consulter dans Viewer. CSV et HTML exportent le tableau
+affiché vers le dossier de publication configuré.
+
+[tab:duplicates]
+# Doublons
+Duplicates répertorie les fichiers dont la somme SHA256 correspond à celle d&#x27;un autre fichier de la
+même tâche enregistrée. Des sommes identiques indiquent des contenus identiques pour la détection
+des doublons, même si les noms sont différents. Search réduit la liste affichée ; les colonnes
+permettent de trier le tableau.
+
+Select First Duplicates sélectionne tous les fichiers sauf le dernier affiché dans chaque groupe
+visible de sommes identiques. Select Last Duplicates les sélectionne tous sauf le premier. Vérifiez
+soigneusement les chemins et les sélections, surtout après un tri ou un filtrage. Ignore Extension
+ajoute le type choisi à la liste des extensions exclues des futures analyses.
+
+Move Selected to Deleted demande confirmation, vérifie que chaque fichier existe encore et possède
+la somme attendue, puis s&#x27;assure qu&#x27;un autre fichier correspondant reste dans la tâche enregistrée
+avant le déplacement. Les fichiers sont déplacés dans _declutter_deleted, à côté de l&#x27;application,
+et peuvent être restaurés depuis Deleted. Il ne s&#x27;agit pas d&#x27;une suppression définitive immédiate.
+
+[tab:changed]
+# Modifications
+Changed affiche les fichiers marqués New ou Changed lors de la dernière analyse de la tâche
+actuelle. Un fichier New n&#x27;a pas d&#x27;enregistrement antérieur pour cette tâche. Un fichier Changed
+présente une taille, une date de modification ou une somme SHA256 différente. Le tableau affiche
+l&#x27;état, la somme, le nom, le type, la taille, la date de modification et le chemin. Search filtre
+sans relancer l&#x27;analyse.
+
+Sélectionnez une entrée et cliquez sur Launch pour l&#x27;ouvrir avec l&#x27;application du système, ou
+double-cliquez pour lire un texte compatible dans Viewer. CSV et HTML enregistrent les résultats
+affichés dans le dossier de publication. Changer le dossier ou les filtres sélectionne une autre
+tâche enregistrée ; utilisez Scan / Refresh pour créer une nouvelle comparaison avec ces paramètres.
+
+[tab:jobs]
+# Tâches
+Jobs répertorie les tâches d&#x27;analyse enregistrées avec dossier, masque de fichiers, option
+Recursive, limites de taille, heure de la dernière analyse et nombres de fichiers, de doublons, de
+nouveaux fichiers et de fichiers modifiés. Chaque tâche est identifiée par son dossier et ses
+paramètres. Une analyse avec d&#x27;autres paramètres crée une tâche distincte plutôt que de remplacer le
+catalogue précédent.
+
+Sélectionnez une ligne et cliquez sur Use Selected Job, ou double-cliquez, pour charger ses
+résultats SQLite sans réanalyser le dossier. L&#x27;application rétablit le dossier, le type de fichier,
+Recursive et les limites de taille, puis ouvre Files. Les résultats enregistrés décrivent la
+dernière analyse terminée, pas nécessairement les fichiers actuellement sur le disque.
+
+[tab:viewer]
+# Visionneuse
+Viewer affiche le chemin et le contenu du fichier choisi si son format texte est pris en charge,
+notamment txt, md, py, json, csv, html, log, ini, cfg ou xml. Double-cliquez sur un fichier dans
+Files, Duplicates ou Changed pour accéder à cette vue. L&#x27;aperçu interne lit au maximum le premier
+million de caractères et remplace les séquences UTF-8 invalides.
+
+Pour les autres types de fichiers, ou pour employer l&#x27;application associée, cliquez sur Open with
+System. Cette ouverture exécute l&#x27;application externe correspondante, indépendamment de l&#x27;analyse du
+contenu du fichier.
+
+[tab:deleted]
+# Fichiers supprimés
+Deleted répertorie les fichiers déplacés par DeClutter hors de leurs dossiers d&#x27;origine, avec leur
+ancien emplacement, leur emplacement de stockage, leur taille et la date de suppression. Ils sont
+conservés dans _declutter_deleted près de l&#x27;application ; la base SQLite garde les informations
+nécessaires à leur restauration. Search et son X filtrent ou réinitialisent les entrées affichées.
+
+Sélectionnez une ou plusieurs entrées et cliquez sur Restore pour les ramener à leurs chemins
+d&#x27;origine. La restauration est refusée si la destination d&#x27;origine est déjà occupée. Really Delete
+demande confirmation avant de supprimer définitivement les copies conservées et leurs données de
+récupération. DeClutter ne peut pas annuler cette opération ; gardez une sauvegarde distincte.
+
+[tab:publish]
+# Publication
+Publish répertorie les fichiers présents dans le dossier de publication configuré, avec type, date
+de modification, taille et chemin. Refresh relit le dossier. Double-cliquez sur une entrée pour
+l&#x27;ouvrir avec l&#x27;application du système. Create Index écrit index.htm avec des liens vers les autres
+fichiers du dossier.
+
+Les boutons CSV et HTML de Files, Duplicates et Changed exportent le tableau affiché vers un fichier
+horodaté. Les exports sont enregistrés dans le dossier de publication, puis l&#x27;index est actualisé.
+Modifiez le dossier dans Config avant l&#x27;exportation si une autre destination est nécessaire.
+
+[tab:config]
+# Configuration
+Config définit le dossier d&#x27;analyse, l&#x27;inclusion des sous-dossiers, les filtres de noms Starts with
+et Contains et les limites de taille minimales et maximales en kilo-octets. None signifie aucune
+limite de taille. Le sélecteur File type dans Introduction, Files, Duplicates et Changed utilise la
+liste Known File Types. Choisissez ALL pour inclure tous les types sauf les extensions exclues.
+
+Known File Types définit les choix du sélecteur. Excluded File Types répertorie les extensions
+ignorées pendant les analyses ; Add Defaults ajoute les extensions courantes de fichiers temporaires
+et de sauvegarde. Excluded Directories contient les noms de dossiers exclus des analyses récursives,
+dont le dossier de récupération. Discovered File Types affiche les extensions trouvées ; Add
+Discovered to Known les ajoute au sélecteur.
+
+Définissez Publishing Dir pour choisir où écrire CSV, HTML et index.htm. Cliquez sur Save Config
+pour enregistrer les modifications dans declutter.json. Les catalogues d&#x27;analyse sont enregistrés
+séparément dans declutter.db. Modifier les réglages d&#x27;analyse ne lance pas automatiquement une
+analyse.
+
+[tab:ui-choices]
+# Choix d&#x27;interface
+Lorsque le composant partagé UI Choices est disponible, il permet de sélectionner le thème, la
+densité de l&#x27;interface et les dimensions de la fenêtre. Les réglages d&#x27;apparence ne modifient ni les
+fichiers analysés, ni les sommes de contrôle enregistrées, ni le contenu du dossier de publication.
+
+[tab:gateway]
+# Lanceur
+Lorsqu&#x27;il est disponible, Gateway fournit le lanceur partagé des applications, fichiers, dossiers et
+liens enregistrés. Son fonctionnement est indépendant des analyses DeClutter, de la vérification des
+doublons, de la restauration et de la publication.
+</p></div><div class="langtext" data-lang="id" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — fungsi aplikasi ini
+DeClutter membuat katalog berkas dalam direktori yang dipilih dan menyimpan hasil pemindaian untuk
+digunakan kembali. Aplikasi ini menghitung checksum SHA256 untuk mengenali isi berkas yang sama,
+melaporkan berkas baru atau berubah pada pemindaian berikutnya, serta menyimpan riwayat pekerjaan
+pemindaian dalam basis data SQLite lokal. Tab Files, Duplicates, Changed, dan Jobs menggunakan hasil
+tersimpan, sehingga membukanya tidak memerlukan pemindaian ulang.
+
+Mulailah dari Introduction, pilih direktori dan jenis berkas, atur filter yang diperlukan, lalu klik
+Scan / Refresh. Gunakan Files untuk meninjau katalog, Duplicates untuk memeriksa kecocokan checksum
+yang tepat, Changed untuk membandingkan dengan pemindaian tersimpan sebelumnya, dan Jobs untuk
+kembali ke pengaturan pemindaian terdahulu. Gunakan Deleted untuk memulihkan berkas yang dipindahkan
+DeClutter ke folder penampungan yang dapat dipulihkan.
+
+Buat cadangan terpisah untuk berkas penting sebelum membersihkan. Memindahkan berkas ke Deleted
+mengubah lokasi aslinya. Really Delete menghapus salinan yang ditampung secara permanen dan
+DeClutter tidak dapat memulihkannya lagi. Pertahankan salinan terakhir dari setiap berkas penting.
+Pemindaian besar dan perbandingan checksum mungkin memerlukan waktu; harap bersabar.
+
+[tab:introduction]
+# Pengantar
+Introduction menampilkan direktori saat ini, filter pemindaian aktif, dan detail pemindaian
+tersimpan terakhir yang cocok dengan pengaturan. Klik Browse untuk memilih direktori atau ketik
+jalurnya. File type memilih ALL atau ekstensi yang dikenal. Recursive menyertakan subfolder. Starts
+mencocokkan awal nama berkas; Contains mencari teks di bagian mana pun dari nama. Scan / Refresh
+memulai pemindaian baru menggunakan pengaturan saat ini.
+
+Panel Scan menautkan ke Files dan Jobs. Discovery menampilkan berkas bertanda New atau Changed pada
+pemindaian terpilih; gunakan Change dan File Type untuk mempersempit daftar, lalu Files untuk
+membuka tab Changed. Panel Publishing menampilkan direktori publikasi dan keluaran HTML terbaru;
+Create Index membuat indeks berkas yang diterbitkan. Setup menyediakan tautan ke Config, pemindaian,
+pekerjaan tersimpan, duplikat, berkas terhapus, dan publikasi.
+
+Pemindaian berjalan di latar belakang. Hasil disimpan dalam declutter.db. Berkas diberi status New
+jika tidak ada dalam catatan sebelumnya untuk pekerjaan tersebut; Changed berarti ukuran, waktu
+perubahan, atau checksumnya berbeda dari catatan sebelumnya. Karena itu, pemindaian pertama menandai
+berkas yang baru ditemukan sebagai New.
+
+[tab:files]
+# Berkas
+Files menampilkan pemindaian tersimpan saat ini beserta checksum, nomor referensi, nama berkas,
+ekstensi, ukuran, waktu dibuat, waktu diubah, dan jalur lengkap. Pilih direktori dan filter di atas,
+lalu klik Scan / Refresh hanya jika menginginkan pemindaian baru. Search menyaring hasil yang
+terlihat tanpa mengubah katalog tersimpan. X di samping Search menghapus filter itu.
+
+Klik judul kolom untuk mengurutkan. Pilih berkas dan gunakan Launch untuk membukanya dengan aplikasi
+sistem; memilih lebih dari tiga berkas akan meminta konfirmasi. Klik dua kali berkas untuk
+memeriksanya di Viewer. CSV dan HTML mengekspor tabel yang terlihat ke folder publikasi yang
+ditentukan.
+
+[tab:duplicates]
+# Berkas duplikat
+Duplicates mencantumkan berkas yang checksum SHA256-nya cocok dengan berkas lain dalam pekerjaan
+pemindaian tersimpan yang sama. Checksum yang sama menunjukkan isi yang identik untuk pendeteksian
+duplikat, meskipun nama berkas berbeda. Search mempersempit daftar yang ditampilkan. Tabel dapat
+diurutkan berdasarkan kolom.
+
+Select First Duplicates memilih semua berkas kecuali yang terakhir ditampilkan pada setiap kelompok
+checksum sama yang terlihat. Select Last Duplicates memilih semua kecuali yang pertama. Periksa
+jalur dan pilihan dengan cermat, terutama setelah pengurutan atau penyaringan. Ignore Extension
+menambahkan jenis berkas yang dipilih ke daftar ekstensi yang dikecualikan pada pemindaian
+berikutnya.
+
+Move Selected to Deleted meminta konfirmasi, memastikan setiap berkas masih ada dan memiliki
+checksum sesuai harapan, serta memeriksa bahwa masih ada berkas lain yang cocok dalam pekerjaan
+tersimpan sebelum memindahkannya. Berkas dipindahkan ke folder _declutter_deleted di samping
+aplikasi dan dapat dipulihkan dari Deleted. Tindakan ini bukan penghapusan permanen secara langsung.
+
+[tab:changed]
+# Berkas berubah
+Changed menampilkan berkas bertanda New atau Changed pada pemindaian terbaru pekerjaan saat ini.
+Berkas New tidak memiliki catatan sebelumnya dalam pekerjaan itu. Berkas Changed berbeda dalam
+ukuran, waktu perubahan, atau checksum SHA256. Tabel memperlihatkan status, checksum, nama, jenis,
+ukuran, waktu diubah, dan jalur. Search menyaring hasil tanpa memindai ulang.
+
+Pilih entri dan klik Launch untuk membukanya dengan aplikasi sistem atau klik dua kali untuk membaca
+teks yang didukung di Viewer. CSV dan HTML menyimpan hasil yang terlihat ke direktori publikasi.
+Mengganti direktori atau filter memilih pekerjaan tersimpan yang berbeda; gunakan Scan / Refresh
+untuk membuat perbandingan baru dengan pengaturan tersebut.
+
+[tab:jobs]
+# Pekerjaan pemindaian
+Jobs mencantumkan pekerjaan pemindaian tersimpan beserta direktori, pola berkas, pengaturan
+Recursive, batas ukuran, waktu pemindaian terakhir, dan jumlah berkas, duplikat, berkas baru, serta
+berkas berubah. Pekerjaan diidentifikasi oleh direktori dan pengaturan pemindaiannya. Memindai
+dengan pengaturan lain membuat pekerjaan tersimpan terpisah tanpa mengganti katalog sebelumnya.
+
+Pilih baris dan klik Use Selected Job atau klik dua kali untuk memuat hasilnya dari SQLite tanpa
+memindai folder lagi. Aplikasi mengembalikan direktori, jenis berkas, Recursive, dan batas ukuran,
+lalu membuka Files. Hasil tersimpan menggambarkan pemindaian terakhir yang selesai, bukan berarti
+isi disk saat ini masih sama.
+
+[tab:viewer]
+# Penampil
+Viewer menampilkan jalur berkas terpilih dan isinya jika format teks didukung, misalnya txt, md, py,
+json, csv, html, log, ini, cfg, atau xml. Klik dua kali berkas di Files, Duplicates, atau Changed
+untuk membuka tampilan ini. Pratinjau teks internal membaca paling banyak satu juta karakter pertama
+dan mengganti rangkaian UTF-8 yang tidak valid.
+
+Untuk jenis berkas lain atau menggunakan aplikasi yang terkait, klik Open with System. Tindakan ini
+menjalankan aplikasi eksternal yang sesuai dan terpisah dari pemindaian isi berkas.
+
+[tab:deleted]
+# Berkas terhapus
+Deleted mencantumkan berkas yang dipindahkan DeClutter dari folder asalnya, termasuk lokasi asli,
+lokasi penyimpanan, ukuran, dan waktu penghapusan. Berkas ditampung di _declutter_deleted di samping
+aplikasi dan basis data SQLite menyimpan informasi yang diperlukan untuk memulihkannya. Search dan
+tombol X menyaring atau membersihkan entri yang terlihat.
+
+Pilih satu atau beberapa entri lalu klik Restore untuk mengembalikannya ke jalur asal. Pemulihan
+ditolak jika tujuan asal sudah ditempati berkas lain. Really Delete meminta konfirmasi sebelum
+menghapus permanen salinan yang ditampung beserta catatan pemulihannya. DeClutter tidak dapat
+membatalkan tindakan itu, jadi simpan cadangan terpisah.
+
+[tab:publish]
+# Publikasi
+Publish mencantumkan berkas yang sudah ada dalam folder publikasi yang dikonfigurasi, termasuk
+jenis, waktu perubahan, ukuran, dan jalur. Refresh membaca ulang folder. Klik dua kali entri untuk
+membukanya dengan aplikasi sistem. Create Index menulis index.htm yang berisi tautan ke berkas lain
+dalam folder tersebut.
+
+Tombol CSV dan HTML pada Files, Duplicates, dan Changed mengekspor tabel yang terlihat sebagai
+berkas dengan cap waktu. Hasil ekspor disimpan di folder publikasi, lalu indeks diperbarui. Ubah
+lokasi folder melalui Config sebelum mengekspor jika memerlukan tujuan lain.
+
+[tab:config]
+# Konfigurasi
+Config mengatur direktori pemindaian, penyertaan subfolder, filter nama Starts with dan Contains,
+serta batas ukuran minimum dan maksimum dalam kilobyte. None berarti tanpa batas ukuran. Pemilih
+File type pada Introduction, Files, Duplicates, dan Changed menggunakan daftar Known File Types. ALL
+mencakup semua jenis kecuali ekstensi yang dikecualikan.
+
+Known File Types menentukan pilihan jenis berkas. Excluded File Types mencantumkan ekstensi yang
+dilewati saat memindai; Add Defaults menambahkan ekstensi umum untuk berkas sementara dan cadangan.
+Excluded Directories mencantumkan nama folder yang dilewati pada pemindaian rekursif, termasuk
+folder penampungan yang dapat dipulihkan. Discovered File Types menunjukkan ekstensi yang ditemukan;
+Add Discovered to Known menambahkannya ke pemilih.
+
+Atur Publishing Dir untuk menentukan tempat CSV, HTML, dan index.htm ditulis. Klik Save Config untuk
+menyimpan perubahan dalam declutter.json. Katalog pemindaian disimpan secara terpisah dalam
+declutter.db. Mengubah pengaturan pemindaian saja tidak memulai pemindaian baru.
+
+[tab:ui-choices]
+# Pilihan antarmuka
+Jika komponen bersama UI Choices tersedia, gunakan untuk memilih tema aplikasi, kepadatan antarmuka,
+dan ukuran jendela. Pengaturan tampilan tidak mengubah berkas yang telah dipindai, catatan checksum
+tersimpan, atau isi folder publikasi.
+
+[tab:gateway]
+# Peluncur
+Jika tersedia, Gateway menyediakan peluncur bersama untuk aplikasi, berkas, folder, dan tautan yang
+terdaftar. Fungsinya terpisah dari pemindaian DeClutter, pemeriksaan duplikat, pemulihan, dan
+publikasi.
+</p></div><div class="langtext" data-lang="it" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — funzione dell&#x27;applicazione
+DeClutter cataloga i file di una cartella selezionata e salva i risultati delle scansioni per
+consultarli in seguito. Calcola i checksum SHA256 per identificare contenuti uguali, segnala file
+nuovi o modificati nelle scansioni successive e conserva la cronologia delle operazioni in un
+database SQLite locale. Le schede Files, Duplicates, Changed e Jobs utilizzano i risultati salvati:
+aprirle non richiede una nuova scansione.
+
+Iniziare da Introduction, scegliere una cartella e un tipo di file, impostare gli eventuali filtri e
+fare clic su Scan / Refresh. Usare Files per esaminare il catalogo, Duplicates per verificare le
+corrispondenze esatte dei checksum, Changed per confrontare la scansione precedente e Jobs per
+ripristinare impostazioni di scansioni passate. Usare Deleted per recuperare i file spostati da
+DeClutter nella cartella di conservazione recuperabile.
+
+Prima della pulizia, eseguire una copia di sicurezza separata dei file importanti. Spostare un file
+in Deleted ne modifica la posizione originale. Really Delete elimina definitivamente la copia
+conservata e DeClutter non potrà più recuperarla. Conservare sempre l&#x27;ultima copia dei file
+importanti. Scansioni estese e verifiche dei checksum possono richiedere tempo; attendere con
+pazienza.
+
+[tab:introduction]
+# Introduzione
+Introduction mostra la cartella corrente, i filtri di scansione attivi e i dettagli dell&#x27;ultima
+scansione salvata con impostazioni corrispondenti. Usare Browse per scegliere una cartella oppure
+inserirne il percorso. File type seleziona ALL o un&#x27;estensione nota. Recursive include le
+sottocartelle. Starts cerca all&#x27;inizio del nome file; Contains cerca testo in qualsiasi punto. Scan
+/ Refresh avvia una nuova scansione con le impostazioni correnti.
+
+Il riquadro Scan contiene collegamenti a Files e Jobs. Discovery mostra i file contrassegnati New o
+Changed nella scansione selezionata; usare Change e File Type per restringere l&#x27;elenco, quindi Files
+per aprire la scheda Changed. Publishing mostra la cartella di pubblicazione e l&#x27;ultimo risultato
+HTML; Create Index genera un indice dei file pubblicati. Setup collega Config, scansioni, operazioni
+salvate, duplicati, file eliminati e pubblicazione.
+
+La scansione avviene in background. I risultati vengono salvati in declutter.db. Un file è New
+quando manca nel precedente record di quella operazione; Changed indica una differenza di
+dimensione, data di modifica o checksum rispetto al record precedente. La prima scansione
+contrassegna quindi come New tutti i file appena trovati.
+
+[tab:files]
+# File
+Files mostra la scansione salvata corrente con checksum, numero di riferimento, nome, estensione,
+dimensione, data di creazione, data di modifica e percorso completo. Scegliere cartella e filtri in
+alto e premere Scan / Refresh soltanto se si desidera una nuova scansione. Search filtra i risultati
+visibili senza modificare il catalogo memorizzato. La X accanto a Search azzera il filtro.
+
+Fare clic sull&#x27;intestazione di una colonna per ordinare. Selezionare un file e usare Launch per
+aprirlo con l&#x27;applicazione di sistema; selezionarne più di tre richiede conferma. Fare doppio clic
+su un file per esaminarlo in Viewer. CSV e HTML esportano la tabella visibile nella cartella di
+pubblicazione configurata.
+
+[tab:duplicates]
+# Duplicati
+Duplicates elenca i file il cui checksum SHA256 corrisponde a quello di un altro file della medesima
+scansione salvata. Checksum uguali indicano contenuti identici ai fini del rilevamento dei
+duplicati, anche se i nomi differiscono. Search restringe l&#x27;elenco visibile. È possibile ordinare la
+tabella per colonna.
+
+Select First Duplicates seleziona tutti tranne l&#x27;ultimo file visualizzato di ogni gruppo visibile di
+checksum uguali. Select Last Duplicates seleziona tutti tranne il primo. Controllare con attenzione
+percorsi e selezioni, soprattutto dopo ordinamenti o filtri. Ignore Extension aggiunge il tipo
+scelto alle estensioni escluse dalle scansioni future.
+
+Move Selected to Deleted chiede conferma, verifica che ogni file esista ancora e abbia il checksum
+previsto e controlla che nella scansione salvata resti un altro file corrispondente prima dello
+spostamento. I file vengono spostati nella cartella _declutter_deleted accanto all&#x27;applicazione e
+possono essere ripristinati da Deleted. Non si tratta di un&#x27;eliminazione definitiva immediata.
+
+[tab:changed]
+# Modificati
+Changed mostra i file classificati New o Changed nell&#x27;ultima scansione dell&#x27;operazione corrente. Un
+file New non ha precedenti record per quell&#x27;operazione. Un file Changed presenta differenze di
+dimensione, data di modifica o checksum SHA256. La tabella riporta stato, checksum, nome, tipo,
+dimensione, data di modifica e percorso. Search filtra senza ripetere la scansione.
+
+Selezionare una voce e fare clic su Launch per aprirla con l&#x27;applicazione di sistema, oppure fare
+doppio clic per visualizzare il testo supportato in Viewer. CSV e HTML salvano i risultati visibili
+nella cartella di pubblicazione. Modificare cartella o filtri seleziona un&#x27;altra operazione salvata;
+usare Scan / Refresh per produrre un nuovo confronto con tali impostazioni.
+
+[tab:jobs]
+# Operazioni
+Jobs elenca le scansioni salvate con cartella, maschera dei file, impostazione Recursive, limiti
+dimensionali, ora dell&#x27;ultima scansione e conteggi di file, duplicati, nuovi e modificati. Ogni
+operazione è identificata da cartella e impostazioni di scansione. Impostazioni diverse creano
+un&#x27;operazione separata invece di sovrascrivere il catalogo precedente.
+
+Selezionare una riga e fare clic su Use Selected Job, oppure fare doppio clic, per caricare i
+risultati da SQLite senza ripetere la scansione. L&#x27;applicazione ripristina cartella, tipo di file,
+Recursive e limiti dimensionali, quindi apre Files. I risultati salvati descrivono l&#x27;ultima
+scansione completata, non necessariamente i file presenti ora sul disco.
+
+[tab:viewer]
+# Visualizzatore
+Viewer mostra il percorso e il contenuto del file selezionato quando il formato di testo è
+supportato, ad esempio txt, md, py, json, csv, html, log, ini, cfg o xml. Fare doppio clic su un
+file in Files, Duplicates o Changed per aprire questa vista. L&#x27;anteprima interna legge al massimo il
+primo milione di caratteri e sostituisce le sequenze UTF-8 non valide.
+
+Per altri tipi di file, o per usare l&#x27;applicazione associata, fare clic su Open with System.
+L&#x27;apertura in questo modo esegue l&#x27;applicazione esterna corrispondente ed è indipendente dalla
+scansione dei contenuti.
+
+[tab:deleted]
+# Eliminati
+Deleted elenca i file spostati da DeClutter dalle cartelle originali, con posizione originale,
+posizione di conservazione, dimensione e data di eliminazione. Sono conservati in _declutter_deleted
+accanto all&#x27;applicazione e il database SQLite mantiene le informazioni necessarie al ripristino.
+Search e la relativa X filtrano o cancellano il filtro delle voci visibili.
+
+Selezionare una o più voci e fare clic su Restore per riportarle ai percorsi originali. Il
+ripristino viene rifiutato se la destinazione originale è già occupata. Really Delete chiede
+conferma prima di eliminare definitivamente le copie conservate e i relativi record di recupero.
+DeClutter non può annullare l&#x27;operazione; mantenere una copia di sicurezza separata.
+
+[tab:publish]
+# Pubblicazione
+Publish elenca i file già presenti nella cartella di pubblicazione configurata con tipo, data di
+modifica, dimensione e percorso. Refresh rilegge la cartella. Fare doppio clic su una voce per
+aprirla con l&#x27;applicazione di sistema. Create Index scrive index.htm con collegamenti agli altri
+file nella cartella.
+
+I pulsanti CSV e HTML in Files, Duplicates e Changed esportano la tabella visibile in un file con
+data e ora. I file esportati vengono salvati nella cartella di pubblicazione e l&#x27;indice viene poi
+aggiornato. Cambiare la cartella in Config prima dell&#x27;esportazione se serve un&#x27;altra destinazione.
+
+[tab:config]
+# Configurazione
+Config controlla cartella di scansione, inclusione delle sottocartelle, filtri dei nomi Starts with
+e Contains e limiti minimi e massimi delle dimensioni in kilobyte. None significa nessun limite. Il
+selettore File type in Introduction, Files, Duplicates e Changed usa l&#x27;elenco Known File Types. ALL
+include tutti i tipi tranne le estensioni escluse.
+
+Known File Types definisce le opzioni del selettore. Excluded File Types elenca le estensioni da
+ignorare nelle scansioni; Add Defaults aggiunge estensioni comuni di file temporanei e di backup.
+Excluded Directories elenca le cartelle da ignorare nelle scansioni ricorsive, compresa la cartella
+dei file recuperabili. Discovered File Types mostra le estensioni trovate; Add Discovered to Known
+le rende disponibili nel selettore.
+
+Impostare Publishing Dir per decidere dove scrivere CSV, HTML e index.htm. Fare clic su Save Config
+per salvare le modifiche in declutter.json. I cataloghi delle scansioni sono conservati
+separatamente in declutter.db. Cambiare le impostazioni non avvia automaticamente una nuova
+scansione.
+
+[tab:ui-choices]
+# Opzioni interfaccia
+Quando è disponibile il componente condiviso UI Choices, consente di scegliere tema, densità
+dell&#x27;interfaccia e dimensioni della finestra. Le impostazioni di aspetto non modificano i file
+esaminati, i checksum registrati o il contenuto della cartella di pubblicazione.
+
+[tab:gateway]
+# Avvio condiviso
+Quando disponibile, Gateway fornisce il sistema di avvio condiviso per applicazioni, file, cartelle
+e collegamenti registrati. Funziona indipendentemente dalle scansioni di DeClutter, dal controllo
+dei duplicati, dal ripristino e dalla pubblicazione.
+</p></div><div class="langtext" data-lang="ja" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — このアプリケーションの機能
+DeClutter は指定したフォルダー内のファイルを一覧化し、後で利用できるようスキャン結果を保存します。SHA256
+チェックサムを計算して同じ内容のファイルを判別し、次回以降のスキャンで新規または変更されたファイルを報告します。スキャンジョブの履歴はローカルの SQLite
+データベースに保存されます。Files、Duplicates、Changed、Jobs の各タブは保存済みの結果を使用するため、開くだけでは再スキャンされません。
+
+Introduction でフォルダーとファイル形式を選び、必要なフィルターを設定して Scan / Refresh をクリックします。Files で一覧を確認し、Duplicates
+でチェックサムが完全に一致するファイルを調べ、Changed で前回の保存済みスキャンと比較し、Jobs で以前のスキャン設定に戻れます。Deleted では DeClutter
+が復元可能な保管フォルダーへ移したファイルを復元できます。
+
+整理を始める前に重要なファイルを別途バックアップしてください。Deleted に移動するとファイルの元の場所が変わります。Really Delete は保管コピーを完全に削除し、その後
+DeClutter では復元できません。重要なファイルの最後の一つは必ず残してください。大量のスキャンやチェックサム比較には時間がかかる場合があります。
+
+[tab:introduction]
+# はじめに
+Introduction には現在のフォルダー、有効なスキャンフィルター、設定と一致する最後の保存済みスキャンの詳細が表示されます。Browse でフォルダーを選ぶか、パスを入力します。File
+type では ALL または既知の拡張子を選びます。Recursive はサブフォルダーを含めます。Starts はファイル名の先頭、Contains
+は名前の任意の位置の文字列を検索します。Scan / Refresh は現在の設定で新しいスキャンを開始します。
+
+Scan パネルには Files と Jobs へのリンクがあります。Discovery には選択したスキャンで New または Changed と判定されたファイルが表示されます。Change と
+File Type で絞り込み、Files から Changed タブを開きます。Publishing パネルには公開フォルダーと最新の HTML 出力が表示され、Create Index
+で公開ファイルの索引を作れます。Setup には Config、スキャン、保存済みジョブ、重複ファイル、削除済みファイル、公開機能へのリンクがあります。
+
+スキャンはバックグラウンドで実行され、結果は declutter.db に保存されます。以前の同じジョブの記録にないファイルは New
+です。サイズ、更新日時、チェックサムのいずれかが以前の記録と異なる場合は Changed です。このため初回スキャンで見つかったファイルは New になります。
+
+[tab:files]
+# ファイル
+Files
+は現在の保存済みスキャンについて、チェックサム、参照番号、ファイル名、拡張子、サイズ、作成日時、更新日時、完全なパスを表示します。上部でフォルダーとフィルターを選び、新しいスキャンが必要なときだけ
+Scan / Refresh を押します。Search は保存済みの一覧を変更せず、表示結果だけを絞り込みます。Search の横の X で条件を消去します。
+
+列見出しをクリックすると並べ替えられます。ファイルを選んで Launch を押すと関連付けられたシステムアプリケーションで開きます。4
+件以上のファイルを選ぶと確認が求められます。ファイルをダブルクリックすると Viewer で確認できます。CSV と HTML は表示中の表を設定済みの公開フォルダーに書き出します。
+
+[tab:duplicates]
+# 重複ファイル
+Duplicates には同じ保存済みスキャンジョブ内の別のファイルと SHA256
+チェックサムが一致するファイルが表示されます。名前が違ってもチェックサムが一致すれば、重複検出上は内容が同一と判断されます。Search で一覧を絞り込み、列で並べ替えられます。
+
+Select First Duplicates は表示中の各チェックサム一致グループで最後のファイル以外を選択します。Select Last Duplicates
+は最初のファイル以外を選択します。並べ替えや絞り込みの後は特に、実際のパスと選択内容をよく確認してください。Ignore Extension
+は選んだファイル形式を今後のスキャンで除外する拡張子一覧に追加します。
+
+Move Selected to Deleted
+は確認を求め、各ファイルが存在し予想どおりのチェックサムであることを確認し、移動前に保存済みジョブ内に別の一致ファイルが残ることも確かめます。ファイルはアプリケーションの隣の
+_declutter_deleted に移動され、Deleted から復元できます。この操作ですぐに完全削除されるわけではありません。
+
+[tab:changed]
+# 変更されたファイル
+Changed には現在のジョブの最新スキャンで New または Changed と判定されたファイルが表示されます。New はそのジョブに以前の記録がないファイルです。Changed
+はサイズ、更新日時、SHA256 チェックサムが異なるファイルです。表には状態、チェックサム、名前、種類、サイズ、更新日時、パスが表示されます。Search は再スキャンなしで表示を絞り込みます。
+
+項目を選んで Launch を押すとシステムアプリケーションで開き、ダブルクリックすると対応するテキストを Viewer で読めます。CSV と HTML
+は表示結果を公開フォルダーに保存します。フォルダーやフィルターを変えると別の保存済みジョブが選択されます。その設定で新しい比較結果を作るには Scan / Refresh を実行します。
+
+[tab:jobs]
+# スキャンジョブ
+Jobs には保存済みジョブのフォルダー、ファイルマスク、Recursive
+の設定、サイズ制限、前回のスキャン日時、ファイル数、重複数、新規数、変更数が表示されます。ジョブはフォルダーとスキャン設定で識別されます。異なる設定でスキャンすると、以前の一覧を置き換えず別のジョブが作成されます。
+
+行を選んで Use Selected Job をクリックするかダブルクリックすると、フォルダーを再スキャンせず SQLite
+から結果を読み込みます。フォルダー、ファイル形式、Recursive、サイズ制限が復元され、Files
+が開きます。保存済みの結果は最後に完了したスキャン時点の内容であり、現在のディスク内容とは限りません。
+
+[tab:viewer]
+# ビューアー
+Viewer は選択したファイルのパスを表示し、txt、md、py、json、csv、html、log、ini、cfg、xml
+など対応するテキスト形式の場合は内容も表示します。Files、Duplicates、Changed でファイルをダブルクリックすると開きます。内部プレビューが読むのは最大で先頭 100
+万文字で、無効な UTF-8 シーケンスは置き換えられます。
+
+その他の形式や関連付けられたアプリケーションで開きたい場合は Open with System をクリックします。対応する外部アプリケーションが起動され、これはファイル内容のスキャンとは別の操作です。
+
+[tab:deleted]
+# 削除済みファイル
+Deleted には DeClutter が元のフォルダーから移動したファイルが表示され、元の場所、保管場所、サイズ、削除日時を確認できます。ファイルはアプリケーションの隣の
+_declutter_deleted に保管され、SQLite データベースが復元に必要な情報を保持します。Search とその横の X で表示項目の絞り込みと解除ができます。
+
+一つ以上の項目を選び Restore を押すと元のパスへ戻します。元の保存先がすでに使用中の場合は復元が拒否されます。Really Delete
+は保管コピーと復元記録を完全に削除する前に確認を求めます。DeClutter では元に戻せないので、別のバックアップを保持してください。
+
+[tab:publish]
+# 公開
+Publish には設定した公開フォルダーにあるファイルが種類、更新日時、サイズ、パスとともに表示されます。Refresh
+でフォルダーを読み直します。項目をダブルクリックするとシステムアプリケーションで開きます。Create Index は同じフォルダーの他のファイルへのリンクを含む index.htm を作成します。
+
+Files、Duplicates、Changed の CSV と HTML
+ボタンは表示中の表を日時付きのファイルとして書き出します。出力は公開フォルダーに保存され、その後索引が更新されます。別の保存先が必要な場合は、書き出し前に Config で変更してください。
+
+[tab:config]
+# 設定
+Config ではスキャンフォルダー、サブフォルダーを含むかどうか、Starts with と Contains のファイル名フィルター、キロバイト単位のサイズの下限と上限を設定します。None
+はサイズ制限なしです。Introduction、Files、Duplicates、Changed の File type は Known File Types の一覧を使用します。ALL
+は除外対象の拡張子以外をすべて含みます。
+
+Known File Types は形式選択の候補を定義します。Excluded File Types はスキャンから除外する拡張子の一覧で、Add Defaults
+は一般的な一時ファイルやバックアップファイルの拡張子を追加します。Excluded Directories
+は再帰的スキャンから除外するフォルダー名で、復元可能な削除フォルダーも含まれます。Discovered File Types はスキャンで見つかった拡張子を示し、Add Discovered to
+Known で選択候補に追加します。
+
+Publishing Dir で CSV、HTML、index.htm の保存先を設定します。Save Config を押すと変更が declutter.json に保存されます。スキャン一覧は別に
+declutter.db に保存されます。スキャン設定を変更するだけでは新しいスキャンは開始されません。
+
+[tab:ui-choices]
+# 画面の選択肢
+共通コンポーネント UI Choices
+が利用できる場合、アプリケーションのテーマ、画面の密度、ウィンドウサイズを選択できます。外観設定はスキャン対象のファイル、保存されたチェックサムの記録、公開フォルダーの内容を変更しません。
+
+[tab:gateway]
+# ランチャー
+Gateway が利用できる場合、登録済みのアプリケーション、ファイル、フォルダー、リンクを起動する共通ランチャーとして使用できます。DeClutter
+のスキャン、重複確認、復元、公開とは独立して動作します。
+</p></div><div class="langtext" data-lang="ko" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — 이 응용 프로그램의 기능
+DeClutter는 선택한 폴더의 파일을 목록으로 만들고 나중에 사용할 수 있도록 검사 결과를 저장합니다. SHA256 체크섬을 계산하여 내용이 같은 파일을 찾고, 이후 검사에서
+새 파일이나 변경된 파일을 보고하며, 검사 작업 기록을 로컬 SQLite 데이터베이스에 보관합니다. Files, Duplicates, Changed, Jobs 탭은 저장된 검사
+결과를 사용하므로 탭을 열어도 새로 검사하지 않습니다.
+
+Introduction에서 폴더와 파일 형식을 선택하고 필요한 필터를 설정한 다음 Scan / Refresh를 누르십시오. Files에서 목록을 확인하고, Duplicates에서
+정확히 일치하는 체크섬을 검토하고, Changed에서 이전에 저장한 검사와 비교하고, Jobs에서 이전 검사 설정을 다시 불러옵니다. Deleted에서는 DeClutter가 복구용
+보관 폴더로 옮긴 파일을 복원할 수 있습니다.
+
+정리하기 전에 중요한 파일을 별도로 백업하십시오. 파일을 Deleted로 옮기면 원래 위치가 변경됩니다. Really Delete는 보관된 사본을 영구 삭제하므로 이후에는
+DeClutter로 복원할 수 없습니다. 중요한 파일의 마지막 남은 사본은 반드시 보존하십시오. 큰 규모의 검사와 체크섬 비교에는 시간이 걸릴 수 있습니다.
+
+[tab:introduction]
+# 소개
+Introduction에는 현재 폴더, 사용 중인 검사 필터, 현재 설정과 일치하는 마지막 저장 검사 정보가 표시됩니다. Browse로 폴더를 선택하거나 경로를 입력하십시오.
+File type은 ALL 또는 알려진 확장자를 선택합니다. Recursive는 하위 폴더를 포함합니다. Starts는 파일 이름의 시작 부분을, Contains는 이름 중간의
+모든 위치를 검색합니다. Scan / Refresh는 현재 설정으로 새 검사를 시작합니다.
+
+Scan 영역에는 Files와 Jobs 링크가 있습니다. Discovery는 선택한 검사에서 New 또는 Changed로 표시된 파일을 보여 줍니다. Change와 File
+Type으로 목록을 좁힌 뒤 Files를 통해 Changed 탭을 여십시오. Publishing 영역에는 게시 폴더와 최신 HTML 출력이 표시되며, Create Index는
+게시된 파일의 색인을 생성합니다. Setup에서는 Config, 검사, 저장된 작업, 중복 파일, 삭제된 파일, 게시 기능으로 이동할 수 있습니다.
+
+검사는 백그라운드에서 실행되고 결과는 declutter.db에 저장됩니다. 해당 작업의 이전 기록에 없던 파일은 New로 분류됩니다. 크기, 수정 시간 또는 체크섬이 이전 기록과
+다르면 Changed입니다. 따라서 처음 검사에서 발견한 파일은 New로 표시됩니다.
+
+[tab:files]
+# 파일
+Files에는 현재 저장된 검사 결과의 체크섬, 참조 번호, 파일 이름, 확장자, 크기, 생성 시간, 수정 시간, 전체 경로가 표시됩니다. 상단에서 폴더와 필터를 선택하고 새
+검사가 필요한 경우에만 Scan / Refresh를 누르십시오. Search는 저장된 목록을 변경하지 않고 표시된 결과만 필터링합니다. Search 옆의 X로 필터를 지웁니다.
+
+열 제목을 누르면 정렬됩니다. 파일을 선택하고 Launch를 누르면 연결된 시스템 응용 프로그램으로 열립니다. 파일을 네 개 이상 선택하면 확인을 요청합니다. 파일을 두 번 누르면
+Viewer에서 살펴볼 수 있습니다. CSV와 HTML은 현재 표시된 표를 설정한 게시 폴더로 내보냅니다.
+
+[tab:duplicates]
+# 중복 파일
+Duplicates는 동일한 저장 검사 작업에서 다른 파일과 SHA256 체크섬이 같은 파일을 나열합니다. 파일 이름이 달라도 체크섬이 같으면 중복 검사 기준으로 내용이
+동일합니다. Search로 표시 목록을 좁힐 수 있으며 열을 기준으로 정렬할 수 있습니다.
+
+Select First Duplicates는 화면에 보이는 각 동일 체크섬 그룹에서 마지막 파일을 제외한 모든 파일을 선택합니다. Select Last Duplicates는 첫
+번째 파일을 제외한 모든 파일을 선택합니다. 특히 정렬하거나 필터링한 뒤에는 실제 경로와 선택 항목을 주의 깊게 확인하십시오. Ignore Extension은 선택한 파일 형식을
+앞으로 검사에서 제외할 확장자 목록에 추가합니다.
+
+Move Selected to Deleted는 확인을 요청하고, 각 파일이 아직 존재하며 예상 체크섬과 일치하는지 확인하고, 이동하기 전에 저장된 작업에 다른 일치 파일이 남는지
+검사합니다. 파일은 응용 프로그램 옆의 _declutter_deleted 폴더로 이동되며 Deleted에서 복원할 수 있습니다. 즉시 영구 삭제하는 작업은 아닙니다.
+
+[tab:changed]
+# 변경된 파일
+Changed는 현재 작업의 최신 검사에서 New 또는 Changed로 표시된 파일을 보여 줍니다. New 파일은 해당 작업에 이전 기록이 없습니다. Changed 파일은 크기,
+수정 시간 또는 SHA256 체크섬이 이전 기록과 다릅니다. 표에는 상태, 체크섬, 이름, 형식, 크기, 수정 시간, 경로가 나타납니다. Search는 다시 검사하지 않고 결과를
+필터링합니다.
+
+항목을 선택하고 Launch를 누르면 시스템 응용 프로그램으로 열리고, 두 번 누르면 Viewer에서 지원되는 텍스트를 확인할 수 있습니다. CSV와 HTML은 표시된 결과를 게시
+폴더에 저장합니다. 선택한 폴더나 필터를 바꾸면 다른 저장 작업이 선택됩니다. 해당 설정으로 새 비교를 만들려면 Scan / Refresh를 사용하십시오.
+
+[tab:jobs]
+# 검사 작업
+Jobs는 저장된 검사 작업의 폴더, 파일 마스크, Recursive 설정, 크기 제한, 마지막 검사 시간, 전체 파일 수, 중복 수, 새 파일 수, 변경 파일 수를 나열합니다.
+작업은 폴더와 검사 설정으로 구별됩니다. 다른 설정으로 검사하면 이전 목록을 덮어쓰지 않고 별도의 작업이 생성됩니다.
+
+행을 선택한 뒤 Use Selected Job을 누르거나 두 번 누르면 폴더를 다시 검사하지 않고 SQLite의 결과를 불러옵니다. 응용 프로그램은 폴더, 파일 형식,
+Recursive, 크기 제한을 복원하고 Files를 엽니다. 저장된 결과는 마지막으로 완료한 검사 당시의 상태이며 현재 디스크의 실제 파일 상태와 다를 수 있습니다.
+
+[tab:viewer]
+# 파일 뷰어
+Viewer는 선택한 파일의 경로를 표시하며, txt, md, py, json, csv, html, log, ini, cfg, xml과 같이 지원되는 텍스트 형식이면 내용도 보여
+줍니다. Files, Duplicates 또는 Changed에서 파일을 두 번 눌러 이 화면을 엽니다. 내부 미리 보기는 최대 처음 백만 글자만 읽으며 올바르지 않은 UTF-8
+시퀀스를 대체합니다.
+
+다른 파일 형식이거나 연결된 응용 프로그램을 사용하려면 Open with System을 누르십시오. 그러면 해당 외부 응용 프로그램이 실행되며 파일 내용 검사와는 별개의
+작업입니다.
+
+[tab:deleted]
+# 삭제 보관 파일
+Deleted는 DeClutter가 원래 폴더에서 옮긴 파일의 원래 위치, 보관 위치, 크기, 삭제 시간을 보여 줍니다. 파일은 응용 프로그램 옆의
+_declutter_deleted에 보관되며 SQLite 데이터베이스에는 복원에 필요한 정보가 저장됩니다. Search와 X로 표시 항목을 필터링하거나 초기화할 수 있습니다.
+
+하나 이상의 항목을 선택하고 Restore를 누르면 원래 경로로 다시 이동합니다. 원래 위치에 이미 다른 파일이 있으면 복원은 거부됩니다. Really Delete는 보관된 사본과
+복구 기록을 영구 삭제하기 전에 확인을 요청합니다. DeClutter로 되돌릴 수 없으므로 별도 백업을 유지하십시오.
+
+[tab:publish]
+# 게시
+Publish는 설정된 게시 폴더에 이미 있는 파일의 형식, 수정 시간, 크기, 경로를 나열합니다. Refresh는 폴더를 다시 읽습니다. 항목을 두 번 누르면 시스템 응용
+프로그램으로 엽니다. Create Index는 같은 폴더의 다른 파일 링크가 들어 있는 index.htm을 만듭니다.
+
+Files, Duplicates, Changed의 CSV와 HTML 버튼은 현재 표시된 표를 날짜와 시간이 포함된 파일로 내보냅니다. 출력물은 게시 폴더에 저장되고 이후 색인이
+갱신됩니다. 다른 저장 위치가 필요하면 내보내기 전에 Config에서 폴더를 바꾸십시오.
+
+[tab:config]
+# 설정
+Config에서는 검사 폴더, 하위 폴더 포함 여부, 파일 이름 필터 Starts with와 Contains, 킬로바이트 단위의 최소 및 최대 파일 크기를 설정합니다. None은
+크기 제한이 없음을 의미합니다. Introduction, Files, Duplicates, Changed의 File type 선택기는 Known File Types 목록을
+사용합니다. ALL은 제외된 확장자를 빼고 모든 형식을 포함합니다.
+
+Known File Types는 선택 가능한 파일 형식을 정의합니다. Excluded File Types는 검사에서 건너뛸 확장자를 나열하며 Add Defaults는 일반적인 임시
+파일과 백업 파일 확장자를 추가합니다. Excluded Directories는 복구 가능한 삭제 폴더를 포함하여 재귀 검사에서 제외할 폴더 이름을 나열합니다. Discovered
+File Types는 검사에서 찾은 확장자를 보여 주며 Add Discovered to Known은 이를 선택 목록에 추가합니다.
+
+Publishing Dir에서 CSV, HTML, index.htm의 출력 위치를 지정합니다. Save Config를 누르면 변경 내용이 declutter.json에 저장됩니다.
+검사 목록은 별도로 declutter.db에 저장됩니다. 검사 설정을 변경하는 것만으로는 새 검사가 시작되지 않습니다.
+
+[tab:ui-choices]
+# 사용자 인터페이스 선택
+공유 구성 요소 UI Choices를 사용할 수 있다면 응용 프로그램 테마, 화면 밀도, 창 크기를 선택할 수 있습니다. 모양 설정은 검사한 파일, 저장된 체크섬 기록 또는 게시
+폴더의 내용을 변경하지 않습니다.
+
+[tab:gateway]
+# 실행 도구
+Gateway를 사용할 수 있다면 등록된 응용 프로그램, 파일, 폴더, 링크를 실행하는 공용 도구를 제공합니다. DeClutter의 검사, 중복 검토, 복원, 게시와는 독립적으로
+작동합니다.
+</p></div><div class="langtext" data-lang="ms" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — fungsi aplikasi ini
+DeClutter mengkatalogkan fail dalam direktori pilihan dan menyimpan hasil imbasan untuk kegunaan
+kemudian. Ia mengira jumlah semak SHA256 untuk mengenal pasti kandungan fail yang sama, melaporkan
+fail baharu atau berubah dalam imbasan seterusnya dan menyimpan sejarah tugas imbasan dalam
+pangkalan data SQLite setempat. Tab Files, Duplicates, Changed dan Jobs menggunakan hasil yang telah
+disimpan, maka membukanya tidak memerlukan imbasan baharu.
+
+Mulakan di Introduction, pilih direktori dan jenis fail, tetapkan penapis yang diperlukan dan klik
+Scan / Refresh. Gunakan Files untuk melihat katalog, Duplicates untuk menyemak padanan jumlah semak
+yang tepat, Changed untuk membandingkan dengan imbasan terdahulu yang disimpan dan Jobs untuk
+mendapatkan tetapan imbasan lama. Gunakan Deleted untuk memulihkan fail yang dipindahkan DeClutter
+ke folder simpanan yang boleh dipulihkan.
+
+Buat salinan sandaran berasingan bagi fail penting sebelum pembersihan. Memindahkan fail ke Deleted
+mengubah lokasi asalnya. Really Delete memadam salinan simpanan secara kekal dan DeClutter tidak
+dapat memulihkannya selepas itu. Kekalkan salinan terakhir setiap fail penting. Imbasan besar dan
+perbandingan jumlah semak mungkin mengambil masa; sila bersabar.
+
+[tab:introduction]
+# Pengenalan
+Introduction memaparkan direktori semasa, penapis imbasan aktif dan butiran imbasan tersimpan
+terakhir yang sepadan dengan tetapan. Klik Browse untuk memilih direktori atau masukkan laluannya.
+File type memilih ALL atau sambungan fail yang diketahui. Recursive menyertakan subfolder. Starts
+memadankan permulaan nama fail; Contains mencari teks di mana-mana bahagian nama. Scan / Refresh
+memulakan imbasan baharu dengan tetapan semasa.
+
+Panel Scan menyediakan pautan ke Files dan Jobs. Discovery memaparkan fail bertanda New atau Changed
+dalam imbasan terpilih; gunakan Change dan File Type untuk mengecilkan senarai, kemudian Files untuk
+membuka tab Changed. Panel Publishing memaparkan direktori penerbitan dan hasil HTML terkini; Create
+Index membuat indeks fail yang diterbitkan. Setup menyediakan pautan ke Config, imbasan, tugas
+tersimpan, pendua, fail dipadam dan penerbitan.
+
+Imbasan berjalan di latar belakang. Hasil disimpan dalam declutter.db. Fail diklasifikasikan sebagai
+New jika tiada dalam rekod terdahulu bagi tugas itu; Changed bermaksud saiz, masa pengubahsuaian
+atau jumlah semaknya berbeza daripada rekod sebelumnya. Oleh itu, imbasan pertama menandakan fail
+yang baru ditemui sebagai New.
+
+[tab:files]
+# Fail
+Files memaparkan imbasan semasa yang tersimpan bersama jumlah semak, nombor rujukan, nama,
+sambungan, saiz, masa dicipta, masa diubah dan laluan penuh. Pilih direktori serta penapis di
+bahagian atas dan klik Scan / Refresh hanya jika memerlukan imbasan baharu. Search menapis hasil
+yang dipaparkan tanpa mengubah katalog tersimpan. X di sebelah Search mengosongkan penapis itu.
+
+Klik tajuk lajur untuk menyusun. Pilih fail dan gunakan Launch untuk membukanya dengan aplikasi
+sistem; memilih lebih daripada tiga fail memerlukan pengesahan. Klik dua kali fail untuk melihatnya
+dalam Viewer. CSV dan HTML mengeksport jadual yang dipaparkan ke folder penerbitan yang ditetapkan.
+
+[tab:duplicates]
+# Fail pendua
+Duplicates menyenaraikan fail yang jumlah semak SHA256 sepadan dengan fail lain dalam tugas imbasan
+tersimpan yang sama. Jumlah semak sepadan menunjukkan kandungan serupa bagi pengesanan pendua
+walaupun nama fail berlainan. Search mengecilkan senarai yang dipaparkan. Jadual boleh disusun
+mengikut lajurnya.
+
+Select First Duplicates memilih semua kecuali fail terakhir yang dipaparkan dalam setiap kumpulan
+jumlah semak sama yang kelihatan. Select Last Duplicates memilih semua kecuali fail pertama. Semak
+laluan dan pilihan dengan teliti, khususnya selepas menyusun atau menapis. Ignore Extension menambah
+jenis fail pilihan kepada senarai sambungan yang dikecualikan daripada imbasan akan datang.
+
+Move Selected to Deleted meminta pengesahan, menyemak bahawa setiap fail masih wujud dengan jumlah
+semak yang dijangka dan memastikan satu lagi fail sepadan masih tinggal dalam tugas tersimpan
+sebelum dipindahkan. Fail dipindahkan ke folder _declutter_deleted di sebelah aplikasi dan boleh
+dipulihkan melalui Deleted. Tindakan ini bukan pemadaman kekal serta-merta.
+
+[tab:changed]
+# Fail berubah
+Changed memaparkan fail bertanda New atau Changed dalam imbasan terkini bagi tugas semasa. Fail New
+tiada rekod terdahulu bagi tugas tersebut. Fail Changed mempunyai saiz, masa diubah atau jumlah
+semak SHA256 yang berbeza. Jadual menunjukkan status, jumlah semak, nama, jenis, saiz, masa diubah
+dan laluan. Search menapis hasil tanpa mengimbas semula.
+
+Pilih entri dan klik Launch untuk membukanya dengan aplikasi sistem atau klik dua kali untuk membaca
+kandungan teks yang disokong dalam Viewer. CSV dan HTML menyimpan hasil yang dipaparkan ke direktori
+penerbitan. Menukar direktori atau penapis memilih tugas tersimpan yang lain; gunakan Scan / Refresh
+untuk menghasilkan perbandingan baharu dengan tetapan tersebut.
+
+[tab:jobs]
+# Tugas imbasan
+Jobs menyenaraikan tugas tersimpan beserta direktori, corak fail, tetapan Recursive, had saiz, masa
+imbasan terakhir dan bilangan fail, pendua, fail baharu serta fail berubah. Tugas dikenal pasti
+melalui direktori dan tetapan imbasannya. Imbasan dengan tetapan lain mewujudkan tugas tersimpan
+yang berasingan dan tidak menggantikan katalog lama.
+
+Pilih baris dan klik Use Selected Job atau klik dua kali untuk memuatkan hasil daripada SQLite tanpa
+mengimbas folder semula. Aplikasi memulihkan direktori, jenis fail, Recursive dan had saiz, kemudian
+membuka Files. Hasil tersimpan menunjukkan imbasan terakhir yang selesai, bukan semestinya fail yang
+kini berada pada cakera.
+
+[tab:viewer]
+# Pemapar
+Viewer memaparkan laluan fail pilihan dan kandungannya jika format teks disokong, contohnya txt, md,
+py, json, csv, html, log, ini, cfg atau xml. Klik dua kali fail dalam Files, Duplicates atau Changed
+untuk membuka paparan ini. Pratonton teks dalaman membaca paling banyak sejuta aksara pertama dan
+menggantikan jujukan UTF-8 yang tidak sah.
+
+Untuk jenis fail lain atau menggunakan aplikasi yang dikaitkan, klik Open with System. Ini
+menjalankan aplikasi luaran yang sepadan dan berasingan daripada imbasan kandungan fail.
+
+[tab:deleted]
+# Fail dipadam
+Deleted menyenaraikan fail yang dipindahkan DeClutter daripada folder asalnya, termasuk lokasi asal,
+lokasi simpanan, saiz dan masa pemadaman. Fail disimpan dalam _declutter_deleted di sebelah aplikasi
+dan pangkalan data SQLite mengekalkan maklumat untuk memulihkannya. Search dan X menapis atau
+membersihkan senarai yang dipaparkan.
+
+Pilih satu atau beberapa entri dan klik Restore untuk mengembalikannya ke laluan asal. Pemulihan
+ditolak jika destinasi asal sudah mempunyai fail. Really Delete meminta pengesahan sebelum
+memadamkan salinan simpanan dan rekod pemulihannya secara kekal. DeClutter tidak dapat membatalkan
+tindakan ini; simpan sandaran berasingan.
+
+[tab:publish]
+# Penerbitan
+Publish menyenaraikan fail sedia ada dalam folder penerbitan yang ditetapkan bersama jenis, masa
+diubah, saiz dan laluan. Refresh membaca folder sekali lagi. Klik dua kali entri untuk membukanya
+dengan aplikasi sistem. Create Index menulis index.htm yang mengandungi pautan ke fail lain dalam
+folder itu.
+
+Butang CSV dan HTML pada Files, Duplicates dan Changed mengeksport jadual yang dipaparkan sebagai
+fail bercap masa. Eksport disimpan dalam folder penerbitan dan indeks dikemas kini selepas itu. Ubah
+lokasi folder dalam Config sebelum mengeksport jika destinasi lain diperlukan.
+
+[tab:config]
+# Konfigurasi
+Config mengawal direktori imbasan, penyertaan subfolder, penapis nama Starts with dan Contains serta
+had saiz minimum dan maksimum dalam kilobait. None bermaksud tiada had saiz. Pemilih File type pada
+Introduction, Files, Duplicates dan Changed menggunakan senarai Known File Types. ALL merangkumi
+semua jenis kecuali sambungan yang dikecualikan.
+
+Known File Types mentakrifkan pilihan jenis fail. Excluded File Types menyenaraikan sambungan untuk
+dilangkau semasa imbasan; Add Defaults menambah sambungan lazim bagi fail sementara dan sandaran.
+Excluded Directories menyenaraikan folder yang tidak diimbas secara rekursif, termasuk folder
+pemadaman boleh pulih. Discovered File Types menunjukkan sambungan yang ditemui; Add Discovered to
+Known menambahkannya pada pemilih.
+
+Tetapkan Publishing Dir untuk menentukan tempat CSV, HTML dan index.htm ditulis. Klik Save Config
+untuk menyimpan perubahan dalam declutter.json. Katalog imbasan disimpan berasingan dalam
+declutter.db. Menukar tetapan imbasan sahaja tidak memulakan imbasan baharu.
+
+[tab:ui-choices]
+# Pilihan antara muka
+Jika komponen kongsi UI Choices tersedia, gunakannya untuk memilih tema aplikasi, kepadatan antara
+muka dan saiz tetingkap. Tetapan rupa tidak mengubah fail yang diimbas, rekod jumlah semak tersimpan
+atau kandungan folder penerbitan.
+
+[tab:gateway]
+# Pelancar
+Apabila tersedia, Gateway menyediakan pelancar kongsi untuk aplikasi, fail, folder dan pautan
+berdaftar. Ia berfungsi secara berasingan daripada imbasan DeClutter, semakan pendua, pemulihan dan
+penerbitan.
+</p></div><div class="langtext" data-lang="nl" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — wat deze toepassing doet
+DeClutter catalogiseert bestanden in een gekozen map en bewaart scanresultaten voor later gebruik.
+Het programma berekent SHA256-controlesommen om identieke bestandsinhoud te herkennen, meldt bij
+volgende scans nieuwe of gewijzigde bestanden en bewaart een geschiedenis van scantaken in een
+lokale SQLite-database. De tabbladen Files, Duplicates, Changed en Jobs gebruiken opgeslagen
+scanresultaten; het openen ervan vereist dus geen nieuwe scan.
+
+Begin bij Introduction, kies een map en bestandstype, stel eventuele filters in en klik op Scan /
+Refresh. Gebruik Files om de catalogus te bekijken, Duplicates om exacte controlesomovereenkomsten
+te controleren, Changed om met de vorige opgeslagen scan te vergelijken en Jobs om eerdere
+scaninstellingen terug te halen. Gebruik Deleted om bestanden te herstellen die DeClutter naar de
+herstelbare bewaarmap heeft verplaatst.
+
+Maak vóór het opruimen een aparte reservekopie van belangrijke bestanden. Een bestand naar Deleted
+verplaatsen verandert de oorspronkelijke locatie. Really Delete verwijdert de bewaarde kopie
+definitief; DeClutter kan die daarna niet herstellen. Bewaar altijd de laatste kopie van een
+belangrijk bestand. Grote scans en controlesomvergelijkingen kunnen tijd kosten; heb geduld.
+
+[tab:introduction]
+# Inleiding
+Introduction toont de huidige map, actieve scanfilters en details van de laatste opgeslagen scan die
+overeenkomt met de instellingen. Kies met Browse een map of voer het pad in. File type kiest ALL of
+een bekende extensie. Recursive neemt submappen mee. Starts zoekt aan het begin van de bestandsnaam;
+Contains zoekt tekst op elke positie. Scan / Refresh start een nieuwe scan met de huidige
+instellingen.
+
+Het vak Scan verwijst naar Files en Jobs. Discovery toont bestanden met de status New of Changed uit
+de geselecteerde scan; gebruik Change en File Type om de lijst te beperken en vervolgens Files om
+het tabblad Changed te openen. Publishing toont de publicatiemap en de nieuwste HTML-uitvoer; Create
+Index maakt een index van gepubliceerde bestanden. Setup verwijst naar Config, scans, opgeslagen
+taken, duplicaten, verwijderde bestanden en publiceren.
+
+Scannen gebeurt op de achtergrond. Resultaten worden opgeslagen in declutter.db. Een bestand krijgt
+de status New als het in het vorige record van deze taak ontbrak; Changed betekent dat grootte,
+wijzigingstijd of controlesom afwijkt van het vorige record. De eerste scan markeert nieuw gevonden
+bestanden daarom als New.
+
+[tab:files]
+# Bestanden
+Files toont de huidige opgeslagen scan met controlesom, referentienummer, bestandsnaam, extensie,
+grootte, aanmaaktijd, wijzigingstijd en volledig pad. Kies bovenaan map en filters en klik alleen op
+Scan / Refresh als een nieuwe scan nodig is. Search filtert de zichtbare resultaten zonder de
+opgeslagen catalogus te wijzigen. De X naast Search wist dat filter.
+
+Klik op een kolomkop om te sorteren. Selecteer een bestand en gebruik Launch om het met de
+bijbehorende systeemtoepassing te openen; bij meer dan drie bestanden wordt om bevestiging gevraagd.
+Dubbelklik op een bestand om het in Viewer te bekijken. CSV en HTML exporteren de zichtbare tabel
+naar de ingestelde publicatiemap.
+
+[tab:duplicates]
+# Duplicaten
+Duplicates toont bestanden waarvan de SHA256-controlesom overeenkomt met die van een ander bestand
+in dezelfde opgeslagen scantaak. Gelijke controlesommen betekenen voor duplicaatdetectie een
+identieke inhoud, ook bij verschillende bestandsnamen. Search beperkt de zichtbare lijst. Sorteren
+kan via de kolomkoppen.
+
+Select First Duplicates selecteert alles behalve het laatste getoonde bestand van elke zichtbare
+groep met gelijke controlesommen. Select Last Duplicates selecteert alles behalve het eerste.
+Controleer paden en selecties nauwkeurig, vooral na sorteren of filteren. Ignore Extension voegt het
+gekozen bestandstype toe aan de bij toekomstige scans uitgesloten extensies.
+
+Move Selected to Deleted vraagt bevestiging, controleert of elk bestand nog bestaat en de verwachte
+controlesom heeft, en verifieert vóór het verplaatsen dat binnen de opgeslagen taak een ander
+overeenkomend bestand overblijft. Bestanden worden naar _declutter_deleted naast de toepassing
+verplaatst en kunnen via Deleted worden hersteld. Dit is geen onmiddellijke definitieve
+verwijdering.
+
+[tab:changed]
+# Gewijzigd
+Changed toont bestanden die bij de laatste scan van de huidige taak als New of Changed zijn
+gemarkeerd. Een New-bestand heeft voor die taak geen eerder record. Een Changed-bestand wijkt af in
+grootte, wijzigingstijd of SHA256-controlesom. De tabel bevat status, controlesom, naam, type,
+grootte, wijzigingstijd en pad. Search filtert zonder opnieuw te scannen.
+
+Selecteer een regel en klik op Launch om het bestand met de systeemtoepassing te openen, of
+dubbelklik om ondersteunde tekst in Viewer te lezen. CSV en HTML slaan de zichtbare resultaten op in
+de publicatiemap. Een andere map of andere filters kiezen een andere opgeslagen taak; gebruik Scan /
+Refresh voor een nieuwe vergelijking met die instellingen.
+
+[tab:jobs]
+# Scantaken
+Jobs toont opgeslagen scantaken met map, bestandsmasker, instelling Recursive, groottelimieten,
+laatste scantijd en aantallen bestanden, duplicaten, nieuwe en gewijzigde bestanden. Elke taak wordt
+bepaald door de map en scaninstellingen. Scannen met andere instellingen maakt een afzonderlijke
+taak in plaats van de eerdere catalogus te vervangen.
+
+Selecteer een rij en klik op Use Selected Job of dubbelklik om de resultaten uit SQLite te laden
+zonder de map opnieuw te scannen. De toepassing herstelt map, bestandstype, Recursive en
+groottelimieten en opent Files. De opgeslagen resultaten beschrijven de laatst voltooide scan, niet
+noodzakelijk de bestanden die nu op de schijf staan.
+
+[tab:viewer]
+# Bestandsweergave
+Viewer toont het pad en de inhoud van het gekozen bestand als het een ondersteund tekstformaat
+heeft, zoals txt, md, py, json, csv, html, log, ini, cfg of xml. Dubbelklik op een bestand in Files,
+Duplicates of Changed om deze weergave te openen. De interne tekstweergave leest maximaal het eerste
+miljoen tekens en vervangt ongeldige UTF-8-reeksen.
+
+Klik bij andere bestandstypen of om de gekoppelde toepassing te gebruiken op Open with System. Zo
+wordt de bijbehorende externe toepassing uitgevoerd; dit staat los van het scannen van de inhoud.
+
+[tab:deleted]
+# Verwijderd
+Deleted toont bestanden die DeClutter uit hun oorspronkelijke mappen heeft verplaatst, met
+oorspronkelijke locatie, bewaarlocatie, grootte en verwijdertijd. Ze worden in _declutter_deleted
+naast de toepassing bewaard; de SQLite-database houdt de gegevens voor herstel bij. Search en de
+bijbehorende X filteren of wissen de zichtbare zoekresultaten.
+
+Selecteer een of meer regels en klik op Restore om bestanden terug te plaatsen op hun
+oorspronkelijke paden. Herstel wordt geweigerd als de oorspronkelijke bestemming al bezet is. Really
+Delete vraagt bevestiging voordat de bewaarde kopieën en herstelgegevens definitief worden
+verwijderd. DeClutter kan dit niet ongedaan maken; houd een aparte reservekopie.
+
+[tab:publish]
+# Publiceren
+Publish toont de bestanden in de ingestelde publicatiemap, inclusief type, wijzigingstijd, grootte
+en pad. Refresh leest de map opnieuw. Dubbelklik op een regel om die met de systeemtoepassing te
+openen. Create Index schrijft index.htm met links naar de andere bestanden in de map.
+
+De knoppen CSV en HTML in Files, Duplicates en Changed exporteren de zichtbare tabel naar een
+bestand met tijdstempel. De uitvoer komt in de publicatiemap en de index wordt daarna bijgewerkt.
+Wijzig vooraf de map in Config als een andere bestemming nodig is.
+
+[tab:config]
+# Configuratie
+Config beheert de scanmap, het meenemen van submappen, de bestandsnaamfilters Starts with en
+Contains en onder- en bovengrenzen voor grootte in kilobytes. None betekent geen groottebeperking.
+De keuzelijst File type in Introduction, Files, Duplicates en Changed gebruikt Known File Types. ALL
+neemt alle typen mee behalve uitgesloten extensies.
+
+Known File Types bepaalt de beschikbare bestandstypen. Excluded File Types vermeldt extensies die
+bij scans worden overgeslagen; Add Defaults voegt veelvoorkomende tijdelijke en
+reservekopie-extensies toe. Excluded Directories noemt mappen die bij recursieve scans worden
+overgeslagen, waaronder de herstelbare verwijdermap. Discovered File Types toont gevonden extensies;
+Add Discovered to Known voegt ze aan de keuzelijst toe.
+
+Stel Publishing Dir in om te bepalen waar CSV, HTML en index.htm worden opgeslagen. Klik op Save
+Config om wijzigingen in declutter.json te bewaren. Scancatalogi staan afzonderlijk in declutter.db.
+Een verandering van scaninstellingen start niet vanzelf een nieuwe scan.
+
+[tab:ui-choices]
+# Interfacekeuzes
+Als de gedeelde component UI Choices beschikbaar is, kiest u daarmee het thema, de
+interfacedichtheid en de vensterafmetingen. Uiterlijke instellingen veranderen geen gescande
+bestanden, opgeslagen controlesommen of de inhoud van de publicatiemap.
+
+[tab:gateway]
+# Startprogramma
+Indien beschikbaar biedt Gateway het gedeelde startprogramma voor geregistreerde toepassingen,
+bestanden, mappen en koppelingen. Dit werkt onafhankelijk van DeClutter-scans, duplicaatcontrole,
+herstel en publicatie.
+</p></div><div class="langtext" data-lang="pt" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — o que esta aplicação faz
+O DeClutter cataloga os ficheiros de uma pasta selecionada e guarda os resultados das análises para
+utilização posterior. Calcula somas de verificação SHA256 para identificar conteúdos iguais,
+assinala ficheiros novos ou alterados em análises futuras e mantém um histórico das tarefas numa
+base de dados SQLite local. Os separadores Files, Duplicates, Changed e Jobs utilizam os resultados
+guardados, pelo que abri-los não exige outra análise.
+
+Comece em Introduction, escolha uma pasta e um tipo de ficheiro, defina os filtros necessários e
+clique em Scan / Refresh. Utilize Files para consultar o catálogo, Duplicates para examinar
+correspondências exatas de somas de verificação, Changed para comparar com a análise anterior e Jobs
+para recuperar definições de análises passadas. Utilize Deleted para restaurar ficheiros que o
+DeClutter moveu para a sua pasta de recuperação.
+
+Faça uma cópia de segurança separada dos ficheiros importantes antes da limpeza. Mover um ficheiro
+para Deleted altera a sua localização original. Really Delete elimina permanentemente a cópia
+guardada e o DeClutter deixa de poder restaurá-la. Conserve sempre a última cópia de um ficheiro
+importante. Análises extensas e comparações de somas podem demorar; tenha paciência.
+
+[tab:introduction]
+# Introdução
+Introduction apresenta a pasta atual, os filtros ativos e os detalhes da última análise guardada
+correspondente às definições. Clique em Browse para escolher uma pasta ou introduza o caminho. File
+type seleciona ALL ou uma extensão conhecida. Recursive inclui subpastas. Starts procura o início do
+nome do ficheiro; Contains procura texto em qualquer parte do nome. Scan / Refresh inicia uma nova
+análise com as definições atuais.
+
+O painel Scan contém ligações a Files e Jobs. Discovery mostra os ficheiros marcados New ou Changed
+pela análise selecionada; use Change e File Type para restringir a lista e, em seguida, Files para
+abrir o separador Changed. Publishing apresenta a pasta de publicação e a última saída HTML; Create
+Index cria um índice dos ficheiros publicados. Setup contém ligações a Config, análises, tarefas
+guardadas, duplicados, ficheiros eliminados e publicação.
+
+A análise é executada em segundo plano. Os resultados ficam em declutter.db. Um ficheiro é
+classificado como New quando não constava do registo anterior dessa tarefa; Changed significa que o
+tamanho, a data de alteração ou a soma de verificação difere do registo anterior. Assim, a primeira
+análise marca como New os ficheiros recém-encontrados.
+
+[tab:files]
+# Ficheiros
+Files mostra a análise guardada atual com soma de verificação, número de referência, nome, extensão,
+tamanho, data de criação, data de alteração e caminho completo. Escolha a pasta e os filtros no topo
+e clique em Scan / Refresh apenas quando pretender uma nova análise. Search filtra os resultados
+apresentados sem alterar o catálogo guardado. O X junto de Search limpa esse filtro.
+
+Clique no título de uma coluna para ordenar. Selecione um ficheiro e use Launch para o abrir na
+aplicação do sistema; selecionar mais de três ficheiros exige confirmação. Faça duplo clique num
+ficheiro para o examinar em Viewer. CSV e HTML exportam a tabela apresentada para a pasta de
+publicação configurada.
+
+[tab:duplicates]
+# Duplicados
+Duplicates lista os ficheiros cuja soma de verificação SHA256 coincide com a de outro ficheiro da
+mesma tarefa guardada. Somas iguais indicam conteúdos idênticos para efeitos de deteção de
+duplicados, mesmo com nomes diferentes. Search restringe a lista apresentada. É possível ordenar a
+tabela pelas colunas.
+
+Select First Duplicates seleciona todos os ficheiros menos o último apresentado em cada grupo
+visível de somas iguais. Select Last Duplicates seleciona todos menos o primeiro. Verifique
+cuidadosamente os caminhos e seleções, sobretudo após ordenar ou filtrar. Ignore Extension adiciona
+o tipo escolhido à lista de extensões excluídas de análises futuras.
+
+Move Selected to Deleted pede confirmação, verifica se cada ficheiro ainda existe e tem a soma
+esperada e confirma que permanece outro ficheiro correspondente na tarefa guardada antes de mover.
+Os ficheiros são movidos para _declutter_deleted, junto da aplicação, e podem ser restaurados em
+Deleted. A operação não constitui uma eliminação permanente imediata.
+
+[tab:changed]
+# Alterados
+Changed mostra os ficheiros marcados New ou Changed na análise mais recente da tarefa atual. Um
+ficheiro New não tem registo anterior nessa tarefa. Um ficheiro Changed apresenta diferenças no
+tamanho, data de alteração ou soma SHA256. A tabela mostra estado, soma, nome, tipo, tamanho, data
+de alteração e caminho. Search filtra os resultados sem nova análise.
+
+Selecione uma entrada e clique em Launch para a abrir na aplicação do sistema, ou faça duplo clique
+para ver texto suportado em Viewer. CSV e HTML guardam os resultados apresentados na pasta de
+publicação. Alterar a pasta ou os filtros seleciona outra tarefa guardada; use Scan / Refresh para
+criar uma nova comparação com essas definições.
+
+[tab:jobs]
+# Tarefas
+Jobs lista as tarefas guardadas com pasta, máscara de ficheiros, opção Recursive, limites de
+tamanho, data da última análise e números de ficheiros, duplicados, novos e alterados. Uma tarefa é
+identificada pela pasta e pelas definições de análise. Analisar com outras definições cria uma
+tarefa separada sem substituir o catálogo anterior.
+
+Selecione uma linha e clique em Use Selected Job, ou faça duplo clique, para carregar os resultados
+do SQLite sem analisar novamente a pasta. A aplicação repõe a pasta, o tipo de ficheiro, Recursive e
+os limites de tamanho, e abre Files. Os resultados guardados descrevem a última análise concluída,
+não necessariamente os ficheiros atualmente existentes no disco.
+
+[tab:viewer]
+# Visualizador
+Viewer apresenta o caminho e o conteúdo do ficheiro selecionado quando o formato de texto é
+suportado, como txt, md, py, json, csv, html, log, ini, cfg ou xml. Faça duplo clique num ficheiro
+em Files, Duplicates ou Changed para abrir esta vista. A pré-visualização interna lê no máximo o
+primeiro milhão de caracteres e substitui sequências UTF-8 inválidas.
+
+Para outros tipos de ficheiro, ou para usar a aplicação associada, clique em Open with System. Esta
+ação executa a aplicação externa correspondente e é independente da análise do conteúdo.
+
+[tab:deleted]
+# Eliminados
+Deleted lista os ficheiros que o DeClutter moveu das pastas originais, incluindo localização
+original, localização guardada, tamanho e data de eliminação. Os ficheiros são mantidos em
+_declutter_deleted junto da aplicação; a base SQLite guarda os dados necessários à restauração.
+Search e o respetivo X permitem filtrar ou limpar as entradas apresentadas.
+
+Selecione uma ou mais entradas e clique em Restore para as devolver aos caminhos originais. A
+restauração é recusada se o destino original já estiver ocupado. Really Delete pede confirmação
+antes de eliminar permanentemente as cópias guardadas e os registos de recuperação. O DeClutter não
+consegue anular esta operação; mantenha uma cópia de segurança separada.
+
+[tab:publish]
+# Publicação
+Publish lista os ficheiros já existentes na pasta de publicação configurada, com tipo, data de
+alteração, tamanho e caminho. Refresh lê novamente a pasta. Faça duplo clique numa entrada para a
+abrir na aplicação do sistema. Create Index escreve index.htm com ligações aos outros ficheiros
+nessa pasta.
+
+Os botões CSV e HTML em Files, Duplicates e Changed exportam a tabela apresentada para um ficheiro
+com data e hora. As exportações são guardadas na pasta de publicação e o índice é atualizado depois.
+Altere a pasta em Config antes de exportar se for necessário outro destino.
+
+[tab:config]
+# Configuração
+Config controla a pasta de análise, a inclusão de subpastas, os filtros de nomes Starts with e
+Contains e os limites inferior e superior de tamanho em quilobytes. None significa sem restrição de
+tamanho. O seletor File type em Introduction, Files, Duplicates e Changed utiliza a lista Known File
+Types. Use ALL para incluir todos os tipos exceto as extensões excluídas.
+
+Known File Types define as opções do seletor de tipo de ficheiro. Excluded File Types lista
+extensões ignoradas nas análises; Add Defaults acrescenta extensões comuns de ficheiros temporários
+e cópias de segurança. Excluded Directories lista pastas omitidas nas análises recursivas, incluindo
+a pasta de eliminação recuperável. Discovered File Types mostra extensões encontradas; Add
+Discovered to Known disponibiliza-as no seletor.
+
+Defina Publishing Dir para controlar onde são escritos CSV, HTML e index.htm. Clique em Save Config
+para guardar as alterações em declutter.json. Os catálogos de análise são guardados separadamente em
+declutter.db. Mudar definições de análise não inicia, por si só, uma nova análise.
+
+[tab:ui-choices]
+# Opções de interface
+Quando o componente partilhado UI Choices está disponível, permite escolher o tema da aplicação, a
+densidade da interface e as dimensões da janela. As definições de aparência não alteram ficheiros
+analisados, registos de somas guardados ou o conteúdo da pasta de publicação.
+
+[tab:gateway]
+# Iniciador
+Quando está disponível, Gateway fornece o iniciador partilhado de aplicações, ficheiros, pastas e
+ligações registados. Funciona separadamente das análises do DeClutter, da revisão de duplicados, da
+restauração e da publicação.
+</p></div><div class="langtext" data-lang="ru" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — назначение приложения
+DeClutter составляет каталог файлов в выбранном каталоге и сохраняет результаты сканирования для
+последующего использования. Программа вычисляет контрольные суммы SHA256 для выявления файлов с
+одинаковым содержимым, сообщает о новых и изменённых файлах при последующих сканированиях и хранит
+историю заданий в локальной базе данных SQLite. Вкладки Files, Duplicates, Changed и Jobs используют
+сохранённые результаты, поэтому при их открытии новое сканирование не выполняется.
+
+Начните со вкладки Introduction, выберите каталог и тип файла, задайте необходимые фильтры и нажмите
+Scan / Refresh. Вкладка Files позволяет просматривать каталог файлов, Duplicates — проверять точные
+совпадения контрольных сумм, Changed — сравнивать результаты с предыдущим сохранённым сканированием,
+а Jobs — возвращаться к прежним параметрам. Через Deleted можно восстановить файлы, которые
+DeClutter переместил во временную папку с возможностью восстановления.
+
+Перед очисткой создайте отдельную резервную копию важных файлов. Перемещение файла в Deleted
+изменяет его исходное расположение. Really Delete окончательно удаляет сохранённую копию, после чего
+DeClutter не сможет её восстановить. Сохраняйте последнюю оставшуюся копию каждого важного файла.
+Большие сканирования и сравнения контрольных сумм могут занять время; проявите терпение.
+
+[tab:introduction]
+# Введение
+Introduction показывает текущий каталог, активные фильтры и сведения о последнем сохранённом
+сканировании, соответствующем настройкам. Нажмите Browse для выбора каталога или введите путь. File
+type выбирает ALL либо известное расширение. Recursive включает подкаталоги. Starts ищет совпадение
+в начале имени файла, Contains — текст в любом месте имени. Scan / Refresh запускает новое
+сканирование с текущими параметрами.
+
+Панель Scan содержит ссылки на Files и Jobs. В Discovery отображаются файлы с отметками New и
+Changed из выбранного сканирования; с помощью Change и File Type сузьте список, затем через Files
+откройте вкладку Changed. Панель Publishing показывает каталог публикации и последний результат
+HTML; Create Index создаёт указатель опубликованных файлов. Setup содержит ссылки на Config,
+сканирования, сохранённые задания, дубликаты, удалённые файлы и публикацию.
+
+Сканирование выполняется в фоновом режиме. Результаты сохраняются в declutter.db. Файл получает
+отметку New, если его не было в предыдущей записи данного задания; Changed означает отличие размера,
+времени изменения или контрольной суммы от предыдущей записи. Поэтому при первом сканировании
+найденные файлы помечаются New.
+
+[tab:files]
+# Файлы
+Files отображает текущее сохранённое сканирование: контрольную сумму, номер ссылки, имя, расширение,
+размер, время создания, время изменения и полный путь. Выберите каталог и фильтры вверху и нажимайте
+Scan / Refresh только при необходимости нового сканирования. Search фильтрует отображаемые
+результаты, не изменяя сохранённый каталог. Кнопка X рядом с Search сбрасывает фильтр.
+
+Нажмите заголовок столбца для сортировки. Выберите файл и нажмите Launch для открытия в системной
+программе; при выборе более трёх файлов запрашивается подтверждение. Двойной щелчок открывает файл в
+Viewer. Кнопки CSV и HTML экспортируют отображаемую таблицу в настроенную папку публикации.
+
+[tab:duplicates]
+# Дубликаты
+Duplicates перечисляет файлы, чьи контрольные суммы SHA256 совпадают с суммами других файлов в том
+же сохранённом задании. Для поиска дубликатов совпадающие суммы означают одинаковое содержимое, даже
+если имена отличаются. Search ограничивает отображаемый список. Таблицу можно сортировать по
+столбцам.
+
+Select First Duplicates выделяет все файлы, кроме последнего показанного в каждой видимой группе
+одинаковых контрольных сумм. Select Last Duplicates выделяет все, кроме первого. Внимательно
+проверяйте пути и выделенные файлы, особенно после сортировки и фильтрации. Ignore Extension
+добавляет выбранный тип в список расширений, исключаемых при последующих сканированиях.
+
+Move Selected to Deleted запрашивает подтверждение, проверяет существование каждого файла и
+ожидаемую контрольную сумму, а перед перемещением удостоверяется, что в сохранённом задании остаётся
+другой совпадающий файл. Файлы перемещаются в папку _declutter_deleted рядом с приложением и могут
+быть восстановлены через Deleted. Это не немедленное окончательное удаление.
+
+[tab:changed]
+# Изменения
+Changed показывает файлы, помеченные New или Changed при последнем сканировании текущего задания.
+Для файла New нет прежней записи в этом задании. У файла Changed отличается размер, время изменения
+или сумма SHA256. Таблица показывает состояние, сумму, имя, тип, размер, время изменения и путь.
+Search выполняет фильтрацию без повторного сканирования.
+
+Выберите запись и нажмите Launch для открытия в системной программе либо дважды щёлкните, чтобы
+просмотреть поддерживаемый текст в Viewer. CSV и HTML сохраняют отображаемые результаты в каталог
+публикации. Изменение каталога или фильтров выбирает другое сохранённое задание; используйте Scan /
+Refresh для нового сравнения с этими параметрами.
+
+[tab:jobs]
+# Задания
+Jobs перечисляет сохранённые задания с каталогом, маской файлов, настройкой Recursive, ограничениями
+размера, временем последнего сканирования и количеством файлов, дубликатов, новых и изменённых
+файлов. Задание определяется каталогом и параметрами сканирования. Другие параметры создают
+отдельное задание, не заменяя прежний каталог результатов.
+
+Выберите строку и нажмите Use Selected Job либо дважды щёлкните, чтобы загрузить результаты из
+SQLite без нового сканирования папки. Приложение восстанавливает каталог, тип файлов, Recursive и
+ограничения размера и открывает Files. Сохранённые данные описывают последнее завершённое
+сканирование, а не обязательно текущее состояние файлов на диске.
+
+[tab:viewer]
+# Просмотрщик
+Viewer показывает путь к выбранному файлу и его содержимое для поддерживаемых текстовых форматов,
+например txt, md, py, json, csv, html, log, ini, cfg или xml. Дважды щёлкните файл в Files,
+Duplicates либо Changed, чтобы открыть этот просмотр. Встроенный просмотр считывает не более первого
+миллиона символов и заменяет недопустимые последовательности UTF-8.
+
+Для других типов файлов или открытия в связанной программе нажмите Open with System. При этом
+запускается соответствующее внешнее приложение; данное действие не связано со сканированием
+содержимого.
+
+[tab:deleted]
+# Удалённые файлы
+Deleted показывает файлы, перемещённые DeClutter из исходных папок, с исходным путём, местом
+хранения, размером и временем удаления. Файлы находятся в _declutter_deleted рядом с приложением, а
+база SQLite хранит данные для восстановления. Search и кнопка X позволяют фильтровать записи или
+сбрасывать фильтр.
+
+Выберите одну или несколько записей и нажмите Restore для возврата файлов по исходным путям.
+Восстановление отклоняется, если исходное место уже занято. Really Delete перед окончательным
+удалением сохранённых копий и записей восстановления запрашивает подтверждение. DeClutter не может
+отменить это действие; храните отдельную резервную копию.
+
+[tab:publish]
+# Публикация
+Publish перечисляет файлы в настроенном каталоге публикации с типом, временем изменения, размером и
+путём. Refresh повторно считывает каталог. Двойной щелчок открывает файл системной программой.
+Create Index записывает index.htm со ссылками на остальные файлы данной папки.
+
+Кнопки CSV и HTML во вкладках Files, Duplicates и Changed экспортируют видимую таблицу в файл с
+отметкой времени. Экспорт сохраняется в каталоге публикации, после чего указатель обновляется. Если
+нужно другое место назначения, измените папку в Config до экспорта.
+
+[tab:config]
+# Настройка
+Config управляет каталогом сканирования, включением подкаталогов, фильтрами имён Starts with и
+Contains, а также нижним и верхним пределами размера в килобайтах. None означает отсутствие
+ограничений размера. Выбор File type во вкладках Introduction, Files, Duplicates и Changed
+использует Known File Types. ALL включает все типы, кроме исключённых расширений.
+
+Known File Types задаёт варианты выбора типов файлов. Excluded File Types перечисляет расширения,
+пропускаемые при сканировании; Add Defaults добавляет распространённые расширения временных файлов и
+резервных копий. Excluded Directories содержит имена папок, исключаемых из рекурсивного
+сканирования, включая папку восстановления удалённых файлов. Discovered File Types показывает
+обнаруженные расширения; Add Discovered to Known добавляет их в список выбора.
+
+Параметр Publishing Dir задаёт папку записи CSV, HTML и index.htm. Нажмите Save Config, чтобы
+сохранить изменения в declutter.json. Каталоги сканирований хранятся отдельно в declutter.db.
+Изменение параметров само по себе не запускает новое сканирование.
+
+[tab:ui-choices]
+# Варианты интерфейса
+Если доступен общий компонент UI Choices, с его помощью можно выбрать тему приложения, плотность
+интерфейса и размеры окна. Настройки внешнего вида не изменяют просканированные файлы, сохранённые
+контрольные суммы и содержимое папки публикации.
+
+[tab:gateway]
+# Средство запуска
+При наличии Gateway предоставляет общий запуск зарегистрированных приложений, файлов, папок и
+ссылок. Он работает независимо от сканирования DeClutter, проверки дубликатов, восстановления и
+публикации.
+</p></div><div class="langtext" data-lang="zh" hidden><p style="white-space:pre-wrap">[intro]
+# DeClutter — 应用程序功能说明
+DeClutter 会为所选目录中的文件建立目录清单，并保存扫描结果供以后使用。它计算 SHA256 校验和以识别内容相同的文件，在后续扫描中报告新增或已更改的文件，并将扫描任务历史记录保存在本地
+SQLite 数据库中。Files、Duplicates、Changed 和 Jobs 选项卡使用已经保存的结果，因此打开这些选项卡不会再次扫描。
+
+先在 Introduction 中选择目录和文件类型，设置需要的筛选条件，然后单击 Scan / Refresh。使用 Files 查看文件清单，使用 Duplicates
+检查校验和完全相同的文件，使用 Changed 与前一次保存的扫描结果比较，使用 Jobs 恢复之前的扫描设置。使用 Deleted 恢复 DeClutter 移至可恢复暂存文件夹的文件。
+
+清理前请另外备份重要文件。将文件移至 Deleted 会改变其原始位置。Really Delete 将永久删除暂存的副本，此后 DeClutter
+无法恢复它。请保留任何重要文件的最后一份副本。大规模扫描和校验和比较可能耗时，请耐心等待。
+
+[tab:introduction]
+# 简介
+Introduction 显示当前目录、启用的扫描筛选条件以及最近一次符合这些设置的已保存扫描详情。单击 Browse 选择目录，或输入目录路径。File type 可选择 ALL
+或已知文件扩展名。Recursive 包含子目录。Starts 匹配文件名开头；Contains 匹配文件名任意位置的文字。Scan / Refresh 根据当前设置启动新的扫描。
+
+Scan 面板提供前往 Files 和 Jobs 的链接。Discovery 显示所选扫描中标记为 New 或 Changed 的文件；使用 Change 和 File Type 缩小范围，再通过
+Files 打开 Changed 选项卡。Publishing 面板显示发布目录和最新的 HTML 输出；Create Index 为已发布文件创建索引。Setup 提供
+Config、扫描、已保存任务、重复文件、已删除文件和发布功能的链接。
+
+扫描在后台执行，结果存入 declutter.db。如果文件在该扫描任务此前的记录中不存在，就标记为 New；如果其大小、修改时间或校验和不同于先前记录，就标记为
+Changed。因此，首次扫描会将新发现的文件标记为 New。
+
+[tab:files]
+# 文件
+Files 显示当前保存的扫描结果，包括校验和、参考编号、文件名、扩展名、大小、创建时间、修改时间和完整路径。在顶部选择目录及筛选条件，只有需要重新扫描时才单击 Scan /
+Refresh。Search 只筛选显示结果，不会改变保存的文件清单。Search 旁的 X 用于清除筛选条件。
+
+单击列标题可排序。选择文件并单击 Launch，可用系统关联的应用程序打开；选择超过三个文件时会要求确认。双击文件可在 Viewer 中查看。CSV 和 HTML
+将当前显示的表格导出到配置的发布文件夹。
+
+[tab:duplicates]
+# 重复文件
+Duplicates 列出在同一个已保存扫描任务中，SHA256 校验和与其他文件相同的文件。即使文件名不同，校验和相同也表示在重复文件检测中其内容相同。Search
+可缩小显示范围；可按表格列进行排序。
+
+Select First Duplicates 在每个可见的相同校验和组中选中除最后一个显示文件以外的所有文件。Select Last Duplicates
+则选中除第一个以外的所有文件。尤其在排序或筛选后，请仔细核对实际路径和选中项。Ignore Extension 将所选文件类型添加到以后扫描的排除扩展名列表。
+
+Move Selected to Deleted 会请求确认，检查每个文件是否仍存在且校验和符合预期，并在移动前确认已保存任务中还留有另一个匹配文件。文件会移至应用程序旁的
+_declutter_deleted 文件夹，可从 Deleted 恢复。这不是立即永久删除。
+
+[tab:changed]
+# 已更改文件
+Changed 显示当前扫描任务最近一次扫描中标记为 New 或 Changed 的文件。New 表示该任务中没有该文件的以前记录；Changed 表示文件大小、修改时间或 SHA256
+校验和发生变化。表格显示状态、校验和、文件名、类型、大小、修改时间和路径。Search 不需重新扫描即可筛选结果。
+
+选中条目并单击 Launch 可用系统应用程序打开，或双击在 Viewer 中查看支持的文本内容。CSV 和 HTML 将显示结果保存到发布目录。更改所选目录或筛选条件会选中另一个已保存任务；使用
+Scan / Refresh 可按这些设置生成新的比较结果。
+
+[tab:jobs]
+# 扫描任务
+Jobs 列出已保存的扫描任务，包括目录、文件掩码、Recursive
+设置、大小限制、上次扫描时间，以及文件、重复文件、新增文件和已更改文件数量。任务由目录和扫描设置共同确定。使用不同设置扫描会创建单独的任务，不会替换之前的清单。
+
+选中一行并单击 Use Selected Job，或双击该行，可直接从 SQLite 加载保存的结果，无需重新扫描目录。应用程序会恢复目录、文件类型、Recursive 和大小限制，然后打开
+Files。保存的结果反映上一次完成的扫描，不一定是磁盘目前的实际状态。
+
+[tab:viewer]
+# 查看器
+Viewer 会显示所选文件的路径；如果文件采用受支持的文本格式，例如 txt、md、py、json、csv、html、log、ini、cfg 或 xml，还会显示内容。在
+Files、Duplicates 或 Changed 中双击文件可打开此视图。内置文本预览最多读取前一百万个字符，并替换无效的 UTF-8 序列。
+
+对于其他文件类型，或需要使用关联的应用程序时，请单击 Open with System。这将运行相应的外部应用程序，与扫描文件内容的过程相互独立。
+
+[tab:deleted]
+# 已删除文件
+Deleted 列出 DeClutter 从原位置移走的文件，显示原始位置、暂存位置、大小和删除时间。文件保存在应用程序旁的 _declutter_deleted 中，SQLite
+数据库记录恢复所需的信息。Search 和旁边的 X 用于筛选或清除显示的条目。
+
+选择一个或多个条目，然后单击 Restore 将其移回原路径。如果原位置已有文件占用，则拒绝恢复。Really Delete 会在永久删除暂存副本及其恢复记录前请求确认。DeClutter
+无法撤销这一操作，因此请另行保留备份。
+
+[tab:publish]
+# 发布
+Publish 列出配置的发布文件夹中已有的文件及其类型、修改时间、大小和路径。Refresh 重新读取文件夹。双击条目可使用系统应用程序打开。Create Index 生成
+index.htm，其中包含指向该文件夹其他文件的链接。
+
+Files、Duplicates 和 Changed 中的 CSV 和 HTML 按钮可将当前显示的表格导出为带时间戳的文件。导出文件保存到发布文件夹，之后自动更新索引。如果需要其他位置，请在导出前到
+Config 更改文件夹。
+
+[tab:config]
+# 配置
+Config 控制扫描目录、是否包含子目录、文件名筛选条件 Starts with 和 Contains，以及以千字节为单位的大小上下限。None
+表示不限制大小。Introduction、Files、Duplicates 和 Changed 中的 File type 选择器使用 Known File Types 列表。ALL
+包含除排除扩展名以外的所有类型。
+
+Known File Types 定义文件类型选择项。Excluded File Types 列出扫描时跳过的扩展名；Add Defaults 添加常见的临时文件和备份文件扩展名。Excluded
+Directories 列出递归扫描时排除的文件夹名称，包括可恢复删除文件夹。Discovered File Types 显示扫描发现的扩展名；Add Discovered to Known
+将它们加入选择列表。
+
+设置 Publishing Dir 以指定 CSV、HTML 和 index.htm 的保存位置。单击 Save Config 将修改写入 declutter.json。扫描清单另外保存在
+declutter.db。修改扫描设置本身不会启动新的扫描。
+
+[tab:ui-choices]
+# 界面选项
+如果共享组件 UI Choices 可用，可用它选择应用程序主题、界面密度和窗口尺寸。外观设置不会改变扫描过的文件、保存的校验和记录或发布文件夹中的内容。
+
+[tab:gateway]
+# 启动器
+如果 Gateway 可用，它提供打开已注册应用程序、文件、文件夹和链接的共享启动器。其运行独立于 DeClutter 的扫描、重复文件检查、恢复和发布功能。
+</p></div></div>
+  </section>
+  
+  <section class="panel" id="features"><h2>Features</h2><div id="features-body"><p>Features not supplied.</p></div></section>
+  
+  <section class="panel" id="primary-poster"><h2>Primary poster</h2><div class="posters"><a href="images/poster-cpc-files-declutter-poster.webp"><img src="images/poster-cpc-files-declutter-poster.webp" alt="Primary poster" loading="lazy"></a></div></section>
+  <section class="panel" id="posters"><h2>Posters (1)</h2><div class="posters"><a href="images/poster-cpc-files-declutter-poster.webp"><img src="images/poster-cpc-files-declutter-poster.webp" alt="cpc_files_declutter-poster.webp" loading="lazy"></a></div></section>
+  <section class="panel" id="repository-files"><h2>Repository files</h2><section class="panel"><h2>Additional HTML pages (3)</h2><ul><li><a href="files/cpc_files_declutter-brochure.htm">cpc_files_declutter-brochure.htm</a> (566,874 bytes)</li><li><a href="files/depth_lifter_learning_page.html">depth_lifter_learning_page.html</a> (4,346,458 bytes)</li><li><a href="files/learn.htm">learn.htm</a> (6,741,155 bytes)</li></ul></section><section class="panel"><h2>Report indexes (1)</h2><ul><li><a href="files/depth_lifter_reports/index.html">depth_lifter_reports</a> (17 files)</li></ul></section></section>
+</main>
+</div>
+<footer class="footer" id="connect"><div class="wrap"><div class="footer-top"><div>
+<img class="footer-brand-logo" src="images/logo-logo.png" alt="" width="78" height="78">
+<p class="kicker">Keep exploring</p><h2>There is always another door.</h2>
+<p>Mr Bmulti is the creative and educational work of Christopher Patrick Cotton, bringing songs, learning resources, science, software, art, and questions together.</p>
+<p>Most importantly: keep the curiosity, and keep asking for evidence.</p>
+<p class="funding-note"><strong>Funding is very welcome, as I am a tourist on this planet.</strong> With funding to bring in some assistance, there will be 1,000 songs, more than 20 books, a peer-to-peer sharing app for media, and many more public applications and fun learning resources.</p>
+<div class="support-art"><img alt="Colourful illustrated record artwork about supporting music and creativity" loading="lazy" src="data:image/webp;base64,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"><span>Every contribution helps more songs, books and learning tools reach new people.</span></div>
+</div>
+<nav class="footer-links" aria-label="Projects, contact and funding">
+<a href="https://mrbmulti.com" rel="noopener noreferrer" target="_blank">Stories Songs Explorer<span>mrbmulti.com ↗</span></a>
+<a href="https://bmulti.github.io/portfolio/" rel="noopener noreferrer" target="_blank">Python AI Framework and Sample Applications<span>bmulti.github.io/portfolio ↗</span></a>
+<a href="https://oncotton.github.io/index/" rel="noopener noreferrer" target="_blank">Golang and JavaScript Shares<span>oncotton.github.io/index ↗</span></a>
+<a href="https://mrbmullti.github.io/index/" rel="noopener noreferrer" target="_blank">Gateway and few Wild ideas<span>mrbmullti.github.io/index ↗</span></a>
+<a href="https://x.com/Trumpocene" rel="noopener noreferrer" target="_blank">@Trumpocene<span>On X ↗</span></a>
+<a href="mailto:bmulti@gmail.com">Send an email<span>bmulti@gmail.com ↗</span></a>
+<a class="support-link" href="https://buymeacoffee.com/bmutli" rel="noopener noreferrer" target="_blank">Buy Me a Coffee<span>Support the learning projects ↗</span></a>
+<a class="support-link" href="https://www.paypal.com/ncp/payment/YTNE39LWA4WMN" rel="noopener noreferrer" target="_blank">PayPal<span>Contribute to future resources ↗</span></a>
+</nav></div>
+<div class="footer-bottom"><span>© <span id="footer-year"></span> Christopher Patrick Cotton · Mr Bmulti · A little museum of ideas</span><a href="#top">Back to the top ↑</a></div></div></footer>
+<dialog id="viewer" aria-label="Poster viewer">
+  <div class="v-bar"><strong id="v-title">Poster</strong>
+    <button type="button" id="v-out" aria-label="Zoom out">−</button><button type="button" id="v-fit">Fit</button><button type="button" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" class="close" id="v-close">Close ✕</button></div>
+  <div class="v-stage" id="v-stage"><a id="v-link" href="#" title="Open the repository index"><img id="v-img" alt="" src="data:,"></a></div>
+  <div class="v-hint">Click the poster to open its repository index · Esc or click outside to close · + − or Control and mouse wheel to zoom</div>
+</dialog>
+<script>
+
+var footerYear=document.getElementById("footer-year");
+if(footerYear&&!/^\d{4}$/.test(footerYear.textContent.trim()))footerYear.textContent=new Date().getFullYear();
+
+(function(){
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.from((r||document).querySelectorAll(s));};
+/* interface words follow the selected language; the documentation text itself comes from the language files */
+var T={
+"en":{menu:"Menu",close:"Close",lang:"Language",step:"Step {n} of {t}",steps:"{t} steps",min:"{m} min read",zoom:"Tap a screenshot to enlarge",next:"Next",prev:"Previous",onpage:"On this page",more:"More pages",start:"Start the tour"},
+"ceb":{menu:"Menu",close:"Isira",lang:"Pinulongan",step:"Lakang {n} sa {t}",steps:"{t} ka lakang",min:"{m} min nga basahon",zoom:"Pindota ang screenshot aron mapadako",next:"Sunod",prev:"Nauna",onpage:"Niining panid",more:"Dugang mga panid",start:"Sugdi ang tour"},
+"de":{menu:"Menü",close:"Schließen",lang:"Sprache",step:"Schritt {n} von {t}",steps:"{t} Schritte",min:"{m} Min. Lesezeit",zoom:"Screenshot antippen zum Vergrößern",next:"Weiter",prev:"Zurück",onpage:"Auf dieser Seite",more:"Weitere Seiten",start:"Tour starten"},
+"es":{menu:"Menú",close:"Cerrar",lang:"Idioma",step:"Paso {n} de {t}",steps:"{t} pasos",min:"{m} min de lectura",zoom:"Toca una captura para ampliarla",next:"Siguiente",prev:"Anterior",onpage:"En esta página",more:"Más páginas",start:"Empezar el recorrido"},
+"fr":{menu:"Menu",close:"Fermer",lang:"Langue",step:"Étape {n} sur {t}",steps:"{t} étapes",min:"{m} min de lecture",zoom:"Touchez une capture pour l’agrandir",next:"Suivant",prev:"Précédent",onpage:"Sur cette page",more:"Autres pages",start:"Commencer la visite"},
+"id":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} dari {t}",steps:"{t} langkah",min:"{m} mnt baca",zoom:"Ketuk tangkapan layar untuk memperbesar",next:"Berikutnya",prev:"Sebelumnya",onpage:"Di halaman ini",more:"Halaman lain",start:"Mulai tur"},
+"it":{menu:"Menu",close:"Chiudi",lang:"Lingua",step:"Passo {n} di {t}",steps:"{t} passi",min:"{m} min di lettura",zoom:"Tocca uno screenshot per ingrandirlo",next:"Avanti",prev:"Indietro",onpage:"In questa pagina",more:"Altre pagine",start:"Inizia il tour"},
+"ja":{menu:"メニュー",close:"閉じる",lang:"言語",step:"ステップ {n} / {t}",steps:"{t} ステップ",min:"読了目安 {m} 分",zoom:"スクリーンショットをタップすると拡大します",next:"次へ",prev:"前へ",onpage:"このページの内容",more:"その他のページ",start:"ツアーを始める"},
+"ko":{menu:"메뉴",close:"닫기",lang:"언어",step:"{t}단계 중 {n}단계",steps:"{t}단계",min:"읽는 시간 {m}분",zoom:"스크린샷을 누르면 확대됩니다",next:"다음",prev:"이전",onpage:"이 페이지 목차",more:"다른 페이지",start:"둘러보기 시작"},
+"ms":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} daripada {t}",steps:"{t} langkah",min:"{m} min bacaan",zoom:"Ketik tangkapan skrin untuk membesarkan",next:"Seterusnya",prev:"Sebelumnya",onpage:"Pada halaman ini",more:"Halaman lain",start:"Mulakan lawatan"},
+"nl":{menu:"Menu",close:"Sluiten",lang:"Taal",step:"Stap {n} van {t}",steps:"{t} stappen",min:"{m} min leestijd",zoom:"Tik op een schermafbeelding om te vergroten",next:"Volgende",prev:"Vorige",onpage:"Op deze pagina",more:"Andere pagina’s",start:"Start de rondleiding"},
+"pt":{menu:"Menu",close:"Fechar",lang:"Idioma",step:"Passo {n} de {t}",steps:"{t} passos",min:"{m} min de leitura",zoom:"Toque numa captura para ampliar",next:"Seguinte",prev:"Anterior",onpage:"Nesta página",more:"Outras páginas",start:"Iniciar o percurso"},
+"ru":{menu:"Меню",close:"Закрыть",lang:"Язык",step:"Шаг {n} из {t}",steps:"Шагов: {t}",min:"{m} мин чтения",zoom:"Нажмите на скриншот, чтобы увеличить",next:"Далее",prev:"Назад",onpage:"На этой странице",more:"Другие страницы",start:"Начать обзор"},
+"zh":{menu:"菜单",close:"关闭",lang:"语言",step:"第 {n} 步，共 {t} 步",steps:"共 {t} 步",min:"阅读约 {m} 分钟",zoom:"点击截图可放大",next:"下一步",prev:"上一步",onpage:"本页内容",more:"更多页面",start:"开始导览"}
+};
+T["es-mx"]=T.es;
+var sel=document.getElementById("doclang"),sel2=null,storageKey="mrbmulti.documentation.language";
+function code(){var v=String((sel&&sel.value)||document.documentElement.lang||"en").toLowerCase().replace("_","-");return T[v]?v:(T[v.split("-")[0]]?v.split("-")[0]:"en");}
+function t(k,o){var s=(T[code()]||T.en)[k]||T.en[k]||"";if(o)for(var x in o)s=s.replace("{"+x+"}",o[x]);return s;}
+function i18n(){$$("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i);});$$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.ia));});}
+function normal(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/\b(tab|screenshot|screen)\b/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+
+/* screenshots come from the gallery list, which stays at the end of the page */
+var shots=$$("#screenshots .gallery figure").map(function(f){var im=f.querySelector("img"),st=f.querySelector("strong"),cp=f.querySelector("figcaption");var title=st?st.textContent.trim():(im?im.alt:"");
+  return {src:im?im.getAttribute("src"):"",alt:im?im.alt:title,title:title,cap:cp?cp.textContent.replace(title,"").trim():"",key:normal(title)};});
+function find(name,used){if(!name)return -1;var i;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)return i;
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))return i;}
+  return -1;}
+function findAll(name,used){var r=[],i;if(!name)return r;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)r.push(i);
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(r.indexOf(i)<0&&!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))r.push(i);}
+  return r;}
+function makeShot(s){var f=document.createElement("figure");f.className="shot";
+  var bar=document.createElement("div");bar.className="bar";bar.innerHTML="<i></i><i></i><i></i>";var sp=document.createElement("span");sp.textContent=s.title;bar.appendChild(sp);
+  var im=document.createElement("img");im.src=s.src;im.alt=s.alt;im.loading="lazy";f.appendChild(bar);f.appendChild(im);
+  if(s.cap){var c=document.createElement("figcaption");c.textContent=s.cap;f.appendChild(c);}return f;}
+
+/* plain text blocks (description, features): screenshot directly after the matching heading */
+function placeInto(root){if(!root||root.dataset.placed)return;root.dataset.placed="1";var used={};
+  $$("h2,h3,h4,h5,h6",root).forEach(function(h){var i=find(normal(h.textContent),used);if(i>-1){used[i]=1;h.after(makeShot(shots[i]));}});}
+
+/* language text becomes a guided tour: one numbered step per heading, its screenshot after its text */
+function stepify(lt){if(lt.dataset.built)return;lt.dataset.built="1";
+  var c=code(),kids=Array.from(lt.childNodes),frag=document.createDocumentFragment(),cur=null,lead=null,n=0,used={},steps=[];
+  kids.forEach(function(node){
+    if(node.nodeType===1&&/^H[2-4]$/.test(node.tagName)){n++;
+      cur=document.createElement("section");cur.className="step";cur.dataset.n=n;
+      var num=document.createElement("div");num.className="step-n";num.textContent=n;num.setAttribute("aria-hidden","true");
+      var body=document.createElement("div");body.className="step-body";
+      cur.appendChild(num);cur.appendChild(body);if(!node.id)node.id="tour-"+c+"-"+n;body.appendChild(node);frag.appendChild(cur);steps.push({el:cur,body:body,h:node});}
+    else if(!cur){if(!lead){lead=document.createElement("div");lead.className="lead";frag.insertBefore(lead,frag.firstChild);}lead.appendChild(node);}
+    else steps[steps.length-1].body.appendChild(node);});
+  steps.forEach(function(s){findAll(normal(s.h.textContent),used).forEach(function(k){used[k]=1;s.body.appendChild(makeShot(shots[k]));});});
+  /* a screenshot with no matching heading goes after the first block of text that names it (the intro first) */
+  shots.forEach(function(s,k){if(used[k]||!s.key)return;var hosts=(lead?[lead]:[]).concat(steps.map(function(x){return x.body;}));
+    for(var j=0;j<hosts.length;j++)if(normal(hosts[j].textContent).indexOf(s.key)>-1){hosts[j].appendChild(makeShot(s));used[k]=1;break;}});
+  steps.forEach(function(s,i){
+    if(i<steps.length-1){var nx=steps[i+1],a=document.createElement("a");a.className="next";a.href="#"+nx.h.id;
+      var l=document.createElement("b");l.dataset.i="next";l.textContent=t("next");var sp=document.createElement("span");sp.textContent=nx.h.textContent;a.appendChild(l);a.appendChild(document.createTextNode("→"));a.appendChild(sp);s.body.appendChild(a);}});
+  lt.replaceChildren(frag);lt.dataset.steps=n;
+  var txt=lt.textContent||"",cjk=/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(txt);
+  lt.dataset.mins=Math.max(1,Math.round(cjk?txt.length/400:txt.split(/\s+/).length/200));}
+
+function meta(){var m=document.getElementById("tour-meta");if(!m)return;var lt=$(".langtext:not([hidden])");
+  if(!lt){m.textContent="";return;}var parts=[];if(+lt.dataset.steps)parts.push(t("steps",{t:lt.dataset.steps}));parts.push(t("min",{m:lt.dataset.mins||1}));if(shots.length)parts.push(t("zoom"));m.textContent=parts.join(" · ");}
+
+/* page index: sidebar (wide screens) and drawer (narrow screens) from the same headings */
+var items=[];
+function index(){var lists=[$("#toc"),$("#toc-m")].filter(Boolean);lists.forEach(function(l){l.replaceChildren();});items=[];
+  function add(el,id,text,sub,num){items.push({h:el,id:id});lists.forEach(function(l){var a=document.createElement("a");a.href="#"+id;a.className=sub?"lv2":"lv1";a.dataset.id=id;
+    if(num){var b=document.createElement("span");b.className="n";b.textContent=num;a.appendChild(b);}var s=document.createElement("span");s.textContent=text;a.appendChild(s);l.appendChild(a);});}
+  $$("#application h2,#application h3,#application h4,#application h5,#application h6").forEach(function(h,i){
+    if(h.closest("[hidden]"))return;if(!h.id)h.id="section-"+i;
+    var sub=!!h.closest(".langtext,#description-text,#features-body"),st=h.closest(".step");
+    add(h,h.id,h.textContent,sub,st?st.dataset.n:"");});
+  var f=document.getElementById("connect");if(f)add(f,"connect",t("contact")||"Contact and funding",false,"");}
+T.en.contact="Contact and funding";
+
+/* follow the reader: highlight in the index, step tracker on narrow screens */
+var raf=0,narrow=window.matchMedia("(max-width:999px)");
+function H(){var tb=document.getElementById("topbar");var h=tb?tb.offsetHeight:64;document.documentElement.style.setProperty("--hh",h+"px");return h;}
+function spy(){raf=0;var hh=H(),cur=null;
+  items.forEach(function(it){if(it.h.getBoundingClientRect().top<=hh+70)cur=it;});
+  $$(".toc a").forEach(function(a){a.classList.toggle("on",!!cur&&a.dataset.id===cur.id);});
+  var side=$(".side"),act=$("#toc a.on");
+  if(side&&act&&side.offsetParent!==null){var r=act.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30)side.scrollTop-=sr.top+30-r.top;else if(r.bottom>sr.bottom-10)side.scrollTop+=r.bottom-sr.bottom+10;}
+  var steps=$$(".langtext:not([hidden]) .step"),bar=document.getElementById("tourbar"),idx=-1;
+  steps.forEach(function(s,i){if(s.getBoundingClientRect().top<=hh+70)idx=i;s.classList.remove("cur");});
+  var on=narrow.matches&&steps.length&&idx>-1&&steps[steps.length-1].getBoundingClientRect().bottom>hh+10;
+  if(idx>-1)steps[idx].classList.add("cur");
+  bar.hidden=!on;if(on){$("#tb-step").textContent=t("step",{n:idx+1,t:steps.length});$("#tb-title").textContent=steps[idx].querySelector(".step-body>h2,.step-body>h3,.step-body>h4").textContent;
+    $("#tb-fill").style.width=((idx+1)/steps.length*100)+"%";$("#tb-prev").disabled=idx<1;$("#tb-next").disabled=idx>=steps.length-1;bar._steps=steps;bar._idx=idx;}}
+function req(){if(!raf)raf=requestAnimationFrame(spy);}
+function go(d){var bar=document.getElementById("tourbar"),s=bar._steps,i=bar._idx+d;if(s&&s[i])s[i].scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("tb-prev").onclick=function(){go(-1);};document.getElementById("tb-next").onclick=function(){go(1);};
+window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);
+
+/* hamburger drawer */
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),burger=document.getElementById("burger");
+function openMenu(){drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");burger.setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";document.getElementById("dr-close").focus();}
+function closeMenu(back){drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");burger.setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(back)burger.focus();}
+burger.onclick=function(){drawer.classList.contains("open")?closeMenu(true):openMenu();};
+document.getElementById("dr-close").onclick=function(){closeMenu(true);};scrim.onclick=function(){closeMenu(true);};
+drawer.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu(false);});
+document.addEventListener("keydown",function(e){if(!drawer.classList.contains("open"))return;
+  if(e.key==="Escape")closeMenu(true);
+  if(e.key==="Tab"){var f=$$("a[href],button,select",drawer).filter(function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+narrow.addEventListener&&narrow.addEventListener("change",function(){if(!narrow.matches)closeMenu(false);req();});
+
+/* language */
+function language(){
+  if(sel){$$(".langtext").forEach(function(d){d.hidden=d.dataset.lang!==sel.value;});document.documentElement.lang=sel.value;if(sel2)sel2.value=sel.value;}
+  $$(".langtext:not([hidden])").forEach(stepify);
+  i18n();meta();index();req();}
+placeInto(document.getElementById("description-text"));placeInto(document.getElementById("features-body"));
+if(sel){var saved="";try{saved=localStorage.getItem(storageKey)||"";}catch(e){}
+  var options=Array.from(sel.options);var choice=options.find(function(o){return o.value===saved;})||options.find(function(o){return /^en(?:[-_]|$)/i.test(o.value)||/^English$/i.test(o.textContent.trim());});if(choice)sel.value=choice.value;
+  var holder=document.getElementById("dr-sel");if(holder){sel2=sel.cloneNode(true);sel2.id="doclang2";sel2.value=sel.value;holder.replaceWith(sel2);}
+  function chosen(v){sel.value=v;try{localStorage.setItem(storageKey,sel.value);}catch(e){}language();}
+  sel.addEventListener("change",function(){chosen(sel.value);});
+  if(sel2)sel2.addEventListener("change",function(){chosen(sel2.value);});}
+
+var extra=document.getElementById("extra-links"),extraM=document.getElementById("extra-links-m"),seenPages=new Set();
+document.querySelectorAll("#repository-files a[href],#description-text a[href],#langtexts a[href],#features a[href]").forEach(function(a){
+  if(a.classList.contains("next"))return;
+  var url;try{url=new URL(a.getAttribute("href"),document.baseURI);}catch(e){return;}
+  if(!/\.html?$/i.test(url.pathname)||seenPages.has(url.href))return;seenPages.add(url.href);
+  [extra,extraM].forEach(function(box){if(!box)return;var copy=a.cloneNode(true);copy.className="lv1";box.appendChild(copy);});
+});
+if(extra&&extra.children.length){document.getElementById("extra-pages").hidden=false;document.getElementById("extra-m").hidden=false;}
+language();
+var description=document.getElementById("description-text").textContent.trim().replace(/\s+/g," ");if(description)document.getElementById("header-description").textContent=description.length>120?description.slice(0,117)+"…":description;
+H();req();
+})();
+var modal=document.getElementById("viewer"),img=document.getElementById("v-img"),link=document.getElementById("v-link"),stage=document.getElementById("v-stage"),vt=document.getElementById("v-title"),scale=1,fitW=0;
+function apply(){if(scale<=1){scale=1;img.style.maxWidth=img.style.maxHeight=img.style.width="";return;}img.style.maxWidth="none";img.style.maxHeight="none";img.style.width=Math.round(fitW*scale)+"px";}
+function zoom(f){if(scale===1)fitW=img.getBoundingClientRect().width;scale=Math.min(8,Math.max(1,scale*f));apply();}
+function shut(){modal.close();}
+document.getElementById("application").addEventListener("click",function(e){var picture=e.target.closest(".shot img,.gallery img,.posters img");if(!picture)return;e.preventDefault();scale=1;apply();img.src=picture.src;img.alt=picture.alt;link.href=picture.src;vt.textContent=picture.alt;modal.showModal();stage.scrollTop=stage.scrollLeft=0;});
+document.getElementById("v-in").onclick=function(){zoom(1.25);};document.getElementById("v-out").onclick=function(){zoom(.8);};document.getElementById("v-fit").onclick=function(){scale=1;apply();};document.getElementById("v-close").onclick=shut;
+modal.addEventListener("click",function(e){if(e.target===modal)shut();});stage.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:.83);}},{passive:false});
+
+</script>
+</body></html>

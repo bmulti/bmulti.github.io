@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumb Maker</title>
+<link rel="icon" href="images/favicon-icon.png">
+<style>
+/* Shared portfolio header and footer */
+:root{color-scheme:light dark;--bg:#f4f7fa;--ink:#17212f;--muted:#566779;--card:#fff;--line:#d6dfe8;--a1:#146c77;--on:#fff;--soft:#e6f2f4;--shadow:0 3px 10px #1e3a5a1a;--hh:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141c;--ink:#e8eef6;--muted:#9fb0c4;--card:#18212d;--line:#2a374a;--a1:#7cc8d0;--on:#0b1b1f;--soft:#1c2c38;--shadow:0 3px 12px #0009}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--a1)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8f40;outline-offset:2px}
+
+/* top bar: brand, funding badge, language (wide screens), hamburger (narrow screens) */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 4px 22px #28444c10}
+.top-inner{max-width:1280px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0;font-weight:850;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.02em}
+.brand span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:11px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 13px #17394615;flex:none;background:#fff}
+.funding-alert{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.funding-flash{background:#c81729;color:#fff;border:1px solid #9c1023;box-shadow:0 0 0 2px #ffffffa1;letter-spacing:.07em;border-radius:7px;padding:6px 9px;font:900 11px/1.1 system-ui,sans-serif;animation:fund-flash 1.6s ease-in-out infinite}
+.funding-status{display:none;color:#b3202d;font:740 11px/1.25 system-ui,sans-serif;max-width:190px}
+@media (prefers-color-scheme:dark){.funding-status{color:#ff9aa6}}
+@keyframes fund-flash{0%,100%{background:#bb1126;box-shadow:0 0 0 2px #ffffffa1}50%{background:#ff304b;box-shadow:0 0 0 3px #ffb0bb}}
+.lang{display:none;align-items:center;gap:6px;font-size:13px}
+.lang select,.dr-lang select{font:inherit;padding:7px 9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.burger{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* step tracker: sits under the top bar on narrow screens while the tour is on screen */
+.tourbar{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 14px #0000001a}
+.tb-row{display:flex;align-items:center;gap:8px;padding:5px 10px;max-width:1280px;margin:auto}
+.tb-row button{flex:none;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.tb-row button:disabled{opacity:.35;cursor:default}
+.tb-txt{flex:1;min-width:0;line-height:1.25;font-size:13px}
+.tb-txt b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--a1)}
+.tb-txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tb-prog{height:3px;background:var(--line)}.tb-prog i{display:block;height:100%;width:0;background:var(--a1);transition:width .25s}
+
+/* hamburger drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dr-head strong{font-size:16px}
+.dr-head button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:12px 14px 24px;overscroll-behavior:contain}
+.dr-body h2,.side h2{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.dr-lang{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}.dr-lang select{font-size:16px;width:100%;padding:10px}
+.dr-fund{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px;border:1px solid #c8162933;border-radius:10px;text-decoration:none;color:#b3202d;font:740 12px/1.3 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.dr-fund{color:#ff9aa6}}
+.dr-body>.btn{margin-top:18px}
+
+/* page index (sidebar on wide screens, drawer on narrow screens) */
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:8px;border-left:3px solid transparent;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+.toc a.lv2{margin-left:10px;color:var(--muted)}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--a1);color:var(--ink);font-weight:700}
+.toc .n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--a1);color:var(--on);font:800 11px/20px system-ui,sans-serif;text-align:center}
+.side{display:none}
+
+/* page layout */
+.layout{max-width:1280px;margin:auto;padding:14px 14px 24px;display:block}
+.hero,.panel{display:flow-root;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{border-top:4px solid var(--a1)}
+.hero h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}.pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.hero h2,.panel>h2{font-size:1.1rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.panel>h2{margin-top:0}
+.hero p,.panel p{margin:6px 0}.panel ul,.panel ol{margin:6px 0;padding-left:22px}.panel pre{overflow:auto;background:var(--bg);padding:8px;border-radius:8px}.panel table{max-width:100%;display:block;overflow:auto}
+.splash{float:right;width:30%;max-width:190px;margin:0 0 8px 14px}.splash img{width:100%;max-height:110px;object-fit:contain;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--a1);border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--a1);background:transparent}
+.btn.pri{background:var(--a1);color:var(--on)}
+.btn:hover{background:var(--soft)}.btn.pri:hover{filter:brightness(1.1);background:var(--a1)}
+
+/* guided tour: numbered steps, screenshot between the text blocks */
+.tour-meta{margin:2px 0 14px!important;font-size:12.5px;color:var(--muted)}
+.langtext{display:flow-root}
+.langtext img{max-width:100%;height:auto}
+.lead{margin:0 0 16px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;position:relative;scroll-margin-top:calc(var(--hh) + 56px)}
+.step-n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--a1);color:var(--on);font:800 15px/36px system-ui,sans-serif;text-align:center;margin-top:1px;transition:box-shadow .2s}
+.step::before{content:"";position:absolute;left:17px;top:40px;bottom:-4px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step.cur .step-n{box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 28%,transparent)}
+.step-body{min-width:0;padding-bottom:26px}
+.step-body>h2,.step-body>h3,.step-body>h4{margin:5px 0 6px;font-size:1.15rem;line-height:1.3;border:0;padding:0}
+.step-body>p:first-of-type{margin-top:4px}
+.shot{margin:12px 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);max-width:880px}
+.shot .bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:color-mix(in srgb,var(--ink) 7%,var(--card));font-size:12px;color:var(--muted)}
+.shot .bar i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.shot .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langtext .shot img,.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff;cursor:zoom-in}
+.shot figcaption{padding:6px 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.next{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;text-decoration:none;max-width:100%}
+.next:hover{background:var(--soft)}.next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* gallery, posters, files */
+.gallery,.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gallery figure,.posters a{margin:0;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0;background:var(--bg)}
+.gallery img,.posters img{display:block;width:100%;height:100px;object-fit:contain;cursor:zoom-in}.posters img{height:150px}
+figcaption{font-size:11px;line-height:1.35;color:var(--muted)}
+#features-body:empty{display:none}
+#repository-files ul{columns:2 250px;column-gap:28px;list-style:none;padding-left:0}#repository-files li{break-inside:avoid;padding:2px 0}
+#repository-files a{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+
+@media (min-width:700px){.funding-status{display:block}}
+@media (min-width:1000px){
+  .burger,.tourbar{display:none!important}.lang{display:flex}.side{display:block}
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding-top:18px}
+  .side{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;padding:2px 4px 14px 0}
+  .side h2:first-child{margin-top:0}
+  .hero,.panel{padding:20px 26px}
+  .hero h1{font-size:1.8rem}
+}
+@media (max-width:560px){
+  .layout{padding:10px 10px 18px}.hero,.panel{padding:13px 13px;border-radius:12px}
+  .splash{float:none;width:100%;max-width:none;margin:0 0 10px}.splash img{max-height:130px}
+  .step{grid-template-columns:28px minmax(0,1fr);column-gap:10px}
+  .step-n{width:28px;height:28px;font-size:13px;line-height:28px}.step::before{left:13px;top:32px}
+  .brand small{display:none}.brand-logo{width:36px;height:36px}
+}
+@media (max-width:360px){.funding-flash{padding:5px 6px;font-size:10px}}
+/* bottom: funding and links */
+.footer{background:#16434d;color:#fff5e8;padding:46px 0 34px;border-top:6px solid #efb75f;margin-top:10px}
+.footer .wrap{padding-top:0;padding-bottom:0}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.footer .kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850;margin:0 0 7px;color:#e9bb7d}
+.footer h2{font:650 clamp(26px,3.2vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#fff6e7;margin:0 0 13px}
+.footer p{color:#d4e4e1;max-width:500px;font-size:15px}
+.footer-brand-logo{display:block;width:78px;height:78px;object-fit:contain;border-radius:15px;border:1px solid #8cb6b2;margin-bottom:18px;background:#fff}
+.footer .funding-note{margin-top:20px;padding:16px 18px;border-left:4px solid #efb75f;background:#ffffff12;border-radius:0 9px 9px 0;color:#f3e5cc;max-width:520px}
+.footer .funding-note strong{color:#fff8e7}
+.support-art{display:flex;align-items:center;gap:12px;max-width:450px;font-size:13px;color:#e2ead9;margin-top:16px}
+.support-art img{width:65px;flex:0 0 65px;height:65px;border-radius:9px;object-fit:cover}
+.support-art span{line-height:1.55}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-links a{display:block;border:1px solid #668d90;padding:14px;border-radius:10px;text-decoration:none;background:#ffffff0c;color:#ebf7f3;font-weight:720;font-size:13px;overflow-wrap:anywhere}
+.footer-links a:hover{background:#ffffff1e}
+.footer-links a span{display:block;font-size:11px;color:#b3ccca;font-weight:500;margin-top:3px}
+.footer-links a.support-link{border-color:#e5b874;background:#ecb75a15}.footer-links a.support-link:hover{background:#ecb75a30}
+.footer-bottom{border-top:1px solid #5b8183;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#c1d4d0}
+.footer-bottom a{color:#ffdc9b}
+
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.funding-flash{animation:none}.drawer,.scrim,.burger span,.tb-prog i{transition:none}}
+@media print{.funding-flash{animation:none}.topbar{position:static}.burger,.drawer,.scrim,.tourbar,.side{display:none!important}.layout{display:block}}
+.footer .wrap{max-width:1280px;margin:auto;padding:0 16px}.footer{text-align:left;padding:20px 0 16px}.footer-top{gap:20px}.footer h2{font-size:24px}.footer p{font-size:13px}.footer-brand-logo{width:44px;height:44px;margin-bottom:8px}.footer-links a{padding:7px}.footer-bottom{margin-top:14px;padding-top:10px}
+/* poster overlay: 95% of the screen, zoomable, easy to leave */
+dialog#viewer{width:95vw;height:95vh;max-width:95vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:12px;background:#0a1418;color:#fff;overflow:hidden}
+dialog#viewer::backdrop{background:#000b}
+dialog#viewer[open]{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000a;flex:none}
+.v-bar strong{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{cursor:pointer;color:#fff;font:700 14px/1 system-ui,sans-serif;background:#fff2;border:1px solid #fff7;border-radius:18px;padding:8px 13px}
+.v-bar button:hover{background:#fff4}.v-bar .close{background:#b91c1c;border-color:#fff9}
+.v-stage{flex:1;overflow:auto;display:flex;padding:10px}
+.v-stage a{display:block;margin:auto;flex:none;cursor:pointer}
+.v-stage img{display:block;max-width:calc(95vw - 20px);max-height:calc(95vh - 76px);width:auto;height:auto;object-fit:contain}
+.v-hint{flex:none;text-align:center;font-size:12px;color:#c3d4d8;padding:4px 8px 7px}
+
+
+</style>
+</head><body id="top">
+<header class="topbar" id="topbar"><div class="top-inner">
+  <a class="brand" href="../../index.html" aria-label="Return to portfolio">
+    <img class="brand-logo" src="images/logo-logo.png" alt="" width="40" height="40">
+    <span>Thumb Maker<small id="header-description">Site</small></span>
+  </a>
+  <a class="funding-alert" href="#connect" aria-label="Funding request and support links"><strong class="funding-flash">FUNDING</strong><span class="funding-status">Nov 2026 sites and links will work with funding</span></a>
+  <div class="lang"><label for="doclang" data-i="lang">Language</label><select id="doclang"><option value="en" selected>EN</option><option value="ar">AR</option><option value="bn">BN</option><option value="de">DE</option><option value="es">ES</option><option value="es-mx">ES-MX</option><option value="fa">FA</option><option value="fr">FR</option><option value="hi">HI</option><option value="id">ID</option><option value="ja">JA</option><option value="mr">MR</option><option value="pa">PA</option><option value="pt">PT</option><option value="ru">RU</option><option value="sw">SW</option><option value="te">TE</option><option value="tr">TR</option><option value="ur">UR</option><option value="zh">ZH</option></select></div>
+  <button type="button" class="burger" id="burger" aria-label="Menu" data-ia="menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</div>
+<div class="tourbar" id="tourbar" hidden><div class="tb-row"><button type="button" id="tb-prev" aria-label="Previous" data-ia="prev">‹</button><div class="tb-txt"><b id="tb-step"></b><span id="tb-title"></span></div><button type="button" id="tb-next" aria-label="Next" data-ia="next">›</button></div><div class="tb-prog"><i id="tb-fill"></i></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" data-ia="menu" aria-hidden="true">
+  <div class="dr-head"><strong data-i="menu">Menu</strong><button type="button" id="dr-close" aria-label="Close" data-ia="close">✕</button></div>
+  <div class="dr-body">
+    <div class="dr-lang"><label for="doclang2" data-i="lang">Language</label><span id="dr-sel"></span></div>
+    <a class="dr-fund" href="#connect"><strong class="funding-flash">FUNDING</strong><span>Nov 2026 sites and links will work with funding</span></a>
+    <h2 data-i="onpage">On this page</h2><div class="toc" id="toc-m"></div>
+    <div id="extra-m" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links-m"></div></div>
+    <a class="btn" href="../../index.html">Portfolio</a>
+  </div>
+</aside>
+<div class="layout">
+<nav class="side" id="page-index" aria-label="Page index"><h2 data-i="onpage">On this page</h2><div class="toc" id="toc"></div><div id="extra-pages" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links"></div></div></nav>
+<main id="application">
+  <section class="hero" id="description">
+    <a class="splash" href="../../index.html"><img src="images/splash-cpc-image-thumb-maker-spash.webp" alt="Application title image"></a>
+    <h1>Thumb Maker</h1><span class="pill">Site · v14</span>
+    <h2>Description</h2><div id="description-text"><p>A folder of images into small web thumbnails.</p></div>
+    <p class="actions"><a class="btn pri" href="#about" data-i="start">Start the tour</a><a class="btn" href="https://github.com/bmulti/thumb-maker">Repository</a><a class="btn" href="../../index.html">Portfolio</a></p>
+  </section>
+  
+  <section class="panel tour" id="about"><h2>About this application (20 languages)</h2>
+    <p class="tour-meta" id="tour-meta"></p>
+    <div id="langtexts"><div class="langtext" data-lang="en"><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notes
+Thumb Maker converts images in a source folder into small web thumbnails in an output folder. Choose the folders, thumbnail size, resize mode and output format before processing. The initial settings are 50 pixels, Keep aspect ratio and PNG.
+
+[tab:Images]
+## Images
+Use Browse... to select source and output folders. Choose a Size, a mode (Keep aspect ratio, Square (crop), or Square (pad)), and PNG, JPG or WEBP. Fit preserves proportions; crop fills a square; pad adds margins. JPG padding is white; other formats can be transparent. Process All handles the listed source images, Process Selected handles selected rows, Stop requests cancellation, and Refresh rescans a folder.
+
+[tab:Full Image]
+## Full Image
+Double-click an image row to open its larger preview. Previous and Next move through the current image list. Copy Path copies the file path; Explorer reveals its location. Small images are not enlarged beyond their original size.
+
+[tab:Config]
+## Config
+Maintain reusable Source folders and Output folders lists with Add..., Remove from list, Use selected and Explorer. Adjust JPG quality or WebP quality from 1 to 100. The optional meta_text is written into each new thumbnail. Existing image metadata, including EXIF, GPS and colour profiles, is removed. Application settings are stored in thumb_maker.json beside the Python file.
+
+[tab:UI Choices]
+## UI Choices
+Choose the interface theme, density and window size. Apply + Save saves appearance settings. The expanded UI Choices panel is available when its shared module is installed.
+
+[tab:Gateway]
+## Gateway
+Gateway is an optional integration tab and appears only if its controller is available. Thumbnail processing does not depend on Gateway.
+
+[footer]
+## Important
+Output file names use lowercase letters; repeated names in a batch receive suffixes such as _2. Existing files are skipped unless Overwrite existing is enabled, in which case the app asks for confirmation. A source file is not overwritten as its own output. The completion summary shows created, skipped and failed files.
+</p></div><div class="langtext" data-lang="ar" hidden><p style="white-space:pre-wrap">[intro]
+# صانع الصور المصغّرة — ملاحظات
+يحوّل Thumb Maker الصور الموجودة في مجلد المصدر إلى صور مصغّرة للويب داخل مجلد الإخراج. قبل التشغيل، اختر المجلدين والحجم وطريقة تغيير الأبعاد والتنسيق. الإعدادات الأولية هي 50 بكسل مع الحفاظ على النسبة وتنسيق PNG.
+
+[tab:Images]
+## الصور
+استخدم Browse... لاختيار مجلدي المصدر والإخراج. حدّد Size ثم Keep aspect ratio أو Square (crop) أو Square (pad)، واختر PNG أو JPG أو WEBP. يحافظ الخيار الأول على الأبعاد النسبية، ويملأ القصّ مربعًا، بينما تضيف الحواف مساحة حول الصورة. تكون الحواف بيضاء في JPG ويمكن أن تكون شفافة في التنسيقات الأخرى. يعالج Process All كل الصور المدرجة ويعالج Process Selected الصور المحددة فقط. يطلب Stop الإيقاف ويعيد Refresh فحص المجلد.
+
+[tab:Full Image]
+## الصورة الكاملة
+انقر نقرًا مزدوجًا على صف صورة لفتح معاينة أكبر. استخدم Previous وNext للتنقّل في القائمة الحالية. ينسخ Copy Path مسار الملف ويفتح Explorer موقعه. لا تُكبَّر الصور الصغيرة عن حجمها الأصلي.
+
+[tab:Config]
+## الإعدادات
+أدر قوائم مجلدات المصدر والإخراج باستخدام Add... وRemove from list وUse selected وExplorer. اضبط جودة JPG أو WebP بين 1 و100. يُكتب النص الاختياري meta_text في كل صورة مصغّرة جديدة. تُزال بيانات EXIF وGPS وملفات الألوان وغيرها من البيانات الأصلية. تُحفظ الإعدادات في thumb_maker.json بجانب ملف Python.
+
+[tab:UI Choices]
+## خيارات الواجهة
+اختر السمة وكثافة العناصر وحجم النافذة. يحفظ Apply + Save إعدادات المظهر. تتوفر اللوحة الموسّعة عند تثبيت الوحدة المشتركة.
+
+[tab:Gateway]
+## البوابة
+Gateway تبويب تكامل اختياري لا يظهر إلا عند توفر وحدة التحكم الخاصة به. لا يعتمد إنشاء الصور المصغّرة عليه.
+
+[footer]
+## مهم
+تُكتب أسماء ملفات الإخراج بأحرف صغيرة، وتُضاف لاحقات مثل _2 للأسماء المكررة في الدفعة. تُتجاوز الملفات الموجودة ما لم يُفعَّل Overwrite existing؛ ويُطلب التأكيد قبل الاستبدال. لا يُستبدل ملف المصدر بنفسه. يعرض الملخص النهائي أعداد الملفات المنشأة والمتجاوزة والتي فشلت.
+</p></div><div class="langtext" data-lang="bn" hidden><p style="white-space:pre-wrap">[intro]
+# থাম্ব মেকার — নির্দেশিকা
+Thumb Maker উৎস ফোল্ডারের ছবি থেকে ওয়েবের জন্য ছোট থাম্বনেইল তৈরি করে আউটপুট ফোল্ডারে রাখে। কাজ শুরুর আগে ফোল্ডার, আকার, রিসাইজ পদ্ধতি এবং ফরম্যাট নির্বাচন করুন। প্রাথমিক সেটিং ৫০ পিক্সেল, অনুপাত অক্ষুণ্ণ রাখা এবং PNG।
+
+[tab:Images]
+## ছবি
+Browse... দিয়ে উৎস ও আউটপুট ফোল্ডার নির্বাচন করুন। Size, Keep aspect ratio, Square (crop) অথবা Square (pad) এবং PNG, JPG অথবা WEBP বেছে নিন। প্রথমটি অনুপাত বজায় রাখে, crop বর্গ পূরণ করে, pad চারপাশে ফাঁকা স্থান যোগ করে। JPG-তে ফাঁকা অংশ সাদা হয়; অন্য ফরম্যাটে স্বচ্ছ হতে পারে। Process All তালিকাভুক্ত সব ছবি এবং Process Selected নির্বাচিত ছবি প্রক্রিয়াকরণ করে। Stop বন্ধের অনুরোধ করে, Refresh আবার ফোল্ডার পরীক্ষা করে।
+
+[tab:Full Image]
+## পূর্ণ ছবি
+বড় প্রিভিউ দেখতে ছবির সারিতে দুবার ক্লিক করুন। Previous এবং Next দিয়ে বর্তমান তালিকায় চলুন। Copy Path ফাইলের পথ কপি করে এবং Explorer ফাইলের অবস্থান খোলে। ছোট ছবি মূল আকারের চেয়ে বড় করা হয় না।
+
+[tab:Config]
+## কনফিগারেশন
+Add..., Remove from list, Use selected ও Explorer দিয়ে উৎস এবং আউটপুট ফোল্ডারের তালিকা পরিচালনা করুন। JPG ও WebP মান ১ থেকে ১০০ নির্ধারণ করুন। ঐচ্ছিক meta_text নতুন প্রতিটি থাম্বনেইলে লেখা হয়। EXIF, GPS, রঙের প্রোফাইলসহ পুরোনো মেটাডেটা সরিয়ে ফেলা হয়। সেটিং Python ফাইলের পাশে thumb_maker.json-এ সংরক্ষিত থাকে।
+
+[tab:UI Choices]
+## ইন্টারফেসের পছন্দ
+থিম, ঘনত্ব এবং উইন্ডোর আকার বেছে নিন। Apply + Save দিয়ে উপস্থিতির সেটিং সংরক্ষণ করুন। শেয়ার্ড মডিউল থাকলে বিস্তৃত প্যানেল পাওয়া যায়।
+
+[tab:Gateway]
+## গেটওয়ে
+Gateway একটি ঐচ্ছিক সংযোগ ট্যাব, যা নিয়ন্ত্রক উপলব্ধ থাকলেই দেখা যায়। থাম্বনেইল তৈরিতে এটি প্রয়োজন নেই।
+
+[footer]
+## গুরুত্বপূর্ণ
+আউটপুট ফাইলের নাম ছোট হাতের অক্ষরে হয়; একই ব্যাচে একই নাম থাকলে _2-এর মতো প্রত্যয় যুক্ত হয়। Overwrite existing চালু না থাকলে বিদ্যমান ফাইল বাদ যায়; প্রতিস্থাপনের আগে নিশ্চিত করা হয়। উৎস ফাইল নিজস্ব আউটপুট দিয়ে প্রতিস্থাপিত হয় না। শেষে তৈরি, বাদ পড়া এবং ব্যর্থ ফাইলের সারাংশ দেখায়।
+</p></div><div class="langtext" data-lang="de" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Hinweise
+Thumb Maker erstellt aus Bildern eines Quellordners kleine Web-Vorschaubilder in einem Ausgabeordner. Wählen Sie vor der Verarbeitung Ordner, Größe, Größenänderungsmodus und Dateiformat. Die Anfangseinstellungen sind 50 Pixel, Seitenverhältnis beibehalten und PNG.
+
+[tab:Images]
+## Bilder
+Wählen Sie die Quell- und Ausgabeordner mit Browse.... Stellen Sie Size, Keep aspect ratio, Square (crop) oder Square (pad) sowie PNG, JPG oder WEBP ein. Der erste Modus erhält das Seitenverhältnis, Zuschneiden füllt ein Quadrat und Auffüllen ergänzt Ränder. Bei JPG sind diese weiß, bei anderen Formaten können sie transparent sein. Process All verarbeitet alle aufgelisteten Bilder, Process Selected nur die markierten. Stop fordert einen Abbruch an und Refresh durchsucht den Ordner erneut.
+
+[tab:Full Image]
+## Ganzes Bild
+Doppelklicken Sie auf eine Bildzeile, um eine größere Vorschau zu öffnen. Previous und Next wechseln zwischen den Bildern der aktuellen Liste. Copy Path kopiert den Dateipfad, Explorer öffnet den Speicherort. Kleine Bilder werden nicht über ihre Originalgröße hinaus vergrößert.
+
+[tab:Config]
+## Konfiguration
+Verwalten Sie die Listen der Quell- und Ausgabeordner mit Add..., Remove from list, Use selected und Explorer. Die JPG- und WebP-Qualität lässt sich von 1 bis 100 einstellen. Der optionale Text meta_text wird in neue Vorschaubilder geschrieben. Ursprüngliche Metadaten einschließlich EXIF, GPS und Farbprofilen werden entfernt. Die Einstellungen stehen in thumb_maker.json neben der Python-Datei.
+
+[tab:UI Choices]
+## Oberflächeneinstellungen
+Wählen Sie Design, Elementdichte und Fenstergröße. Apply + Save speichert die Darstellung. Das erweiterte Bedienfeld ist verfügbar, wenn das gemeinsame Modul installiert ist.
+
+[tab:Gateway]
+## Gateway
+Gateway ist eine optionale Integrationsregisterkarte, die nur mit verfügbarem Controller erscheint. Für die Erstellung von Vorschaubildern ist sie nicht erforderlich.
+
+[footer]
+## Wichtig
+Ausgabedateinamen werden kleingeschrieben; gleiche Namen innerhalb eines Stapels erhalten Zusätze wie _2. Vorhandene Dateien werden übersprungen, sofern Overwrite existing nicht aktiviert ist; vor dem Überschreiben wird nachgefragt. Eine Quelldatei wird nicht durch ihre eigene Ausgabe ersetzt. Die Abschlussübersicht nennt erstellte, übersprungene und fehlgeschlagene Dateien.
+</p></div><div class="langtext" data-lang="es" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notas
+Thumb Maker convierte imágenes de una carpeta de origen en miniaturas pequeñas para la web, guardadas en una carpeta de destino. Antes de procesar, elija las carpetas, el tamaño, el modo de ajuste y el formato. La configuración inicial es 50 píxeles, conservar la proporción y PNG.
+
+[tab:Images]
+## Imágenes
+Use Browse... para elegir las carpetas de origen y salida. Seleccione Size, Keep aspect ratio, Square (crop) o Square (pad), y PNG, JPG o WEBP. El ajuste conserva la proporción; el recorte llena un cuadrado; el relleno añade márgenes. En JPG los márgenes son blancos; en otros formatos pueden ser transparentes. Process All procesa todas las imágenes enumeradas y Process Selected solo las seleccionadas. Stop solicita detener el proceso y Refresh vuelve a examinar la carpeta.
+
+[tab:Full Image]
+## Imagen completa
+Haga doble clic en una fila para abrir una vista ampliada. Previous y Next recorren la lista actual. Copy Path copia la ruta y Explorer abre la ubicación del archivo. Las imágenes pequeñas no se amplían más allá de su tamaño original.
+
+[tab:Config]
+## Configuración
+Administre las listas de carpetas de origen y salida con Add..., Remove from list, Use selected y Explorer. Ajuste la calidad de JPG o WebP de 1 a 100. El texto opcional meta_text se añade a cada miniatura nueva. Se eliminan los metadatos originales, incluidos EXIF, GPS y perfiles de color. La configuración se guarda en thumb_maker.json junto al archivo Python.
+
+[tab:UI Choices]
+## Opciones de interfaz
+Elija el tema, la densidad y el tamaño de la ventana. Apply + Save guarda los ajustes visuales. El panel ampliado aparece si está instalado el módulo compartido.
+
+[tab:Gateway]
+## Gateway
+Gateway es una pestaña de integración opcional, visible solo si está disponible su controlador. No es necesaria para crear miniaturas.
+
+[footer]
+## Importante
+Los nombres de salida se escriben en minúsculas; los duplicados de un lote reciben sufijos como _2. Se omiten los archivos existentes salvo que esté activado Overwrite existing, que solicita confirmación antes de sustituirlos. Un archivo de origen no se sobrescribe a sí mismo. El resumen final indica los archivos creados, omitidos y fallidos.
+</p></div><div class="langtext" data-lang="es-mx" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notas
+Thumb Maker convierte las imágenes de una carpeta de origen en miniaturas para páginas web y las guarda en una carpeta de salida. Antes de empezar, elige las carpetas, el tamaño, cómo ajustar la imagen y el formato. La configuración inicial es 50 píxeles, mantener la proporción y PNG.
+
+[tab:Images]
+## Imágenes
+Usa Browse... para elegir la carpeta de origen y la de salida. Selecciona Size, Keep aspect ratio, Square (crop) o Square (pad), además de PNG, JPG o WEBP. El primer modo mantiene las proporciones, crop llena un cuadro y pad agrega bordes. En JPG los bordes son blancos; en los otros formatos pueden ser transparentes. Process All procesa todas las imágenes de la lista y Process Selected solo las seleccionadas. Stop solicita detener el trabajo y Refresh revisa otra vez la carpeta.
+
+[tab:Full Image]
+## Imagen completa
+Haz doble clic en una imagen para abrir una vista previa más grande. Previous y Next recorren la lista actual. Copy Path copia la ruta del archivo y Explorer abre su ubicación. Las imágenes pequeñas no se agrandan más allá de su tamaño original.
+
+[tab:Config]
+## Configuración
+Administra las listas de carpetas con Add..., Remove from list, Use selected y Explorer. Ajusta la calidad de JPG o WebP entre 1 y 100. El campo opcional meta_text se guarda en cada miniatura nueva. Se eliminan los metadatos originales, como EXIF, GPS y perfiles de color. Las preferencias se guardan en thumb_maker.json junto al archivo Python.
+
+[tab:UI Choices]
+## Opciones de interfaz
+Elige el tema, la densidad de los elementos y el tamaño de la ventana. Apply + Save guarda la apariencia. El panel completo está disponible cuando está instalado el módulo compartido.
+
+[tab:Gateway]
+## Gateway
+Gateway es una pestaña opcional de integración, que aparece solo si su controlador está disponible. No es necesaria para generar miniaturas.
+
+[footer]
+## Importante
+Los nombres de los archivos de salida van en minúsculas; los nombres repetidos en un lote reciben un sufijo como _2. Los archivos existentes se omiten, a menos que actives Overwrite existing; antes de reemplazarlos se pide confirmación. El archivo original nunca se reemplaza por su propia salida. Al terminar se muestran los archivos creados, omitidos y fallidos.
+</p></div><div class="langtext" data-lang="fa" hidden><p style="white-space:pre-wrap">[intro]
+# سازندهٔ تصاویر بندانگشتی — راهنما
+Thumb Maker عکس‌های پوشهٔ مبدأ را به تصاویر بندانگشتی کوچک برای وب تبدیل می‌کند و در پوشهٔ خروجی ذخیره می‌کند. پیش از پردازش، پوشه‌ها، اندازه، روش تغییر اندازه و قالب را انتخاب کنید. تنظیمات اولیه ۵۰ پیکسل، حفظ نسبت تصویر و PNG است.
+
+[tab:Images]
+## تصاویر
+با Browse... پوشه‌های مبدأ و خروجی را تعیین کنید. Size، سپس Keep aspect ratio یا Square (crop) یا Square (pad)، و قالب PNG یا JPG یا WEBP را انتخاب کنید. حالت اول نسبت تصویر را نگه می‌دارد؛ crop مربع را پر می‌کند و pad حاشیه می‌افزاید. حاشیهٔ JPG سفید است و در قالب‌های دیگر ممکن است شفاف باشد. Process All همهٔ تصاویر فهرست را پردازش می‌کند و Process Selected فقط موارد انتخاب‌شده را. Stop درخواست توقف می‌دهد و Refresh پوشه را دوباره بررسی می‌کند.
+
+[tab:Full Image]
+## تصویر کامل
+برای دیدن پیش‌نمایش بزرگ‌تر روی ردیف تصویر دوبار کلیک کنید. با Previous و Next در فهرست فعلی جابه‌جا شوید. Copy Path مسیر فایل را کپی می‌کند و Explorer محل آن را باز می‌کند. تصویر کوچک از اندازهٔ اصلی بزرگ‌تر نمی‌شود.
+
+[tab:Config]
+## پیکربندی
+فهرست پوشه‌های مبدأ و خروجی را با Add...، Remove from list، Use selected و Explorer مدیریت کنید. کیفیت JPG یا WebP را بین ۱ تا ۱۰۰ تنظیم کنید. متن اختیاری meta_text در هر تصویر بندانگشتی جدید نوشته می‌شود. فرادادهٔ قدیمی، شامل EXIF، GPS و نمایه‌های رنگ، حذف می‌شود. تنظیمات در thumb_maker.json کنار فایل Python ذخیره می‌شوند.
+
+[tab:UI Choices]
+## گزینه‌های رابط
+پوسته، تراکم عناصر و اندازهٔ پنجره را انتخاب کنید. Apply + Save تنظیمات ظاهر را ذخیره می‌کند. پنل پیشرفته با نصب ماژول مشترک در دسترس است.
+
+[tab:Gateway]
+## درگاه
+Gateway زبانهٔ اتصال اختیاری است که فقط در صورت وجود کنترل‌کنندهٔ آن نمایش داده می‌شود. ساخت تصویر بندانگشتی به آن وابسته نیست.
+
+[footer]
+## مهم
+نام فایل‌های خروجی با حروف کوچک نوشته می‌شود و برای نام‌های تکراری یک دسته، پسوندی مانند _2 افزوده می‌شود. فایل‌های موجود رد می‌شوند مگر آنکه Overwrite existing روشن باشد؛ پیش از جایگزینی تأیید گرفته می‌شود. فایل مبدأ با خروجی خودش رونویسی نمی‌شود. خلاصهٔ پایانی تعداد فایل‌های ساخته‌شده، ردشده و ناموفق را نشان می‌دهد.
+</p></div><div class="langtext" data-lang="fr" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notes
+Thumb Maker transforme les images d’un dossier source en petites vignettes pour le Web dans un dossier de sortie. Avant le traitement, choisissez les dossiers, la taille, le mode de redimensionnement et le format. Les valeurs initiales sont 50 pixels, conservation des proportions et PNG.
+
+[tab:Images]
+## Images
+Utilisez Browse... pour choisir les dossiers source et de sortie. Sélectionnez Size, Keep aspect ratio, Square (crop) ou Square (pad), puis PNG, JPG ou WEBP. Le premier mode conserve les proportions, le recadrage remplit un carré et l’ajout de marges complète un carré. Les marges JPG sont blanches, celles d’autres formats peuvent être transparentes. Process All traite toutes les images affichées et Process Selected seulement la sélection. Stop demande l’arrêt et Refresh relance l’analyse du dossier.
+
+[tab:Full Image]
+## Image entière
+Double-cliquez sur une ligne pour ouvrir un aperçu agrandi. Previous et Next parcourent la liste actuelle. Copy Path copie le chemin du fichier et Explorer ouvre son emplacement. Les petites images ne sont pas agrandies au-delà de leur taille d’origine.
+
+[tab:Config]
+## Configuration
+Gérez les listes de dossiers source et de sortie avec Add..., Remove from list, Use selected et Explorer. Réglez la qualité JPG ou WebP de 1 à 100. Le texte facultatif meta_text est ajouté à chaque nouvelle vignette. Les métadonnées d’origine, notamment EXIF, GPS et profils colorimétriques, sont supprimées. Les réglages sont conservés dans thumb_maker.json à côté du fichier Python.
+
+[tab:UI Choices]
+## Choix de l’interface
+Choisissez le thème, la densité et les dimensions de la fenêtre. Apply + Save enregistre l’apparence. Le panneau avancé est disponible si le module partagé est installé.
+
+[tab:Gateway]
+## Gateway
+Gateway est un onglet d’intégration facultatif, visible uniquement si son contrôleur est disponible. Il n’est pas nécessaire à la création de vignettes.
+
+[footer]
+## Important
+Les noms des fichiers produits sont en minuscules ; les doublons d’un même lot reçoivent un suffixe comme _2. Les fichiers existants sont ignorés sauf si Overwrite existing est activé, avec confirmation avant remplacement. Un fichier source n’est jamais écrasé par sa propre sortie. Le bilan indique les fichiers créés, ignorés et en échec.
+</p></div><div class="langtext" data-lang="hi" hidden><p style="white-space:pre-wrap">[intro]
+# थंब मेकर — उपयोग नोट्स
+Thumb Maker स्रोत फ़ोल्डर की छवियों को आउटपुट फ़ोल्डर में वेब के लिए छोटे थंबनेल में बदलता है। शुरू करने से पहले फ़ोल्डर, आकार, आकार बदलने की विधि और फ़ॉर्मेट चुनें। शुरुआती सेटिंग 50 पिक्सेल, अनुपात बनाए रखना और PNG है।
+
+[tab:Images]
+## छवियाँ
+Browse... से स्रोत और आउटपुट फ़ोल्डर चुनें। Size, Keep aspect ratio, Square (crop) या Square (pad) और PNG, JPG या WEBP चुनें। अनुपात वाला विकल्प आकृति बचाता है; crop वर्ग भरता है; pad किनारे जोड़ता है। JPG के किनारे सफ़ेद होते हैं, अन्य फ़ॉर्मेट पारदर्शी हो सकते हैं। Process All सभी सूचीबद्ध चित्रों को, Process Selected चुने हुए चित्रों को संसाधित करता है। Stop रोकने का अनुरोध करता है और Refresh दोबारा जाँचता है।
+
+[tab:Full Image]
+## पूरी छवि
+बड़ा पूर्वावलोकन खोलने के लिए किसी चित्र की पंक्ति पर दो बार क्लिक करें। Previous और Next से सूची में जाएँ। Copy Path फ़ाइल का पथ कॉपी करता है और Explorer उसका स्थान खोलता है। छोटी छवियाँ मूल आकार से अधिक बड़ी नहीं की जातीं।
+
+[tab:Config]
+## कॉन्फ़िगरेशन
+Add..., Remove from list, Use selected और Explorer से स्रोत तथा आउटपुट फ़ोल्डरों की सूचियाँ सँभालें। JPG और WebP गुणवत्ता 1 से 100 तक तय करें। वैकल्पिक meta_text नए थंबनेल में लिखा जाता है। पुराना EXIF, GPS और रंग प्रोफ़ाइल डेटा हटा दिया जाता है। सेटिंग Python फ़ाइल के पास thumb_maker.json में रहती हैं।
+
+[tab:UI Choices]
+## इंटरफ़ेस विकल्प
+थीम, घनत्व और विंडो आकार चुनें। Apply + Save से रूप-रंग की सेटिंग सहेजें। साझा मॉड्यूल उपलब्ध होने पर विस्तृत UI Choices पैनल मिलता है।
+
+[tab:Gateway]
+## गेटवे
+Gateway एक वैकल्पिक एकीकरण टैब है, जो उसका नियंत्रक उपलब्ध होने पर ही दिखता है। थंबनेल बनाने के लिए इसकी आवश्यकता नहीं है।
+
+[footer]
+## महत्वपूर्ण
+आउटपुट फ़ाइल नाम छोटे अक्षरों में होते हैं; एक बैच में समान नाम होने पर _2 जैसे प्रत्यय लगते हैं। Overwrite existing सक्षम न हो तो मौजूदा फ़ाइलें छोड़ दी जाती हैं; बदलने से पहले पुष्टि माँगी जाती है। स्रोत फ़ाइल स्वयं के आउटपुट से नहीं बदली जाती। अंत में बनी, छोड़ी और विफल फ़ाइलों का सार मिलता है।
+</p></div><div class="langtext" data-lang="id" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Catatan
+Thumb Maker mengubah gambar dari folder sumber menjadi gambar mini untuk web di folder keluaran. Sebelum memproses, pilih kedua folder, ukuran, metode pengubahan ukuran, dan format. Pengaturan awal adalah 50 piksel, mempertahankan rasio aspek, dan PNG.
+
+[tab:Images]
+## Gambar
+Gunakan Browse... untuk memilih folder sumber dan keluaran. Pilih Size, Keep aspect ratio, Square (crop), atau Square (pad), serta PNG, JPG, atau WEBP. Mode pertama menjaga proporsi, crop memenuhi persegi, dan pad menambahkan tepi. Tepi JPG berwarna putih; format lain dapat transparan. Process All memproses semua gambar dalam daftar, sedangkan Process Selected hanya yang dipilih. Stop meminta proses dihentikan dan Refresh memindai ulang folder.
+
+[tab:Full Image]
+## Gambar penuh
+Klik dua kali baris gambar untuk membuka pratinjau lebih besar. Previous dan Next menelusuri daftar saat ini. Copy Path menyalin lokasi berkas dan Explorer membuka foldernya. Gambar kecil tidak diperbesar melebihi ukuran aslinya.
+
+[tab:Config]
+## Konfigurasi
+Kelola daftar folder sumber dan keluaran menggunakan Add..., Remove from list, Use selected, dan Explorer. Atur kualitas JPG atau WebP dari 1 sampai 100. Kolom meta_text yang opsional ditulis ke setiap gambar mini baru. Metadata asli seperti EXIF, GPS, dan profil warna dihapus. Pengaturan disimpan dalam thumb_maker.json di samping berkas Python.
+
+[tab:UI Choices]
+## Pilihan antarmuka
+Pilih tema, kepadatan, dan ukuran jendela. Apply + Save menyimpan pengaturan tampilan. Panel lanjutan tersedia jika modul bersama terpasang.
+
+[tab:Gateway]
+## Gateway
+Gateway adalah tab integrasi opsional yang hanya muncul jika pengendalinya tersedia. Pembuatan gambar mini tidak memerlukannya.
+
+[footer]
+## Penting
+Nama berkas keluaran menggunakan huruf kecil; nama yang sama dalam satu kelompok mendapat akhiran seperti _2. Berkas yang sudah ada dilewati kecuali Overwrite existing diaktifkan, dan konfirmasi diminta sebelum menimpa. Berkas sumber tidak ditimpa sebagai keluarannya sendiri. Ringkasan akhir menunjukkan jumlah berkas yang dibuat, dilewati, dan gagal.
+</p></div><div class="langtext" data-lang="ja" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — 操作ノート
+Thumb Maker は、元画像フォルダーの画像からウェブ用の小さなサムネイルを作成し、出力フォルダーに保存します。処理前にフォルダー、サイズ、サイズ変更方法、形式を選択します。初期設定は 50 ピクセル、縦横比を維持、PNG です。
+
+[tab:Images]
+## 画像
+Browse... で元画像と出力のフォルダーを選びます。Size、Keep aspect ratio、Square (crop)、Square (pad) のいずれかと、PNG、JPG、WEBP の形式を選択します。縦横比維持は形を保ち、crop は正方形に切り抜き、pad は余白を追加します。JPG の余白は白く、その他の形式では透明にできます。Process All は一覧の全画像、Process Selected は選択画像のみ処理します。Stop は停止を要求し、Refresh は再読み込みします。
+
+[tab:Full Image]
+## 画像全体
+画像の行をダブルクリックすると大きなプレビューが開きます。Previous と Next で現在の一覧を移動できます。Copy Path はファイルパスをコピーし、Explorer は保存場所を開きます。小さな画像は元のサイズ以上に拡大されません。
+
+[tab:Config]
+## 設定
+Add...、Remove from list、Use selected、Explorer で元画像フォルダーと出力フォルダーの一覧を管理します。JPG と WebP の品質は 1～100 で指定できます。任意の meta_text は新しいサムネイルに書き込まれます。EXIF、GPS、色のプロファイルなど元のメタデータは削除されます。設定は Python ファイルと同じ場所の thumb_maker.json に保存されます。
+
+[tab:UI Choices]
+## 画面の設定
+テーマ、表示密度、ウィンドウの大きさを選択します。Apply + Save で外観設定を保存します。共有モジュールがあれば拡張パネルを利用できます。
+
+[tab:Gateway]
+## ゲートウェイ
+Gateway は任意の連携タブで、コントローラーが利用できる場合だけ表示されます。サムネイルの作成には必要ありません。
+
+[footer]
+## 注意
+出力ファイル名は小文字になり、同じ処理内で名前が重なる場合は _2 などが付きます。Overwrite existing を有効にしない限り既存ファイルはスキップされ、上書き時は確認が表示されます。元画像をそれ自身の出力で上書きしません。最後に作成、スキップ、失敗の件数が表示されます。
+</p></div><div class="langtext" data-lang="mr" hidden><p style="white-space:pre-wrap">[intro]
+# थंब मेकर — मार्गदर्शक नोंदी
+Thumb Maker स्रोत फोल्डरमधील प्रतिमांचे वेबकरिता लहान थंबनेल बनवून आउटपुट फोल्डरमध्ये ठेवतो. प्रक्रिया सुरू करण्यापूर्वी फोल्डर, आकार, आकार बदलण्याची पद्धत आणि स्वरूप निवडा. सुरुवातीची मांडणी 50 पिक्सेल, प्रमाण कायम ठेवणे आणि PNG अशी आहे.
+
+[tab:Images]
+## प्रतिमा
+Browse... वापरून स्रोत आणि आउटपुट फोल्डर निवडा. Size, Keep aspect ratio, Square (crop) किंवा Square (pad), तसेच PNG, JPG किंवा WEBP निवडा. पहिला पर्याय प्रमाण जपतो; crop चौकोन भरतो; pad भोवती मोकळी जागा जोडतो. JPG मध्ये कडा पांढऱ्या असतात; इतर स्वरूपांत त्या पारदर्शक असू शकतात. Process All यादीतील सर्व प्रतिमा आणि Process Selected फक्त निवडलेल्या प्रतिमा हाताळतो. Stop थांबण्याची विनंती करतो आणि Refresh फोल्डर पुन्हा तपासतो.
+
+[tab:Full Image]
+## पूर्ण प्रतिमा
+मोठे पूर्वावलोकन पाहण्यासाठी प्रतिमेच्या ओळीवर दोनदा क्लिक करा. Previous आणि Next वापरून सध्याच्या यादीत फिरा. Copy Path फाइलचा मार्ग कॉपी करतो आणि Explorer तिचे ठिकाण उघडतो. लहान प्रतिमा मूळ आकारापेक्षा मोठ्या केल्या जात नाहीत.
+
+[tab:Config]
+## संरचना
+Add..., Remove from list, Use selected आणि Explorer वापरून स्रोत व आउटपुट फोल्डरच्या याद्या व्यवस्थापित करा. JPG आणि WebP गुणवत्ता 1 ते 100 ठेवा. ऐच्छिक meta_text प्रत्येक नवीन थंबनेलमध्ये लिहिला जातो. आधीचा EXIF, GPS आणि रंग प्रोफाइलसह मेटाडेटा काढून टाकला जातो. सेटिंग Python फाइलशेजारी thumb_maker.json मध्ये साठवली जातात.
+
+[tab:UI Choices]
+## इंटरफेस पर्याय
+थीम, घनता आणि विंडोचा आकार निवडा. Apply + Save वापरून दिसण्याची सेटिंग जतन करा. सामायिक मॉड्यूल असल्यास विस्तृत पॅनेल उपलब्ध असतो.
+
+[tab:Gateway]
+## गेटवे
+Gateway हा ऐच्छिक जोडणी टॅब आहे आणि त्याचा कंट्रोलर उपलब्ध असेल तरच दिसतो. थंबनेल तयार करण्यासाठी त्याची गरज नाही.
+
+[footer]
+## महत्त्वाचे
+आउटपुट फाइलची नावे लहान अक्षरांत असतात; एका बॅचमधील सारख्या नावांना _2 सारखा प्रत्यय मिळतो. Overwrite existing सुरू नसेल तर आधीच्या फाइल वगळल्या जातात; बदलापूर्वी पुष्टी घेतली जाते. स्रोत फाइल स्वतःच्या आउटपुटने बदलली जात नाही. शेवटी तयार, वगळलेल्या आणि अयशस्वी फाइलांचा सारांश मिळतो.
+</p></div><div class="langtext" data-lang="pa" hidden><p style="white-space:pre-wrap">[intro]
+# ਥੰਬ ਮੇਕਰ — ਵਰਤੋਂ ਨੋਟਸ
+Thumb Maker ਸਰੋਤ ਫੋਲਡਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਤੋਂ ਵੈੱਬ ਲਈ ਛੋਟੇ ਥੰਬਨੇਲ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਆਉਟਪੁੱਟ ਫੋਲਡਰ ਵਿੱਚ ਰੱਖਦਾ ਹੈ। ਕੰਮ ਤੋਂ ਪਹਿਲਾਂ ਫੋਲਡਰ, ਆਕਾਰ, ਆਕਾਰ ਬਦਲਣ ਦਾ ਢੰਗ ਅਤੇ ਫਾਰਮੈਟ ਚੁਣੋ। ਸ਼ੁਰੂਆਤੀ ਸੈਟਿੰਗ 50 ਪਿਕਸਲ, ਅਨੁਪਾਤ ਬਰਕਰਾਰ ਅਤੇ PNG ਹੈ।
+
+[tab:Images]
+## ਤਸਵੀਰਾਂ
+Browse... ਨਾਲ ਸਰੋਤ ਅਤੇ ਆਉਟਪੁੱਟ ਫੋਲਡਰ ਚੁਣੋ। Size, Keep aspect ratio, Square (crop) ਜਾਂ Square (pad), ਅਤੇ PNG, JPG ਜਾਂ WEBP ਚੁਣੋ। ਪਹਿਲਾ ਢੰਗ ਅਨੁਪਾਤ ਰੱਖਦਾ ਹੈ, crop ਵਰਗ ਭਰਦਾ ਹੈ ਅਤੇ pad ਕਿਨਾਰੇ ਜੋੜਦਾ ਹੈ। JPG ਵਿੱਚ ਕਿਨਾਰੇ ਚਿੱਟੇ ਹੁੰਦੇ ਹਨ; ਹੋਰ ਫਾਰਮੈਟਾਂ ਵਿੱਚ ਪਾਰਦਰਸ਼ੀ ਹੋ ਸਕਦੇ ਹਨ। Process All ਸਾਰੀਆਂ ਸੂਚੀਬੱਧ ਤਸਵੀਰਾਂ ਅਤੇ Process Selected ਸਿਰਫ਼ ਚੁਣੀਆਂ ਤਸਵੀਰਾਂ ਉੱਤੇ ਕੰਮ ਕਰਦਾ ਹੈ। Stop ਰੋਕਣ ਦੀ ਬੇਨਤੀ ਕਰਦਾ ਹੈ, Refresh ਮੁੜ ਜਾਂਚਦਾ ਹੈ।
+
+[tab:Full Image]
+## ਪੂਰੀ ਤਸਵੀਰ
+ਵੱਡੀ ਝਲਕ ਲਈ ਤਸਵੀਰ ਦੀ ਕਤਾਰ ਉੱਤੇ ਦੋ ਵਾਰ ਕਲਿੱਕ ਕਰੋ। Previous ਅਤੇ Next ਨਾਲ ਮੌਜੂਦਾ ਸੂਚੀ ਵਿੱਚ ਜਾਓ। Copy Path ਫਾਈਲ ਦਾ ਰਸਤਾ ਕਾਪੀ ਕਰਦਾ ਹੈ ਅਤੇ Explorer ਉਸ ਦਾ ਸਥਾਨ ਖੋਲ੍ਹਦਾ ਹੈ। ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਮੂਲ ਆਕਾਰ ਤੋਂ ਵੱਧ ਨਹੀਂ ਵਧਾਈਆਂ ਜਾਂਦੀਆਂ।
+
+[tab:Config]
+## ਸੰਰਚਨਾ
+Add..., Remove from list, Use selected ਅਤੇ Explorer ਨਾਲ ਸਰੋਤ ਅਤੇ ਆਉਟਪੁੱਟ ਫੋਲਡਰਾਂ ਦੀਆਂ ਸੂਚੀਆਂ ਸੰਭਾਲੋ। JPG ਅਤੇ WebP ਗੁਣਵੱਤਾ 1 ਤੋਂ 100 ਤੱਕ ਰੱਖੋ। ਵਿਕਲਪਿਕ meta_text ਹਰ ਨਵੇਂ ਥੰਬਨੇਲ ਵਿੱਚ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਪੁਰਾਣਾ EXIF, GPS ਅਤੇ ਰੰਗ ਪ੍ਰੋਫਾਈਲ ਸਮੇਤ ਮੈਟਾਡਾਟਾ ਹਟਾਇਆ ਜਾਂਦਾ ਹੈ। ਸੈਟਿੰਗਾਂ Python ਫਾਈਲ ਦੇ ਨਾਲ thumb_maker.json ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ।
+
+[tab:UI Choices]
+## ਇੰਟਰਫੇਸ ਚੋਣਾਂ
+ਥੀਮ, ਘਣਤਾ ਅਤੇ ਵਿੰਡੋ ਦਾ ਆਕਾਰ ਚੁਣੋ। Apply + Save ਦਿੱਖ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲਦਾ ਹੈ। ਸਾਂਝਾ ਮੋਡੀਊਲ ਹੋਣ ਤੇ ਵਧੇਰੇ ਵਿਕਲਪ ਦਿਸਦੇ ਹਨ।
+
+[tab:Gateway]
+## ਗੇਟਵੇ
+Gateway ਇੱਕ ਵਿਕਲਪਿਕ ਜੋੜ ਟੈਬ ਹੈ ਜੋ ਕੰਟਰੋਲਰ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਹੀ ਦਿਸਦੀ ਹੈ। ਥੰਬਨੇਲ ਬਣਾਉਣ ਲਈ ਇਸ ਦੀ ਲੋੜ ਨਹੀਂ।
+
+[footer]
+## ਮਹੱਤਵਪੂਰਨ
+ਆਉਟਪੁੱਟ ਫਾਈਲਾਂ ਦੇ ਨਾਂ ਛੋਟੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੁੰਦੇ ਹਨ; ਇੱਕ ਬੈਚ ਵਿੱਚ ਇੱਕੋ ਨਾਂ ਹੋਣ ਤੇ _2 ਵਰਗਾ ਪਿਛੇਤਰ ਲੱਗਦਾ ਹੈ। Overwrite existing ਚਾਲੂ ਨਾ ਹੋਵੇ ਤਾਂ ਮੌਜੂਦਾ ਫਾਈਲਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ; ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਲਈ ਜਾਂਦੀ ਹੈ। ਸਰੋਤ ਫਾਈਲ ਆਪਣੇ ਹੀ ਆਉਟਪੁੱਟ ਨਾਲ ਨਹੀਂ ਬਦਲੀ ਜਾਂਦੀ। ਅੰਤ ਵਿੱਚ ਬਣੀਆਂ, ਛੱਡੀਆਂ ਅਤੇ ਨਾਕਾਮ ਫਾਈਲਾਂ ਦਾ ਸਾਰ ਦਿਖਦਾ ਹੈ।
+</p></div><div class="langtext" data-lang="pt" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notas
+O Thumb Maker transforma imagens de uma pasta de origem em miniaturas pequenas para a Web, gravadas numa pasta de saída. Antes de processar, escolha as pastas, o tamanho, o modo de redimensionamento e o formato. Os valores iniciais são 50 píxeis, manter a proporção e PNG.
+
+[tab:Images]
+## Imagens
+Use Browse... para escolher as pastas de origem e de saída. Selecione Size, Keep aspect ratio, Square (crop) ou Square (pad) e PNG, JPG ou WEBP. O primeiro modo mantém a proporção; o recorte preenche um quadrado; o preenchimento adiciona margens. As margens JPG são brancas; noutros formatos podem ser transparentes. Process All processa todas as imagens listadas e Process Selected apenas as selecionadas. Stop solicita a paragem e Refresh volta a analisar a pasta.
+
+[tab:Full Image]
+## Imagem completa
+Clique duas vezes numa linha para abrir uma pré-visualização maior. Previous e Next percorrem a lista atual. Copy Path copia o caminho e Explorer abre a localização do ficheiro. As imagens pequenas não são ampliadas além do tamanho original.
+
+[tab:Config]
+## Configuração
+Gira as listas reutilizáveis de pastas com Add..., Remove from list, Use selected e Explorer. Ajuste a qualidade JPG ou WebP entre 1 e 100. O campo opcional meta_text é escrito em cada miniatura nova. Os metadados originais, incluindo EXIF, GPS e perfis de cor, são removidos. As definições ficam no ficheiro thumb_maker.json junto ao ficheiro Python.
+
+[tab:UI Choices]
+## Opções da interface
+Escolha o tema, a densidade e o tamanho da janela. Apply + Save guarda as definições visuais. O painel expandido fica disponível quando o módulo partilhado está instalado.
+
+[tab:Gateway]
+## Gateway
+Gateway é um separador de integração opcional, mostrado apenas quando existe o respetivo controlador. Não é necessário para criar miniaturas.
+
+[footer]
+## Importante
+Os nomes dos ficheiros de saída são escritos em minúsculas; os duplicados no mesmo lote recebem sufixos como _2. Os ficheiros existentes são ignorados, salvo quando Overwrite existing está ativado, com confirmação antes de substituir. Um ficheiro de origem não é substituído pelo seu próprio destino. O resumo final mostra ficheiros criados, ignorados e falhados.
+</p></div><div class="langtext" data-lang="ru" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Справка
+Thumb Maker преобразует изображения из исходной папки в небольшие веб-миниатюры, сохраняемые в папке вывода. Перед обработкой выберите папки, размер, режим изменения размера и формат. По умолчанию: 50 пикселей, сохранение пропорций и PNG.
+
+[tab:Images]
+## Изображения
+Кнопка Browse... позволяет выбрать исходную и выходную папки. Укажите Size, режим Keep aspect ratio, Square (crop) или Square (pad), а также PNG, JPG или WEBP. Первый режим сохраняет пропорции, обрезка заполняет квадрат, добавление полей создаёт отступы. Поля JPG белые, в других форматах они могут быть прозрачными. Process All обрабатывает все показанные изображения, Process Selected — только выделенные. Stop запрашивает остановку, Refresh повторно сканирует папку.
+
+[tab:Full Image]
+## Полное изображение
+Дважды щёлкните по строке изображения, чтобы открыть увеличенный просмотр. Previous и Next переключают файлы текущего списка. Copy Path копирует путь, Explorer открывает расположение файла. Маленькие изображения не увеличиваются сверх исходного размера.
+
+[tab:Config]
+## Настройка
+Управляйте списками исходных и выходных папок через Add..., Remove from list, Use selected и Explorer. Установите качество JPG или WebP от 1 до 100. Необязательный meta_text записывается в каждую новую миниатюру. Исходные метаданные, включая EXIF, GPS и цветовые профили, удаляются. Настройки хранятся в thumb_maker.json рядом с файлом Python.
+
+[tab:UI Choices]
+## Параметры интерфейса
+Выберите тему, плотность элементов и размер окна. Apply + Save сохраняет оформление. Расширенная панель доступна при установленном общем модуле.
+
+[tab:Gateway]
+## Gateway
+Gateway — необязательная вкладка интеграции, которая показывается только при наличии контроллера. Создание миниатюр от неё не зависит.
+
+[footer]
+## Важно
+Имена выходных файлов приводятся к нижнему регистру; повторы в одной партии получают суффикс вроде _2. Существующие файлы пропускаются, если не включён Overwrite existing; перед заменой запрашивается подтверждение. Исходный файл не перезаписывается собственной миниатюрой. В сводке указано число созданных, пропущенных и неудачных файлов.
+</p></div><div class="langtext" data-lang="sw" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Maelezo
+Thumb Maker hubadilisha picha za folda ya chanzo kuwa vijipicha vya tovuti katika folda ya matokeo. Kabla ya kuanza, chagua folda, ukubwa, njia ya kubadili ukubwa na aina ya faili. Mipangilio ya mwanzo ni pikseli 50, kuhifadhi uwiano wa picha na PNG.
+
+[tab:Images]
+## Picha
+Tumia Browse... kuchagua folda za chanzo na matokeo. Chagua Size, Keep aspect ratio, Square (crop) au Square (pad), pamoja na PNG, JPG au WEBP. Njia ya kwanza huhifadhi uwiano; crop hujaza mraba; pad huongeza nafasi pembeni. Nafasi za JPG ni nyeupe, lakini katika aina nyingine zinaweza kuwa wazi. Process All huchakata picha zote zilizoorodheshwa na Process Selected huchakata zilizochaguliwa tu. Stop huomba kusimamisha kazi na Refresh hukagua folda tena.
+
+[tab:Full Image]
+## Picha kamili
+Bofya mara mbili mstari wa picha ili kuona hakikisho kubwa. Previous na Next hupitia orodha ya sasa. Copy Path hunakili njia ya faili na Explorer hufungua mahali pake. Picha ndogo hazikuzwi zaidi ya ukubwa wake wa awali.
+
+[tab:Config]
+## Mipangilio
+Simamia orodha za folda za chanzo na matokeo kwa Add..., Remove from list, Use selected na Explorer. Weka ubora wa JPG au WebP kati ya 1 na 100. Maandishi ya hiari ya meta_text huandikwa katika kila kijipicha kipya. Metadata ya zamani, ikiwemo EXIF, GPS na wasifu wa rangi, huondolewa. Mipangilio huhifadhiwa kwenye thumb_maker.json karibu na faili ya Python.
+
+[tab:UI Choices]
+## Chaguo za mwonekano
+Chagua mandhari, msongamano wa vipengele na ukubwa wa dirisha. Apply + Save huhifadhi mipangilio ya mwonekano. Paneli pana hupatikana iwapo moduli ya pamoja imesakinishwa.
+
+[tab:Gateway]
+## Gateway
+Gateway ni kichupo cha ziada cha kuunganisha programu, kinachoonekana tu ikiwa kidhibiti chake kinapatikana. Kutengeneza vijipicha hakukitegemei.
+
+[footer]
+## Muhimu
+Majina ya faili za matokeo hutumia herufi ndogo; majina yanayojirudia katika kundi hupata kiambishi kama _2. Faili zilizopo hurukwa isipokuwa Overwrite existing imewashwa, kisha uthibitisho huombwa kabla ya kubadilisha. Faili ya chanzo haibadilishwi na matokeo yake yenyewe. Muhtasari wa mwisho huonyesha zilizotengenezwa, zilizorukwa na zilizoshindikana.
+</p></div><div class="langtext" data-lang="te" hidden><p style="white-space:pre-wrap">[intro]
+# థంబ్ మేకర్ — సూచనలు
+Thumb Maker మూల ఫోల్డర్‌లోని చిత్రాలను వెబ్‌కు అనువైన చిన్న థంబ్‌నెయిల్స్‌గా మార్చి అవుట్‌పుట్ ఫోల్డర్‌లో నిల్వ చేస్తుంది. ప్రారంభించే ముందు ఫోల్డర్లు, పరిమాణం, పరిమాణం మార్చే విధానం, ఫార్మాట్ ఎంచుకోండి. ప్రారంభ అమరిక 50 పిక్సెల్లు, నిష్పత్తి కొనసాగించడం, PNG.
+
+[tab:Images]
+## చిత్రాలు
+Browse... ద్వారా మూల, అవుట్‌పుట్ ఫోల్డర్లను ఎంచుకోండి. Size, Keep aspect ratio, Square (crop) లేదా Square (pad), అలాగే PNG, JPG లేదా WEBP ఎంచుకోండి. మొదటి విధానం నిష్పత్తిని కాపాడుతుంది; crop చతురస్రాన్ని నింపుతుంది; pad అంచులను జోడిస్తుంది. JPG అంచులు తెల్లగా ఉంటాయి; ఇతర ఫార్మాట్లలో పారదర్శకంగా ఉండవచ్చు. Process All జాబితాలోని అన్ని చిత్రాలను, Process Selected ఎంపిక చేసిన వాటినే ప్రాసెస్ చేస్తుంది. Stop ఆపమని కోరుతుంది; Refresh ఫోల్డర్‌ను మళ్లీ పరిశీలిస్తుంది.
+
+[tab:Full Image]
+## పూర్తి చిత్రం
+పెద్ద ప్రివ్యూ కోసం చిత్ర వరుసపై రెండుసార్లు క్లిక్ చేయండి. Previous, Next ద్వారా ప్రస్తుత జాబితాలో కదలండి. Copy Path ఫైల్ పథాన్ని కాపీ చేస్తుంది; Explorer ఫైల్ ఉన్న ప్రదేశాన్ని తెరుస్తుంది. చిన్న చిత్రాలను అసలు పరిమాణానికి మించి పెద్దవి చేయరు.
+
+[tab:Config]
+## కాన్ఫిగరేషన్
+Add..., Remove from list, Use selected, Explorer ద్వారా మూల, అవుట్‌పుట్ ఫోల్డర్ల జాబితాలను నిర్వహించండి. JPG, WebP నాణ్యతను 1 నుండి 100 వరకు సెట్ చేయండి. ఐచ్ఛిక meta_text ప్రతి కొత్త థంబ్‌నెయిల్‌లో రాయబడుతుంది. EXIF, GPS, రంగు ప్రొఫైల్‌లతో సహా పాత మెటాడేటా తొలగించబడుతుంది. అమరికలు Python ఫైల్ పక్కన thumb_maker.json లో నిల్వ అవుతాయి.
+
+[tab:UI Choices]
+## ఇంటర్‌ఫేస్ ఎంపికలు
+థీమ్, అంశాల సాంద్రత, విండో పరిమాణాన్ని ఎంచుకోండి. Apply + Save రూపం అమరికలను సేవ్ చేస్తుంది. పంచుకున్న మాడ్యూల్ ఉంటే విస్తృత ప్యానెల్ అందుబాటులో ఉంటుంది.
+
+[tab:Gateway]
+## గేట్‌వే
+Gateway ఒక ఐచ్ఛిక అనుసంధాన ట్యాబ్; దాని కంట్రోలర్ ఉన్నప్పుడే కనిపిస్తుంది. థంబ్‌నెయిల్స్ తయారీకి ఇది అవసరం లేదు.
+
+[footer]
+## ముఖ్యమైనది
+అవుట్‌పుట్ ఫైల్ పేర్లు చిన్న ఆంగ్ల అక్షరాలలో ఉంటాయి; ఒకే బ్యాచ్‌లో ఒకే పేర్లు ఉంటే _2 వంటి ప్రత్యయం వస్తుంది. Overwrite existing ప్రారంభించకపోతే ఉన్న ఫైళ్లను దాటవేస్తుంది; మార్చేముందు నిర్ధారణ అడుగుతుంది. మూల ఫైల్‌ను దాని స్వంత అవుట్‌పుట్‌తో ఓవర్‌రైట్ చేయరు. చివరలో రూపొందించిన, దాటవేసిన, విఫలమైన ఫైళ్ల సారాంశం కనిపిస్తుంది.
+</p></div><div class="langtext" data-lang="tr" hidden><p style="white-space:pre-wrap">[intro]
+# Thumb Maker — Notlar
+Thumb Maker, kaynak klasördeki resimlerden web için küçük önizlemeler oluşturur ve bunları çıktı klasörüne kaydeder. İşlemden önce klasörleri, boyutu, yeniden boyutlandırma yöntemini ve biçimi seçin. Başlangıç ayarları 50 piksel, en boy oranını koruma ve PNG biçimidir.
+
+[tab:Images]
+## Resimler
+Kaynak ve çıktı klasörlerini Browse... ile seçin. Size, Keep aspect ratio, Square (crop) veya Square (pad) seçeneklerinden birini ve PNG, JPG veya WEBP biçimini belirleyin. İlk seçenek oranı korur, kırpma kareyi doldurur, kenar ekleme kare çevresinde boşluk bırakır. JPG kenarları beyazdır; diğer biçimlerde saydam olabilir. Process All listelenen bütün resimleri, Process Selected yalnızca seçilenleri işler. Stop durdurma isteği gönderir ve Refresh klasörü yeniden tarar.
+
+[tab:Full Image]
+## Tam resim
+Daha büyük önizleme için resim satırına çift tıklayın. Previous ve Next mevcut listede gezinir. Copy Path dosya yolunu kopyalar, Explorer dosyanın konumunu açar. Küçük resimler özgün boyutlarının üzerine büyütülmez.
+
+[tab:Config]
+## Yapılandırma
+Kaynak ve çıktı klasörü listelerini Add..., Remove from list, Use selected ve Explorer ile yönetin. JPG veya WebP kalitesini 1 ile 100 arasında ayarlayın. İsteğe bağlı meta_text her yeni küçük resme yazılır. EXIF, GPS ve renk profilleri dahil eski meta veriler kaldırılır. Ayarlar Python dosyasının yanındaki thumb_maker.json dosyasında tutulur.
+
+[tab:UI Choices]
+## Arayüz seçenekleri
+Temayı, öğe yoğunluğunu ve pencere boyutunu seçin. Apply + Save görünüm ayarlarını kaydeder. Paylaşılan modül yüklüyse genişletilmiş panel kullanılabilir.
+
+[tab:Gateway]
+## Gateway
+Gateway isteğe bağlı bir bütünleştirme sekmesidir; yalnızca denetleyicisi varsa görünür. Küçük resim oluşturmak için gerekli değildir.
+
+[footer]
+## Önemli
+Çıktı dosya adları küçük harfle yazılır; aynı toplu işlemde yinelenen adlara _2 gibi ekler getirilir. Overwrite existing açık değilse var olan dosyalar atlanır; üzerine yazmadan önce onay istenir. Kaynak dosya kendi çıktısıyla değiştirilmez. Son özet oluşturulan, atlanan ve başarısız dosyaları gösterir.
+</p></div><div class="langtext" data-lang="ur" hidden><p style="white-space:pre-wrap">[intro]
+# تھمب میکر — رہنمائی
+Thumb Maker ماخذ فولڈر کی تصاویر کو ویب کے لیے چھوٹی تصاویر میں بدل کر آؤٹ پٹ فولڈر میں محفوظ کرتا ہے۔ کام شروع کرنے سے پہلے فولڈر، سائز، سائز بدلنے کا طریقہ اور فارمیٹ منتخب کریں۔ ابتدائی ترتیبات 50 پکسل، تناسب برقرار رکھنا اور PNG ہیں۔
+
+[tab:Images]
+## تصاویر
+Browse... سے ماخذ اور آؤٹ پٹ فولڈر منتخب کریں۔ Size، Keep aspect ratio، Square (crop) یا Square (pad) اور PNG، JPG یا WEBP منتخب کریں۔ پہلا طریقہ تناسب برقرار رکھتا ہے، crop مربع بھرتا ہے اور pad کنارے شامل کرتا ہے۔ JPG کے کنارے سفید اور دوسرے فارمیٹس میں شفاف ہو سکتے ہیں۔ Process All تمام درج تصاویر اور Process Selected صرف منتخب تصاویر پر عمل کرتا ہے۔ Stop رکنے کی درخواست کرتا ہے اور Refresh فولڈر دوبارہ جانچتا ہے۔
+
+[tab:Full Image]
+## مکمل تصویر
+بڑا پیش نظارہ کھولنے کے لیے تصویر کی سطر پر دو بار کلک کریں۔ Previous اور Next سے موجودہ فہرست میں حرکت کریں۔ Copy Path فائل کا راستہ نقل کرتا ہے اور Explorer اس کا مقام کھولتا ہے۔ چھوٹی تصاویر کو اصل سائز سے زیادہ بڑا نہیں کیا جاتا۔
+
+[tab:Config]
+## ترتیب
+Add...، Remove from list، Use selected اور Explorer سے ماخذ اور آؤٹ پٹ فولڈروں کی فہرست سنبھالیں۔ JPG اور WebP کا معیار 1 سے 100 تک رکھیں۔ اختیاری meta_text ہر نئی چھوٹی تصویر میں لکھا جاتا ہے۔ پچھلا EXIF، GPS اور رنگوں کی پروفائل سمیت میٹا ڈیٹا حذف کر دیا جاتا ہے۔ ترتیبات Python فائل کے ساتھ thumb_maker.json میں محفوظ ہوتی ہیں۔
+
+[tab:UI Choices]
+## انٹرفیس کے انتخاب
+تھیم، کثافت اور ونڈو کا سائز منتخب کریں۔ Apply + Save ظاہری ترتیبات محفوظ کرتا ہے۔ مشترکہ ماڈیول نصب ہو تو مکمل پینل دستیاب ہوتا ہے۔
+
+[tab:Gateway]
+## گیٹ وے
+Gateway ایک اختیاری مربوط ٹیب ہے جو کنٹرولر دستیاب ہونے پر ہی نظر آتا ہے۔ چھوٹی تصاویر بنانے کے لیے اس کی ضرورت نہیں۔
+
+[footer]
+## اہم
+آؤٹ پٹ فائلوں کے نام چھوٹے حروف میں ہوتے ہیں؛ ایک ہی بیچ میں ملتے جلتے ناموں کے ساتھ _2 جیسے لاحقے لگتے ہیں۔ Overwrite existing بند ہو تو موجودہ فائلیں چھوڑ دی جاتی ہیں؛ بدلنے سے پہلے تصدیق لی جاتی ہے۔ ماخذ فائل کو اس کے اپنے آؤٹ پٹ سے تبدیل نہیں کیا جاتا۔ آخر میں بننے، چھوٹنے اور ناکام فائلوں کا خلاصہ آتا ہے۔
+</p></div><div class="langtext" data-lang="zh" hidden><p style="white-space:pre-wrap">[intro]
+# 缩略图制作器 — 使用说明
+Thumb Maker 可将源文件夹中的图片转换为输出文件夹中的网页缩略图。处理前请选择源文件夹、输出文件夹、尺寸、缩放模式和格式。初始设置为 50 像素、保持宽高比和 PNG。
+
+[tab:Images]
+## 图片
+使用 Browse... 选择源文件夹和输出文件夹。选择 Size、Keep aspect ratio（保持比例）、Square (crop)（裁剪成正方形）或 Square (pad)（留边成正方形），以及 PNG、JPG 或 WEBP。裁剪会填满正方形，留边会增加空白；JPG 留白为白色，其他格式可透明。Process All 处理全部列出的图片，Process Selected 只处理选中项，Stop 请求停止，Refresh 重新扫描。
+
+[tab:Full Image]
+## 完整图片
+双击图片行可打开较大的预览。Previous 和 Next 可浏览当前列表。Copy Path 复制文件路径，Explorer 打开文件所在位置。小图片不会被放大超过原始尺寸。
+
+[tab:Config]
+## 配置
+使用 Add...、Remove from list、Use selected 和 Explorer 管理可重复使用的源文件夹和输出文件夹列表。JPG 与 WebP 品质可设为 1 至 100。可选的 meta_text 会写入新缩略图。原有 EXIF、GPS 和色彩配置等元数据会被删除。设置保存在 Python 文件旁的 thumb_maker.json 中。
+
+[tab:UI Choices]
+## 界面选项
+选择主题、界面密度和窗口大小。Apply + Save 保存外观设置。安装共享模块后可使用完整的 UI Choices 面板。
+
+[tab:Gateway]
+## 网关
+Gateway 为可选集成标签页，只有控制器可用时才显示。制作缩略图不需要 Gateway。
+
+[footer]
+## 注意事项
+输出文件名统一使用小写；同一批次重名时会添加 _2 等后缀。除非启用 Overwrite existing，否则跳过现有文件；覆盖前会要求确认。源文件不会作为自身的输出被覆盖。结束摘要会显示新建、跳过及失败的文件数。
+</p></div></div>
+  </section>
+  
+  <section class="panel" id="features"><h2>Features</h2><div id="features-body"><p>Features not supplied.</p></div></section>
+  
+  <section class="panel" id="primary-poster"><h2>Primary poster</h2><div class="posters"><a href="images/poster-cpc-image-thumb-maker-poster.webp"><img src="images/poster-cpc-image-thumb-maker-poster.webp" alt="Primary poster" loading="lazy"></a></div></section>
+  <section class="panel" id="posters"><h2>Posters (2)</h2><div class="posters"><a href="images/poster-cpc-image-thumb-maker-poster.webp"><img src="images/poster-cpc-image-thumb-maker-poster.webp" alt="cpc_image_thumb_maker_poster.webp" loading="lazy"></a><a href="images/005-cpc-image-thumb-maker-poster2.webp"><img src="images/005-cpc-image-thumb-maker-poster2.webp" alt="cpc_image_thumb_maker_poster2.webp" loading="lazy"></a></div></section>
+  <section class="panel" id="repository-files"><h2>Repository files</h2><section class="panel"><h2>Additional HTML pages (3)</h2><ul><li><a href="files/cpc_image_thumb_maker-brochure.htm">cpc_image_thumb_maker-brochure.htm</a> (766,411 bytes)</li><li><a href="files/depth_lifter_learning_page.html">depth_lifter_learning_page.html</a> (4,346,458 bytes)</li><li><a href="files/learn.htm">learn.htm</a> (6,741,155 bytes)</li></ul></section><section class="panel"><h2>Report indexes (1)</h2><ul><li><a href="files/depth_lifter_reports/index.html">depth_lifter_reports</a> (17 files)</li></ul></section></section>
+</main>
+</div>
+<footer class="footer" id="connect"><div class="wrap"><div class="footer-top"><div>
+<img class="footer-brand-logo" src="images/logo-logo.png" alt="" width="78" height="78">
+<p class="kicker">Keep exploring</p><h2>There is always another door.</h2>
+<p>Mr Bmulti is the creative and educational work of Christopher Patrick Cotton, bringing songs, learning resources, science, software, art, and questions together.</p>
+<p>Most importantly: keep the curiosity, and keep asking for evidence.</p>
+<p class="funding-note"><strong>Funding is very welcome, as I am a tourist on this planet.</strong> With funding to bring in some assistance, there will be 1,000 songs, more than 20 books, a peer-to-peer sharing app for media, and many more public applications and fun learning resources.</p>
+<div class="support-art"><img alt="Colourful illustrated record artwork about supporting music and creativity" loading="lazy" src="data:image/webp;base64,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"><span>Every contribution helps more songs, books and learning tools reach new people.</span></div>
+</div>
+<nav class="footer-links" aria-label="Projects, contact and funding">
+<a href="https://mrbmulti.com" rel="noopener noreferrer" target="_blank">Stories Songs Explorer<span>mrbmulti.com ↗</span></a>
+<a href="https://bmulti.github.io/portfolio/" rel="noopener noreferrer" target="_blank">Python AI Framework and Sample Applications<span>bmulti.github.io/portfolio ↗</span></a>
+<a href="https://oncotton.github.io/index/" rel="noopener noreferrer" target="_blank">Golang and JavaScript Shares<span>oncotton.github.io/index ↗</span></a>
+<a href="https://mrbmullti.github.io/index/" rel="noopener noreferrer" target="_blank">Gateway and few Wild ideas<span>mrbmullti.github.io/index ↗</span></a>
+<a href="https://x.com/Trumpocene" rel="noopener noreferrer" target="_blank">@Trumpocene<span>On X ↗</span></a>
+<a href="mailto:bmulti@gmail.com">Send an email<span>bmulti@gmail.com ↗</span></a>
+<a class="support-link" href="https://buymeacoffee.com/bmutli" rel="noopener noreferrer" target="_blank">Buy Me a Coffee<span>Support the learning projects ↗</span></a>
+<a class="support-link" href="https://www.paypal.com/ncp/payment/YTNE39LWA4WMN" rel="noopener noreferrer" target="_blank">PayPal<span>Contribute to future resources ↗</span></a>
+</nav></div>
+<div class="footer-bottom"><span>© <span id="footer-year"></span> Christopher Patrick Cotton · Mr Bmulti · A little museum of ideas</span><a href="#top">Back to the top ↑</a></div></div></footer>
+<dialog id="viewer" aria-label="Poster viewer">
+  <div class="v-bar"><strong id="v-title">Poster</strong>
+    <button type="button" id="v-out" aria-label="Zoom out">−</button><button type="button" id="v-fit">Fit</button><button type="button" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" class="close" id="v-close">Close ✕</button></div>
+  <div class="v-stage" id="v-stage"><a id="v-link" href="#" title="Open the repository index"><img id="v-img" alt="" src="data:,"></a></div>
+  <div class="v-hint">Click the poster to open its repository index · Esc or click outside to close · + − or Control and mouse wheel to zoom</div>
+</dialog>
+<script>
+
+var footerYear=document.getElementById("footer-year");
+if(footerYear&&!/^\d{4}$/.test(footerYear.textContent.trim()))footerYear.textContent=new Date().getFullYear();
+
+(function(){
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.from((r||document).querySelectorAll(s));};
+/* interface words follow the selected language; the documentation text itself comes from the language files */
+var T={
+"en":{menu:"Menu",close:"Close",lang:"Language",step:"Step {n} of {t}",steps:"{t} steps",min:"{m} min read",zoom:"Tap a screenshot to enlarge",next:"Next",prev:"Previous",onpage:"On this page",more:"More pages",start:"Start the tour"},
+"ceb":{menu:"Menu",close:"Isira",lang:"Pinulongan",step:"Lakang {n} sa {t}",steps:"{t} ka lakang",min:"{m} min nga basahon",zoom:"Pindota ang screenshot aron mapadako",next:"Sunod",prev:"Nauna",onpage:"Niining panid",more:"Dugang mga panid",start:"Sugdi ang tour"},
+"de":{menu:"Menü",close:"Schließen",lang:"Sprache",step:"Schritt {n} von {t}",steps:"{t} Schritte",min:"{m} Min. Lesezeit",zoom:"Screenshot antippen zum Vergrößern",next:"Weiter",prev:"Zurück",onpage:"Auf dieser Seite",more:"Weitere Seiten",start:"Tour starten"},
+"es":{menu:"Menú",close:"Cerrar",lang:"Idioma",step:"Paso {n} de {t}",steps:"{t} pasos",min:"{m} min de lectura",zoom:"Toca una captura para ampliarla",next:"Siguiente",prev:"Anterior",onpage:"En esta página",more:"Más páginas",start:"Empezar el recorrido"},
+"fr":{menu:"Menu",close:"Fermer",lang:"Langue",step:"Étape {n} sur {t}",steps:"{t} étapes",min:"{m} min de lecture",zoom:"Touchez une capture pour l’agrandir",next:"Suivant",prev:"Précédent",onpage:"Sur cette page",more:"Autres pages",start:"Commencer la visite"},
+"id":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} dari {t}",steps:"{t} langkah",min:"{m} mnt baca",zoom:"Ketuk tangkapan layar untuk memperbesar",next:"Berikutnya",prev:"Sebelumnya",onpage:"Di halaman ini",more:"Halaman lain",start:"Mulai tur"},
+"it":{menu:"Menu",close:"Chiudi",lang:"Lingua",step:"Passo {n} di {t}",steps:"{t} passi",min:"{m} min di lettura",zoom:"Tocca uno screenshot per ingrandirlo",next:"Avanti",prev:"Indietro",onpage:"In questa pagina",more:"Altre pagine",start:"Inizia il tour"},
+"ja":{menu:"メニュー",close:"閉じる",lang:"言語",step:"ステップ {n} / {t}",steps:"{t} ステップ",min:"読了目安 {m} 分",zoom:"スクリーンショットをタップすると拡大します",next:"次へ",prev:"前へ",onpage:"このページの内容",more:"その他のページ",start:"ツアーを始める"},
+"ko":{menu:"메뉴",close:"닫기",lang:"언어",step:"{t}단계 중 {n}단계",steps:"{t}단계",min:"읽는 시간 {m}분",zoom:"스크린샷을 누르면 확대됩니다",next:"다음",prev:"이전",onpage:"이 페이지 목차",more:"다른 페이지",start:"둘러보기 시작"},
+"ms":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} daripada {t}",steps:"{t} langkah",min:"{m} min bacaan",zoom:"Ketik tangkapan skrin untuk membesarkan",next:"Seterusnya",prev:"Sebelumnya",onpage:"Pada halaman ini",more:"Halaman lain",start:"Mulakan lawatan"},
+"nl":{menu:"Menu",close:"Sluiten",lang:"Taal",step:"Stap {n} van {t}",steps:"{t} stappen",min:"{m} min leestijd",zoom:"Tik op een schermafbeelding om te vergroten",next:"Volgende",prev:"Vorige",onpage:"Op deze pagina",more:"Andere pagina’s",start:"Start de rondleiding"},
+"pt":{menu:"Menu",close:"Fechar",lang:"Idioma",step:"Passo {n} de {t}",steps:"{t} passos",min:"{m} min de leitura",zoom:"Toque numa captura para ampliar",next:"Seguinte",prev:"Anterior",onpage:"Nesta página",more:"Outras páginas",start:"Iniciar o percurso"},
+"ru":{menu:"Меню",close:"Закрыть",lang:"Язык",step:"Шаг {n} из {t}",steps:"Шагов: {t}",min:"{m} мин чтения",zoom:"Нажмите на скриншот, чтобы увеличить",next:"Далее",prev:"Назад",onpage:"На этой странице",more:"Другие страницы",start:"Начать обзор"},
+"zh":{menu:"菜单",close:"关闭",lang:"语言",step:"第 {n} 步，共 {t} 步",steps:"共 {t} 步",min:"阅读约 {m} 分钟",zoom:"点击截图可放大",next:"下一步",prev:"上一步",onpage:"本页内容",more:"更多页面",start:"开始导览"}
+};
+T["es-mx"]=T.es;
+var sel=document.getElementById("doclang"),sel2=null,storageKey="mrbmulti.documentation.language";
+function code(){var v=String((sel&&sel.value)||document.documentElement.lang||"en").toLowerCase().replace("_","-");return T[v]?v:(T[v.split("-")[0]]?v.split("-")[0]:"en");}
+function t(k,o){var s=(T[code()]||T.en)[k]||T.en[k]||"";if(o)for(var x in o)s=s.replace("{"+x+"}",o[x]);return s;}
+function i18n(){$$("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i);});$$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.ia));});}
+function normal(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/\b(tab|screenshot|screen)\b/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+
+/* screenshots come from the gallery list, which stays at the end of the page */
+var shots=$$("#screenshots .gallery figure").map(function(f){var im=f.querySelector("img"),st=f.querySelector("strong"),cp=f.querySelector("figcaption");var title=st?st.textContent.trim():(im?im.alt:"");
+  return {src:im?im.getAttribute("src"):"",alt:im?im.alt:title,title:title,cap:cp?cp.textContent.replace(title,"").trim():"",key:normal(title)};});
+function find(name,used){if(!name)return -1;var i;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)return i;
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))return i;}
+  return -1;}
+function findAll(name,used){var r=[],i;if(!name)return r;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)r.push(i);
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(r.indexOf(i)<0&&!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))r.push(i);}
+  return r;}
+function makeShot(s){var f=document.createElement("figure");f.className="shot";
+  var bar=document.createElement("div");bar.className="bar";bar.innerHTML="<i></i><i></i><i></i>";var sp=document.createElement("span");sp.textContent=s.title;bar.appendChild(sp);
+  var im=document.createElement("img");im.src=s.src;im.alt=s.alt;im.loading="lazy";f.appendChild(bar);f.appendChild(im);
+  if(s.cap){var c=document.createElement("figcaption");c.textContent=s.cap;f.appendChild(c);}return f;}
+
+/* plain text blocks (description, features): screenshot directly after the matching heading */
+function placeInto(root){if(!root||root.dataset.placed)return;root.dataset.placed="1";var used={};
+  $$("h2,h3,h4,h5,h6",root).forEach(function(h){var i=find(normal(h.textContent),used);if(i>-1){used[i]=1;h.after(makeShot(shots[i]));}});}
+
+/* language text becomes a guided tour: one numbered step per heading, its screenshot after its text */
+function stepify(lt){if(lt.dataset.built)return;lt.dataset.built="1";
+  var c=code(),kids=Array.from(lt.childNodes),frag=document.createDocumentFragment(),cur=null,lead=null,n=0,used={},steps=[];
+  kids.forEach(function(node){
+    if(node.nodeType===1&&/^H[2-4]$/.test(node.tagName)){n++;
+      cur=document.createElement("section");cur.className="step";cur.dataset.n=n;
+      var num=document.createElement("div");num.className="step-n";num.textContent=n;num.setAttribute("aria-hidden","true");
+      var body=document.createElement("div");body.className="step-body";
+      cur.appendChild(num);cur.appendChild(body);if(!node.id)node.id="tour-"+c+"-"+n;body.appendChild(node);frag.appendChild(cur);steps.push({el:cur,body:body,h:node});}
+    else if(!cur){if(!lead){lead=document.createElement("div");lead.className="lead";frag.insertBefore(lead,frag.firstChild);}lead.appendChild(node);}
+    else steps[steps.length-1].body.appendChild(node);});
+  steps.forEach(function(s){findAll(normal(s.h.textContent),used).forEach(function(k){used[k]=1;s.body.appendChild(makeShot(shots[k]));});});
+  /* a screenshot with no matching heading goes after the first block of text that names it (the intro first) */
+  shots.forEach(function(s,k){if(used[k]||!s.key)return;var hosts=(lead?[lead]:[]).concat(steps.map(function(x){return x.body;}));
+    for(var j=0;j<hosts.length;j++)if(normal(hosts[j].textContent).indexOf(s.key)>-1){hosts[j].appendChild(makeShot(s));used[k]=1;break;}});
+  steps.forEach(function(s,i){
+    if(i<steps.length-1){var nx=steps[i+1],a=document.createElement("a");a.className="next";a.href="#"+nx.h.id;
+      var l=document.createElement("b");l.dataset.i="next";l.textContent=t("next");var sp=document.createElement("span");sp.textContent=nx.h.textContent;a.appendChild(l);a.appendChild(document.createTextNode("→"));a.appendChild(sp);s.body.appendChild(a);}});
+  lt.replaceChildren(frag);lt.dataset.steps=n;
+  var txt=lt.textContent||"",cjk=/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(txt);
+  lt.dataset.mins=Math.max(1,Math.round(cjk?txt.length/400:txt.split(/\s+/).length/200));}
+
+function meta(){var m=document.getElementById("tour-meta");if(!m)return;var lt=$(".langtext:not([hidden])");
+  if(!lt){m.textContent="";return;}var parts=[];if(+lt.dataset.steps)parts.push(t("steps",{t:lt.dataset.steps}));parts.push(t("min",{m:lt.dataset.mins||1}));if(shots.length)parts.push(t("zoom"));m.textContent=parts.join(" · ");}
+
+/* page index: sidebar (wide screens) and drawer (narrow screens) from the same headings */
+var items=[];
+function index(){var lists=[$("#toc"),$("#toc-m")].filter(Boolean);lists.forEach(function(l){l.replaceChildren();});items=[];
+  function add(el,id,text,sub,num){items.push({h:el,id:id});lists.forEach(function(l){var a=document.createElement("a");a.href="#"+id;a.className=sub?"lv2":"lv1";a.dataset.id=id;
+    if(num){var b=document.createElement("span");b.className="n";b.textContent=num;a.appendChild(b);}var s=document.createElement("span");s.textContent=text;a.appendChild(s);l.appendChild(a);});}
+  $$("#application h2,#application h3,#application h4,#application h5,#application h6").forEach(function(h,i){
+    if(h.closest("[hidden]"))return;if(!h.id)h.id="section-"+i;
+    var sub=!!h.closest(".langtext,#description-text,#features-body"),st=h.closest(".step");
+    add(h,h.id,h.textContent,sub,st?st.dataset.n:"");});
+  var f=document.getElementById("connect");if(f)add(f,"connect",t("contact")||"Contact and funding",false,"");}
+T.en.contact="Contact and funding";
+
+/* follow the reader: highlight in the index, step tracker on narrow screens */
+var raf=0,narrow=window.matchMedia("(max-width:999px)");
+function H(){var tb=document.getElementById("topbar");var h=tb?tb.offsetHeight:64;document.documentElement.style.setProperty("--hh",h+"px");return h;}
+function spy(){raf=0;var hh=H(),cur=null;
+  items.forEach(function(it){if(it.h.getBoundingClientRect().top<=hh+70)cur=it;});
+  $$(".toc a").forEach(function(a){a.classList.toggle("on",!!cur&&a.dataset.id===cur.id);});
+  var side=$(".side"),act=$("#toc a.on");
+  if(side&&act&&side.offsetParent!==null){var r=act.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30)side.scrollTop-=sr.top+30-r.top;else if(r.bottom>sr.bottom-10)side.scrollTop+=r.bottom-sr.bottom+10;}
+  var steps=$$(".langtext:not([hidden]) .step"),bar=document.getElementById("tourbar"),idx=-1;
+  steps.forEach(function(s,i){if(s.getBoundingClientRect().top<=hh+70)idx=i;s.classList.remove("cur");});
+  var on=narrow.matches&&steps.length&&idx>-1&&steps[steps.length-1].getBoundingClientRect().bottom>hh+10;
+  if(idx>-1)steps[idx].classList.add("cur");
+  bar.hidden=!on;if(on){$("#tb-step").textContent=t("step",{n:idx+1,t:steps.length});$("#tb-title").textContent=steps[idx].querySelector(".step-body>h2,.step-body>h3,.step-body>h4").textContent;
+    $("#tb-fill").style.width=((idx+1)/steps.length*100)+"%";$("#tb-prev").disabled=idx<1;$("#tb-next").disabled=idx>=steps.length-1;bar._steps=steps;bar._idx=idx;}}
+function req(){if(!raf)raf=requestAnimationFrame(spy);}
+function go(d){var bar=document.getElementById("tourbar"),s=bar._steps,i=bar._idx+d;if(s&&s[i])s[i].scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("tb-prev").onclick=function(){go(-1);};document.getElementById("tb-next").onclick=function(){go(1);};
+window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);
+
+/* hamburger drawer */
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),burger=document.getElementById("burger");
+function openMenu(){drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");burger.setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";document.getElementById("dr-close").focus();}
+function closeMenu(back){drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");burger.setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(back)burger.focus();}
+burger.onclick=function(){drawer.classList.contains("open")?closeMenu(true):openMenu();};
+document.getElementById("dr-close").onclick=function(){closeMenu(true);};scrim.onclick=function(){closeMenu(true);};
+drawer.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu(false);});
+document.addEventListener("keydown",function(e){if(!drawer.classList.contains("open"))return;
+  if(e.key==="Escape")closeMenu(true);
+  if(e.key==="Tab"){var f=$$("a[href],button,select",drawer).filter(function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+narrow.addEventListener&&narrow.addEventListener("change",function(){if(!narrow.matches)closeMenu(false);req();});
+
+/* language */
+function language(){
+  if(sel){$$(".langtext").forEach(function(d){d.hidden=d.dataset.lang!==sel.value;});document.documentElement.lang=sel.value;if(sel2)sel2.value=sel.value;}
+  $$(".langtext:not([hidden])").forEach(stepify);
+  i18n();meta();index();req();}
+placeInto(document.getElementById("description-text"));placeInto(document.getElementById("features-body"));
+if(sel){var saved="";try{saved=localStorage.getItem(storageKey)||"";}catch(e){}
+  var options=Array.from(sel.options);var choice=options.find(function(o){return o.value===saved;})||options.find(function(o){return /^en(?:[-_]|$)/i.test(o.value)||/^English$/i.test(o.textContent.trim());});if(choice)sel.value=choice.value;
+  var holder=document.getElementById("dr-sel");if(holder){sel2=sel.cloneNode(true);sel2.id="doclang2";sel2.value=sel.value;holder.replaceWith(sel2);}
+  function chosen(v){sel.value=v;try{localStorage.setItem(storageKey,sel.value);}catch(e){}language();}
+  sel.addEventListener("change",function(){chosen(sel.value);});
+  if(sel2)sel2.addEventListener("change",function(){chosen(sel2.value);});}
+
+var extra=document.getElementById("extra-links"),extraM=document.getElementById("extra-links-m"),seenPages=new Set();
+document.querySelectorAll("#repository-files a[href],#description-text a[href],#langtexts a[href],#features a[href]").forEach(function(a){
+  if(a.classList.contains("next"))return;
+  var url;try{url=new URL(a.getAttribute("href"),document.baseURI);}catch(e){return;}
+  if(!/\.html?$/i.test(url.pathname)||seenPages.has(url.href))return;seenPages.add(url.href);
+  [extra,extraM].forEach(function(box){if(!box)return;var copy=a.cloneNode(true);copy.className="lv1";box.appendChild(copy);});
+});
+if(extra&&extra.children.length){document.getElementById("extra-pages").hidden=false;document.getElementById("extra-m").hidden=false;}
+language();
+var description=document.getElementById("description-text").textContent.trim().replace(/\s+/g," ");if(description)document.getElementById("header-description").textContent=description.length>120?description.slice(0,117)+"…":description;
+H();req();
+})();
+var modal=document.getElementById("viewer"),img=document.getElementById("v-img"),link=document.getElementById("v-link"),stage=document.getElementById("v-stage"),vt=document.getElementById("v-title"),scale=1,fitW=0;
+function apply(){if(scale<=1){scale=1;img.style.maxWidth=img.style.maxHeight=img.style.width="";return;}img.style.maxWidth="none";img.style.maxHeight="none";img.style.width=Math.round(fitW*scale)+"px";}
+function zoom(f){if(scale===1)fitW=img.getBoundingClientRect().width;scale=Math.min(8,Math.max(1,scale*f));apply();}
+function shut(){modal.close();}
+document.getElementById("application").addEventListener("click",function(e){var picture=e.target.closest(".shot img,.gallery img,.posters img");if(!picture)return;e.preventDefault();scale=1;apply();img.src=picture.src;img.alt=picture.alt;link.href=picture.src;vt.textContent=picture.alt;modal.showModal();stage.scrollTop=stage.scrollLeft=0;});
+document.getElementById("v-in").onclick=function(){zoom(1.25);};document.getElementById("v-out").onclick=function(){zoom(.8);};document.getElementById("v-fit").onclick=function(){scale=1;apply();};document.getElementById("v-close").onclick=shut;
+modal.addEventListener("click",function(e){if(e.target===modal)shut();});stage.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:.83);}},{passive:false});
+
+</script>
+</body></html>

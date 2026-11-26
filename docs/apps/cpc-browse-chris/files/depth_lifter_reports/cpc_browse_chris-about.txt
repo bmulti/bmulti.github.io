@@ -1,0 +1,94 @@
+Python Code Depth Lifter 4.8
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    \\192.168.1.10\shared\cc_lib\_pub\cpc_browse_chris\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_browse_chris.py
+Modified    2026-11-25 08:06:43
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 26 of 47 imports do not name the source file at the call: from pathlib import Path, from datetime import datetime, from datetime import timedelta, from pathlib import Path, from tkinter import filedialog, from tkinter import messagebox ...
+
+Statistics
+    Lines                         2611   (code 2301, comments 70, blank 240)
+    Classes                       1
+    Functions and methods         133   (module level 14, methods 110, nested 9, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 16.0   median 10   shortest 2 (apply_theme)   longest 110 (__init__)
+    Longest functions             __init__ 110, _build_browse_tab 103, _build_config_tab 80, _build_ui_choices_tab 73, _refresh_preview 69
+    Over 50 lines                 9   (__init__, _build_browse_tab, _build_config_tab, _build_ui_choices_tab, _refresh_preview, _scan, _build_html_tab, _period_window)
+    Parameters per function       average 0.8   most 4 (_tag_offsets)
+    With a docstring              14 of 133   (10%)   module docstring: yes
+    With a return type            0 of 133   (0%)
+    Decorated                     10
+    Variables                     module 20, class 11, self attributes 67, in functions 325
+    Call sites                    1418   (569 distinct callees)
+
+Imports
+    47 imports: 21 by module or alias, 26 by bare name, 0 star
+    The source file is named at the call for 44% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 154   used 5x
+    import ast                                     standard library               line 186   used 5x
+    import builtins                                standard library               line 187   used 1x
+    import hashlib                                 standard library               line 188   used 1x
+    import html                                    standard library               line 189   used 7x
+    import io                                      standard library               line 190   used 2x
+    import json                                    standard library               line 191   used 2x
+    import keyword                                 standard library               line 192   used 2x
+    import os                                      standard library               line 193   used 5x
+    import platform                                standard library               line 194   used 3x
+    import re                                      standard library               line 195   used 37x
+    import shutil                                  standard library               line 196   used 2x
+    import subprocess                              standard library               line 197   used 5x
+    import sys                                     standard library               line 198   used 5x
+    import threading                               standard library               line 199   used 1x
+    import time                                    standard library               line 200   used 2x
+    import tokenize                                standard library               line 201   used 20x
+    import tkinter as tk                           standard library               line 202   used 38x
+    import cpc_ui_choices as ui_choices            third party or your own file   line 225   used 2x
+    import cpc_notes                               third party or your own file   line 228   used 3x
+    import cpc_treeviews                           third party or your own file   line 321   used 2x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 153   used 39x
+    from datetime import datetime                  standard library               line 203   used 8x
+    from datetime import timedelta                 standard library               line 203   used 5x
+    from pathlib import Path                       standard library               line 204   used 39x
+    from tkinter import filedialog                 standard library               line 205   used 6x
+    from tkinter import messagebox                 standard library               line 205   used 1x
+    from tkinter import ttk                        standard library               line 205   used 138x
+    from cpc_File_Register import FileRegister     third party or your own file   line 214   used 1x
+    from gateway_controller import GatewayController third party or your own file   line 220   used 2x
+    from cpc_ui_theme import apply_theme           third party or your own file   line 233   used 2x
+    from cpc_ui_theme import normalize_theme_name  third party or your own file   line 233   used 3x
+    from cpc_ui_theme import theme_names           third party or your own file   line 233   used 1x
+    from cpc_ui_theme import density_names         third party or your own file   line 233   used 1x
+    from cpc_ui_theme import normalize_density_name third party or your own file   line 233   used 3x
+    from cpc_ui_theme import apply_app_icon        third party or your own file   line 233   used 1x
+    from cpc_ui_theme import theme_palette         third party or your own file   line 233   used 3x
+    from cpc_ui_state import load_json_dict        third party or your own file   line 276   used 1x
+    from cpc_ui_state import save_json_dict        third party or your own file   line 276   used 1x
+    from cpc_ui_state import select_tab_by_text    third party or your own file   line 276   used 1x
+    from cpc_ui_state import current_tab_text      third party or your own file   line 276   used 2x
+    from cpc_treeviews import build_treeview       third party or your own file   line 328   used 4x
+    from cpc_treeviews import insert_row           third party or your own file   line 328   used 4x
+    from cpc_treeviews import export_treeview_html third party or your own file   line 328   used 2x
+    from cpc_treeviews import publish_treeview_htmltree third party or your own file   line 328   used 2x
+    from cc_htmltreepub import HtmlTree            third party or your own file   line 342   used 2x
+    from urllib.parse import quote                 standard library               line 2182  used 1x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    none

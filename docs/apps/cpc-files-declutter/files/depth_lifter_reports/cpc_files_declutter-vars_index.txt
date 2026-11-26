@@ -1,0 +1,430 @@
+source_file = cpc_files_declutter.py
+source_modified = 2026-11-19 17:56:09
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_TITLE = 'DeClutter v1.3'    163
+CONFIG_FILE = 'declutter.json'    164
+DB_FILE = 'declutter.db'    165
+DEFAULT_EXCLUDED_DIRS = ['$recycle.bin', 'system volume information', '.g…    174
+DEFAULT_KNOWN_TYPES = ['.py', '.txt', '.md', '.rtf', '.doc', '.docx', '…    169
+description = 'Catalogue stored file scans, find checksum dupli…    125
+file_name = 'cpc_files_declutter.py'    120
+name = 'DeClutter'    121
+named = 'DeClutter'    119
+notes = 'SQLite-first persistent scan jobs with optional …    126
+project = 'Util'    124
+QUARANTINE_DIR = '_declutter_deleted'    166
+shared_path = Path(__file__).resolve().parent.parent    113
+SIZE_CHOICES = ['None', '5', '10', '50', '100', '500', '1000', '…    167
+title = 'DeClutter'    122
+TV_CHANGED = {'title': 'changed files', 'columns': ('status', …    189
+TV_DELETED = {'title': 'deleted files', 'columns': ('ref', 'fi…    209
+TV_FILES = {'title': 'files', 'columns': ('checksum', 'ref',…    179
+TV_JOBS = {'title': 'scan jobs', 'columns': ('directory', '…    199
+TV_PUBLISH = {'title': 'published files', 'columns': ('filenam…    219
+ui_choices = None    158
+ui_state = None    154
+ui_theme = None    150
+version = '23'    123
+_age_text()
+    days
+    hours
+    minutes
+    seconds
+    then
+_human_size()
+    n
+    unit
+_sha256()
+    data
+    fh
+    h
+attach()
+    host_context
+process()
+    root
+class DeClutter    388-1193
+    self._closing = False    395, 1181
+    self._job_rows = self.store.jobs()    1008
+    self._scan_generation = 0    396
+    self._scan_running = False    397, 897, 952, 958
+    self._search_jobs = {}    400
+    self._worker_poll_job = None    399, 453, 960
+    self._worker_results = queue.Queue()    398
+    self.changed_records = []    421, 966, 967, 1031
+    self.changed_search_var = tk.StringVar()    447
+    self.changed_tab = tabs    540
+    self.changed_tree = self._tree_page(self.changed_tab, 'changed')    665
+    self.colors = dict(self.host_context.get('colors') or theme_pal…    428, 430, 763
+    self.config = {'directory': str(Path.home()), 'known_types': li…    405
+    self.config_path = self.script_dir / CONFIG_FILE    403
+    self.config_tab = tabs    540
+    self.contains_var = tk.StringVar(value=str(self.config.get('contains'…    445
+    self.current_dir_label = ttk.Label(scan, text='', font=('Segoe UI', 10, 'b…    595
+    self.current_mask_label = ttk.Label(scan, text='', wraplength=520, justify=…    596
+    self.db_path = self.script_dir / DB_FILE    404
+    self.deleted_records = []    421, 966, 967
+    self.deleted_search_var = tk.StringVar()    447
+    self.deleted_tab = tabs    540
+    self.deleted_tree = build_treeview(area, TV_DELETED, owner=self, call…    690
+    self.directory_var = tk.StringVar(value=self.config['directory'])    434
+    self.discovered_text = tk.Text(discovered, height=7)    739
+    self.discovery_list = tk.Listbox(dl, height=9)    616
+    self.discovery_mask_var = tk.StringVar(value='ALL')    607
+    self.discovery_type_var = tk.StringVar(value=str(self.config.get('discovery…    611
+    self.duplicate_records = []    421, 965, 967, 1031
+    self.duplicate_search_var = tk.StringVar()    446
+    self.duplicates_tab = tabs    540
+    self.duplicates_tree = self._tree_page(self.duplicates_tab, 'duplicates')    655
+    self.embedded = bool(embedded)    391
+    self.excluded_dirs_text = tk.Text(dirs, height=7)    735
+    self.excluded_types_text = tk.Text(excluded, height=7)    729
+    self.files_tab = tabs    540
+    self.files_tree = self._tree_page(self.files_tab, 'files')    653
+    self.gateway_controller = None    549, 757
+    self.gateway_tab = ttk.Frame(self.notebook)    543
+    self.host_context = host_context or {}    392
+    self.intro_status = ttk.Label(body, text='Stored results are availabl…    633
+    self.intro_tab = tabs    540
+    self.intro_type_combo = self._selector(self.intro_tab)    581
+    self.jobs_tab = tabs    540
+    self.jobs_tree = build_treeview(area, TV_JOBS, owner=self, caller=…    673
+    self.known_types_text = tk.Text(known, height=7)    724
+    self.last_scan_label = ttk.Label(scan, text='', wraplength=520, justify=…    597
+    self.lower_var = tk.StringVar(value=str(self.config.get('size_lowe…    442
+    self.notebook = ttk.Notebook(self.root)    537
+    self.publish_dir_label = ttk.Label(bar, text=self.config.get('publishing_d…    696
+    self.publish_dir_var = tk.StringVar(value=self.config.get('publishing_di…    745
+    self.publish_intro_label = ttk.Label(publishing, text='', wraplength=520, ju…    622
+    self.publish_tab = tabs    540
+    self.publish_tree = build_treeview(area, TV_PUBLISH, owner=self, call…    700
+    self.records = []    421, 965, 967, 1031
+    self.recursive_var = tk.BooleanVar(value=bool(self.config.get('recursi…    441
+    self.root = root    390
+    self.script_dir = Path(sys.executable).resolve().parent if getattr(…    402
+    self.search_var = tk.StringVar()    446
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    393
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    394
+    self.starts_with_var = tk.StringVar(value=str(self.config.get('starts_wi…    444
+    self.store = SQLiteStore(self.db_path)    420
+    self.type_var = tk.StringVar(value=selected_type)    440
+    self.ui_choices_controller = None    549, 754
+    self.ui_choices_tab = ttk.Frame(self.notebook)    543
+    self.upper_var = tk.StringVar(value=str(self.config.get('size_uppe…    443
+    self.viewer_path_var = tk.StringVar()    448
+    self.viewer_tab = tabs    540
+    self.viewer_text = tk.Text(self.viewer_tab, wrap='none')    680
+    __init__()
+        selected_type
+    _apply_selected_theme()
+        density
+        name
+    _bind_events()
+        kind
+        var
+    _build_config_tab()
+        canvas
+        dirs
+        discovered
+        eb
+        excluded
+        known
+        outer
+        pub
+        scan
+        scroll
+        win
+    _build_deleted_tab()
+        area
+        bar
+    _build_duplicates_tab()
+        area
+        bar
+    _build_intro_tab()
+        body
+        canvas
+        dbar
+        dc
+        discovery
+        dl
+        ds
+        dt
+        links
+        prow
+        publishing
+        row
+        scan
+        scroll
+        setup
+        tab
+        text
+        window
+    _build_jobs_tab()
+        area
+        bar
+    _build_publish_tab()
+        area
+        bar
+    _build_ui()
+        names
+        tab
+        tabs
+        text
+    _build_viewer_tab()
+        bar
+    _debounce()
+        old
+    _file_open()
+        sel
+        tree
+    _file_selected()
+        sel
+        tree
+    _job_key()
+        payload
+    _load_cached_views()
+        key
+    _load_config()
+        data
+    _mask_entry_changed()
+        old
+    _mask_text()
+        excluded
+        excluded_text
+        high
+        low
+        mode
+        name_text
+        names
+        recursive
+        size_text
+        sizes
+        typ
+    _path_from_values()
+        cols
+    _poll_worker_results()
+        changed
+        dup
+        files
+        msg
+        new
+        scan_time
+    _populate_changed()
+        i
+        n
+        r
+        rows
+    _populate_deleted()
+        hay
+        i
+        n
+        r
+        rows
+        words
+    _populate_duplicates()
+        rows
+    _populate_file_tree()
+        i
+        n
+        r
+    _populate_files()
+        rows
+    _populate_jobs()
+        i
+        n
+        r
+        sizes
+    _quarantine()
+        qroot
+        stored
+    _refresh_discovery()
+        dtype
+        ext
+        mode
+        r
+        rows
+    _refresh_information()
+        job
+        text
+    _refresh_publish_intro()
+        directory
+        htmls
+        index
+        index_text
+        last_html
+    _restripe()
+        item
+        n
+        old
+    _scan_worker()
+        checksum
+        contains
+        count
+        dirs
+        discovered
+        excluded_dirs
+        excluded_types
+        ext
+        files
+        fn
+        folded
+        folder
+        lower_bytes
+        names
+        old
+        path
+        rec
+        root
+        scan_time
+        selected
+        selected_ext
+        st
+        starts
+        stats
+        upper_bytes
+        walker
+    _selected_deleted_records()
+        item
+        original
+        out
+        rec
+        vals
+    _selector()
+        bar
+        combo
+        e1
+        e2
+    _size_ok()
+        high
+        low
+    _tab_changed()
+        tab
+    _tree_page()
+        area
+        bar
+        tree
+        tvdef
+        var
+    _type_choices()
+        values
+    _update_title()
+        base
+        tail
+    _visible()
+        hay
+        out
+        r
+        words
+    add_default_excluded_types()
+        current
+        defaults
+    add_discovered_types()
+        discovered
+    choose_directory()
+        chosen
+    choose_publish_dir()
+        chosen
+    create_publish_index()
+        directory
+        files
+        rows
+    delete_selected_duplicates()
+        expected
+        failures
+        item
+        path
+        same
+        selected
+        vals
+    ignore_selected_extension()
+        excluded
+        ext
+        sel
+        vals
+    launch_selected()
+        item
+        p
+        selected
+        tree
+    open_published()
+        p
+        sel
+        vals
+    open_viewer_system()
+        p
+    publish_tree()
+        directory
+        ext
+        path
+        stamp
+        tree
+    really_delete_selected()
+        p
+        r
+        rows
+    refresh_publish()
+        directory
+        files
+        i
+        n
+        p
+        st
+    restore_selected()
+        dst
+        r
+        src
+    select_duplicate_side()
+        chosen
+        groups
+        item
+        items
+        tree
+        vals
+    shutdown()
+        job
+    start_scan()
+        generation
+        job
+        root
+    use_selected_job()
+        job
+        key
+        sel
+class SQLiteStore    279-386
+    self.path = str(path)    281
+    _init()
+        con
+    add_deleted()
+        con
+    begin_scan()
+        con
+    cached()
+        con
+        r
+    changed()
+        con
+    connect()
+        con
+    deleted_rows()
+        con
+    duplicates()
+        con
+    finish_scan()
+        changed
+        con
+        dup
+        files
+        new
+    job()
+        con
+        r
+    jobs()
+        con
+    remove_deleted()
+        con
+    rows()
+        con
+    upsert()
+        con
+        record
+        status

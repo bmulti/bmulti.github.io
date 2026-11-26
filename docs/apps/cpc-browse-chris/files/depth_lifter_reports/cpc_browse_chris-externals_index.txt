@@ -1,0 +1,146 @@
+source_file = cpc_browse_chris.py
+source_modified = 2026-11-25 08:06:43
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 153    CAUTION: source file not named at the call
+        Path    x39    called by (module level), apply_app_icon, BrowseChris.__init__, BrowseChris._build_ui_choices_tab, BrowseChris._html_publisher, BrowseChris._refresh_preview, BrowseChris._scan, BrowseChris._selected_path, BrowseChris._set_preview, BrowseChris._source_publish_files, BrowseChris._source_publish_paths, BrowseChris._update_quick_preview, BrowseChris.backup_file, BrowseChris.browse_file_and_backup, BrowseChris.choose_backup_directory, BrowseChris.choose_directory, BrowseChris.choose_html_publish_directory, BrowseChris.download_selected, BrowseChris.dual_drop, BrowseChris.go_up, BrowseChris.open_backup_dir, BrowseChris.open_file_natively, BrowseChris.open_html_publish_directory, BrowseChris.open_html_tree_index, BrowseChris.open_selected_folder, BrowseChris.open_source_dir, BrowseChris.pick_source_file, BrowseChris.pick_source_file.select_chosen, BrowseChris.refresh_published_files, BrowseChris.use_path, load_json_dict, save_json_dict
+import sys    standard library    line 154
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+import ast    standard library    line 186
+        ast.iter_child_nodes    x1    called by BrowseChris._source_publish_definitions.walk
+        ast.parse    x1    called by BrowseChris._source_publish_definitions
+import builtins    standard library    line 187
+        (no calls through this import)
+import hashlib    standard library    line 188
+        hashlib.sha256    x1    called by BrowseChris._source_publish_files
+import html    standard library    line 189
+        html.escape    x7    called by BrowseChris._source_publish_files, BrowseChris._source_publish_highlight, BrowseChris._source_publish_wrap, BrowseChris._source_rebuild_index
+import io    standard library    line 190
+        io.StringIO    x2    called by BrowseChris._highlight_python, BrowseChris._source_publish_highlight
+import json    standard library    line 191
+        json.dumps    x1    called by save_json_dict
+        json.loads    x1    called by load_json_dict
+import keyword    standard library    line 192
+        keyword.iskeyword    x2    called by BrowseChris._highlight_python, BrowseChris._source_publish_highlight
+import os    standard library    line 193
+        os.path.expanduser    x1    called by BrowseChris._scan
+        os.path.expandvars    x1    called by BrowseChris._scan
+        os.path.split    x1    called by BrowseChris.split_file
+        os.path.splitext    x1    called by BrowseChris.split_file
+        os.startfile    x1    called by BrowseChris.open_file_natively
+import platform    standard library    line 194
+        platform.system    x3    called by BrowseChris.open_file_natively, BrowseChris.run_selected
+import re    standard library    line 195
+        re.compile    x8    called by BrowseChris._highlight_json, BrowseChris._inspect_python_source
+        re.escape    x1    called by BrowseChris._highlight_generic_code
+        re.finditer    x17    called by BrowseChris._highlight_generic_code, BrowseChris._highlight_markdown, BrowseChris._highlight_markup, BrowseChris._highlight_python, BrowseChris._highlight_script
+        re.match    x1    called by BrowseChris._highlight_json
+        re.search    x1    called by BrowseChris._inspect_python_source
+import shutil    standard library    line 196
+        shutil.copy2    x2    called by BrowseChris.backup_file, BrowseChris.download_selected
+import subprocess    standard library    line 197
+        subprocess.Popen    x5    called by BrowseChris.open_file_natively, BrowseChris.run_selected
+import sys    standard library    line 198
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+import threading    standard library    line 199
+        threading.Thread    x1    called by BrowseChris.refresh
+import time    standard library    line 200
+        time.time    x2    called by BrowseChris._matches_date
+import tokenize    standard library    line 201
+        tokenize.generate_tokens    x2    called by BrowseChris._highlight_python, BrowseChris._source_publish_highlight
+        tokenize.open    x1    called by BrowseChris._source_publish_files
+import tkinter as tk    standard library    line 202
+        tk.BooleanVar    x2    called by BrowseChris.__init__
+        tk.Canvas    x2    called by BrowseChris._build_config_tab, BrowseChris._build_html_tab
+        tk.StringVar    x22    called by BrowseChris.__init__
+        tk.Text    x2    called by BrowseChris._build_preview_tab, BrowseChris._build_quick_preview
+        tk.Tk    x1    called by main
+from datetime import datetime    standard library    line 203    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x4    called by BrowseChris._matches_date, BrowseChris._refresh_preview, BrowseChris._scan, BrowseChris.refresh_published_files
+        datetime.now    x4    called by BrowseChris._matches_date, BrowseChris._period_window, BrowseChris.backup_file, BrowseChris.log
+from datetime import timedelta    standard library    line 203    CAUTION: source file not named at the call
+        timedelta    x5    called by BrowseChris._matches_date, BrowseChris._period_window
+from pathlib import Path    standard library    line 204    CAUTION: source file not named at the call
+        Path    x39    called by (module level), apply_app_icon, BrowseChris.__init__, BrowseChris._build_ui_choices_tab, BrowseChris._html_publisher, BrowseChris._refresh_preview, BrowseChris._scan, BrowseChris._selected_path, BrowseChris._set_preview, BrowseChris._source_publish_files, BrowseChris._source_publish_paths, BrowseChris._update_quick_preview, BrowseChris.backup_file, BrowseChris.browse_file_and_backup, BrowseChris.choose_backup_directory, BrowseChris.choose_directory, BrowseChris.choose_html_publish_directory, BrowseChris.download_selected, BrowseChris.dual_drop, BrowseChris.go_up, BrowseChris.open_backup_dir, BrowseChris.open_file_natively, BrowseChris.open_html_publish_directory, BrowseChris.open_html_tree_index, BrowseChris.open_selected_folder, BrowseChris.open_source_dir, BrowseChris.pick_source_file, BrowseChris.pick_source_file.select_chosen, BrowseChris.refresh_published_files, BrowseChris.use_path, load_json_dict, save_json_dict
+from tkinter import filedialog    standard library    line 205    CAUTION: source file not named at the call
+        filedialog.askdirectory    x4    called by BrowseChris.choose_backup_directory, BrowseChris.choose_directory, BrowseChris.choose_html_publish_directory, BrowseChris.download_selected
+        filedialog.askopenfilename    x2    called by BrowseChris.browse_file_and_backup, BrowseChris.pick_source_file
+from tkinter import messagebox    standard library    line 205    CAUTION: source file not named at the call
+        messagebox.showerror    x1    called by BrowseChris.save_config
+from tkinter import ttk    standard library    line 205    CAUTION: source file not named at the call
+        ttk.Button    x32    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_publish_panel, BrowseChris._build_html_tab, BrowseChris._build_preview_tab, BrowseChris._build_ui_choices_tab
+        ttk.Checkbutton    x3    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_publish_panel
+        ttk.Combobox    x6    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_ui_choices_tab
+        ttk.Entry    x13    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_publish_panel, BrowseChris._build_ui_choices_tab
+        ttk.Frame    x25    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_publish_panel, BrowseChris._build_html_tab, BrowseChris._build_in, BrowseChris._build_preview_tab, BrowseChris._build_ui_choices_tab
+        ttk.Label    x39    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_publish_panel, BrowseChris._build_html_tab, BrowseChris._build_preview_tab, BrowseChris._build_ui_choices_tab, BrowseChris._load_gateway
+        ttk.LabelFrame    x8    called by BrowseChris._build_browse_tab, BrowseChris._build_config_tab, BrowseChris._build_html_tab, BrowseChris._build_ui_choices_tab
+        ttk.Notebook    x1    called by BrowseChris._build_in
+        ttk.Panedwindow    x2    called by BrowseChris._build_browse_tab, BrowseChris._build_html_tab
+        ttk.Radiobutton    x1    called by BrowseChris._build_ui_choices_tab
+        ttk.Scrollbar    x7    called by BrowseChris._build_config_tab, BrowseChris._build_html_tab, BrowseChris._build_preview_tab, BrowseChris._build_quick_preview
+        ttk.Separator    x1    called by BrowseChris._build_html_publish_panel
+from cpc_File_Register import FileRegister    third party or your own file    line 214    CAUTION: source file not named at the call
+        FileRegister.init    x1    called by (module level)
+from gateway_controller import GatewayController    third party or your own file    line 220    CAUTION: source file not named at the call
+        GatewayController    x1    called by BrowseChris._load_gateway
+import cpc_ui_choices as ui_choices    third party or your own file    line 225
+        ui_choices.attach    x1    called by BrowseChris._build_ui_choices_tab
+import cpc_notes    third party or your own file    line 228
+        cpc_notes.attach    x1    called by BrowseChris._attach_notes
+from cpc_ui_theme import apply_theme    third party or your own file    line 233    CAUTION: source file not named at the call
+        apply_theme    x2    called by BrowseChris.__init__, BrowseChris._apply_ui_theme_choice
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 233    CAUTION: source file not named at the call
+        normalize_theme_name    x3    called by BrowseChris.__init__, BrowseChris._apply_ui_theme_choice, BrowseChris.sync_config_to_dict
+from cpc_ui_theme import theme_names    third party or your own file    line 233    CAUTION: source file not named at the call
+        theme_names    x1    called by BrowseChris._build_ui_choices_tab
+from cpc_ui_theme import density_names    third party or your own file    line 233    CAUTION: source file not named at the call
+        density_names    x1    called by BrowseChris._build_ui_choices_tab
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 233    CAUTION: source file not named at the call
+        normalize_density_name    x3    called by BrowseChris.__init__, BrowseChris._apply_ui_theme_choice, BrowseChris.sync_config_to_dict
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 233    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by BrowseChris.__init__
+from cpc_ui_theme import theme_palette    third party or your own file    line 233    CAUTION: source file not named at the call
+        theme_palette    x3    called by apply_theme, BrowseChris.__init__, BrowseChris._apply_ui_theme_choice
+from cpc_ui_state import load_json_dict    third party or your own file    line 276    CAUTION: source file not named at the call
+        load_json_dict    x1    called by BrowseChris._load_config
+from cpc_ui_state import save_json_dict    third party or your own file    line 276    CAUTION: source file not named at the call
+        save_json_dict    x1    called by BrowseChris.save_config
+from cpc_ui_state import select_tab_by_text    third party or your own file    line 276    CAUTION: source file not named at the call
+        select_tab_by_text    x1    called by BrowseChris._build_in
+from cpc_ui_state import current_tab_text    third party or your own file    line 276    CAUTION: source file not named at the call
+        current_tab_text    x2    called by BrowseChris._on_tab_changed, BrowseChris.sync_config_to_dict
+import cpc_treeviews    third party or your own file    line 321
+        cpc_treeviews.Log    x1    called by BrowseChris._log_status
+from cpc_treeviews import build_treeview    third party or your own file    line 328    CAUTION: source file not named at the call
+        build_treeview    x2    called by BrowseChris._build_browse_tab, BrowseChris._build_html_tab
+from cpc_treeviews import insert_row    third party or your own file    line 328    CAUTION: source file not named at the call
+        insert_row    x2    called by BrowseChris._apply_scan, BrowseChris.refresh_published_files
+from cpc_treeviews import export_treeview_html    third party or your own file    line 328    CAUTION: source file not named at the call
+        export_treeview_html    x1    called by BrowseChris.export_html
+from cpc_treeviews import publish_treeview_htmltree    third party or your own file    line 328    CAUTION: source file not named at the call
+        publish_treeview_htmltree    x1    called by BrowseChris._publish_html_tree
+from cc_htmltreepub import HtmlTree    third party or your own file    line 342    CAUTION: source file not named at the call
+        HtmlTree    x1    called by BrowseChris._html_publisher
+from urllib.parse import quote    standard library    line 2182    CAUTION: source file not named at the call
+        quote    x1    called by BrowseChris._source_rebuild_index
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        bind_wheel    x1    called by BrowseChris._build_config_tab.bind_wheel
+        body.after    x1    called by BrowseChris._build_browse_tab.place_sash
+        body.sashpos    x1    called by BrowseChris._build_browse_tab.place_sash
+        canvas.bbox    x1    called by BrowseChris._build_config_tab.fit
+        canvas.configure    x1    called by BrowseChris._build_config_tab.fit
+        canvas.itemconfigure    x1    called by BrowseChris._build_config_tab.fit
+        canvas.winfo_width    x1    called by BrowseChris._build_config_tab.fit
+        canvas.yview_scroll    x1    called by BrowseChris._build_config_tab.wheel
+        found.append    x1    called by BrowseChris._source_publish_definitions.walk
+        on_done    x1    called by BrowseChris.refresh.poll
+        tab.winfo_reqwidth    x1    called by BrowseChris._build_config_tab.fit
+        var.get    x1    called by BrowseChris.__init__
+        walk    x2    called by BrowseChris._source_publish_definitions.walk
+        worker.is_alive    x1    called by BrowseChris.refresh.poll
+        x_path.is_dir    x1    called by (module level)

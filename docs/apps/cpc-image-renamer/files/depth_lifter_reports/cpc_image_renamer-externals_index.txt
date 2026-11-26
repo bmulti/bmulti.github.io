@@ -1,0 +1,144 @@
+source_file = cpc_image_renamer.py
+source_modified = 2026-11-21 16:30:32
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 207    CAUTION: source file not named at the call
+        Path    x33    called by (module level), ImageTagRenamer.__init__, ImageTagRenamer._choose_app_path, ImageTagRenamer._choose_cc_lib_dir, ImageTagRenamer._directory_is_valid, ImageTagRenamer._image_names_under, ImageTagRenamer._on_preview_resize, ImageTagRenamer._run_scheduled_preview, ImageTagRenamer._scan_files_worker, ImageTagRenamer._schedule_preview, ImageTagRenamer._show_preview, ImageTagRenamer._tag_directory, ImageTagRenamer._thumbs_request_photo.work, ImageTagRenamer._transfer_records, ImageTagRenamer._write_tree_html, ImageTagRenamer.choose_directory, ImageTagRenamer.clear_imagedb_missing, ImageTagRenamer.edit_selected_songs, ImageTagRenamer.launch_selected_tag_dir, ImageTagRenamer.load_image, ImageTagRenamer.refresh_files, ImageTagRenamer.split_filename, ImageTagRenamer.transfer_files_by_tag, ImageTagRenamer.update_selected_tag_dirs, thumb_cache_is_current, thumb_cache_path, thumb_ensure_cached_file
+        Path.home    x1    called by ImageTagRenamer.choose_directory
+import sys    standard library    line 208
+        sys.path.insert    x2    called by (module level)
+import hashlib    standard library    line 223
+        hashlib.sha1    x1    called by thumb_cache_path
+import itertools    standard library    line 224
+        itertools.count    x1    called by BackgroundLoader.__init__
+import json    standard library    line 225
+        json.dumps    x2    called by ImageTagRenamer.edit_selected_songs, ImageTagRenamer.save_config
+        json.loads    x2    called by (module level), ImageTagRenamer._load_config
+import os    standard library    line 226
+        os.getpid    x1    called by ImageTagRenamer.edit_selected_songs
+        os.path.abspath    x7    called by ImageTagRenamer.commit_current_image, ImageTagRenamer.rename_current_file, ImageTagRenamer.rename_selected_tag
+        os.path.normcase    x7    called by ImageTagRenamer.commit_current_image, ImageTagRenamer.rename_current_file, ImageTagRenamer.rename_selected_tag
+        os.path.splitext    x1    called by ImageTagRenamer._image_names_under
+        os.replace    x1    called by thumb_ensure_cached_file
+        os.utime    x1    called by thumb_ensure_cached_file
+        os.walk    x1    called by ImageTagRenamer._image_names_under
+import re    standard library    line 227
+        re.search    x1    called by ImageTagRenamer.rename_current_file
+        re.sub    x2    called by ImageTagRenamer._clean_stem, ImageTagRenamer._title_slug
+import queue    standard library    line 228
+        queue.Queue    x4    called by BackgroundLoader.__init__, ImageTagRenamer.__init__, ImageTagRenamer._build_thumbs_tab
+import shutil    standard library    line 229
+        shutil.copy2    x2    called by ImageTagRenamer._transfer_records, ImageTagRenamer.update_selected_tag_dirs
+        shutil.move    x1    called by ImageTagRenamer._transfer_records
+        shutil.rmtree    x1    called by ImageTagRenamer.clear_selected_tag_dirs
+import threading    standard library    line 230
+        threading.get_ident    x1    called by thumb_ensure_cached_file
+        threading.Lock    x1    called by BackgroundLoader.__init__
+        threading.Thread    x7    called by BackgroundLoader.submit, ImageTagRenamer._check_mongo_async, ImageTagRenamer._show_preview, ImageTagRenamer._start_imagedb, ImageTagRenamer._thumbs_start_cache, ImageTagRenamer.refresh_files, ImageTagRenamer.refresh_songs_data
+import subprocess    standard library    line 231
+        subprocess.Popen    x2    called by ImageTagRenamer.edit_selected_songs, ImageTagRenamer.launch_selected_tag_dir
+import sys    standard library    line 232
+        sys.path.insert    x2    called by (module level)
+import tempfile    standard library    line 233
+        tempfile.gettempdir    x1    called by ImageTagRenamer.edit_selected_songs
+        tempfile.NamedTemporaryFile    x1    called by ImageTagRenamer._write_tree_html
+import time    standard library    line 234
+        time.perf_counter    x2    called by BackgroundLoader._poll
+        time.sleep    x2    called by ImageTagRenamer._thumbs_start_cache.worker
+import traceback    standard library    line 235
+        traceback.print_exc    x1    called by BackgroundLoader._poll
+import webbrowser    standard library    line 236
+        webbrowser.open    x1    called by ImageTagRenamer._export_html
+import tkinter as tk    standard library    line 237
+        tk.Button    x1    called by ImageTagRenamer._rebuild_tag_buttons
+        tk.Canvas    x2    called by ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab
+        tk.Frame    x5    called by ImageTagRenamer._build_tag_tab
+        tk.Label    x4    called by ImageTagRenamer._build_tag_tab, ImageTagRenamer._rebuild_tag_buttons
+        tk.StringVar    x40    called by ImageTagRenamer.__init__, ImageTagRenamer._build_config_tab, ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab, ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab
+        tk.Text    x1    called by ImageTagRenamer._build_notes_tab
+        tk.Tk    x1    called by process
+import tkinter.font as tkfont    standard library    line 238
+        tkfont.Font    x1    called by ImageTagRenamer._build_tag_tab
+        tkfont.nametofont    x1    called by ImageTagRenamer._build_notes_tab
+from collections import OrderedDict    standard library    line 239    CAUTION: source file not named at the call
+        OrderedDict    x1    called by ImageTagRenamer._build_thumbs_tab
+from datetime import datetime    standard library    line 240    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x7    called by ImageTagRenamer._fmt_ts, ImageTagRenamer._imagedb_worker, ImageTagRenamer._rescan_after_rename, ImageTagRenamer._scan_files_worker, ImageTagRenamer.add_tag_to_selected, ImageTagRenamer.thumbs_add_tag_to_selected
+        datetime.now    x3    called by ImageTagRenamer._finish_imagedb, ImageTagRenamer._write_tree_html, ImageTagRenamer.edit_selected_songs
+from pathlib import Path    standard library    line 241    CAUTION: source file not named at the call
+        Path    x33    called by (module level), ImageTagRenamer.__init__, ImageTagRenamer._choose_app_path, ImageTagRenamer._choose_cc_lib_dir, ImageTagRenamer._directory_is_valid, ImageTagRenamer._image_names_under, ImageTagRenamer._on_preview_resize, ImageTagRenamer._run_scheduled_preview, ImageTagRenamer._scan_files_worker, ImageTagRenamer._schedule_preview, ImageTagRenamer._show_preview, ImageTagRenamer._tag_directory, ImageTagRenamer._thumbs_request_photo.work, ImageTagRenamer._transfer_records, ImageTagRenamer._write_tree_html, ImageTagRenamer.choose_directory, ImageTagRenamer.clear_imagedb_missing, ImageTagRenamer.edit_selected_songs, ImageTagRenamer.launch_selected_tag_dir, ImageTagRenamer.load_image, ImageTagRenamer.refresh_files, ImageTagRenamer.split_filename, ImageTagRenamer.transfer_files_by_tag, ImageTagRenamer.update_selected_tag_dirs, thumb_cache_is_current, thumb_cache_path, thumb_ensure_cached_file
+        Path.home    x1    called by ImageTagRenamer.choose_directory
+from tkinter import filedialog    standard library    line 280    CAUTION: source file not named at the call
+        filedialog.askdirectory    x3    called by ImageTagRenamer._choose_cc_lib_dir, ImageTagRenamer.choose_directory, ImageTagRenamer.choose_xfer_dir
+        filedialog.askopenfilename    x1    called by ImageTagRenamer._choose_app_path
+from tkinter import messagebox    standard library    line 280    CAUTION: source file not named at the call
+        messagebox.askyesno    x6    called by ImageTagRenamer.clear_imagedb_all, ImageTagRenamer.clear_imagedb_missing, ImageTagRenamer.clear_selected_tag_dirs, ImageTagRenamer.move_selected_tag_dirs, ImageTagRenamer.transfer_files_by_tag, ImageTagRenamer.update_selected_tag_dirs
+        messagebox.showerror    x22    called by ImageTagRenamer._clean_tag_name, ImageTagRenamer._export_html, ImageTagRenamer._finish_file_scan, ImageTagRenamer.commit_current_image, ImageTagRenamer.edit_selected_songs, ImageTagRenamer.launch_selected_tag_dir, ImageTagRenamer.load_image, ImageTagRenamer.rename_current_file.fail, ImageTagRenamer.rename_selected_tag, ImageTagRenamer.save_config, ImageTagRenamer.transfer_files_by_tag
+        messagebox.showinfo    x14    called by ImageTagRenamer.add_tag_to_selected, ImageTagRenamer.clear_selected_tag_dirs, ImageTagRenamer.edit_selected_songs, ImageTagRenamer.launch_selected_tag_dir, ImageTagRenamer.move_selected_tag_dirs, ImageTagRenamer.rename_selected_tag, ImageTagRenamer.thumbs_add_tag_to_selected, ImageTagRenamer.transfer_files_by_tag, ImageTagRenamer.update_selected_tag_dirs
+        messagebox.showwarning    x7    called by ImageTagRenamer._load_config, ImageTagRenamer.add_tag_to_selected, ImageTagRenamer.clear_selected_tag_dirs, ImageTagRenamer.move_selected_tag_dirs, ImageTagRenamer.thumbs_add_tag_to_selected, ImageTagRenamer.transfer_files_by_tag, ImageTagRenamer.update_selected_tag_dirs
+from tkinter import ttk    standard library    line 280    CAUTION: source file not named at the call
+        ttk.Button    x42    called by ImageTagRenamer._build_config_tab, ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab, ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab
+        ttk.Combobox    x4    called by ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_thumbs_tab
+        ttk.Entry    x17    called by ImageTagRenamer._build_config_tab, ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab, ImageTagRenamer._build_tag_tab
+        ttk.Frame    x35    called by ImageTagRenamer._build_config_tab, ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab, ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab, ImageTagRenamer._build_ui
+        ttk.Label    x33    called by ImageTagRenamer._build_config_tab, ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab, ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab, ImageTagRenamer._load_common_optional_tabs
+        ttk.LabelFrame    x3    called by ImageTagRenamer._build_counts_tab
+        ttk.Notebook    x1    called by ImageTagRenamer._build_ui
+        ttk.Scrollbar    x3    called by ImageTagRenamer._build_notes_tab, ImageTagRenamer._build_tag_tab, ImageTagRenamer._build_thumbs_tab
+        ttk.Separator    x1    called by ImageTagRenamer._build_tag_tab
+from PIL import Image    third party or your own file    line 282    CAUTION: source file not named at the call
+        Image.open    x4    called by ImageTagRenamer._image_dimensions, ImageTagRenamer._preview_worker, thumb_decode, thumb_ensure_cached_file
+from PIL import ImageOps    third party or your own file    line 282    CAUTION: source file not named at the call
+        ImageOps.exif_transpose    x3    called by ImageTagRenamer._preview_worker, thumb_decode, thumb_ensure_cached_file
+from PIL import ImageTk    third party or your own file    line 282    CAUTION: source file not named at the call
+        ImageTk.PhotoImage    x2    called by ImageTagRenamer._apply_preview, ImageTagRenamer._thumbs_photo_ready
+from song_data import load_song_records    third party or your own file    line 283    CAUTION: source file not named at the call
+        load_song_records    x1    called by ImageTagRenamer._load_songs_worker
+from gateway_controller import GatewayController    third party or your own file    line 285    CAUTION: source file not named at the call
+        GatewayController    x1    called by ImageTagRenamer._load_common_optional_tabs
+from pymongo import MongoClient    third party or your own file    line 289    CAUTION: source file not named at the call
+        MongoClient    x2    called by ImageTagRenamer._imagedb_worker, ImageTagRenamer._mongo_check_worker
+from pymongo import UpdateOne    third party or your own file    line 289    CAUTION: source file not named at the call
+        UpdateOne    x1    called by ImageTagRenamer._imagedb_worker
+import cpc_ui_theme as ui_theme    third party or your own file    line 295
+        (no calls through this import)
+import cpc_ui_state as ui_state    third party or your own file    line 299
+        (no calls through this import)
+import cpc_ui_choices as ui_choices    third party or your own file    line 303
+        ui_choices.attach    x1    called by ImageTagRenamer._build_ui_choices_tab
+        ui_choices.splash    x1    called by process
+from cpc_treeviews import build_treeview    third party or your own file    line 308    CAUTION: source file not named at the call
+        build_treeview    x4    called by ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab
+from cpc_treeviews import insert_row    third party or your own file    line 308    CAUTION: source file not named at the call
+        insert_row    x4    called by ImageTagRenamer._populate_file_tree_batch, ImageTagRenamer._populate_imagedb_tree, ImageTagRenamer._populate_song_tree_batch, ImageTagRenamer._refresh_counts
+from cpc_treeviews import add_export_buttons    third party or your own file    line 308    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_treeviews import export_treeview_csv    third party or your own file    line 308    CAUTION: source file not named at the call
+        export_treeview_csv    x4    called by ImageTagRenamer._build_counts_tab, ImageTagRenamer._build_files_tab, ImageTagRenamer._build_imagedb_tab, ImageTagRenamer._build_songs_data_tab
+from cpc_treeviews import export_treeview_html    third party or your own file    line 308    CAUTION: source file not named at the call
+        (no calls through this import)
+from cpc_ui_theme import apply_theme    third party or your own file    line 310    CAUTION: source file not named at the call
+        apply_theme    x3    called by ImageTagRenamer.__init__, ImageTagRenamer._apply_dark_theme, ImageTagRenamer._apply_selected_theme
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 310    CAUTION: source file not named at the call
+        normalize_theme_name    x3    called by ImageTagRenamer.__init__, ImageTagRenamer._apply_selected_theme, ImageTagRenamer.save_config
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 310    CAUTION: source file not named at the call
+        normalize_density_name    x3    called by ImageTagRenamer.__init__, ImageTagRenamer._apply_selected_theme, ImageTagRenamer.save_config
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 310    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by ImageTagRenamer.__init__
+from cpc_ui_theme import theme_palette    third party or your own file    line 310    CAUTION: source file not named at the call
+        theme_palette    x3    called by ImageTagRenamer.__init__, ImageTagRenamer._apply_dark_theme, ImageTagRenamer._apply_selected_theme
+from cpc_ui_state import current_tab_text    third party or your own file    line 317    CAUTION: source file not named at the call
+        current_tab_text    x1    called by ImageTagRenamer.save_config
+from cpc_ui_state import select_tab_by_text    third party or your own file    line 317    CAUTION: source file not named at the call
+        select_tab_by_text    x1    called by ImageTagRenamer.__init__
+import html as html_lib    standard library    line 4532
+        html_lib.escape    x1    called by ImageTagRenamer._write_tree_html
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        _boot.get    x4    called by (module level)
+        e.strip    x2    called by (module level)
+        marker.join    x1    called by ImageTagRenamer.make_filename
+        NOTES_TARGET_ALIASES.get    x1    called by ImageTagRenamer._build_notes_tab
+        p.name.lower    x1    called by ImageTagRenamer._thumbs_start_cache
+        t.configure    x2    called by ImageTagRenamer._build_notes_tab

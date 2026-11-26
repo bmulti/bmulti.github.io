@@ -1,0 +1,153 @@
+source_file = cpc_python_compiler.py
+source_modified = 2026-11-22 16:42:17
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 262    CAUTION: source file not named at the call
+        Path    x179    called by (module level), app_dir, PythonCompiler.__init__, PythonCompiler._app_details, PythonCompiler._app_icon_file, PythonCompiler._app_output_paths, PythonCompiler._available_executable, PythonCompiler._browse_code_directory, PythonCompiler._browse_common_code_dir, PythonCompiler._browse_common_dir, PythonCompiler._browse_default_directory, PythonCompiler._browse_exe_directory, PythonCompiler._browse_gateway_file, PythonCompiler._browse_output_directory, PythonCompiler._browse_package_folder, PythonCompiler._browse_python_exe, PythonCompiler._browse_settings_folder, PythonCompiler._bundle_files, PythonCompiler._code_directory_up, PythonCompiler._code_name_clashes, PythonCompiler._code_open_row, PythonCompiler._code_python_records, PythonCompiler._code_right_click, PythonCompiler._commit_gateway_field.apply, PythonCompiler._commit_registry_field.apply, PythonCompiler._commit_settings_field.apply, PythonCompiler._common_code_dir, PythonCompiler._common_dir, PythonCompiler._compiler_right_click, PythonCompiler._copy_associated_files, PythonCompiler._copy_common_files, PythonCompiler._copy_to_apps_folder, PythonCompiler._deploy_both_alert, PythonCompiler._deploy_selected, PythonCompiler._english_help_file, PythonCompiler._exe_folder, PythonCompiler._existing_file_conflicts, PythonCompiler._explorer_browse_directory, PythonCompiler._explorer_choose_registry, PythonCompiler._explorer_compile_records, PythonCompiler._explorer_is_compiled_path, PythonCompiler._explorer_load_registry, PythonCompiler._explorer_open_editor, PythonCompiler._explorer_populate, PythonCompiler._explorer_record_compile, PythonCompiler._explorer_registry_path, PythonCompiler._explorer_right_click, PythonCompiler._explorer_scan_worker.visit, PythonCompiler._explorer_search_new, PythonCompiler._explorer_set_registry_path, PythonCompiler._explorer_source_fields, PythonCompiler._explorer_status, PythonCompiler._explorer_update_gateway_json, PythonCompiler._gateway_source_path, PythonCompiler._gateway_update, PythonCompiler._go_to_code_directory, PythonCompiler._has_runtime_hooks_module, PythonCompiler._is_config_json, PythonCompiler._load_config, PythonCompiler._mark_published, PythonCompiler._move_settings_to, PythonCompiler._open_app_logs, PythonCompiler._open_folder, PythonCompiler._open_source_editor, PythonCompiler._other_language_help_files, PythonCompiler._output_right_click, PythonCompiler._output_root, PythonCompiler._output_values, PythonCompiler._package_app_files, PythonCompiler._package_deb, PythonCompiler._package_dmg, PythonCompiler._package_folder, PythonCompiler._package_inno, PythonCompiler._package_one, PythonCompiler._package_right_click, PythonCompiler._package_tree_files, PythonCompiler._package_worker, PythonCompiler._prepare_app_metadata, PythonCompiler._python_exe, PythonCompiler._read_json_file, PythonCompiler._recent_add, PythonCompiler._record_output_result, PythonCompiler._record_test_result, PythonCompiler._refresh_package_list, PythonCompiler._refresh_source_fields, PythonCompiler._remember_directory, PythonCompiler._restore_output_results, PythonCompiler._root_app, PythonCompiler._run_compile_job, PythonCompiler._run_deploy_job, PythonCompiler._run_source_python, PythonCompiler._save_default_directory, PythonCompiler._save_settings_clicked, PythonCompiler._set_gateway_file, PythonCompiler._show_code_preview, PythonCompiler._show_last_log, PythonCompiler._source_fields, PythonCompiler._source_folder, PythonCompiler._source_from_spec, PythonCompiler._source_package_files, PythonCompiler._start_menu_add, PythonCompiler._start_menu_dir, PythonCompiler._stem_files_for_copy, PythonCompiler._subdir_entry_script, PythonCompiler._write_runtime_hook, PythonCompiler.load_gateway, PythonCompiler.package_selected, PythonCompiler.rebuild_outputs, PythonCompiler.refresh_code_list, PythonCompiler.sync_config_to_dict, PythonCompiler.test_selected_executable, PythonCompiler.test_selected_python
+        Path.home    x7    called by PythonCompiler.__init__, PythonCompiler._browse_common_code_dir, PythonCompiler._browse_common_dir, PythonCompiler._browse_output_directory, PythonCompiler._build_config_tab, PythonCompiler._output_root
+import sys    standard library    line 263
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+        sys.platform.startswith    x1    called by PythonCompiler._package_deb
+import ast    standard library    line 300
+        ast.literal_eval    x2    called by PythonCompiler._source_fields, PythonCompiler._source_from_spec
+        ast.parse    x2    called by PythonCompiler._source_fields, PythonCompiler._source_from_spec
+        ast.walk    x1    called by PythonCompiler._source_from_spec
+import filecmp    standard library    line 301
+        filecmp.cmp    x1    called by PythonCompiler._existing_file_conflicts
+import json    standard library    line 302
+        json.dumps    x8    called by PythonCompiler._delete_selected_from_gateway, PythonCompiler._explorer_save_registry, PythonCompiler._explorer_update_gateway_json, PythonCompiler._gateway_update, PythonCompiler._move_settings_to, PythonCompiler._refresh_source_fields, PythonCompiler.load_gateway, PythonCompiler.save_config
+        json.loads    x8    called by PythonCompiler._delete_selected_from_gateway, PythonCompiler._explorer_load_registry, PythonCompiler._explorer_set_registry_path, PythonCompiler._explorer_update_gateway_json, PythonCompiler._gateway_update, PythonCompiler._read_json_file, PythonCompiler._refresh_source_fields, PythonCompiler.load_gateway
+import os    standard library    line 303
+        os.environ.get    x5    called by PythonCompiler.__init__, PythonCompiler._package_inno, PythonCompiler._start_menu_dir
+        os.getpgid    x1    called by PythonCompiler._kill_tree
+        os.killpg    x1    called by PythonCompiler._kill_tree
+        os.path.expanduser    x7    called by PythonCompiler._common_code_dir, PythonCompiler._common_dir, PythonCompiler._exe_folder, PythonCompiler._load_config, PythonCompiler._output_root, PythonCompiler._package_folder, PythonCompiler._run_compile_job
+        os.path.expandvars    x1    called by PythonCompiler._python_exe
+        os.path.normcase    x14    called by PythonCompiler._explorer_compile_outdated, PythonCompiler._explorer_delete_selected, PythonCompiler._explorer_finish_scan, PythonCompiler._explorer_load_registry, PythonCompiler._explorer_record_compile, PythonCompiler._explorer_selected_records, PythonCompiler._norm_path, PythonCompiler._recent_remove, PythonCompiler._refresh_source_fields, PythonCompiler._remember_directory, PythonCompiler._same_path
+        os.path.normpath    x7    called by PythonCompiler._norm_path, PythonCompiler._recent_remove, PythonCompiler._remember_directory, PythonCompiler._same_path
+        os.scandir    x2    called by PythonCompiler._explorer_scan_worker.visit, PythonCompiler.refresh_code_list
+        os.startfile    x6    called by PythonCompiler._explorer_open_editor, PythonCompiler._open_folder, PythonCompiler._open_source_editor, PythonCompiler._show_code_preview._open_file, PythonCompiler.open_exe_folder, PythonCompiler.open_output_root
+        os.symlink    x1    called by PythonCompiler._package_dmg
+        os.uname    x2    called by PythonCompiler._package_deb
+import queue    standard library    line 304
+        queue.Queue    x3    called by PythonCompiler.__init__
+import re    standard library    line 305
+        re.compile    x2    called by PythonCompiler._explorer_source_fields, PythonCompiler._other_language_help_files
+        re.escape    x1    called by PythonCompiler._other_language_help_files
+        re.match    x1    called by PythonCompiler._package_deb
+        re.search    x3    called by PythonCompiler._explorer_source_fields
+        re.sub    x7    called by PythonCompiler._output_slug, PythonCompiler._package_inno, PythonCompiler._package_one, PythonCompiler._start_menu_add, PythonCompiler._start_menu_dir
+import shutil    standard library    line 306
+        shutil.copy2    x9    called by PythonCompiler._copy_associated_files, PythonCompiler._copy_common_files, PythonCompiler._copy_to_apps_folder, PythonCompiler._delete_selected_from_gateway, PythonCompiler._ensure_local_gateway_copy, PythonCompiler._package_deb, PythonCompiler._package_dmg, PythonCompiler._package_one, PythonCompiler._refresh_source_fields
+        shutil.copytree    x1    called by PythonCompiler._copy_to_apps_folder
+        shutil.rmtree    x4    called by PythonCompiler._clean_temp_build, PythonCompiler._package_deb, PythonCompiler._package_dmg, PythonCompiler.clear_temp_compile
+        shutil.which    x2    called by PythonCompiler._package_deb, PythonCompiler._package_inno
+import signal    standard library    line 307
+        (no calls through this import)
+import subprocess    standard library    line 308
+        subprocess.Popen    x17    called by PythonCompiler._edit_feedback_notes, PythonCompiler._explorer_open_editor, PythonCompiler._open_folder, PythonCompiler._open_source_editor, PythonCompiler._run_compile_job, PythonCompiler._run_source_python, PythonCompiler._show_code_preview._open_file, PythonCompiler.open_exe_folder, PythonCompiler.open_output_root, PythonCompiler.test_selected_executable, PythonCompiler.test_selected_python
+        subprocess.run    x6    called by PythonCompiler._kill_tree, PythonCompiler._package_deb, PythonCompiler._package_dmg, PythonCompiler._package_inno, PythonCompiler._pyinstaller_available, PythonCompiler._start_menu_add
+import sys    standard library    line 309
+        sys.path.append    x1    called by (module level)
+        sys.path.insert    x1    called by (module level)
+        sys.platform.startswith    x1    called by PythonCompiler._package_deb
+import tempfile    standard library    line 310
+        tempfile.gettempdir    x2    called by PythonCompiler.__init__, PythonCompiler._output_root
+        tempfile.mkdtemp    x2    called by PythonCompiler._package_deb, PythonCompiler._package_dmg
+import threading    standard library    line 311
+        threading.current_thread    x3    called by PythonCompiler.__init__, PythonCompiler._log, PythonCompiler._set_status
+        threading.Event    x1    called by PythonCompiler._submit_job
+        threading.Lock    x2    called by PythonCompiler.__init__
+        threading.Thread    x4    called by PythonCompiler._ensure_worker, PythonCompiler._explorer_search_new, PythonCompiler.package_selected
+import time    standard library    line 312
+        time.monotonic    x1    called by PythonCompiler._explorer_scan_worker.progress
+        time.strftime    x1    called by PythonCompiler._set_status
+        time.time    x10    called by PythonCompiler._explorer_record_compile, PythonCompiler._run_compile_job, PythonCompiler._run_deploy_job, PythonCompiler._update_job_status
+import tkinter as tk    standard library    line 313
+        tk.BooleanVar    x8    called by PythonCompiler.__init__, PythonCompiler._build_log_tab
+        tk.Canvas    x1    called by PythonCompiler._build_config_tab
+        tk.Menu    x5    called by PythonCompiler._code_right_click, PythonCompiler._compiler_right_click, PythonCompiler._explorer_right_click, PythonCompiler._output_right_click, PythonCompiler._package_right_click
+        tk.StringVar    x36    called by PythonCompiler.__init__, PythonCompiler._build_config_tab, PythonCompiler._build_log_tab
+        tk.Text    x6    called by PythonCompiler._build_config_tab, PythonCompiler._build_log_tab, PythonCompiler._show_code_preview, PythonCompiler._show_last_log
+        tk.Tk    x1    called by main
+        tk.Toplevel    x3    called by PythonCompiler._output_description_motion, PythonCompiler._show_code_preview, PythonCompiler._show_last_log
+import zipfile    standard library    line 314
+        zipfile.ZipFile    x4    called by PythonCompiler._package_one
+from datetime import datetime    standard library    line 315    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x1    called by PythonCompiler._format_time
+        datetime.now    x3    called by PythonCompiler._job_log, PythonCompiler._record_test_result
+from pathlib import Path    standard library    line 316    CAUTION: source file not named at the call
+        Path    x179    called by (module level), app_dir, PythonCompiler.__init__, PythonCompiler._app_details, PythonCompiler._app_icon_file, PythonCompiler._app_output_paths, PythonCompiler._available_executable, PythonCompiler._browse_code_directory, PythonCompiler._browse_common_code_dir, PythonCompiler._browse_common_dir, PythonCompiler._browse_default_directory, PythonCompiler._browse_exe_directory, PythonCompiler._browse_gateway_file, PythonCompiler._browse_output_directory, PythonCompiler._browse_package_folder, PythonCompiler._browse_python_exe, PythonCompiler._browse_settings_folder, PythonCompiler._bundle_files, PythonCompiler._code_directory_up, PythonCompiler._code_name_clashes, PythonCompiler._code_open_row, PythonCompiler._code_python_records, PythonCompiler._code_right_click, PythonCompiler._commit_gateway_field.apply, PythonCompiler._commit_registry_field.apply, PythonCompiler._commit_settings_field.apply, PythonCompiler._common_code_dir, PythonCompiler._common_dir, PythonCompiler._compiler_right_click, PythonCompiler._copy_associated_files, PythonCompiler._copy_common_files, PythonCompiler._copy_to_apps_folder, PythonCompiler._deploy_both_alert, PythonCompiler._deploy_selected, PythonCompiler._english_help_file, PythonCompiler._exe_folder, PythonCompiler._existing_file_conflicts, PythonCompiler._explorer_browse_directory, PythonCompiler._explorer_choose_registry, PythonCompiler._explorer_compile_records, PythonCompiler._explorer_is_compiled_path, PythonCompiler._explorer_load_registry, PythonCompiler._explorer_open_editor, PythonCompiler._explorer_populate, PythonCompiler._explorer_record_compile, PythonCompiler._explorer_registry_path, PythonCompiler._explorer_right_click, PythonCompiler._explorer_scan_worker.visit, PythonCompiler._explorer_search_new, PythonCompiler._explorer_set_registry_path, PythonCompiler._explorer_source_fields, PythonCompiler._explorer_status, PythonCompiler._explorer_update_gateway_json, PythonCompiler._gateway_source_path, PythonCompiler._gateway_update, PythonCompiler._go_to_code_directory, PythonCompiler._has_runtime_hooks_module, PythonCompiler._is_config_json, PythonCompiler._load_config, PythonCompiler._mark_published, PythonCompiler._move_settings_to, PythonCompiler._open_app_logs, PythonCompiler._open_folder, PythonCompiler._open_source_editor, PythonCompiler._other_language_help_files, PythonCompiler._output_right_click, PythonCompiler._output_root, PythonCompiler._output_values, PythonCompiler._package_app_files, PythonCompiler._package_deb, PythonCompiler._package_dmg, PythonCompiler._package_folder, PythonCompiler._package_inno, PythonCompiler._package_one, PythonCompiler._package_right_click, PythonCompiler._package_tree_files, PythonCompiler._package_worker, PythonCompiler._prepare_app_metadata, PythonCompiler._python_exe, PythonCompiler._read_json_file, PythonCompiler._recent_add, PythonCompiler._record_output_result, PythonCompiler._record_test_result, PythonCompiler._refresh_package_list, PythonCompiler._refresh_source_fields, PythonCompiler._remember_directory, PythonCompiler._restore_output_results, PythonCompiler._root_app, PythonCompiler._run_compile_job, PythonCompiler._run_deploy_job, PythonCompiler._run_source_python, PythonCompiler._save_default_directory, PythonCompiler._save_settings_clicked, PythonCompiler._set_gateway_file, PythonCompiler._show_code_preview, PythonCompiler._show_last_log, PythonCompiler._source_fields, PythonCompiler._source_folder, PythonCompiler._source_from_spec, PythonCompiler._source_package_files, PythonCompiler._start_menu_add, PythonCompiler._start_menu_dir, PythonCompiler._stem_files_for_copy, PythonCompiler._subdir_entry_script, PythonCompiler._write_runtime_hook, PythonCompiler.load_gateway, PythonCompiler.package_selected, PythonCompiler.rebuild_outputs, PythonCompiler.refresh_code_list, PythonCompiler.sync_config_to_dict, PythonCompiler.test_selected_executable, PythonCompiler.test_selected_python
+        Path.home    x7    called by PythonCompiler.__init__, PythonCompiler._browse_common_code_dir, PythonCompiler._browse_common_dir, PythonCompiler._browse_output_directory, PythonCompiler._build_config_tab, PythonCompiler._output_root
+from tkinter import filedialog    standard library    line 317    CAUTION: source file not named at the call
+        filedialog.askdirectory    x9    called by PythonCompiler._browse_code_directory, PythonCompiler._browse_common_code_dir, PythonCompiler._browse_common_dir, PythonCompiler._browse_default_directory, PythonCompiler._browse_exe_directory, PythonCompiler._browse_output_directory, PythonCompiler._browse_package_folder, PythonCompiler._browse_settings_folder, PythonCompiler._explorer_browse_directory
+        filedialog.askopenfilename    x2    called by PythonCompiler._browse_gateway_file, PythonCompiler._browse_python_exe
+        filedialog.asksaveasfilename    x1    called by PythonCompiler._explorer_choose_registry
+from tkinter import messagebox    standard library    line 317    CAUTION: source file not named at the call
+        messagebox.showerror    x25    called by PythonCompiler._compile_apps, PythonCompiler._delete_selected_from_gateway, PythonCompiler._edit_feedback_notes, PythonCompiler._explorer_open_editor, PythonCompiler._explorer_set_registry_path, PythonCompiler._explorer_update_gateway_json, PythonCompiler._move_settings_to, PythonCompiler._open_folder, PythonCompiler._open_source_editor, PythonCompiler._pump, PythonCompiler._refresh_source_fields, PythonCompiler._run_source_python, PythonCompiler._show_code_preview, PythonCompiler._show_code_preview._open_file, PythonCompiler._show_last_log, PythonCompiler.load_gateway, PythonCompiler.open_exe_folder, PythonCompiler.open_output_root, PythonCompiler.package_selected, PythonCompiler.save_config, PythonCompiler.test_selected_executable
+        messagebox.showinfo    x17    called by PythonCompiler._deploy_selected, PythonCompiler._explorer_compile_outdated, PythonCompiler._explorer_compile_records, PythonCompiler._explorer_compile_selected, PythonCompiler._explorer_delete_selected, PythonCompiler._explorer_remove_selected, PythonCompiler._explorer_unhide_selected, PythonCompiler._show_code_preview, PythonCompiler._show_last_log, PythonCompiler.compile_all_shown, PythonCompiler.compile_code_selected, PythonCompiler.compile_code_shown, PythonCompiler.compile_selected, PythonCompiler.package_selected, PythonCompiler.test_selected_executable, PythonCompiler.test_selected_python
+        messagebox.showwarning    x11    called by PythonCompiler._browse_output_directory, PythonCompiler._code_compile_alert, PythonCompiler._deploy_both_alert, PythonCompiler._edit_feedback_notes, PythonCompiler._explorer_search_new, PythonCompiler._open_folder, PythonCompiler._read_json_file, PythonCompiler._recent_add, PythonCompiler._save_default_directory, PythonCompiler._set_gateway_file
+from tkinter import ttk    standard library    line 317    CAUTION: source file not named at the call
+        ttk.Button    x42    called by PythonCompiler._add_job_controls, PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_compiler_tab, PythonCompiler._build_config_tab, PythonCompiler._build_config_tab.button, PythonCompiler._build_log_tab, PythonCompiler._build_output_tab, PythonCompiler._build_package_tab, PythonCompiler._build_ui_choices_tab, PythonCompiler._show_code_preview, PythonCompiler._show_last_log
+        ttk.Checkbutton    x12    called by PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_compiler_tab, PythonCompiler._build_log_tab
+        ttk.Combobox    x9    called by PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_compiler_tab, PythonCompiler._build_config_tab, PythonCompiler._build_package_tab, PythonCompiler._build_ui_choices_tab
+        ttk.Entry    x6    called by PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_config_tab.field, PythonCompiler._build_log_tab, PythonCompiler._build_ui_choices_tab
+        ttk.Frame    x39    called by PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_compiler_tab, PythonCompiler._build_config_tab, PythonCompiler._build_in, PythonCompiler._build_log_tab, PythonCompiler._build_output_tab, PythonCompiler._build_package_tab, PythonCompiler._show_code_preview
+        ttk.Label    x32    called by PythonCompiler._add_job_controls, PythonCompiler._build_code_browser_tab, PythonCompiler._build_compile_explorer_tab, PythonCompiler._build_compiler_tab, PythonCompiler._build_config_tab, PythonCompiler._build_config_tab.field, PythonCompiler._build_config_tab.note, PythonCompiler._build_gateway_tab, PythonCompiler._build_in, PythonCompiler._build_log_tab, PythonCompiler._build_output_tab, PythonCompiler._build_package_tab, PythonCompiler._build_ui_choices_tab, PythonCompiler._output_description_motion, PythonCompiler._show_code_preview, PythonCompiler._show_last_log
+        ttk.LabelFrame    x2    called by PythonCompiler._build_config_tab.block, PythonCompiler._build_ui_choices_tab
+        ttk.Notebook    x3    called by PythonCompiler._build_in
+        ttk.Scrollbar    x5    called by PythonCompiler._build_config_tab, PythonCompiler._build_log_tab, PythonCompiler._show_code_preview, PythonCompiler._show_last_log
+        ttk.Separator    x1    called by PythonCompiler._build_in
+import cpc_ui_choices as ui_choices    third party or your own file    line 322
+        ui_choices.attach    x1    called by PythonCompiler._build_ui_choices_tab
+from cpc_ui_theme import apply_theme    third party or your own file    line 326    CAUTION: source file not named at the call
+        apply_theme    x2    called by PythonCompiler.__init__, PythonCompiler._apply_ui_theme_choice
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 326    CAUTION: source file not named at the call
+        normalize_theme_name    x3    called by PythonCompiler.__init__, PythonCompiler._apply_ui_theme_choice, PythonCompiler.sync_config_to_dict
+from cpc_ui_theme import theme_names    third party or your own file    line 326    CAUTION: source file not named at the call
+        theme_names    x1    called by PythonCompiler._build_ui_choices_tab
+from cpc_ui_theme import density_names    third party or your own file    line 326    CAUTION: source file not named at the call
+        density_names    x1    called by PythonCompiler._build_ui_choices_tab
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 326    CAUTION: source file not named at the call
+        normalize_density_name    x3    called by PythonCompiler.__init__, PythonCompiler._apply_ui_theme_choice, PythonCompiler.sync_config_to_dict
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 326    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by PythonCompiler.__init__
+from cpc_ui_theme import theme_palette    third party or your own file    line 326    CAUTION: source file not named at the call
+        theme_palette    x2    called by PythonCompiler.__init__, PythonCompiler._apply_ui_theme_choice
+from cpc_ui_state import select_tab_by_text    third party or your own file    line 330    CAUTION: source file not named at the call
+        select_tab_by_text    x2    called by PythonCompiler._select_tab_path
+from cpc_ui_state import current_tab_text    third party or your own file    line 330    CAUTION: source file not named at the call
+        current_tab_text    x2    called by PythonCompiler._tab_path_current
+from cpc_treeviews import build_treeview    third party or your own file    line 331    CAUTION: source file not named at the call
+        build_treeview    x5    called by PythonCompiler._make_code_tree, PythonCompiler._make_compiler_tree, PythonCompiler._make_explorer_tree, PythonCompiler._make_output_tree, PythonCompiler._make_package_tree
+from cpc_treeviews import insert_row    third party or your own file    line 331    CAUTION: source file not named at the call
+        insert_row    x6    called by PythonCompiler._explorer_populate, PythonCompiler._populate_code_tree, PythonCompiler._refresh_output_results, PythonCompiler._refresh_package_list, PythonCompiler._sync_output_row, PythonCompiler.refresh_list
+from cpc_treeviews import add_export_buttons    third party or your own file    line 331    CAUTION: source file not named at the call
+        add_export_buttons    x5    called by PythonCompiler._make_code_tree, PythonCompiler._make_compiler_tree, PythonCompiler._make_explorer_tree, PythonCompiler._make_output_tree, PythonCompiler._make_package_tree
+import gateway_controller    third party or your own file    line 333
+        (no calls through this import)
+from gateway_controller import GatewayController    third party or your own file    line 335    CAUTION: source file not named at the call
+        GatewayController    x1    called by PythonCompiler._build_gateway_tab
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        bind_scrolling    x1    called by PythonCompiler._build_config_tab.bind_scrolling
+        body.yview    x1    called by PythonCompiler._show_code_preview._yview
+        canvas.yview_scroll    x3    called by PythonCompiler._build_config_tab.scroll_linux_down, PythonCompiler._build_config_tab.scroll_linux_up, PythonCompiler._build_config_tab.scroll_wheel
+        DEFAULT_EXE_FOLDER.casefold    x1    called by PythonCompiler._explorer_is_compiled_path
+        e.keysym.lower    x1    called by PythonCompiler._show_code_preview
+        errors.append    x2    called by PythonCompiler._explorer_scan_worker.visit
+        gutter.yview    x1    called by PythonCompiler._show_code_preview._yview
+        gutter.yview_moveto    x1    called by PythonCompiler._show_code_preview._yset
+        item.name.casefold    x7    called by PythonCompiler._bundle_files, PythonCompiler._copy_associated_files, PythonCompiler._copy_common_files, PythonCompiler._package_app_files, PythonCompiler._source_package_files, PythonCompiler._stem_files_for_copy
+        JOB_LABELS.get    x2    called by PythonCompiler._submit_job
+        matches.append    x1    called by PythonCompiler._explorer_scan_worker.visit
+        progress    x2    called by PythonCompiler._explorer_scan_worker.visit
+        TAB_RENAMES.get    x1    called by PythonCompiler._build_in
+        TEMP_COMPILE_NAME.casefold    x1    called by PythonCompiler.__init__
+        visit    x1    called by PythonCompiler._explorer_scan_worker.visit
+        vsb.set    x1    called by PythonCompiler._show_code_preview._yset
+        win.clipboard_append    x1    called by PythonCompiler._show_code_preview._copy_all
+        win.clipboard_clear    x1    called by PythonCompiler._show_code_preview._copy_all
+        x_path.is_dir    x1    called by (module level)

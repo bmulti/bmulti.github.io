@@ -1,0 +1,15 @@
+{
+  "splash": "images/splash-cc-poster-data-spash.webp",
+  "poster": "images/splash-cc-poster-data-spash.webp",
+  "logo": "images/logo-logo.png",
+  "favicon": "images/favicon-icon.png",
+  "poster:0": "images/splash-cc-poster-data-spash.webp",
+  "poster:1": "images/005-cpc-poster-prompt-studio.webp",
+  "poster:2": "images/006-cpc-poster-prompt-studio-poster.webp",
+  "poster:3": "images/007-cpc-poster-prompt-studio-poster-1.webp",
+  "poster:4": "images/008-cpc-poster-prompt-studio-poster-2.webp",
+  "poster:5": "images/009-cpc-poster-prompt-studio-poster-3.webp",
+  "poster:6": "images/010-cpc-poster-prompt-studio-poster-4.webp",
+  "poster:7": "images/011-cpc-poster-prompt-studio-poster-5.webp",
+  "poster:8": "images/012-cpc-poster-prompt-studio-splash.webp"
+}

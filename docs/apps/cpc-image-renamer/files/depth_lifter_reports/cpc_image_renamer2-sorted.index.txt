@@ -1,0 +1,194 @@
+source_file = cpc_image_renamer2.py
+source_modified = 2026-11-19 17:58:24
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+attach(parent, context=None, **kwargs)    499
+main()    513
+process()    506
+thumb_cache_is_current(source_path)    443
+thumb_cache_path(source_path)    436
+thumb_decode(display_source)    487
+thumb_ensure_cached_file(source_path, min_bytes=0)    451
+class BackgroundLoader    517-589
+    __init__(self, root, name='ImageRenamerLoader')    524
+    _poll(self)    536
+    _run(self)    555
+    _schedule(self)    572
+    submit(self, key, work, done, latest_only=True)    579
+class ImageDbClearRefused(Exception)    423-424
+class ImageTagRenamer    592-4782
+    __init__(self, root, embedded=False, host_context=None)    593
+    _apply_dark_theme(self)    760
+    _apply_filter_and_sort(self)    779
+    _apply_imagedb_search(self)    800
+    _apply_preview(self, preview)    804
+    _apply_search_change(self)    813
+    _apply_selected_theme(self)    819
+    _apply_song_filter_and_sort(self)    855
+    _apply_song_search_change(self)    870
+    _bind_events(self)    875
+    _build_config_tab(self)    916
+    _build_counts_tab(self)    981
+    _build_files_tab(self)    1058
+    _build_imagedb_tab(self)    1140
+    _build_notes_tab(self)    1188
+    _build_songs_data_tab(self)    1236
+    _build_tag_tab(self)    1277
+    _build_thumbs_tab(self)    1595
+    _build_ui(self)    1680
+    _build_ui_choices_tab(self)    1721
+    _capture_current_size(self)    1738
+    _check_mongo_async(self)    1747
+    _choose_app_path(self, variable, title)    1751
+    _choose_cc_lib_dir(self)    1761
+    _clean_stem(stem)  [@staticmethod]    1770
+    _clean_tag_name(self, raw)    1779
+    _current_navigation_index(self, records=None)    1801
+    _directory_is_valid(self)    1810
+    _dispatch_embedded_key(self, handler, event)    1814
+    _embedded_tab_is_active(self)    1819
+    _export_html(self, tree, title)    1830
+    _files_display_records(self)    1838
+    _finish_file_scan(self, generation, directory_text, load_last, records, error)    1856
+    _finish_imagedb(self, generation, docs, counts, missing, error, location)    1924
+    _finish_mongo_check(self, ok, error)    1950
+    _finish_preview(self, token, key, preview, error)    1966
+    _finish_song_load(self, generation, records, error, database_name, collection_name)    1988
+    _fmt_ts(value)  [@staticmethod]    2003
+    _focus_quietly(self, widget)    2009
+    _image_dimensions(path)  [@staticmethod]    2016
+    _image_names_under(directory)  [@staticmethod]    2032
+    _imagedb_target_text(self)    2047
+    _imagedb_worker(self, generation, uri, database, collection, records, sync, clear=None, directory='')    2052
+        fmt(value)    2058
+    _initial_choose_directory(self)    2162
+    _load_common_optional_tabs(self)    2170
+    _load_config(self)    2194
+    _load_songs_worker(self, generation, filenames, db_args)    2222
+        display_text(value)    2246
+        first_field(*names)    2255
+    _mongo_check_worker(self, uri)    2287
+    _move_thumb_cache(old, new)  [@staticmethod]    2306
+    _notes_jump(self, frame)    2317
+    _on_count_tag_selected(self, event=None)    2323
+    _on_f5(self, event=None)    2334
+    _on_imagedb_search_change(self, *args)    2338
+    _on_left_key(self, event=None)    2346
+    _on_number_change(self, *args)    2353
+    _on_preview_resize(self, event=None)    2364
+    _on_right_key(self, event=None)    2384
+    _on_search_change(self, *args)    2395
+    _on_song_search_change(self, *args)    2404
+    _on_tag_image_set_changed(self, event=None)    2413
+    _on_wheel(self, event)    2418
+    _only_copies_in_tag_dirs(self, tags, expected_by_tag=None)    2450
+    _poll_worker_results(self)    2470
+    _populate_file_tree(self)    2496
+    _populate_file_tree_batch(self, generation, records, start)    2523
+    _populate_imagedb_tree(self)    2542
+    _populate_song_tree(self)    2579
+    _populate_song_tree_batch(self, generation, records, start)    2589
+    _prebuild_files_tree(self)    2605
+    _preview_worker(self, token, key, path, width, height)    2619
+    _rebuild_tag_buttons(self)    2632
+    _refresh_bulk_tag_values(self)    2709
+    _refresh_counts(self)    2715
+    _refresh_xfer_tag_values(self)    2749
+    _rescan_after_rename(self, old_path, new_path)    2754
+    _resize_tag_button_frame(self, event)    2788
+    _restore_bulk_selection(self)    2791
+    _run_scheduled_preview(self, path)    2804
+    _run_scheduled_save(self)    2810
+    _scan_files_worker(self, generation, directory_text, load_last)    2815
+    _schedule_preview(self, path)    2844
+    _schedule_save_config(self)    2853
+    _select_current_in_tree(self)    2862
+    _selected_count_tags(self)    2878
+    _selected_file_records(self)    2886
+    _shape_code(width, height)  [@staticmethod]    2896
+    _show_preview(self, path)    2904
+    _song_poster_count(self, title)    2945
+    _sort_tags_desc(tags)  [@staticmethod]    2952
+    _split_tags(tags)  [@staticmethod]    2960
+    _start_imagedb(self, sync, clear=None)    2965
+    _step_image(self, direction)    3003
+    _style_tag_button(self, button, selected)    3034
+    _sync_rename_entry(self)    3054
+    _sync_row_colors(self)    3070
+    _tab_visible(self, tab)    3085
+    _tag_directory(self, tag)    3095
+    _tag_navigation_records(self)    3099
+    _tagged_records(self, tag)    3109
+    _text_widget_has_focus(self)    3112
+    _thumbs_build_list(self)    3120
+    _thumbs_cached_photo(self, path)    3141
+    _thumbs_canvas_configured(self, event=None)    3150
+    _thumbs_clear_selection(self)    3158
+    _thumbs_click(self, event)    3163
+    _thumbs_cycle_sort(self)    3178
+    _thumbs_double_click(self, event)    3187
+    _thumbs_index_from_event(self, event)    3198
+    _thumbs_min_bytes(self)    3214
+    _thumbs_move_cache(old, new)  [@staticmethod]    3222
+    _thumbs_on_show(self)    3230
+    _thumbs_photo_ready(self, generation, path, result, error)    3239
+    _thumbs_poll_cache(self)    3258
+    _thumbs_redraw(self)    3283
+    _thumbs_redraw_fire(self)    3342
+    _thumbs_reflow(self)    3347
+    _thumbs_refresh(self)    3356
+    _thumbs_refresh_bulk_values(self)    3364
+    _thumbs_refresh_clicked(self)    3370
+    _thumbs_request_photo(self, path)    3377
+        work()    3385
+    _thumbs_schedule_poll(self)    3398
+    _thumbs_schedule_redraw(self)    3403
+    _thumbs_select_all(self)    3407
+    _thumbs_start_cache(self)    3414
+        worker()    3426
+    _thumbs_toggle_jpg(self)    3442
+    _thumbs_toggle_png(self)    3448
+    _thumbs_update_buttons(self)    3456
+    _thumbs_update_info(self)    3464
+    _thumbs_yview(self, *args)    3475
+    _title_slug(title)  [@staticmethod]    3484
+    _transfer_records(self, records, dest, move)    3489
+    _transfer_report(verb, done, skipped, failed)  [@staticmethod]    3521
+    _update_bulk_status(self, event=None)    3531
+    _update_file_row(self, record)    3535
+    _update_live_filename_preview(self)    3559
+    _update_position_text(self)    3598
+    _update_tag_scrollregion(self, event=None)    3616
+    _write_tree_html(self, tree, title)    3619
+    add_tag_to_selected(self)    3674
+    choose_directory(self)    3777
+    choose_xfer_dir(self)    3799
+    clear_imagedb_all(self)    3806
+    clear_imagedb_missing(self)    3818
+    clear_selected_tag_dirs(self)    3835
+    commit_current_image(self)    3865
+    edit_selected_songs(self)    3945
+    launch_selected_tag_dir(self)    3969
+    load_image(self, path)    3993
+    make_filename(base_name, tags, suffix)  [@staticmethod]    4024
+    move_selected_tag_dirs(self)    4032
+    next_image(self)    4068
+    on_close(self)    4071
+    on_tab_changed(self, event=None)    4077
+    on_tree_double_click(self, event=None)    4123
+    on_tree_select(self, event=None)    4137
+    previous_image(self)    4149
+    quick_add_tag(self)    4152
+    refresh_files(self, load_last=False, force=False)    4178
+    refresh_imagedb(self)    4217
+    refresh_songs_data(self)    4228
+    rename_current_file(self)    4250
+        fail(message)    4270
+    rename_selected_tag(self)    4325
+    save_config(self)    4455
+    shutdown(self)    4509
+    split_filename(filename)  [@staticmethod]    4572
+    thumbs_add_tag_to_selected(self)    4582
+    toggle_tag(self, tag)    4683
+    transfer_files_by_tag(self, move)    4698
+    update_selected_tag_dirs(self)    4745

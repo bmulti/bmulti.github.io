@@ -1,0 +1,104 @@
+source_file = cpc_files_declutter.py
+source_modified = 2026-11-19 17:56:09
+name(parameters) -> return  [decorators]    first line   (classes: first-last)
+
+_age_text(value)    242
+_human_size(value)    270
+_now()    238
+_safe_name(text)    282
+_sha256(path, chunk=1024 * 1024)    259
+_stamp(ts)    231
+attach(parent, context=None, **kwargs)    286
+main()    297
+process()    292
+class DeClutter    301-1112
+    __init__(self, root, embedded=False, host_context=None)    302
+    _apply_search(self, kind)    371
+    _apply_selected_theme(self)    378
+    _bind_events(self)    383
+    _build_changed_tab(self)    391
+    _build_config_tab(self)    393
+    _build_deleted_tab(self)    441
+    _build_duplicates_tab(self)    451
+    _build_files_tab(self)    463
+    _build_intro_tab(self)    465
+    _build_jobs_tab(self)    522
+    _build_publish_tab(self)    530
+    _build_ui(self)    540
+    _build_viewer_tab(self)    556
+    _debounce(self, kind)    563
+    _discovery_type_changed(self, _event=None)    570
+    _file_open(self, event=None)    574
+    _file_selected(self, _event=None)    579
+    _go(self, tab)    587
+    _job_definition(self)    590
+        num(v)    591
+    _job_key(self)    602
+    _load_cached_views(self)    613
+    _load_common_optional_tabs(self)    621
+    _load_config(self)    631
+    _mask_entry_changed(self)    642
+    _mask_text(self)    649
+    _path_from_values(self, tree, vals)    668
+    _poll_worker_results(self)    671
+    _populate_changed(self)    689
+    _populate_deleted(self)    696
+    _populate_duplicates(self)    705
+    _populate_file_tree(self, tree, records)    708
+    _populate_files(self)    714
+    _populate_jobs(self)    717
+    _quarantine(self, path, checksum)    724
+    _refresh_discovered_text(self)    729
+    _refresh_discovery(self)    733
+    _refresh_information(self)    744
+    _refresh_publish_intro(self)    759
+    _restripe(self, tree)    770
+    _scan_worker(self, generation, job)    775
+    _selected_deleted_records(self)    817
+    _selector(self, parent, row=0)    824
+    _settings_changed(self)    844
+    _size_ok(self, size)    847
+    _tab_changed(self, _event=None)    853
+    _tree_for_kind(self, kind)    861
+    _tree_page(self, tab, kind)    864
+    _type_choices(self)    881
+    _update_title(self, status='')    885
+    _visible(self, records, query)    891
+    add_default_excluded_types(self)    898
+    add_discovered_types(self)    906
+    choose_directory(self)    914
+    choose_publish_dir(self)    918
+    create_publish_index(self)    922
+    delete_selected_duplicates(self)    929
+    ignore_selected_extension(self)    946
+    launch_selected(self, kind)    955
+    on_close(self)    965
+    open_published(self, event=None)    969
+    open_viewer_system(self)    975
+    publish_tree(self, kind, fmt)    979
+    really_delete_selected(self)    988
+    refresh_publish(self)    1000
+    restore_selected(self)    1010
+    save_config(self, *_args)    1020
+    save_config_fields(self)    1041
+    select_duplicate_side(self, side)    1051
+    show_file(self, path)    1060
+    shutdown(self)    1069
+    start_scan(self)    1080
+    use_selected_job(self)    1090
+class SQLiteStore    1115-1222
+    __init__(self, path)    1116
+    _init(self)    1120
+    add_deleted(self, record)    1141
+    begin_scan(self, job)    1147
+    cached(self, job_key, path)    1155
+    changed(self, job_key)    1160
+    connect(self)    1165
+    deleted_rows(self)    1170
+    duplicates(self, job_key)    1174
+    finish_scan(self, job_key, scan_time)    1180
+    job(self, job_key)    1192
+    jobs(self)    1197
+    remove_deleted(self, original)    1201
+    rows(self, job_key)    1205
+    upsert(self, record, old)    1209

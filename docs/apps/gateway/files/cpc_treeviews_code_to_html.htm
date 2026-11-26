@@ -1,0 +1,21 @@
+<!--
+  cpc_code_html_template.htm
+  Head block placed once in <head> of every published source page
+  (the page body also needs <header id="cpc-bar"></header>).
+
+  OPTIONAL: if this file is missing it is re-created from the copy built into
+  cpc_treeviews.py; if it is present, it is used exactly as written.
+
+  Placeholders (each replaced once, wherever it appears):
+    {{VARIABLES}}   theme colours and root variables generated from the config
+    {{CSS}}         contents of cpc_code_html_template.css
+    {{JS}}          contents of cpc_code_html_template.js
+  These HTML comments are removed from the pages themselves.
+-->
+<style id="cpc-code-css">
+{{VARIABLES}}
+{{CSS}}
+</style>
+<script id="cpc-code-js">
+{{JS}}
+</script>

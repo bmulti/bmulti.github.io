@@ -1,0 +1,1234 @@
+source_file = cpc_python_compiler.py
+source_modified = 2026-11-22 16:42:17
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_TITLE = named    285
+CODE_ENTRY_NAMES = ('main', '__main__')    416
+CODE_HINT = 'Right click a file or folder for actions. Window…    394
+CODE_PREVIEW_MAX_BYTES = 1000000    393
+CODE_SKIP_DIRS = {'__pycache__'}    415
+CONFIG_FILE = 'cpc_python_compiler.json'    286
+DEFAULT_EXE_FOLDER = 'Compile Apps'    406
+DEFAULT_START_MENU_FOLDER = 'mrBMulti_apps'    401
+description = 'Complete complie package'    282
+EXPLORER_FILE = 'cpc_python_compiler_explorer.json'    287
+GATEWAY_FILE = 'gateway.json'    288
+GATEWAY_STORE = 'gateway.json'    289
+JOB_LABELS = {'compile': 'compiling', 'gateway': 'updating gat…    409
+KEEP_EXE_STATES = {'Queued', 'Running', 'Cancelled'}    407
+LEGACY_OUTPUT_DIRS = {'', 'python_compile_output'}    404
+LOG_MAX_LINES = 5000    402
+named = 'Python Compiler'    280
+NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)    408
+NOTES_KEY = 'cpc_python_compiler'    392
+project = 'Python'    283
+RECENT_MAX = 15    395
+shared_path = Path(__file__).resolve().parent.parent    269
+TAB_RENAMES = {'Compiler': 'Input/Gateway Apps', 'Gateway Apps'…    396
+TEMP_COMPILE_NAME = 'cpc_compile'    403
+TEMP_SUBDIRS = ('build', 'spec', 'exe')    405
+TV_CODE_FILES = {'title': 'code files', 'columns': ('file_name', …    360
+TV_COMPILE_EXPLORER = {'title': 'compile explorer', 'columns': ('status…    371
+TV_COMPILER_APPS = {'title': 'compiler apps', 'columns': ('applicati…    340
+TV_COMPILER_OUTPUT = {'title': 'compile results', 'columns': ('applica…    350
+TV_PACKAGE = {'title': 'package apps', 'columns': ('applicatio…    382
+ui_choices = None    324
+version = '43'    281
+x_path = Path('X:\\cc_lib')    265
+main()
+    root
+class PythonCompiler    419-5519
+    self._cancel_buttons = []    625
+    self._code_notes = []    634, 1816, 4010
+    self._deploy_queue = queue.Queue()    616
+    self._deploy_worker = None    620, 4753
+    self._explorer_scanning = False    658, 1551, 1631
+    self._gateway_lock = threading.Lock()    623
+    self._job_queue = queue.Queue()    615
+    self._job_seq = 0    618
+    self._log_history = []    2565
+    self._main_thread = threading.current_thread()    613
+    self._output_description_tip = None    2682, 2714
+    self._output_description_tip_key = None    2683, 2715
+    self._package_busy = False    610, 4309, 4383
+    self._package_common_dir = None    609, 4308
+    self._path_commit_busy = True    937, 941
+    self._proc = None    621, 4961, 4976
+    self._proc_lock = threading.Lock()    622
+    self._pump_id = None    624, 895, 5397, 5400, 5454
+    self._ready = True    697
+    self._settings_pointer = ''    498, 732, 741, 838, 840
+    self._ui_queue = queue.Queue()    614
+    self._unfinished = []    617, 5440
+    self._worker = None    619, 4748
+    self.apps = []    670, 3843
+    self.bootstrap_path = self.script_dir / CONFIG_FILE    480, 493
+    BUNDLE_SKIP = ('.log', '.py', '.pyw', '.exe')    4142
+    self.clean_var = tk.BooleanVar(master=master, value=bool(self.conf…    555
+    self.code_count_var = tk.StringVar(master=master, value='')    660
+    self.code_default_var = tk.StringVar(master=master, value=default_dir)    580
+    self.code_directory_var = tk.StringVar(master=master, value=start_dir)    579
+    self.code_export_bar = ttk.Frame(top)    1209
+    self.code_files = []    661, 2175
+    self.code_folder_combo = ttk.Combobox(top, textvariable=self.code_director…    1213
+    self.code_list_frame = ttk.Frame(tab, padding=(10, 0, 10, 4))    1287
+    self.code_py_only_var = tk.BooleanVar(master=master, value=bool(self.conf…    627
+    self.code_row_paths = {}    662, 2184
+    self.code_search_var = tk.StringVar(master=master, value='')    626
+    self.code_subdir_parent = None    633, 2001, 2030
+    self.code_subdirs_only_var = tk.BooleanVar(master=master, value=bool(self.conf…    630
+    self.code_tab = None    663, 1046
+    self.code_tree = build_treeview(self.code_list_frame, TV_CODE_FILE…    1297
+    self.common_code_var = tk.StringVar(master=master, value=str(self.config…    607
+    self.common_dir_var = tk.StringVar(master=master, value=str(self.config…    606
+    self.compiled_results = {}    672
+    self.compiler_export_bar = ttk.Frame(top)    1120
+    self.compiler_tab = None    676, 1048
+    self.config = dict(self.DEFAULTS)    499
+    self.config_path = self.bootstrap_path    497, 731, 743, 837, 840
+    self.config_tab = None    679, 1052
+    self.dark_colors = apply_theme(master, self.ui_theme_name, density=s…    528, 533, 3033, 3042
+    DEFAULTS = {'gateway_file': GATEWAY_FILE, 'onefile': True, '…    420
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    463
+    self.explorer_count_var = tk.StringVar(master=master, value='')    642
+    self.explorer_directory_var = tk.StringVar(master=master, value=str(self.config…    635
+    self.explorer_excluded_text = tk.Text(excluded, height=5, width=45, wrap='none')    2903
+    self.explorer_export_bar = ttk.Frame(top)    1448
+    self.explorer_folder_combo = ttk.Combobox(top, textvariable=self.explorer_dire…    1451
+    self.explorer_include_prefix_var = tk.StringVar(master=master, value='\n'.join((str(…    646
+    self.explorer_include_text = tk.Text(excluded, height=5, width=45, wrap='none')    2899
+    self.explorer_list_frame = ttk.Frame(tab, padding=(10, 0, 10, 10))    1493
+    self.explorer_records = {}    656
+    self.explorer_registry_shown_var = tk.StringVar(master=self.master, value=str(self._…    2890
+    self.explorer_registry_var = tk.StringVar(master=master, value=str(self._explo…    653
+    self.explorer_row_paths = {}    657, 1671
+    self.explorer_search_var = tk.StringVar(master=master, value='')    641
+    self.explorer_subdirs_var = tk.BooleanVar(master=master, value=bool(self.conf…    638
+    self.explorer_tab = None    677, 1047
+    self.explorer_tree = build_treeview(self.explorer_list_frame, TV_COMPI…    1499
+    self.explorer_visibility_var = tk.StringVar(master=master, value='Active' if str…    649
+    FEEDBACK_NOTES_NAME = 'feedback_notes.md'    2294
+    self.filtered_apps = []    671, 3928
+    self.gateway_controller = GatewayController(self.gateway_tab, app_title=APP…    2989
+    self.gateway_file_var = tk.StringVar(master=master, value=str(self.config…    538
+    self.gateway_shown_var = tk.StringVar(master=self.master, value=str(self._…    2843
+    self.gateway_tab = ttk.Frame(self.notebook)    1054
+    self.host_context = host_context or {}    466
+    self.input_group = ttk.Frame(self.notebook)    1039
+    self.input_notebook = ttk.Notebook(self.input_group)    1041
+    self.jobs_var = tk.StringVar(master=master, value='Idle')    598
+    self.list_frame = ttk.Frame(tab, padding=(10, 0, 10, 10))    1160
+    self.log_lines_only_var = tk.BooleanVar(master=self.master, value=False)    2564
+    self.log_search_var = tk.StringVar(master=self.master, value='')    2563
+    self.log_tab = None    678, 1051
+    self.log_text = None    682, 2574
+    self.master = master    462
+    self.notebook = None    675, 1036
+    self.noupx_var = tk.BooleanVar(master=master, value=bool(self.conf…    559
+    self.onefile_var = tk.BooleanVar(master=master, value=bool(self.conf…    547
+    self.output_compile_var = tk.StringVar(master=master, value='')    599
+    self.output_directory_var = tk.StringVar(master=master, value=str(self.config…    563
+    self.output_exe_var = tk.StringVar(master=master, value=str(self.config…    582
+    self.output_export_bar = ttk.Frame(actions)    2602
+    self.output_group = ttk.Frame(self.notebook)    1040
+    self.output_holder = ttk.Frame(tab, padding=(10, 0, 10, 10))    2615
+    self.output_notebook = ttk.Notebook(self.output_group)    1043
+    self.output_tab = None    680, 1049
+    self.output_tree = build_treeview(self.output_holder, TV_COMPILER_OU…    2624
+    self.package_content_var = tk.StringVar(master=master, value=str(self.config…    601
+    self.package_export_bar = ttk.Frame(top)    4211
+    self.package_folder_var = tk.StringVar(master=master, value=str(self.config…    600
+    self.package_format_var = tk.StringVar(master=master, value=saved_format if…    603
+    self.package_holder = ttk.Frame(tab, padding=(10, 0, 10, 10))    4227
+    self.package_note_var = tk.StringVar(master=master, value='')    605
+    self.package_row_sources = {}    608, 4245
+    self.package_tab = ttk.Frame(self.output_notebook)    1050
+    self.package_tree = build_treeview(self.package_holder, TV_PACKAGE, o…    4233
+    self.project_combo = None    683, 1134
+    self.project_var = tk.StringVar(master=master, value=str(self.config…    543
+    self.python_exe_var = tk.StringVar(master=master, value=str(self.config…    586
+    self.recent_combo = ttk.Combobox(folders, textvariable=self.recent_ed…    2826
+    self.recent_edit_var = tk.StringVar(master=master, value='')    581
+    self.script_dir = app_dir()    475
+    self.settings_note_var = tk.StringVar(master=master, value=f'Settings file…    590
+    self.settings_path_var = tk.StringVar(master=master, value=str(self.config…    589
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    467
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    471
+    self.start_menu_folder_var = tk.StringVar(master=master, value=str(self.config…    594
+    self.status_bar = ttk.Frame(container, padding=(8, 3))    1028
+    self.status_var = tk.StringVar(master=master, value='Not loaded')    542
+    self.tree = None    681, 1182
+    self.ui_choices_controller = ui_choices.attach(self.ui_choices_tab, window=sel…    2954, 2971
+    self.ui_choices_tab = ttk.Frame(self.notebook)    1053
+    self.ui_density = normalize_density_name(self.config.get('ui_densit…    516, 3026
+    self.ui_density_var = tk.StringVar(master=master, value=self.ui_density)    665, 2966
+    self.ui_theme_name = normalize_theme_name(self.config.get('ui_theme_na…    513, 3025
+    self.ui_theme_status_var = tk.StringVar(master=master, value='')    668
+    self.ui_theme_var = tk.StringVar(master=master, value=self.ui_theme_n…    664, 2965
+    self.window_height_var = tk.StringVar(master=master, value=str(height))    667, 2968
+    self.window_width_var = tk.StringVar(master=master, value=str(width))    666, 2967
+    self.windowed_var = tk.BooleanVar(master=master, value=bool(self.conf…    551
+    __init__()
+        config_root
+        default_dir
+        height
+        included
+        key
+        last_dir
+        old_scan_mode
+        recents
+        saved_format
+        start_dir
+        temp_parts
+        value
+        width
+    _active_job_apps()
+        app
+        apps
+        item
+        job
+    _add_job_controls()
+        cancel_all
+        cancel_job
+    _app_details()
+        description
+        label
+        project
+        version
+    _app_icon_file()
+        expected
+        extensions
+        path
+        source
+    _app_output_paths()
+        app_path
+        base
+        name
+    _append_log()
+        at_bottom
+        new_lines
+        overflow
+    _apply_ui_theme_choice()
+        density
+        height
+        name
+        width
+    _available_executable()
+        key
+        text
+    _browse_code_directory()
+        chosen
+        initial
+    _browse_common_code_dir()
+        chosen
+    _browse_common_dir()
+        chosen
+    _browse_default_directory()
+        chosen
+        initial
+    _browse_exe_directory()
+        chosen
+    _browse_gateway_file()
+        chosen
+        current
+    _browse_output_directory()
+        candidate
+        path
+    _browse_package_folder()
+        chosen
+    _browse_python_exe()
+        chosen
+    _browse_settings_folder()
+        chosen
+    _build_code_browser_tab()
+        controls
+        search
+        search_entry
+        tab
+        top
+    _build_compile_explorer_tab()
+        actions
+        controls
+        delete_controls
+        search
+        tab
+        top
+        visibility
+    _build_compiler_tab()
+        tab
+        top
+    _build_config_tab()
+        apps
+        canvas
+        common
+        common_code
+        content
+        content_window
+        excluded
+        folders
+        gateway
+        package
+        registry
+        savebar
+        saved
+        scrollbar
+        scrollholder
+        settings
+        tab
+        temp
+        bind_scrolling()
+            child
+        block()
+            frame
+        field()
+            entry
+        scroll_wheel()
+            steps
+    _build_in()
+        book
+        last_tab
+    _build_log_tab()
+        tab
+        top
+        yscroll
+    _build_output_tab()
+        actions
+        deploy
+        tab
+    _build_package_tab()
+        tab
+        top
+    _build_ui_choices_tab()
+        frame
+        tab
+    _bundle_files()
+        entries
+        found
+        name
+        path
+        source
+    _cancel_everything()
+        job
+    _capture_current_window_size()
+        target
+    _clean_temp_build()
+        sub
+    _clear_output_results()
+        busy
+        kept
+    _clear_tree_holder()
+        child
+    _close_app_logs()
+        handle
+    _code_compile_alert()
+        clashes
+        lines
+    _code_directory_default()
+        default
+    _code_directory_up()
+        current
+        parent
+    _code_name_clashes()
+        app
+        clashes
+        others
+        record
+        row
+        seen
+        slug
+        source
+    _code_open_row()
+        current
+        iid
+        path
+        tree
+    _code_python_records()
+        entry
+        iid
+        note
+        path
+        reason
+        records
+        skipped
+    _code_right_click()
+        _reason
+        iid
+        menu
+        path
+        selected
+        state
+        tree
+    _code_selected_records()
+        tree
+    _commit_gateway_field()
+        apply()
+            path
+    _commit_path_field()
+        text
+    _commit_registry_field()
+        apply()
+            path
+    _commit_settings_field()
+        apply()
+            folder
+            path
+    _common_code_dir()
+        path
+        raw
+    _common_dir()
+        path
+        raw
+    _compile_apps()
+        app
+        items
+        opts
+        python
+    _compiler_right_click()
+        iid
+        menu
+        path
+        selected
+        tree
+        values
+    _copy_associated_files()
+        candidate
+        copied
+        destination
+        files
+        found
+        key
+        label
+        source
+        target
+    _copy_common_files()
+        destination
+        folder
+        path
+        raw
+    _copy_selected_log()
+        selected
+    _copy_to_apps_folder()
+        short_name
+        source
+        target
+    _delete_selected_from_gateway()
+        count
+        data
+        entries
+        gateway
+        keys
+        remaining
+        selected
+        temporary
+    _deploy_both_alert()
+        app
+        item
+        lines
+        no_project
+        project
+    _deploy_selected()
+        app
+        exe
+        iid
+        items
+        layout
+        missing
+        opts
+        paths
+        result
+        row
+        source
+        text
+        unfinished
+    _edit_feedback_notes()
+        folder
+        path
+    _english_help_file()
+        path
+        source
+    _ensure_local_gateway_copy()
+        gateway_exe
+        local_gateway
+        source_gateway
+        source_is_separate
+    _exe_folder()
+        path
+        text
+    _existing_file_conflicts()
+        app
+        conflicts
+        existing
+        path
+        source
+        target
+    _explorer_browse_directory()
+        folder
+        initial
+    _explorer_choose_registry()
+        chosen
+        current
+    _explorer_compile_outdated()
+        records
+    _explorer_compile_records()
+        apps
+        field
+        fields
+        has_main
+        has_tk
+        path
+        record
+    _explorer_compile_selected()
+        records
+    _explorer_delete_all()
+        count
+        previous
+    _explorer_delete_selected()
+        key
+        record
+        records
+        removed
+    _explorer_finish_scan()
+        added
+        error
+        field
+        fields
+        full_path
+        has_tk
+        key
+        mtime_ns
+        record
+    _explorer_is_compiled_path()
+        compiled_folder
+        path
+    _explorer_load_registry()
+        data
+        full_path
+        item
+        path
+        records
+    _explorer_open_editor()
+        path
+        records
+    _explorer_populate()
+        full_path
+        hidden_total
+        iid
+        index
+        is_hidden
+        modified
+        modified_changed
+        needle
+        outdated
+        record
+        selected
+        shown
+        status
+        tree
+        visibility
+    _explorer_record_compile()
+        _
+        field
+        fields
+        full_path
+        has_tk
+        key
+        path
+        record
+    _explorer_registry_path()
+        filename
+        path
+    _explorer_remove_selected()
+        record
+        records
+    _explorer_right_click()
+        iid
+        menu
+        tree
+    _explorer_save_registry()
+        data
+        path
+        temporary
+    _explorer_scan_worker()
+        errors
+        folders_checked
+        include_mode
+        last_progress
+        matches
+        python_checked
+        progress()
+            last_progress
+            now
+        visit()
+            child_included
+            directory
+            entries
+            entry
+            fields
+            has_main
+            has_tk
+            path
+    _explorer_search_new()
+        compiled_folder
+        excluded_subdirs
+        folder
+        include_prefix
+        recursive
+    _explorer_set_registry_path()
+        data
+        path
+    _explorer_source_fields()
+        has_main
+        has_tk
+        main_def
+        main_guard
+        match
+        pattern
+        text
+        values
+    _explorer_status()
+        compiled
+        current
+        path
+        source_time
+    _explorer_unhide_selected()
+        record
+        records
+    _explorer_update_gateway_json()
+        _
+        active
+        added
+        apps
+        compiled_folder
+        data
+        fields
+        gateway
+        has_main
+        hidden_paths
+        key
+        match
+        record
+        records
+        result
+        skipped
+        source
+        temporary
+        updated
+        record_path()
+            source_py
+    _format_size()
+        size
+        unit
+    _gateway_source_path()
+        app_folder
+        candidate
+        folder
+        name
+        parent_folder
+        raw
+        runtime_gateway
+    _gateway_update()
+        action
+        apps
+        data
+        exe_key
+        gateway
+        icon_file
+        jid
+        keys
+        match
+        record
+        source
+        source_key
+    _go_to_code_directory()
+        folder
+    _has_runtime_hooks_module()
+        app_path
+        folders
+    _is_config_json()
+        name
+    _job_log()
+        app_handle
+        stamped
+    _kill_current_process()
+        process
+    _load_config()
+        data
+        pointer
+        target
+    _mark_published()
+        exe
+        folder
+        row
+        source
+    _move_settings_to()
+        folder
+        note
+        old_path
+        old_pointer
+        parent
+        target
+        to_bootstrap
+    _norm_path()
+        text
+    _open_app_logs()
+        compiled
+        destination
+        destinations
+        filename
+        handle
+        opened
+        slug
+        source
+    _open_folder()
+        path
+    _open_source_editor()
+        path
+    _other_language_help_files()
+        found
+        match
+        path
+        pattern
+        source
+    _output_description_motion()
+        column
+        column_name
+        display_columns
+        full
+        iid
+        key
+        row
+        source
+        tip
+        tree
+    _output_description_tip_hide()
+        tip
+    _output_right_click()
+        exe
+        iid
+        menu
+        row
+        tree
+    _output_root()
+        default
+        path
+        raw
+        resolved
+    _output_slug()
+        text
+    _output_values()
+        app
+        executable
+        history
+        status
+        tested
+    _package_app_files()
+        common
+        common_names
+        exe
+        path
+        source
+    _package_deb()
+        apps
+        control
+        desc
+        desktop
+        dest
+        icons
+        install
+        label
+        machine
+        path
+        pkg
+        rel
+        result
+        stage
+        target
+        ver
+    _package_dmg()
+        dest
+        path
+        rel
+        result
+        stage
+        target
+    _package_folder()
+        path
+        text
+    _package_formats()
+        formats
+    _package_inno()
+        app_dir
+        candidates
+        group
+        iscc
+        label
+        project
+        result
+        script
+        text
+    _package_one()
+        app
+        app_dir
+        archive
+        base
+        exe
+        made
+        path
+        rel
+        slug
+        source
+        tag
+        target
+        version
+        want_exe
+        want_src
+    _package_right_click()
+        exe
+        iid
+        menu
+        row
+        source
+        tree
+    _package_tree_files()
+        path
+        root
+    _package_worker()
+        app
+        done
+        failed
+        item
+        label
+        made
+        path
+    _populate_code_tree()
+        iid
+        index
+        item
+        needle
+        shown
+        tree
+        unit
+    _prepare_app_metadata()
+        fields
+        record
+        source
+    _projects()
+        item
+        key
+        name
+        projects
+        seen
+        value
+    _pump()
+        cancelled
+        completed
+        counts
+        errors
+        failed
+        finished
+        handled
+        kind
+        lines
+        message
+        reload_gateway
+        summary
+        text
+    _pyinstaller_available()
+        result
+    _python_exe()
+        configured
+    _read_json_file()
+        data
+    _recent_add()
+        text
+    _recent_open()
+        text
+    _recent_remove()
+        key
+        text
+    _record_output_result()
+        exe
+        old
+        published
+        source
+    _record_test_result()
+        row
+        source
+        status
+    _refresh_log_search()
+        finish
+        lines
+        match
+        needle
+        start
+    _refresh_output_results()
+        iid
+        index
+        row
+        selected_sources
+        source
+    _refresh_package_list()
+        app
+        exe
+        iid
+        index
+        note
+        row
+        source
+        tree
+    _refresh_recent_widgets()
+        name
+        values
+        widget
+    _refresh_source_fields()
+        app
+        changed
+        changed_registry
+        data
+        field
+        fields
+        gateway
+        item
+        key
+        path
+        record
+        row
+        temporary
+        updates
+    _remember_directory()
+        current
+        recents
+        text
+    _restore_output_results()
+        app
+        record
+        records
+        result
+        source
+    _run_compile_job()
+        app
+        app_path
+        app_start
+        apps_folder
+        binary_name
+        cancelled
+        command
+        common_code
+        common_code_path
+        completed
+        data_file
+        deployed
+        elapsed
+        executable
+        failed
+        gateway_ok
+        has_tk
+        hook
+        index
+        item
+        items
+        jid
+        key
+        line
+        opts
+        paths
+        popen_kwargs
+        process
+        return_code
+        seconds
+        started
+        summary
+        text
+        total
+        mark_rest_cancelled()
+            rest
+    _run_deploy_job()
+        app
+        deployed
+        done
+        exe
+        failed
+        folder
+        gateway_done
+        index
+        item
+        items
+        jid
+        kind
+        ok
+        step
+        step_ok
+        summary
+        tag
+        target
+        total
+    _run_source_python()
+        item
+        path
+        python
+        started
+    _save_default_directory()
+        text
+    _save_settings_clicked()
+        default
+        note
+    _select_tab_path()
+        _
+        book
+        sub
+        top
+    _selected_apps()
+        file_text
+        item_id
+        match
+        result
+        selected
+        values
+    _serialize_output_results()
+        app
+        records
+        row
+        source
+        stored_app
+    _set_gateway_file()
+        allowed
+        parent
+        path
+    _show_code_preview()
+        bg
+        body
+        buttons
+        colors
+        fg
+        font
+        gutter
+        handle
+        header
+        hsb
+        line_count
+        panel
+        parent
+        path
+        raw
+        text
+        truncated
+        vsb
+        win
+    _show_last_log()
+        _reason
+        body
+        candidates
+        content
+        entry
+        existing
+        filename
+        log_path
+        row
+        slug
+        source
+        stem
+        win
+        yscroll
+    _source_fields()
+        key
+        keys
+        literal
+        module
+        node
+        path
+        value
+        values
+    _source_folder()
+        path
+    _source_from_spec()
+        module
+        node
+        path
+        paths
+        source
+    _source_package_files()
+        common
+        files
+        name
+        path
+        source
+        stem
+    _start_menu_add()
+        all_ok
+        base_dir
+        clean
+        env
+        existed
+        folder_name
+        jid
+        label
+        menu_dir
+        names
+        part
+        project
+        result
+        script
+        shortcut
+    _start_menu_dir()
+        base
+        folder
+    _stem_files_for_copy()
+        entries
+        found
+        name
+        path
+        source
+        stem
+    _subdir_entry_script()
+        folder
+        path
+        scripts
+        wanted
+    _submit_job()
+        ahead
+        app
+        count
+        item
+        job
+        text
+    _sync_output_row()
+        column
+        iid
+        tree
+        value
+        values
+    _tab_path_current()
+        book
+        top
+    _test_targets()
+        apps
+        iid
+        row
+    _update_job_status()
+        button
+        detail
+        job
+        progress
+        queued
+        running
+        seconds
+        state
+        text
+        texts
+    _validated_window_size()
+        default_h
+        default_w
+        height
+        width
+    _worker_loop()
+        job
+        jobs
+    _write_runtime_hook()
+        hook
+        stem
+        text
+    cancel_job()
+        job
+        running
+    clear_temp_compile()
+        busy
+        folder
+        removed
+        root
+        sub
+        target
+    compile_code_selected()
+        records
+        text
+    compile_code_shown()
+        records
+        text
+    compile_selected()
+        apps
+    load_gateway()
+        app
+        app_path
+        current
+        data
+        gateway_path
+        path_text
+        project
+        project_values
+        projects
+        raw_apps
+        record
+        source_py
+        text
+        valid
+    open_exe_folder()
+        path
+    open_output_root()
+        path
+    open_package_folder()
+        folder
+    package_selected()
+        exe
+        iid
+        items
+        outdir
+        row
+        source
+        tree
+    rebuild_outputs()
+        app
+        base
+        binaries
+        copied
+        count
+        exe
+        executable
+        folder
+        found
+        is_published
+        item
+        key
+        known
+        matches
+        path
+        published
+        rebuilt
+        row
+        slug
+        source
+        temp
+    refresh_code_list()
+        created
+        dirs_view
+        entries
+        entry
+        files
+        folder
+        info
+        py_only
+    refresh_list()
+        app
+        app_path
+        index
+        item
+        projects
+        selected_project
+        status
+    save_config()
+        data
+    sync_config_to_dict()
+        current_h
+        current_w
+        names
+    test_selected_executable()
+        app
+        apps
+        binary_name
+        executable
+        missing
+        paths
+        row
+        source
+    test_selected_python()
+        app
+        apps
+        path

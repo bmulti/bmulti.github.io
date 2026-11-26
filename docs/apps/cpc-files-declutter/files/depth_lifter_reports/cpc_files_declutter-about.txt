@@ -1,0 +1,81 @@
+Python Code Depth Lifter 4.7
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    X:\cc_lib\_pub\cpc_files_declutter\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_files_declutter.py
+Modified    2026-11-19 17:56:09
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 18 of 32 imports do not name the source file at the call: from pathlib import Path, from datetime import datetime, from pathlib import Path, from tkinter import filedialog, from tkinter import messagebox, from tkinter import ttk ...
+
+Statistics
+    Lines                         1208   (code 1082, comments 7, blank 119)
+    Classes                       2
+    Functions and methods         98   (module level 9, methods 88, nested 1, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 9.0   median 6   shortest 1 (_build_changed_tab)   longest 68 (__init__)
+    Longest functions             __init__ 68, _build_intro_tab 56, _build_config_tab 47, _scan_worker 41, use_selected_job 23
+    Over 50 lines                 2   (__init__, _build_intro_tab)
+    Parameters per function       average 0.6   most 3 (attach)
+    With a docstring              1 of 98   (1%)   module docstring: no
+    With a return type            0 of 98   (0%)
+    Decorated                     0
+    Variables                     module 24, class 0, self attributes 71, in functions 251
+    Call sites                    1249   (507 distinct callees)
+
+Imports
+    32 imports: 14 by module or alias, 18 by bare name, 0 star
+    The source file is named at the call for 43% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 111   used 4x
+    import hashlib                                 standard library               line 128   used 2x
+    import json                                    standard library               line 129   used 2x
+    import os                                      standard library               line 130   used 4x
+    import queue                                   standard library               line 131   used 2x
+    import shutil                                  standard library               line 132   used 2x
+    import sqlite3                                 standard library               line 133   used 2x
+    import sys                                     standard library               line 134   used 4x
+    import threading                               standard library               line 135   used 1x
+    import tkinter as tk                           standard library               line 136   used 28x
+    import webbrowser                              standard library               line 137   used 0x
+    import cpc_ui_theme as ui_theme                third party or your own file   line 148   used 0x
+    import cpc_ui_state as ui_state                third party or your own file   line 152   used 0x
+    import cpc_ui_choices as ui_choices            third party or your own file   line 156   used 2x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 110   used 24x
+    from datetime import datetime                  standard library               line 138   used 6x
+    from pathlib import Path                       standard library               line 139   used 24x
+    from tkinter import filedialog                 standard library               line 140   used 2x
+    from tkinter import messagebox                 standard library               line 140   used 15x
+    from tkinter import ttk                        standard library               line 140   used 113x
+    from gateway_controller import GatewayController third party or your own file   line 146   used 1x
+    from cpc_treeviews import build_treeview       third party or your own file   line 159   used 4x
+    from cpc_treeviews import insert_row           third party or your own file   line 159   used 5x
+    from cpc_treeviews import export_treeview_csv  third party or your own file   line 159   used 1x
+    from cpc_treeviews import export_treeview_html third party or your own file   line 159   used 1x
+    from cpc_ui_theme import apply_theme           third party or your own file   line 160   used 2x
+    from cpc_ui_theme import normalize_theme_name  third party or your own file   line 160   used 2x
+    from cpc_ui_theme import normalize_density_name third party or your own file   line 160   used 2x
+    from cpc_ui_theme import apply_app_icon        third party or your own file   line 160   used 1x
+    from cpc_ui_theme import theme_palette         third party or your own file   line 160   used 1x
+    from cpc_ui_state import current_tab_text      third party or your own file   line 161   used 2x
+    from cpc_ui_state import select_tab_by_text    third party or your own file   line 161   used 1x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    import webbrowser    line 137
+    import cpc_ui_theme as ui_theme    line 148
+    import cpc_ui_state as ui_state    line 152

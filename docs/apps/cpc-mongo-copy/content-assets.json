@@ -1,0 +1,23 @@
+{
+  "splash": "images/splash-cpc-mongo-copy-splash.webp",
+  "poster": "images/poster-cpc-mongo-copy-poster.webp",
+  "logo": "images/logo-logo.png",
+  "favicon": "images/favicon-icon.png",
+  "poster:0": "images/poster-cpc-mongo-copy-poster.webp",
+  "poster:1": "images/005-cpc-mongo-copy-poster2.webp",
+  "inventory-shot:0": "images/006-cpc-mongo-copy-mongo-copy-manager-about-details.webp",
+  "inventory-shot:1": "images/007-cpc-mongo-copy-mongo-copy-manager-about-overview.webp",
+  "inventory-shot:2": "images/008-cpc-mongo-copy-mongo-copy-manager-config.webp",
+  "inventory-shot:3": "images/009-cpc-mongo-copy-mongo-copy-manager-edit-job.webp",
+  "inventory-shot:4": "images/010-cpc-mongo-copy-mongo-copy-manager-explorer.webp",
+  "inventory-shot:5": "images/011-cpc-mongo-copy-mongo-copy-manager-gateway-details.webp",
+  "inventory-shot:6": "images/012-cpc-mongo-copy-mongo-copy-manager-gateway-edit-json.webp",
+  "inventory-shot:7": "images/013-cpc-mongo-copy-mongo-copy-manager-guide.webp",
+  "inventory-shot:8": "images/014-cpc-mongo-copy-mongo-copy-manager-jobs.webp",
+  "inventory-shot:9": "images/015-cpc-mongo-copy-mongo-copy-manager-mongo-copy.webp",
+  "inventory-shot:10": "images/016-cpc-mongo-copy-mongo-copy-manager-notes.webp",
+  "inventory-shot:11": "images/017-cpc-mongo-copy-mongo-copy-manager-server-mirror-mirror.webp",
+  "inventory-shot:12": "images/018-cpc-mongo-copy-mongo-copy-manager-server-mirror-server-report.webp",
+  "inventory-shot:13": "images/019-cpc-mongo-copy-mongo-copy-manager-summary.webp",
+  "inventory-shot:14": "images/020-cpc-mongo-copy-mongo-copy-manager-ui-choices.webp"
+}

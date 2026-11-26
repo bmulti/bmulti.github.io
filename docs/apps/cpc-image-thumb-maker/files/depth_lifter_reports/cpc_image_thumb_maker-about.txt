@@ -1,0 +1,79 @@
+Python Code Depth Lifter 4.7
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    X:\cc_lib\_pub\cpc_image_thumb_maker\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_image_thumb_maker.py
+Modified    2026-11-19 17:37:55
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 23 of 32 imports do not name the source file at the call: from pathlib import Path, from datetime import datetime, from pathlib import Path, from tkinter import filedialog, from tkinter import messagebox, from tkinter import ttk ...
+
+Statistics
+    Lines                         1388   (code 1239, comments 23, blank 126)
+    Classes                       1
+    Functions and methods         63   (module level 8, methods 52, nested 3, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 17.9   median 10   shortest 2 (_base_title)   longest 115 (__init__)
+    Longest functions             __init__ 115, _start_process 72, _build_images_tab 67, _build_ui 46, _build_config_tab 46
+    Over 50 lines                 3   (__init__, _start_process, _build_images_tab)
+    Parameters per function       average 0.9   most 5 (save_thumbnail)
+    With a docstring              4 of 63   (6%)   module docstring: yes
+    With a return type            0 of 63   (0%)
+    Decorated                     1
+    Variables                     module 25, class 1, self attributes 66, in functions 203
+    Call sites                    743   (352 distinct callees)
+
+Imports
+    32 imports: 9 by module or alias, 23 by bare name, 0 star
+    The source file is named at the call for 28% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 84    used 7x
+    import json                                    standard library               line 100   used 2x
+    import os                                      standard library               line 101   used 14x
+    import queue                                   standard library               line 102   used 4x
+    import subprocess                              standard library               line 103   used 4x
+    import sys                                     standard library               line 104   used 7x
+    import threading                               standard library               line 105   used 3x
+    import tkinter as tk                           standard library               line 106   used 31x
+    import ui_choices                              third party or your own file   line 128   used 2x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 83    used 23x
+    from datetime import datetime                  standard library               line 107   used 1x
+    from pathlib import Path                       standard library               line 108   used 23x
+    from tkinter import filedialog                 standard library               line 117   used 1x
+    from tkinter import messagebox                 standard library               line 117   used 14x
+    from tkinter import ttk                        standard library               line 117   used 71x
+    from PIL import Image                          third party or your own file   line 119   used 10x
+    from PIL import ImageOps                       third party or your own file   line 119   used 4x
+    from PIL import ImageTk                        third party or your own file   line 119   used 1x
+    from PIL import PngImagePlugin                 third party or your own file   line 119   used 1x
+    from cc_treeviews import build_treeview        third party or your own file   line 121   used 2x
+    from cc_treeviews import insert_row            third party or your own file   line 121   used 2x
+    from gateway_controller import GatewayController third party or your own file   line 124   used 3x
+    from ui_theme import apply_theme               third party or your own file   line 132   used 2x
+    from ui_theme import normalize_theme_name      third party or your own file   line 132   used 3x
+    from ui_theme import theme_names               third party or your own file   line 132   used 1x
+    from ui_theme import density_names             third party or your own file   line 132   used 1x
+    from ui_theme import normalize_density_name    third party or your own file   line 132   used 3x
+    from ui_theme import apply_app_icon            third party or your own file   line 132   used 1x
+    from ui_theme import theme_palette             third party or your own file   line 132   used 2x
+    from ui_theme import show_app_splash           third party or your own file   line 132   used 1x
+    from ui_state import select_tab_by_text        third party or your own file   line 136   used 1x
+    from ui_state import current_tab_text          third party or your own file   line 136   used 1x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    none

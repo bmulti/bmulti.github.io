@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_files_declutter structure</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css">.structure-table{overflow-x:auto;margin-top:16px}.structure-table table{border-collapse:collapse;width:100%;font-size:13px}.structure-table th,.structure-table td{border:1px solid var(--border);padding:5px 9px;text-align:left;vertical-align:top}.structure-table th{background:var(--panel);white-space:nowrap}.structure-table tbody tr:nth-child(even){background:var(--panel)}</style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_files_declutter structure</h1><div class="structure-table"><table><thead><tr><th>Depth</th><th>Type</th><th>Name</th><th>Parameters</th><th>Returns</th><th>Decorators</th><th>Line</th><th>End</th><th>Parent</th></tr></thead><tbody><tr><td>1</td><td>def</td><td>__init__</td><td>self, path</td><td></td><td></td><td>280</td><td>282</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>__init__</td><td>self, root, embedded=False, host_context=None</td><td></td><td></td><td>389</td><td>456</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_age_text</td><td>value</td><td></td><td></td><td>239</td><td>253</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_apply_search</td><td>self, kind</td><td></td><td></td><td>780</td><td>785</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_apply_selected_theme</td><td>self</td><td></td><td></td><td>760</td><td>763</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_bind_events</td><td>self</td><td></td><td></td><td>765</td><td>771</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_changed_tab</td><td>self</td><td></td><td></td><td>665</td><td>665</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_config_tab</td><td>self</td><td></td><td></td><td>702</td><td>748</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_deleted_tab</td><td>self</td><td></td><td></td><td>682</td><td>690</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_duplicates_tab</td><td>self</td><td></td><td></td><td>654</td><td>664</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_files_tab</td><td>self</td><td></td><td></td><td>653</td><td>653</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_intro_tab</td><td>self</td><td></td><td></td><td>579</td><td>634</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_jobs_tab</td><td>self</td><td></td><td></td><td>667</td><td>673</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_publish_tab</td><td>self</td><td></td><td></td><td>692</td><td>700</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_ui</td><td>self</td><td></td><td></td><td>536</td><td>550</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_build_viewer_tab</td><td>self</td><td></td><td></td><td>675</td><td>680</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_debounce</td><td>self, kind</td><td></td><td></td><td>773</td><td>778</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_discovery_type_changed</td><td>self, _event=None</td><td></td><td></td><td>854</td><td>856</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_file_open</td><td>self, event=None</td><td></td><td></td><td>1061</td><td>1064</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_file_selected</td><td>self, _event=None</td><td></td><td></td><td>1053</td><td>1059</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_go</td><td>self, tab</td><td></td><td></td><td>836</td><td>837</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_human_size</td><td>value</td><td></td><td></td><td>265</td><td>274</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_init</td><td>self</td><td></td><td></td><td>289</td><td>308</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>_job_definition</td><td>self</td><td></td><td></td><td>501</td><td>511</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_job_key</td><td>self</td><td></td><td></td><td>490</td><td>499</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_load_cached_views</td><td>self</td><td></td><td></td><td>962</td><td>968</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_load_common_optional_tabs</td><td>self</td><td></td><td></td><td>750</td><td>758</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_load_config</td><td>self</td><td></td><td></td><td>458</td><td>467</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_mask_entry_changed</td><td>self</td><td></td><td></td><td>572</td><td>577</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_mask_text</td><td>self</td><td></td><td></td><td>513</td><td>530</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_now</td><td></td><td></td><td></td><td>236</td><td>237</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_path_from_values</td><td>self, tree, vals</td><td></td><td></td><td>1040</td><td>1041</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_poll_worker_results</td><td>self</td><td></td><td></td><td>944</td><td>960</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_changed</td><td>self</td><td></td><td></td><td>992</td><td>997</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_deleted</td><td>self</td><td></td><td></td><td>998</td><td>1005</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_duplicates</td><td>self</td><td></td><td></td><td>990</td><td>991</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_file_tree</td><td>self, tree, records</td><td></td><td></td><td>982</td><td>986</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_files</td><td>self</td><td></td><td></td><td>988</td><td>989</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_populate_jobs</td><td>self</td><td></td><td></td><td>1006</td><td>1011</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_quarantine</td><td>self, path, checksum</td><td></td><td></td><td>1114</td><td>1117</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_discovered_text</td><td>self</td><td></td><td></td><td>824</td><td>826</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_discovery</td><td>self</td><td></td><td></td><td>858</td><td>867</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_information</td><td>self</td><td></td><td></td><td>839</td><td>852</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_refresh_publish_intro</td><td>self</td><td></td><td></td><td>869</td><td>878</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_restripe</td><td>self, tree</td><td></td><td></td><td>977</td><td>980</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_safe_name</td><td>text</td><td></td><td></td><td>276</td><td>277</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_scan_worker</td><td>self, generation, job</td><td></td><td></td><td>902</td><td>942</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_selected_deleted_records</td><td>self</td><td></td><td></td><td>1119</td><td>1124</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_selector</td><td>self, parent, row=0</td><td></td><td></td><td>552</td><td>570</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_settings_changed</td><td>self</td><td></td><td></td><td>787</td><td>788</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_sha256</td><td>path, chunk=1024 * 1024</td><td></td><td></td><td>255</td><td>263</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_size_ok</td><td>self, size</td><td></td><td></td><td>886</td><td>890</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>_stamp</td><td>ts</td><td></td><td></td><td>230</td><td>234</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>_tab_changed</td><td>self, _event=None</td><td></td><td></td><td>828</td><td>834</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_tree_for_kind</td><td>self, kind</td><td></td><td></td><td>1037</td><td>1038</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_tree_page</td><td>self, tab, kind</td><td></td><td></td><td>636</td><td>651</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_type_choices</td><td>self</td><td></td><td></td><td>532</td><td>534</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_update_title</td><td>self, status=&#x27;&#x27;</td><td></td><td></td><td>880</td><td>884</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>_visible</td><td>self, records, query</td><td></td><td></td><td>970</td><td>975</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>add_default_excluded_types</td><td>self</td><td></td><td></td><td>808</td><td>814</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>add_deleted</td><td>self, record</td><td></td><td></td><td>374</td><td>378</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>add_discovered_types</td><td>self</td><td></td><td></td><td>816</td><td>822</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>attach</td><td>parent, context=None, **kwargs</td><td></td><td></td><td>1195</td><td>1198</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>begin_scan</td><td>self, job</td><td></td><td></td><td>324</td><td>330</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>cached</td><td>self, job_key, path</td><td></td><td></td><td>319</td><td>322</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>changed</td><td>self, job_key</td><td></td><td></td><td>369</td><td>372</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>choose_directory</td><td>self</td><td></td><td></td><td>790</td><td>792</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>choose_publish_dir</td><td>self</td><td></td><td></td><td>794</td><td>796</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>connect</td><td>self</td><td></td><td></td><td>284</td><td>287</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>create_publish_index</td><td>self</td><td></td><td></td><td>1167</td><td>1172</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>class</td><td>DeClutter</td><td></td><td></td><td></td><td>388</td><td>1193</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>delete_selected_duplicates</td><td>self</td><td></td><td></td><td>1097</td><td>1112</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>deleted_rows</td><td>self</td><td></td><td></td><td>380</td><td>382</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>duplicates</td><td>self, job_key</td><td></td><td></td><td>363</td><td>367</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>finish_scan</td><td>self, job_key, scan_time</td><td></td><td></td><td>347</td><td>357</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>ignore_selected_extension</td><td>self</td><td></td><td></td><td>1079</td><td>1086</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>job</td><td>self, job_key</td><td></td><td></td><td>310</td><td>313</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>jobs</td><td>self</td><td></td><td></td><td>315</td><td>317</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>launch_selected</td><td>self, kind</td><td></td><td></td><td>1043</td><td>1051</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>main</td><td></td><td></td><td></td><td>1204</td><td>1205</td><td></td></tr>
+<tr><td>2</td><td>def</td><td>num</td><td>v</td><td></td><td></td><td>502</td><td>502</td><td>_job_definition</td></tr>
+<tr><td>1</td><td>def</td><td>on_close</td><td>self</td><td></td><td></td><td>1191</td><td>1193</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>open_published</td><td>self, event=None</td><td></td><td></td><td>1174</td><td>1178</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>open_viewer_system</td><td>self</td><td></td><td></td><td>1075</td><td>1077</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>def</td><td>process</td><td></td><td></td><td></td><td>1200</td><td>1202</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>publish_tree</td><td>self, kind, fmt</td><td></td><td></td><td>1148</td><td>1155</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>really_delete_selected</td><td>self</td><td></td><td></td><td>1136</td><td>1146</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>refresh_publish</td><td>self</td><td></td><td></td><td>1157</td><td>1165</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>remove_deleted</td><td>self, original</td><td></td><td></td><td>384</td><td>386</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>restore_selected</td><td>self</td><td></td><td></td><td>1126</td><td>1134</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>rows</td><td>self, job_key</td><td></td><td></td><td>359</td><td>361</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>save_config</td><td>self, *_args</td><td></td><td></td><td>469</td><td>488</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>save_config_fields</td><td>self</td><td></td><td></td><td>798</td><td>806</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>select_duplicate_side</td><td>self, side</td><td></td><td></td><td>1088</td><td>1095</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>show_file</td><td>self, path</td><td></td><td></td><td>1066</td><td>1073</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>shutdown</td><td>self</td><td></td><td></td><td>1180</td><td>1189</td><td>DeClutter</td></tr>
+<tr><td>0</td><td>class</td><td>SQLiteStore</td><td></td><td></td><td></td><td>279</td><td>386</td><td></td></tr>
+<tr><td>1</td><td>def</td><td>start_scan</td><td>self</td><td></td><td></td><td>892</td><td>900</td><td>DeClutter</td></tr>
+<tr><td>1</td><td>def</td><td>upsert</td><td>self, record, old</td><td></td><td></td><td>332</td><td>345</td><td>SQLiteStore</td></tr>
+<tr><td>1</td><td>def</td><td>use_selected_job</td><td>self</td><td></td><td></td><td>1013</td><td>1035</td><td>DeClutter</td></tr></tbody></table></div></main><div id="bottom-nav" hidden></div><script></script></body></html>

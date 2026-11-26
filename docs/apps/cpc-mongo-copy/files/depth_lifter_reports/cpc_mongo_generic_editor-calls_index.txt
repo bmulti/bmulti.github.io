@@ -1,0 +1,798 @@
+source_file = cpc_mongo_generic_editor.py
+source_modified = 2026-11-19 17:39:38
+function()    first line;  -> what it calls    (where that comes from)    xN = times
+
+attach()    1628
+    -> GenericMongoEditor    (this file, line 246)
+main()    1632
+    -> GenericMongoEditor    (this file, line 246)
+    -> root.deiconify    (local variable or parameter)
+    -> root.mainloop    (local variable or parameter)
+    -> root.withdraw    (local variable or parameter)
+    -> tk.Tk    (import tkinter as tk)
+class GenericMongoEditor    246-1625
+    __init__()    247
+        -> bool    (builtin)
+        -> copy.deepcopy    (import copy)
+        -> isinstance    (builtin)    x2
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> Path    (from pathlib import Path)
+        -> Path(__file__).resolve    (method or call on an expression)
+        -> queue.Queue    (import queue)
+        -> self._apply_initial_theme    (this class, line 388)
+        -> self._build_ui    (this class, line 406)
+        -> self._load_config    (this class, line 343)
+        -> self._rotate_history_file    (this class, line 850)
+        -> self._start_polling    (this class, line 1346)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x12
+        -> self.connect_and_refresh    (this class, line 1318)
+        -> self.master.protocol    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x10
+        -> tk.BooleanVar    (import tkinter as tk)    x2
+        -> tk.StringVar    (import tkinter as tk)    x22
+    _append_history()    865
+        -> before_record.get    (local variable or parameter)
+        -> datetime.now    (from datetime import datetime)
+        -> datetime.now().isoformat    (method or call on an expression)
+        -> handle.write    (local variable or parameter)
+        -> json.dumps    (import json)
+        -> path.open    (local variable or parameter)
+        -> path.parent.mkdir    (local variable or parameter)
+        -> self._current_ref_value    (this class, line 1484)
+        -> self._display_value    (this class, line 1526)
+        -> self._history_path    (this class, line 843)
+        -> self._insert_history_entry    (this class, line 896)
+        -> self._json_safe    (this class, line 1571)
+        -> str    (builtin)
+    _apply_edit_field()    1155
+        -> len    (builtin)
+        -> list    (builtin)
+        -> next    (builtin)
+        -> rows.append    (local variable or parameter)
+        -> self._rebuild_edit_form    (this class, line 668)
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._renumber_fields    (this class, line 1470)
+        -> self._safe_int    (this class, line 1587)
+        -> self._set_ref_field    (this class, line 1231)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.edit_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.edit_field_var.get().strip    (method or call on an expression)
+        -> self.edit_index_var.get    (attribute of self (inherited or set at run time))
+        -> self.edit_label_var.get    (attribute of self (inherited or set at run time))
+        -> self.edit_label_var.get().strip    (method or call on an expression)
+        -> self.edit_lines_var.get    (attribute of self (inherited or set at run time))
+        -> self.edit_type_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.save_config    (this class, line 353)
+        -> x.get    (local variable or parameter)
+    _apply_initial_theme()    388
+        -> apply_app_icon    (from cpc_ui_theme import apply_app_icon)
+        -> apply_theme    (from cpc_ui_theme import apply_theme)
+        -> dict    (builtin)
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self._safe_int    (this class, line 1587)    x2
+        -> self.config.get    (attribute of self (inherited or set at run time))    x5
+        -> self.host_context.get    (attribute of self (inherited or set at run time))    x2
+        -> self.master.geometry    (attribute of self (inherited or set at run time))
+        -> self.master.title    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+        -> theme_palette    (from cpc_ui_theme import theme_palette)
+    _apply_loaded_record()    699
+        -> copy.deepcopy    (import copy)
+        -> doc.get    (local variable or parameter)
+        -> select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -> self._populate_edit_form    (this class, line 711)
+        -> self._publish_current_state    (this class, line 1420)
+        -> self._set_status    (this class, line 1598)
+        -> self.save_config    (this class, line 353)
+        -> str    (builtin)
+    _apply_records()    617
+        -> doc.get    (local variable or parameter)
+        -> int    (builtin)
+        -> len    (builtin)    x2
+        -> min    (builtin)
+        -> payload.get    (local variable or parameter)    x6
+        -> self._display_value    (this class, line 1526)
+        -> self._get_dotted    (this class, line 1503)
+        -> self._insert_standard_row    (this class, line 1446)
+        -> self._ordered_tree_fields    (this class, line 1464)
+        -> self._restore_last_record_selection    (this class, line 1476)
+        -> self._set_status    (this class, line 1598)
+        -> self.page_record_ids.append    (attribute of self (inherited or set at run time))
+        -> self.page_var.set    (attribute of self (inherited or set at run time))
+        -> self.record_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.record_tree.get_children    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> str    (builtin)
+    _apply_tree_field()    1134
+        -> len    (builtin)
+        -> list    (builtin)
+        -> next    (builtin)
+        -> rows.append    (local variable or parameter)
+        -> self._rebuild_record_tree    (this class, line 505)
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self._renumber_fields    (this class, line 1470)
+        -> self._safe_int    (this class, line 1587)
+        -> self._set_ref_field    (this class, line 1231)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.refresh_records    (this class, line 542)
+        -> self.save_config    (this class, line 353)
+        -> self.tree_align_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.tree_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.tree_field_var.get().strip    (method or call on an expression)
+        -> self.tree_index_var.get    (attribute of self (inherited or set at run time))
+        -> self.tree_label_var.get    (attribute of self (inherited or set at run time))
+        -> self.tree_label_var.get().strip    (method or call on an expression)
+        -> self.tree_width_var.get    (attribute of self (inherited or set at run time))
+        -> x.get    (local variable or parameter)
+    _apply_ui_choices()    1293
+        -> apply_theme    (from cpc_ui_theme import apply_theme)
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self._safe_int    (this class, line 1587)    x2
+        -> self.master.geometry    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 353)
+        -> self.ui_density_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.ui_density_var.set    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.ui_theme_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.get    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.get    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+    _build_config_tab()    1241
+        -> actions.grid    (local variable or parameter)
+        -> enumerate    (builtin)
+        -> frame.columnconfigure    (local variable or parameter)
+        -> frame.pack    (local variable or parameter)
+        -> len    (builtin)
+        -> ttk.Button    (from tkinter import ttk)    x2
+        -> ttk.Button(actions, text='Connect + Ref…    (method or call on an expression)
+        -> ttk.Button(actions, text='Save Config',…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)
+        -> ttk.Entry(frame, textvariable=var, stat…    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x2
+        -> ttk.Label    (from tkinter import ttk)
+        -> ttk.Label(frame, text=label).grid    (method or call on an expression)
+    _build_edit_fields_editor()    982
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> editor.grid    (local variable or parameter)
+        -> holder.columnconfigure    (local variable or parameter)
+        -> holder.grid    (local variable or parameter)
+        -> holder.rowconfigure    (local variable or parameter)
+        -> self._move_field    (this class, line 1197)    x2
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._remove_field    (this class, line 1175)
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> top.grid    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x5
+        -> ttk.Button(editor, text='Add / Apply', …    (method or call on an expression)
+        -> ttk.Button(top, text='Down', command=la…    (method or call on an expression)
+        -> ttk.Button(top, text='Refresh Fields', …    (method or call on an expression)
+        -> ttk.Button(top, text='Remove', command=…    (method or call on an expression)
+        -> ttk.Button(top, text='Up', command=lamb…    (method or call on an expression)
+        -> ttk.Checkbutton    (from tkinter import ttk)
+        -> ttk.Checkbutton(editor, text='Index', v…    (method or call on an expression)
+        -> ttk.Combobox    (from tkinter import ttk)
+        -> ttk.Combobox(editor, textvariable=self.…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x3
+        -> ttk.Entry(editor, textvariable=self.edi…    (method or call on an expression)    x3
+        -> ttk.Frame    (from tkinter import ttk)    x2
+        -> ttk.Label    (from tkinter import ttk)    x4
+        -> ttk.Label(editor, text='Field').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Label').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Lines').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Type').grid    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)
+    _build_edit_tab()    651
+        -> actions.grid    (local variable or parameter)
+        -> self._rebuild_edit_form    (this class, line 668)
+        -> self.edit_form.columnconfigure    (attribute of self (inherited or set at run time))
+        -> self.edit_form.grid    (attribute of self (inherited or set at run time))
+        -> self.edit_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -> self.edit_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -> ttk.Button    (from tkinter import ttk)    x5
+        -> ttk.Button(actions, text='Copy', comman…    (method or call on an expression)
+        -> ttk.Button(actions, text='Delete', comm…    (method or call on an expression)
+        -> ttk.Button(actions, text='Next', comman…    (method or call on an expression)
+        -> ttk.Button(actions, text='Previous', co…    (method or call on an expression)
+        -> ttk.Button(actions, text='Update', comm…    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x2
+    _build_fields_tab()    924
+        -> select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -> self._build_edit_fields_editor    (this class, line 982)
+        -> self._build_tree_fields_editor    (this class, line 944)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.fields_notebook.add    (attribute of self (inherited or set at run time))    x3
+        -> self.fields_notebook.bind    (attribute of self (inherited or set at run time))
+        -> self.fields_notebook.grid    (attribute of self (inherited or set at run time))
+        -> self.fields_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -> self.fields_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 353)
+        -> str    (builtin)
+        -> ttk.Frame    (from tkinter import ttk)    x3
+        -> ttk.Label    (from tkinter import ttk)
+        -> ttk.Label(special_tab, text='Reserved f…    (method or call on an expression)
+        -> ttk.Notebook    (from tkinter import ttk)
+    _build_history_tab()    818
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> detail_holder.columnconfigure    (local variable or parameter)
+        -> detail_holder.grid    (local variable or parameter)
+        -> detail_holder.rowconfigure    (local variable or parameter)
+        -> self._load_history_view    (this class, line 879)
+        -> self.history_detail.grid    (attribute of self (inherited or set at run time))
+        -> self.history_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -> self.history_tab.rowconfigure    (attribute of self (inherited or set at run time))    x2
+        -> tk.Text    (import tkinter as tk)
+        -> tree_holder.columnconfigure    (local variable or parameter)
+        -> tree_holder.grid    (local variable or parameter)
+        -> tree_holder.rowconfigure    (local variable or parameter)
+        -> ttk.Frame    (from tkinter import ttk)    x2
+    _build_list_tab()    455
+        -> bottom.columnconfigure    (local variable or parameter)
+        -> bottom.grid    (local variable or parameter)
+        -> controls.columnconfigure    (local variable or parameter)
+        -> controls.grid    (local variable or parameter)
+        -> search_entry.bind    (local variable or parameter)
+        -> search_entry.grid    (local variable or parameter)
+        -> self._dynamic_tree_container.columnconfigure    (attribute of self (inherited or set at run time))
+        -> self._dynamic_tree_container.grid    (attribute of self (inherited or set at run time))
+        -> self._dynamic_tree_container.rowconfigure    (attribute of self (inherited or set at run time))
+        -> self._rebuild_record_tree    (this class, line 505)
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x3
+        -> ttk.Button(controls, text='Next Page', …    (method or call on an expression)
+        -> ttk.Button(controls, text='Previous Pag…    (method or call on an expression)
+        -> ttk.Button(controls, text='Refresh', co…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x2
+        -> ttk.Entry(controls, textvariable=self.s…    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x3
+        -> ttk.Label    (from tkinter import ttk)    x4
+        -> ttk.Label(bottom, textvariable=self.pag…    (method or call on an expression)
+        -> ttk.Label(bottom, textvariable=self.sta…    (method or call on an expression)
+        -> ttk.Label(controls, text='Search Field'…    (method or call on an expression)
+        -> ttk.Label(controls, text='Search').grid    (method or call on an expression)
+    _build_tree_fields_editor()    944
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> editor.grid    (local variable or parameter)
+        -> holder.columnconfigure    (local variable or parameter)
+        -> holder.grid    (local variable or parameter)
+        -> holder.rowconfigure    (local variable or parameter)
+        -> self._move_field    (this class, line 1197)    x2
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self._remove_field    (this class, line 1175)
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> top.grid    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x5
+        -> ttk.Button(editor, text='Add / Apply', …    (method or call on an expression)
+        -> ttk.Button(top, text='Down', command=la…    (method or call on an expression)
+        -> ttk.Button(top, text='Refresh Fields', …    (method or call on an expression)
+        -> ttk.Button(top, text='Remove', command=…    (method or call on an expression)
+        -> ttk.Button(top, text='Up', command=lamb…    (method or call on an expression)
+        -> ttk.Checkbutton    (from tkinter import ttk)
+        -> ttk.Checkbutton(editor, text='Index', v…    (method or call on an expression)
+        -> ttk.Combobox    (from tkinter import ttk)
+        -> ttk.Combobox(editor, textvariable=self.…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x3
+        -> ttk.Entry(editor, textvariable=self.tre…    (method or call on an expression)    x3
+        -> ttk.Frame    (from tkinter import ttk)    x2
+        -> ttk.Label    (from tkinter import ttk)    x4
+        -> ttk.Label(editor, text='Align').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Field').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Label').grid    (method or call on an expression)
+        -> ttk.Label(editor, text='Width').grid    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)
+    _build_ui()    406
+        -> cpc_notes.attach    (import cpc_notes)
+        -> GatewayController    (from gateway_controller import GatewayController)
+        -> select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -> self._build_config_tab    (this class, line 1241)
+        -> self._build_edit_tab    (this class, line 651)
+        -> self._build_fields_tab    (this class, line 924)
+        -> self._build_history_tab    (this class, line 818)
+        -> self._build_list_tab    (this class, line 455)
+        -> self._build_ui_choices_tab    (this class, line 1262)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.notebook.add    (attribute of self (inherited or set at run time))    x7
+        -> self.notebook.bind    (attribute of self (inherited or set at run time))
+        -> self.notebook.pack    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 353)
+        -> str    (builtin)
+        -> ttk.Frame    (from tkinter import ttk)    x7
+        -> ttk.Notebook    (from tkinter import ttk)
+    _build_ui_choices_tab()    1262
+        -> attach_ui_choices    (from cpc_ui_choices import attach as attach_ui_choices)
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> Path    (from pathlib import Path)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x4
+        -> self.master.winfo_toplevel    (attribute of self (inherited or set at run time))
+        -> self.ui_density_var.set    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+    _capture_current_size()    1289
+        -> max    (builtin)    x2
+        -> self.master.winfo_height    (attribute of self (inherited or set at run time))
+        -> self.master.winfo_width    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+    _coerce_value()    1548
+        -> float    (builtin)
+        -> int    (builtin)
+        -> isinstance    (builtin)    x5
+        -> json.loads    (import json)
+        -> raw.strip    (local variable or parameter)    x3
+        -> raw.strip().lower    (method or call on an expression)
+    _current_ref_value()    1484
+        -> self._get_dotted    (this class, line 1503)
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+    _display_value()    1526
+        -> isinstance    (builtin)
+        -> json.dumps    (import json)
+        -> str    (builtin)    x2
+    _edit_field_selected()    1118
+        -> next    (builtin)
+        -> row.get    (local variable or parameter)    x3
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.edit_field_items.get    (attribute of self (inherited or set at run time))
+        -> self.edit_field_var.set    (attribute of self (inherited or set at run time))
+        -> self.edit_fields_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.edit_index_var.set    (attribute of self (inherited or set at run time))
+        -> self.edit_label_var.set    (attribute of self (inherited or set at run time))
+        -> self.edit_lines_var.set    (attribute of self (inherited or set at run time))
+        -> self.edit_type_var.set    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> str    (builtin)    x2
+        -> x.get    (local variable or parameter)
+    _edit_text()    1537
+        -> isinstance    (builtin)
+        -> json.dumps    (import json)
+        -> str    (builtin)    x2
+    _get_dotted()    1503
+        -> field.split    (local variable or parameter)
+        -> isinstance    (builtin)
+    _history_path()    843
+        -> Path    (from pathlib import Path)
+        -> path.is_absolute    (local variable or parameter)
+        -> self.history_file_var.get    (attribute of self (inherited or set at run time))
+        -> self.history_file_var.get().strip    (method or call on an expression)
+    _history_selected()    912
+        -> entry.get    (local variable or parameter)
+        -> getattr    (builtin)
+        -> getattr(self, '_history_payloads', {}).…    (method or call on an expression)
+        -> json.dumps    (import json)
+        -> self.history_detail.delete    (attribute of self (inherited or set at run time))
+        -> self.history_detail.insert    (attribute of self (inherited or set at run time))
+        -> self.history_tree.selection    (attribute of self (inherited or set at run time))
+    _id_query()    1492
+        -> ObjectId    (from bson import ObjectId)
+        -> str    (builtin)
+    _insert_history_entry()    896
+        -> entry.get    (local variable or parameter)    x4
+        -> getattr    (builtin)
+        -> self._insert_standard_row    (this class, line 1446)
+        -> setattr    (builtin)
+    _insert_standard_row()    1446
+        -> insert_row    (from cpc_treeviews import insert_row)
+        -> list    (builtin)
+        -> reversed    (builtin)
+        -> set    (builtin)
+        -> tree.exists    (local variable or parameter)
+        -> tree.get_children    (local variable or parameter)    x2
+    _json_safe()    1571
+        -> GenericMongoEditor._json_safe    (this file, line 246)    x2
+        -> isinstance    (builtin)    x4
+        -> json.dumps    (import json)
+        -> str    (builtin)    x3
+        -> value.isoformat    (local variable or parameter)
+        -> value.items    (local variable or parameter)
+    _list_request_values()    584
+        -> int    (builtin)
+        -> self._ordered_tree_fields    (this class, line 1464)
+        -> self._safe_int    (this class, line 1587)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x2
+        -> self.page_size_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> self.search_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.search_field_var.get().strip    (method or call on an expression)
+        -> self.search_var.get    (attribute of self (inherited or set at run time))
+        -> self.search_var.get().strip    (method or call on an expression)
+        -> str    (builtin)
+    _load_config()    343
+        -> copy.deepcopy    (import copy)
+        -> isinstance    (builtin)
+        -> json.loads    (import json)
+        -> self.config.update    (attribute of self (inherited or set at run time))
+        -> self.config_path.is_file    (attribute of self (inherited or set at run time))
+        -> self.config_path.read_text    (attribute of self (inherited or set at run time))
+    _load_history_view()    879
+        -> json.loads    (import json)
+        -> line.strip    (local variable or parameter)
+        -> path.is_file    (local variable or parameter)
+        -> path.read_text    (local variable or parameter)
+        -> path.read_text(encoding='utf-8').splitl…    (method or call on an expression)
+        -> self._history_path    (this class, line 843)
+        -> self._insert_history_entry    (this class, line 896)
+        -> self.history_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.history_tree.get_children    (attribute of self (inherited or set at run time))
+    _merge_field_candidates()    1034
+        -> len    (builtin)    x2
+        -> list    (builtin)
+        -> row.get    (local variable or parameter)
+        -> rows.append    (local variable or parameter)    x2
+        -> self._rebuild_edit_form    (this class, line 668)
+        -> self._rebuild_record_tree    (this class, line 505)
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self._renumber_fields    (this class, line 1470)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.refresh_records    (this class, line 542)
+        -> self.save_config    (this class, line 353)
+    _move_field()    1197
+        -> (self.tree_field_items if target == 'tr…    (method or call on an expression)
+        -> enumerate    (builtin)
+        -> len    (builtin)
+        -> next    (builtin)    x3
+        -> row.get    (local variable or parameter)
+        -> self._ordered_fields    (this class, line 1460)
+        -> self._rebuild_edit_form    (this class, line 668)
+        -> self._rebuild_record_tree    (this class, line 505)
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self._renumber_fields    (this class, line 1470)
+        -> self.edit_field_items.items    (attribute of self (inherited or set at run time))
+        -> self.edit_fields_tree.selection_set    (attribute of self (inherited or set at run time))
+        -> self.refresh_records    (this class, line 542)
+        -> self.save_config    (this class, line 353)
+        -> self.tree_field_items.items    (attribute of self (inherited or set at run time))
+        -> self.tree_fields_tree.selection_set    (attribute of self (inherited or set at run time))
+        -> tree.selection    (local variable or parameter)
+    _move_in_visible_order()    795
+        -> len    (builtin)
+        -> list    (builtin)
+        -> self._record_selected    (this class, line 529)
+        -> self.record_id_to_tree_item.get    (attribute of self (inherited or set at run time))
+        -> self.record_tree.focus    (attribute of self (inherited or set at run time))
+        -> self.record_tree.get_children    (attribute of self (inherited or set at run time))
+        -> self.record_tree.see    (attribute of self (inherited or set at run time))
+        -> self.record_tree.selection_set    (attribute of self (inherited or set at run time))
+        -> visible.index    (local variable or parameter)
+    _ordered_edit_fields()    1467
+        -> self._ordered_fields    (this class, line 1460)
+    _ordered_fields()    1460
+        -> isinstance    (builtin)
+        -> row.get    (local variable or parameter)    x3
+        -> self._safe_int    (this class, line 1587)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> sorted    (builtin)
+        -> str    (builtin)
+        -> str(row.get('field', '')).lower    (method or call on an expression)
+    _ordered_tree_fields()    1464
+        -> self._ordered_fields    (this class, line 1460)
+    _poll_ui_queue()    1358
+        -> messagebox.showerror    (from tkinter import messagebox)
+        -> old_client.close    (local variable or parameter)
+        -> select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -> self._append_history    (this class, line 865)    x2
+        -> self._apply_loaded_record    (this class, line 699)
+        -> self._apply_records    (this class, line 617)
+        -> self._merge_field_candidates    (this class, line 1034)    x2
+        -> self._publish_connection    (this class, line 1413)
+        -> self._publish_current_state    (this class, line 1420)
+        -> self._set_status    (this class, line 1598)    x3
+        -> self._start_worker    (this class, line 1349)    x2
+        -> self.master.after    (attribute of self (inherited or set at run time))
+        -> self.refresh_records    (this class, line 542)    x4
+        -> self.ui_queue.get_nowait    (attribute of self (inherited or set at run time))
+    _populate_edit_form()    711
+        -> isinstance    (builtin)
+        -> self._edit_text    (this class, line 1537)
+        -> self._get_dotted    (this class, line 1503)
+        -> self.edit_widgets.items    (attribute of self (inherited or set at run time))
+        -> widget.delete    (local variable or parameter)    x2
+        -> widget.insert    (local variable or parameter)    x2
+    _publish_connection()    1413
+        -> isinstance    (builtin)
+    _publish_current_state()    1420
+        -> copy.deepcopy    (import copy)
+        -> isinstance    (builtin)
+        -> self._current_ref_value    (this class, line 1484)
+    _read_edit_form()    722
+        -> copy.deepcopy    (import copy)
+        -> isinstance    (builtin)
+        -> self._coerce_value    (this class, line 1548)
+        -> self._get_dotted    (this class, line 1503)
+        -> self._set_dotted    (this class, line 1514)
+        -> self.edit_widgets.items    (attribute of self (inherited or set at run time))
+        -> widget.get    (local variable or parameter)    x2
+    _rebuild_edit_form()    668
+        -> child.destroy    (local variable or parameter)
+        -> enumerate    (builtin)
+        -> EV_MONGO_EDITOR.get    (unknown, not imported or defined here)
+        -> EV_MONGO_EDITOR.get(type_number, {}).get    (method or call on an expression)
+        -> self._ordered_edit_fields    (this class, line 1467)
+        -> self._safe_int    (this class, line 1587)
+        -> self.edit_form.rowconfigure    (attribute of self (inherited or set at run time))
+        -> self.edit_form.winfo_children    (attribute of self (inherited or set at run time))
+        -> spec.get    (local variable or parameter)    x3
+        -> str    (builtin)
+        -> tk.Text    (import tkinter as tk)
+        -> ttk.Entry    (from tkinter import ttk)
+        -> ttk.Label    (from tkinter import ttk)    x2
+        -> ttk.Label(self.edit_form, text='Configu…    (method or call on an expression)
+        -> ttk.Label(self.edit_form, text=label).g…    (method or call on an expression)
+        -> widget.grid    (local variable or parameter)    x2
+    _rebuild_record_tree()    505
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> holder.columnconfigure    (local variable or parameter)
+        -> holder.grid    (local variable or parameter)
+        -> holder.rowconfigure    (local variable or parameter)
+        -> self._record_tv_definition    (this class, line 486)
+        -> self.record_tree.configure    (attribute of self (inherited or set at run time))
+        -> self.record_tree.master.destroy    (attribute of self (inherited or set at run time))
+        -> ttk.Frame    (from tkinter import ttk)
+    _record_selected()    529
+        -> self._start_worker    (this class, line 1349)
+        -> self.record_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.tree_item_to_record_id.get    (attribute of self (inherited or set at run time))
+    _record_tv_definition()    486
+        -> copy.deepcopy    (import copy)
+        -> min    (builtin)
+        -> row.get    (local variable or parameter)    x4
+        -> self._ordered_tree_fields    (this class, line 1464)
+        -> self._safe_int    (this class, line 1587)
+        -> tuple    (builtin)
+    _refresh_edit_fields_tree()    1079
+        -> row.get    (local variable or parameter)    x5
+        -> self._insert_standard_row    (this class, line 1446)
+        -> self._ordered_edit_fields    (this class, line 1467)
+        -> self.edit_fields_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.edit_fields_tree.get_children    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+    _refresh_tree_fields_tree()    1056
+        -> row.get    (local variable or parameter)    x5
+        -> self._insert_standard_row    (this class, line 1446)
+        -> self._ordered_tree_fields    (this class, line 1464)
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> self.tree_fields_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.tree_fields_tree.get_children    (attribute of self (inherited or set at run time))
+    _remove_field()    1175
+        -> (self.tree_field_items if target == 'tr…    (method or call on an expression)
+        -> row.get    (local variable or parameter)
+        -> self._rebuild_edit_form    (this class, line 668)
+        -> self._rebuild_record_tree    (this class, line 505)
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self._renumber_fields    (this class, line 1470)
+        -> self._set_ref_field    (this class, line 1231)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> self.refresh_records    (this class, line 542)
+        -> self.save_config    (this class, line 353)
+        -> tree.selection    (local variable or parameter)
+    _renumber_fields()    1470
+        -> enumerate    (builtin)
+        -> self._ordered_fields    (this class, line 1460)
+    _restore_last_record_selection()    1476
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.record_id_to_tree_item.get    (attribute of self (inherited or set at run time))
+        -> self.record_tree.focus    (attribute of self (inherited or set at run time))
+        -> self.record_tree.see    (attribute of self (inherited or set at run time))
+        -> self.record_tree.selection_set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    _rotate_history_file()    850
+        -> datetime.now    (from datetime import datetime)
+        -> datetime.now().strftime    (method or call on an expression)
+        -> Path    (from pathlib import Path)
+        -> path.is_absolute    (local variable or parameter)
+        -> path.is_file    (local variable or parameter)
+        -> path.rename    (local variable or parameter)
+        -> path.stat    (local variable or parameter)
+        -> path.with_name    (local variable or parameter)    x2
+        -> rotated.exists    (local variable or parameter)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    _safe_int()    1587
+        -> int    (builtin)    x2
+        -> max    (builtin)
+        -> min    (builtin)
+    _search_changed()    571
+        -> self.master.after    (attribute of self (inherited or set at run time))
+        -> self.master.after_cancel    (attribute of self (inherited or set at run time))
+    _search_refresh()    579
+        -> self.refresh_records    (this class, line 542)
+    _set_dotted()    1514
+        -> current.get    (local variable or parameter)
+        -> field.split    (local variable or parameter)
+        -> isinstance    (builtin)
+    _set_ref_field()    1231
+        -> self._refresh_edit_fields_tree    (this class, line 1079)
+        -> self._refresh_tree_fields_tree    (this class, line 1056)
+        -> self.ref_field_var.set    (attribute of self (inherited or set at run time))
+    _set_status()    1598
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.master.title    (attribute of self (inherited or set at run time))
+        -> self.status_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    _shared_ui_applied()    1309
+        -> config.get    (local variable or parameter)    x2
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self.ui_density_var.set    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+        -> theme_palette    (from cpc_ui_theme import theme_palette)
+    _start_polling()    1346
+        -> self.master.after    (attribute of self (inherited or set at run time))
+    _start_worker()    1349
+        -> threading.Thread    (import threading)
+        -> threading.Thread(target=runner, daemon=…    (method or call on an expression)
+        runner()    1350
+            -> function    (unknown, not imported or defined here)
+            -> self.ui_queue.put    (attribute of self (inherited or set at run time))    x2
+            -> str    (builtin)
+    _tree_field_selected()    1102
+        -> next    (builtin)
+        -> row.get    (local variable or parameter)    x3
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> self.tree_align_var.set    (attribute of self (inherited or set at run time))
+        -> self.tree_field_items.get    (attribute of self (inherited or set at run time))
+        -> self.tree_field_var.set    (attribute of self (inherited or set at run time))
+        -> self.tree_fields_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.tree_index_var.set    (attribute of self (inherited or set at run time))
+        -> self.tree_label_var.set    (attribute of self (inherited or set at run time))
+        -> self.tree_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+        -> x.get    (local variable or parameter)
+    _worker_connect()    1332
+        -> client.admin.command    (local variable or parameter)
+        -> MongoClient    (from pymongo import MongoClient)
+    _worker_copy_record()    785
+        -> self.mongo_collection.insert_one    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    _worker_delete_record()    772
+        -> RuntimeError    (builtin)
+        -> self.mongo_collection.delete_one    (attribute of self (inherited or set at run time))
+    _worker_field_candidates()    1026
+        -> doc.keys    (local variable or parameter)
+        -> fields.discard    (local variable or parameter)
+        -> fields.update    (local variable or parameter)
+        -> self.mongo_collection.find    (attribute of self (inherited or set at run time))
+        -> set    (builtin)
+        -> sorted    (builtin)
+    _worker_load_record()    693
+        -> self._id_query    (this class, line 1492)
+        -> self.mongo_collection.find_one    (attribute of self (inherited or set at run time))
+    _worker_load_record_by_ref()    1439
+        -> self.mongo_collection.find_one    (attribute of self (inherited or set at run time))
+    _worker_load_records()    605
+        -> collection.count_documents    (local variable or parameter)
+        -> collection.find    (local variable or parameter)
+        -> collection.find(query, projection).sort    (method or call on an expression)
+        -> collection.find(query, projection).sort…    (method or call on an expression)    x2
+        -> list    (builtin)
+    _worker_update_record()    754
+        -> before.get    (local variable or parameter)
+        -> RuntimeError    (builtin)
+        -> self.mongo_collection.replace_one    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    close()    1619
+        -> self.master.destroy    (attribute of self (inherited or set at run time))
+        -> self.shutdown    (this class, line 1606)
+    connect_and_refresh()    1318
+        -> messagebox.showerror    (from tkinter import messagebox)
+        -> messagebox.showwarning    (from tkinter import messagebox)
+        -> self._set_status    (this class, line 1598)
+        -> self._start_worker    (this class, line 1349)
+        -> self.mongo_collection_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_collection_var.get().strip    (method or call on an expression)
+        -> self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_database_var.get().strip    (method or call on an expression)
+        -> self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_uri_var.get().strip    (method or call on an expression)
+        -> self.save_config    (this class, line 353)
+    copy_record()    778
+        -> copy.deepcopy    (import copy)
+        -> new_doc.pop    (local variable or parameter)
+        -> self._start_worker    (this class, line 1349)
+    delete_record()    760
+        -> copy.deepcopy    (import copy)
+        -> messagebox.askyesno    (from tkinter import messagebox)
+        -> self._current_ref_value    (this class, line 1484)
+        -> self._id_query    (this class, line 1492)
+        -> self._start_worker    (this class, line 1349)
+    get_mongo_connection()    1339
+    next_page()    565
+        -> self._safe_int    (this class, line 1587)
+        -> self.page_size_var.get    (attribute of self (inherited or set at run time))
+        -> self.refresh_records    (this class, line 542)
+    next_record()    792
+        -> self._move_in_visible_order    (this class, line 795)
+    open_record()    1431
+        -> self._start_worker    (this class, line 1349)    x2
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> str    (builtin)
+    previous_page()    560
+        -> self.refresh_records    (this class, line 542)
+    previous_record()    789
+        -> self._move_in_visible_order    (this class, line 795)
+    Ref()    1428
+        -> self._current_ref_value    (this class, line 1484)
+    refresh_edit_field_candidates()    1023
+        -> self._start_worker    (this class, line 1349)
+    refresh_records()    542
+        -> max    (builtin)
+        -> self._list_request_values    (this class, line 584)
+        -> self._set_status    (this class, line 1598)
+        -> self._start_worker    (this class, line 1349)
+        -> self.connect_and_refresh    (this class, line 1318)
+    refresh_tree_field_candidates()    1020
+        -> self._start_worker    (this class, line 1349)
+    save_config()    353
+        -> current_tab_text    (from cpc_ui_state import current_tab_text)    x2
+        -> int    (builtin)    x3
+        -> json.dumps    (import json)
+        -> max    (builtin)    x3
+        -> messagebox.showerror    (from tkinter import messagebox)
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self.config_path.write_text    (attribute of self (inherited or set at run time))
+        -> self.history_file_var.get    (attribute of self (inherited or set at run time))
+        -> self.history_file_var.get().strip    (method or call on an expression)
+        -> self.master.winfo_height    (attribute of self (inherited or set at run time))
+        -> self.master.winfo_width    (attribute of self (inherited or set at run time))
+        -> self.mongo_collection_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_collection_var.get().strip    (method or call on an expression)
+        -> self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_database_var.get().strip    (method or call on an expression)
+        -> self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -> self.mongo_uri_var.get().strip    (method or call on an expression)
+        -> self.page_size_var.get    (attribute of self (inherited or set at run time))
+        -> self.page_size_var.get().strip    (method or call on an expression)
+        -> self.page_size_var.set    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.ref_field_var.get().strip    (method or call on an expression)
+        -> self.search_field_var.get    (attribute of self (inherited or set at run time))
+        -> self.search_field_var.get().strip    (method or call on an expression)
+        -> self.search_var.get    (attribute of self (inherited or set at run time))
+        -> self.ui_density_var.get    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.get    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    shutdown()    1606
+        -> self.master.after_cancel    (attribute of self (inherited or set at run time))
+        -> self.mongo_client.close    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 353)
+    update_record()    736
+        -> copy.deepcopy    (import copy)    x2
+        -> old_without_id.pop    (local variable or parameter)
+        -> self._id_query    (this class, line 1492)
+        -> self._read_edit_form    (this class, line 722)
+        -> self._set_status    (this class, line 1598)
+        -> self._start_worker    (this class, line 1349)
+        -> updated.pop    (local variable or parameter)
+(module level)
+    -> main    (this file, line 1632)
+    -> Path    (from pathlib import Path)
+    -> Path(__file__).resolve    (method or call on an expression)
+    -> str    (builtin)    x2
+    -> sys.path.insert    (import sys)

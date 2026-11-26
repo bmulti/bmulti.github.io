@@ -1,0 +1,2414 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_image_renamer-calls_index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_image_renamer-calls_index.html</h1><pre class="report">source_file = cpc_image_renamer.py
+source_modified = 2026-11-21 16:30:32
+function()    first line;  -&gt; what it calls    (where that comes from)    xN = times
+
+attach()    4716
+    -&gt; dict    (builtin)
+    -&gt; host_context.update    (local variable or parameter)
+    -&gt; ImageTagRenamer    (this file, line 572)
+    -&gt; isinstance    (builtin)
+main()    4730
+    -&gt; process    (this file, line 4723)
+process()    4723
+    -&gt; ImageTagRenamer    (this file, line 572)
+    -&gt; root.mainloop    (local variable or parameter)
+    -&gt; tk.Tk    (import tkinter as tk)
+    -&gt; ui_choices.splash    (import cpc_ui_choices as ui_choices)
+thumb_cache_is_current()    441
+    -&gt; cache.is_file    (local variable or parameter)
+    -&gt; cache.stat    (local variable or parameter)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; Path(source_path).stat    (method or call on an expression)
+    -&gt; thumb_cache_path    (this file, line 434)
+thumb_cache_path()    434
+    -&gt; &#x27;&#x27;.join    (method or call on an expression)
+    -&gt; ch.isalnum    (local variable or parameter)
+    -&gt; hashlib.sha1    (import hashlib)
+    -&gt; hashlib.sha1(source_path.name.encode(&#x27;u…    (method or call on an expression)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; source_path.name.encode    (local variable or parameter)
+thumb_decode()    485
+    -&gt; cached.draft    (local variable or parameter)
+    -&gt; Image.open    (from PIL import Image)
+    -&gt; image.thumbnail    (local variable or parameter)
+    -&gt; ImageOps.exif_transpose    (from PIL import ImageOps)
+    -&gt; ImageOps.exif_transpose(cached).convert    (method or call on an expression)
+thumb_ensure_cached_file()    449
+    -&gt; cache_path.parent.mkdir    (local variable or parameter)
+    -&gt; cache_path.with_name    (local variable or parameter)
+    -&gt; Image.open    (from PIL import Image)
+    -&gt; image.save    (local variable or parameter)
+    -&gt; image.thumbnail    (local variable or parameter)
+    -&gt; ImageOps.exif_transpose    (from PIL import ImageOps)
+    -&gt; ImageOps.exif_transpose(source).convert    (method or call on an expression)
+    -&gt; os.replace    (import os)
+    -&gt; os.utime    (import os)
+    -&gt; Path    (from pathlib import Path)
+    -&gt; source.draft    (local variable or parameter)
+    -&gt; source_path.stat    (local variable or parameter)    x2
+    -&gt; temp.unlink    (local variable or parameter)
+    -&gt; threading.get_ident    (import threading)
+    -&gt; thumb_cache_is_current    (this file, line 441)
+    -&gt; thumb_cache_path    (this file, line 434)
+class BackgroundLoader    497-569
+    __init__()    504
+        -&gt; itertools.count    (import itertools)
+        -&gt; queue.Queue    (import queue)    x2
+        -&gt; threading.Lock    (import threading)
+    _poll()    552
+        -&gt; done    (local variable or parameter)
+        -&gt; self._results.empty    (attribute of self (inherited or set at run time))
+        -&gt; self._results.get_nowait    (attribute of self (inherited or set at run time))
+        -&gt; self._schedule    (this class, line 545)
+        -&gt; time.perf_counter    (import time)    x2
+        -&gt; traceback.print_exc    (import traceback)
+    _run()    528
+        -&gt; self._jobs.get    (attribute of self (inherited or set at run time))
+        -&gt; self._latest.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self._results.put    (attribute of self (inherited or set at run time))
+        -&gt; work    (local variable or parameter)
+    _schedule()    545
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+    submit()    516
+        -&gt; next    (builtin)
+        -&gt; self._jobs.put    (attribute of self (inherited or set at run time))
+        -&gt; self._schedule    (this class, line 545)
+        -&gt; self._thread.start    (attribute of self (inherited or set at run time))
+        -&gt; threading.Thread    (import threading)
+class ImageDbClearRefused    422-423
+class ImageTagRenamer    572-4713
+    __init__()    573
+        -&gt; &#x27;, &#x27;.join    (method or call on an expression)
+        -&gt; apply_app_icon    (from cpc_ui_theme import apply_app_icon)
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; bool    (builtin)    x3
+        -&gt; dict    (builtin)
+        -&gt; getattr    (builtin)
+        -&gt; int    (builtin)    x3
+        -&gt; len    (builtin)
+        -&gt; max    (builtin)    x2
+        -&gt; min    (builtin)    x2
+        -&gt; normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -&gt; normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; Path(__file__).resolve    (method or call on an expression)
+        -&gt; Path(sys.executable).resolve    (method or call on an expression)
+        -&gt; queue.Queue    (import queue)
+        -&gt; select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -&gt; self._bind_events    (this class, line 2226)
+        -&gt; self._build_ui    (this class, line 906)
+        -&gt; self._check_mongo_async    (this class, line 740)
+        -&gt; self._directory_is_valid    (this class, line 2283)
+        -&gt; self._load_config    (this class, line 820)
+        -&gt; self._sync_row_colors    (this class, line 778)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x10
+        -&gt; self.directory_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.host_context.get    (attribute of self (inherited or set at run time))    x4
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.notebook.tabs    (attribute of self (inherited or set at run time))
+        -&gt; self.refresh_files    (this class, line 2309)
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.root.geometry    (attribute of self (inherited or set at run time))
+        -&gt; self.root.minsize    (attribute of self (inherited or set at run time))
+        -&gt; self.root.title    (attribute of self (inherited or set at run time))
+        -&gt; self.search_var.set    (attribute of self (inherited or set at run time))
+        -&gt; sorted    (builtin)
+        -&gt; str    (builtin)    x6
+        -&gt; theme_palette    (from cpc_ui_theme import theme_palette)
+        -&gt; tk.StringVar    (import tkinter as tk)    x7
+    _apply_dark_theme()    793
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; dict    (builtin)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.host_context.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; theme_palette    (from cpc_ui_theme import theme_palette)
+    _apply_filter_and_sort()    3198
+        -&gt; &#x27; &#x27;.join    (method or call on an expression)    x2
+        -&gt; &#x27; &#x27;.join([record[&#x27;filename&#x27;], &#x27; &#x27;.join(…    (method or call on an expression)
+        -&gt; all    (builtin)
+        -&gt; filtered.append    (local variable or parameter)
+        -&gt; list    (builtin)
+        -&gt; query.split    (local variable or parameter)
+        -&gt; self._populate_file_tree    (this class, line 3219)
+        -&gt; self.search_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.search_var.get().strip    (method or call on an expression)
+        -&gt; self.search_var.get().strip().lower    (method or call on an expression)
+    _apply_imagedb_search()    4213
+        -&gt; self._populate_imagedb_tree    (this class, line 4230)
+    _apply_preview()    2876
+        -&gt; ImageTk.PhotoImage    (from PIL import ImageTk)
+        -&gt; self.preview_label.configure    (attribute of self (inherited or set at run time))
+    _apply_search_change()    3192
+        -&gt; self._apply_filter_and_sort    (this class, line 3198)
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.save_config    (this class, line 848)
+    _apply_selected_theme()    1680
+        -&gt; apply_theme    (from cpc_ui_theme import apply_theme)
+        -&gt; dict    (builtin)
+        -&gt; int    (builtin)    x2
+        -&gt; max    (builtin)    x2
+        -&gt; min    (builtin)    x2
+        -&gt; normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -&gt; normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -&gt; self._sync_row_colors    (this class, line 778)
+        -&gt; self.density_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.density_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.host_context.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.root.geometry    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_height    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_width    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.theme_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.theme_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.window_height_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.window_width_var.get    (attribute of self (inherited or set at run time))
+        -&gt; theme_palette    (from cpc_ui_theme import theme_palette)
+    _apply_song_filter_and_sort()    4034
+        -&gt; &#x27; &#x27;.join    (method or call on an expression)
+        -&gt; &#x27; &#x27;.join((record.get(&#x27;title&#x27;, &#x27;&#x27;), reco…    (method or call on an expression)
+        -&gt; all    (builtin)
+        -&gt; filtered.append    (local variable or parameter)
+        -&gt; list    (builtin)
+        -&gt; query.split    (local variable or parameter)
+        -&gt; record.get    (local variable or parameter)    x3
+        -&gt; self._populate_song_tree    (this class, line 4049)
+        -&gt; self.song_search_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_search_var.get().strip    (method or call on an expression)
+        -&gt; self.song_search_var.get().strip().lower    (method or call on an expression)
+    _apply_song_search_change()    4029
+        -&gt; self._apply_song_filter_and_sort    (this class, line 4034)
+        -&gt; self.save_config    (this class, line 848)
+    _bind_events()    2226
+        -&gt; self._dispatch_embedded_key    (this class, line 2278)
+        -&gt; self._embedded_bindings.append    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.trace_add    (attribute of self (inherited or set at run time))
+        -&gt; self.quick_add_tag    (this class, line 3794)
+        -&gt; self.quick_tag_entry.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_selected_tag    (this class, line 3831)
+        -&gt; self.rename_tag_entry.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.root.bind    (attribute of self (inherited or set at run time))    x4
+        -&gt; self.root.protocol    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_toplevel    (attribute of self (inherited or set at run time))
+        -&gt; self.search_var.trace_add    (attribute of self (inherited or set at run time))
+        -&gt; self.song_search_var.trace_add    (attribute of self (inherited or set at run time))
+        -&gt; top.bind    (local variable or parameter)
+    _build_config_tab()    1571
+        -&gt; config_file_entry.configure    (local variable or parameter)
+        -&gt; config_file_entry.grid    (local variable or parameter)
+        -&gt; config_file_entry.insert    (local variable or parameter)
+        -&gt; enumerate    (builtin)
+        -&gt; outer.columnconfigure    (local variable or parameter)
+        -&gt; outer.grid    (local variable or parameter)
+        -&gt; self._choose_app_path    (this class, line 1644)    x2
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x9
+        -&gt; str    (builtin)    x9
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; tk.StringVar    (import tkinter as tk)    x9
+        -&gt; ttk.Button    (from tkinter import ttk)    x5
+        -&gt; ttk.Button(outer, text=&#x27;Browse...&#x27;, com…    (method or call on an expression)    x2
+        -&gt; ttk.Button(outer, text=&#x27;Choose...&#x27;, com…    (method or call on an expression)    x2
+        -&gt; ttk.Button(outer, text=&#x27;Save Config&#x27;, c…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)    x9
+        -&gt; ttk.Entry(outer, textvariable=self.app_…    (method or call on an expression)
+        -&gt; ttk.Entry(outer, textvariable=self.cc_l…    (method or call on an expression)
+        -&gt; ttk.Entry(outer, textvariable=self.dire…    (method or call on an expression)
+        -&gt; ttk.Entry(outer, textvariable=self.imag…    (method or call on an expression)    x2
+        -&gt; ttk.Entry(outer, textvariable=self.mark…    (method or call on an expression)
+        -&gt; ttk.Entry(outer, textvariable=self.song…    (method or call on an expression)
+        -&gt; ttk.Entry(outer, textvariable=var).grid    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)
+        -&gt; ttk.Label    (from tkinter import ttk)    x10
+        -&gt; ttk.Label(outer, text=&#x27;APP_TITLE:&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;CC_LIB_DIR, APP_…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;CC_LIB_DIR:&#x27;).gr…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;CONFIG_FILE:&#x27;).g…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;Image Browser:&#x27;)…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;Image directory:…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;IMAGE_EXTENSIONS…    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;marker:&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=&#x27;Song Edit:&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(outer, text=label).grid    (method or call on an expression)
+    _build_counts_tab()    2108
+        -&gt; actions.grid    (local variable or parameter)
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)
+        -&gt; export_frame.grid    (local variable or parameter)
+        -&gt; export_treeview_csv    (from cpc_treeviews import export_treeview_csv)
+        -&gt; frame.columnconfigure    (local variable or parameter)
+        -&gt; frame.grid    (local variable or parameter)
+        -&gt; frame.rowconfigure    (local variable or parameter)
+        -&gt; rename_frame.columnconfigure    (local variable or parameter)
+        -&gt; rename_frame.grid    (local variable or parameter)
+        -&gt; self._export_html    (this class, line 4523)
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_tag_entry.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.transfer_files_by_tag    (this class, line 3595)    x2
+        -&gt; self.xfer_tag_combo.grid    (attribute of self (inherited or set at run time))
+        -&gt; tk.StringVar    (import tkinter as tk)    x5
+        -&gt; top.columnconfigure    (local variable or parameter)
+        -&gt; top.grid    (local variable or parameter)
+        -&gt; tree_frame.grid    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)    x10
+        -&gt; ttk.Button(actions, text=&#x27;Image Browser…    (method or call on an expression)
+        -&gt; ttk.Button(actions, text=&#x27;→ Move&#x27;, comm…    (method or call on an expression)
+        -&gt; ttk.Button(actions, text=&#x27;♻ Clear&#x27;, com…    (method or call on an expression)
+        -&gt; ttk.Button(actions, text=&#x27;⧉ Update&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;CSV&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;HTML&#x27;, c…    (method or call on an expression)
+        -&gt; ttk.Button(rename_frame, text=&#x27;Rename T…    (method or call on an expression)
+        -&gt; ttk.Button(xfer_frame, text=&#x27;Browse...&#x27;…    (method or call on an expression)
+        -&gt; ttk.Button(xfer_frame, text=&#x27;Copy&#x27;, com…    (method or call on an expression)
+        -&gt; ttk.Button(xfer_frame, text=&#x27;Move&#x27;, com…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Entry    (from tkinter import ttk)    x2
+        -&gt; ttk.Entry(xfer_frame, textvariable=self…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x4
+        -&gt; ttk.Label    (from tkinter import ttk)    x5
+        -&gt; ttk.Label(frame, textvariable=self.coun…    (method or call on an expression)
+        -&gt; ttk.Label(rename_frame, text=&#x27;New name:…    (method or call on an expression)
+        -&gt; ttk.Label(top, textvariable=self.counts…    (method or call on an expression)
+        -&gt; ttk.Label(xfer_frame, text=&#x27;Tag:&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(xfer_frame, text=&#x27;To folder:&#x27;…    (method or call on an expression)
+        -&gt; ttk.LabelFrame    (from tkinter import ttk)    x3
+        -&gt; xfer_frame.columnconfigure    (local variable or parameter)
+        -&gt; xfer_frame.grid    (local variable or parameter)
+    _build_files_tab()    2033
+        -&gt; area.columnconfigure    (local variable or parameter)
+        -&gt; area.grid    (local variable or parameter)
+        -&gt; area.rowconfigure    (local variable or parameter)
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)
+        -&gt; bulk_frame.grid    (local variable or parameter)
+        -&gt; export_frame.grid    (local variable or parameter)
+        -&gt; export_treeview_csv    (from cpc_treeviews import export_treeview_csv)
+        -&gt; search_entry.grid    (local variable or parameter)
+        -&gt; search_frame.columnconfigure    (local variable or parameter)
+        -&gt; search_frame.grid    (local variable or parameter)
+        -&gt; self._export_html    (this class, line 4523)
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self.bulk_tag_combo.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.refresh_files    (this class, line 2309)
+        -&gt; self.search_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_image_set_combo.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_image_set_combo.grid    (attribute of self (inherited or set at run time))
+        -&gt; tk.StringVar    (import tkinter as tk)    x3
+        -&gt; tree_frame.grid    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)    x5
+        -&gt; ttk.Button(bulk_frame, text=&#x27;Add Tag (t…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;CSV&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;HTML&#x27;, c…    (method or call on an expression)
+        -&gt; ttk.Button(search_frame, text=&#x27;Refresh&#x27;…    (method or call on an expression)
+        -&gt; ttk.Button(search_frame, text=&#x27;X&#x27;, widt…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)    x2
+        -&gt; ttk.Entry    (from tkinter import ttk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x5
+        -&gt; ttk.Label    (from tkinter import ttk)    x4
+        -&gt; ttk.Label(bulk_frame, text=&#x27;Tag:&#x27;).pack    (method or call on an expression)
+        -&gt; ttk.Label(bulk_frame, textvariable=self…    (method or call on an expression)
+        -&gt; ttk.Label(search_frame, text=&#x27;Search:&#x27;)…    (method or call on an expression)
+        -&gt; ttk.Label(search_frame, text=&#x27;Show:&#x27;).g…    (method or call on an expression)
+    _build_imagedb_tab()    4107
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)
+        -&gt; clear_frame.grid    (local variable or parameter)
+        -&gt; export_frame.grid    (local variable or parameter)
+        -&gt; export_treeview_csv    (from cpc_treeviews import export_treeview_csv)
+        -&gt; frame.columnconfigure    (local variable or parameter)
+        -&gt; frame.grid    (local variable or parameter)
+        -&gt; frame.rowconfigure    (local variable or parameter)
+        -&gt; self._export_html    (this class, line 4523)
+        -&gt; self.imagedb_search_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.imagedb_search_var.trace_add    (attribute of self (inherited or set at run time))
+        -&gt; self.imagedb_tree.configure    (attribute of self (inherited or set at run time))
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; tab.rowconfigure    (local variable or parameter)
+        -&gt; tk.StringVar    (import tkinter as tk)    x2
+        -&gt; top.columnconfigure    (local variable or parameter)
+        -&gt; top.grid    (local variable or parameter)
+        -&gt; tree_frame.grid    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)    x6
+        -&gt; ttk.Button(clear_frame, text=&#x27;Clear All…    (method or call on an expression)
+        -&gt; ttk.Button(clear_frame, text=&#x27;Clear Mis…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;CSV&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;HTML&#x27;, c…    (method or call on an expression)
+        -&gt; ttk.Button(top, text=&#x27;Refresh DB&#x27;, comm…    (method or call on an expression)
+        -&gt; ttk.Button(top, text=&#x27;X&#x27;, width=2, comm…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)
+        -&gt; ttk.Entry(top, textvariable=self.imaged…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x5
+        -&gt; ttk.Label    (from tkinter import ttk)    x2
+        -&gt; ttk.Label(frame, textvariable=self.imag…    (method or call on an expression)
+        -&gt; ttk.Label(top, text=&#x27;Search:&#x27;).grid    (method or call on an expression)
+    _build_notes_tab()    972
+        -&gt; base_font.cget    (local variable or parameter)
+        -&gt; base_font.copy    (local variable or parameter)
+        -&gt; colors.get    (local variable or parameter)    x2
+        -&gt; enumerate    (builtin)
+        -&gt; heading_font.configure    (local variable or parameter)
+        -&gt; NOTES_TARGET_ALIASES.get    (unknown, not imported or defined here)
+        -&gt; scroll.grid    (local variable or parameter)
+        -&gt; self._notes_jump    (this class, line 1020)
+        -&gt; t.configure    (unknown, not imported or defined here)    x2
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; tab.rowconfigure    (local variable or parameter)
+        -&gt; tabs.get    (local variable or parameter)
+        -&gt; text.configure    (local variable or parameter)    x2
+        -&gt; text.grid    (local variable or parameter)
+        -&gt; text.insert    (local variable or parameter)    x2
+        -&gt; text.tag_bind    (local variable or parameter)    x3
+        -&gt; text.tag_configure    (local variable or parameter)    x3
+        -&gt; tk.Text    (import tkinter as tk)
+        -&gt; tkfont.nametofont    (import tkinter.font as tkfont)
+        -&gt; ttk.Scrollbar    (from tkinter import ttk)
+    _build_songs_data_tab()    2185
+        -&gt; area.columnconfigure    (local variable or parameter)
+        -&gt; area.grid    (local variable or parameter)
+        -&gt; area.rowconfigure    (local variable or parameter)
+        -&gt; build_treeview    (from cpc_treeviews import build_treeview)
+        -&gt; export_frame.grid    (local variable or parameter)
+        -&gt; export_treeview_csv    (from cpc_treeviews import export_treeview_csv)
+        -&gt; search_frame.columnconfigure    (local variable or parameter)
+        -&gt; search_frame.grid    (local variable or parameter)
+        -&gt; self._export_html    (this class, line 4523)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_search_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.song_tree.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.songs_data_tab.columnconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.songs_data_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -&gt; tk.StringVar    (import tkinter as tk)    x2
+        -&gt; tree_frame.grid    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)    x5
+        -&gt; ttk.Button(export_frame, text=&#x27;CSV&#x27;, co…    (method or call on an expression)
+        -&gt; ttk.Button(export_frame, text=&#x27;HTML&#x27;, c…    (method or call on an expression)
+        -&gt; ttk.Button(search_frame, text=&#x27;Edit Sel…    (method or call on an expression)
+        -&gt; ttk.Button(search_frame, text=&#x27;Refresh&#x27;…    (method or call on an expression)
+        -&gt; ttk.Button(search_frame, text=&#x27;X&#x27;, widt…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)
+        -&gt; ttk.Entry(search_frame, textvariable=se…    (method or call on an expression)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x4
+        -&gt; ttk.Label    (from tkinter import ttk)    x2
+        -&gt; ttk.Label(search_frame, text=&#x27;Search:&#x27;)…    (method or call on an expression)
+        -&gt; ttk.Label(search_frame, textvariable=se…    (method or call on an expression)
+    _build_tag_tab()    1716
+        -&gt; add_frame.columnconfigure    (local variable or parameter)
+        -&gt; add_frame.grid    (local variable or parameter)
+        -&gt; controls.grid    (local variable or parameter)
+        -&gt; controls.grid_columnconfigure    (local variable or parameter)
+        -&gt; controls.grid_propagate    (local variable or parameter)
+        -&gt; controls.grid_rowconfigure    (local variable or parameter)
+        -&gt; name_font.metrics    (local variable or parameter)
+        -&gt; name_frame.grid    (local variable or parameter)
+        -&gt; name_frame.pack_propagate    (local variable or parameter)
+        -&gt; nav.columnconfigure    (local variable or parameter)    x3
+        -&gt; nav.grid    (local variable or parameter)
+        -&gt; preview_frame.grid    (local variable or parameter)
+        -&gt; preview_frame.grid_columnconfigure    (local variable or parameter)
+        -&gt; preview_frame.grid_rowconfigure    (local variable or parameter)
+        -&gt; self._sync_rename_entry    (this class, line 2575)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.dark_colors.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.filename_label.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.filename_var.trace_add    (attribute of self (inherited or set at run time))
+        -&gt; self.next_button.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.number_entry.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.prev_button.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.quick_tag_entry.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_current_file    (this class, line 2596)
+        -&gt; self.rename_entry.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_entry.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_file_button.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_image_set_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_image_set_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_tab.columnconfigure    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.tag_tab.rowconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_button_frame.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_canvas.bind    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_canvas.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_canvas.create_window    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_canvas.grid    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; tag_scroll.grid    (local variable or parameter)
+        -&gt; tags_outer.grid    (local variable or parameter)
+        -&gt; tags_outer.grid_columnconfigure    (local variable or parameter)
+        -&gt; tags_outer.grid_rowconfigure    (local variable or parameter)
+        -&gt; tk.Canvas    (import tkinter as tk)
+        -&gt; tk.Frame    (import tkinter as tk)    x5
+        -&gt; tk.Label    (import tkinter as tk)    x3
+        -&gt; tk.Label(controls, text=&#x27;TAGS&#x27;, bg=self…    (method or call on an expression)
+        -&gt; tk.StringVar    (import tkinter as tk)    x8
+        -&gt; tkfont.Font    (import tkinter.font as tkfont)
+        -&gt; ttk.Button    (from tkinter import ttk)    x4
+        -&gt; ttk.Button(add_frame, text=&#x27;Add&#x27;, comma…    (method or call on an expression)
+        -&gt; ttk.Entry    (from tkinter import ttk)    x3
+        -&gt; ttk.Frame    (from tkinter import ttk)    x2
+        -&gt; ttk.Label    (from tkinter import ttk)    x5
+        -&gt; ttk.Label(add_frame, text=&#x27;New tag&#x27;).gr…    (method or call on an expression)
+        -&gt; ttk.Label(add_frame, text=&#x27;Number&#x27;).grid    (method or call on an expression)
+        -&gt; ttk.Label(controls, textvariable=self.p…    (method or call on an expression)
+        -&gt; ttk.Label(name_frame, textvariable=self…    (method or call on an expression)
+        -&gt; ttk.Label(nav, textvariable=self.ref_nu…    (method or call on an expression)
+        -&gt; ttk.Scrollbar    (from tkinter import ttk)
+        -&gt; ttk.Separator    (from tkinter import ttk)
+        -&gt; ttk.Separator(controls, orient=&#x27;horizon…    (method or call on an expression)
+    _build_thumbs_tab()    1030
+        -&gt; BackgroundLoader    (this file, line 497)
+        -&gt; bulk.grid    (local variable or parameter)
+        -&gt; holder.columnconfigure    (local variable or parameter)
+        -&gt; holder.grid    (local variable or parameter)
+        -&gt; holder.rowconfigure    (local variable or parameter)
+        -&gt; info.columnconfigure    (local variable or parameter)
+        -&gt; info.grid    (local variable or parameter)
+        -&gt; OrderedDict    (from collections import OrderedDict)
+        -&gt; queue.Queue    (import queue)
+        -&gt; scroll.grid    (local variable or parameter)
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self._thumbs_update_buttons    (this class, line 1113)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_combo.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_canvas.bind    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.thumbs_canvas.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_canvas.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_jpg_button.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_png_button.grid    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_sort_button.grid    (attribute of self (inherited or set at run time))
+        -&gt; set    (builtin)    x2
+        -&gt; tab.columnconfigure    (local variable or parameter)
+        -&gt; tab.rowconfigure    (local variable or parameter)
+        -&gt; tk.Canvas    (import tkinter as tk)
+        -&gt; tk.StringVar    (import tkinter as tk)    x4
+        -&gt; top.columnconfigure    (local variable or parameter)
+        -&gt; top.grid    (local variable or parameter)
+        -&gt; ttk.Button    (from tkinter import ttk)    x7
+        -&gt; ttk.Button(bulk, text=&#x27;Add Tag (to sele…    (method or call on an expression)
+        -&gt; ttk.Button(top, text=&#x27;Clear&#x27;, command=s…    (method or call on an expression)
+        -&gt; ttk.Button(top, text=&#x27;Refresh&#x27;, command…    (method or call on an expression)
+        -&gt; ttk.Button(top, text=&#x27;Select All&#x27;, comm…    (method or call on an expression)
+        -&gt; ttk.Combobox    (from tkinter import ttk)
+        -&gt; ttk.Frame    (from tkinter import ttk)    x4
+        -&gt; ttk.Label    (from tkinter import ttk)    x4
+        -&gt; ttk.Label(bulk, text=&#x27;Tag:&#x27;).pack    (method or call on an expression)
+        -&gt; ttk.Label(bulk, textvariable=self.thumb…    (method or call on an expression)
+        -&gt; ttk.Label(info, textvariable=self.thumb…    (method or call on an expression)    x2
+        -&gt; ttk.Scrollbar    (from tkinter import ttk)
+    _build_ui()    906
+        -&gt; self._build_config_tab    (this class, line 1571)
+        -&gt; self._build_counts_tab    (this class, line 2108)
+        -&gt; self._build_files_tab    (this class, line 2033)
+        -&gt; self._build_imagedb_tab    (this class, line 4107)
+        -&gt; self._build_notes_tab    (this class, line 972)
+        -&gt; self._build_songs_data_tab    (this class, line 2185)
+        -&gt; self._build_tag_tab    (this class, line 1716)
+        -&gt; self._build_thumbs_tab    (this class, line 1030)
+        -&gt; self.notebook.add    (attribute of self (inherited or set at run time))    x10
+        -&gt; self.notebook.pack    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_idle    (attribute of self (inherited or set at run time))
+        -&gt; ttk.Frame    (from tkinter import ttk)    x10
+        -&gt; ttk.Notebook    (from tkinter import ttk)
+    _build_ui_choices_tab()    1654
+        -&gt; ui_choices.attach    (import cpc_ui_choices as ui_choices)
+    _capture_current_size()    1671
+        -&gt; max    (builtin)    x2
+        -&gt; self.host_context.get    (attribute of self (inherited or set at run time))
+        -&gt; self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)    x2
+        -&gt; target.winfo_height    (local variable or parameter)
+        -&gt; target.winfo_width    (local variable or parameter)
+    _check_mongo_async()    740
+        -&gt; self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_uri_var.get().strip    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._mongo_che…    (method or call on an expression)
+    _choose_app_path()    1644
+        -&gt; filedialog.askopenfilename    (from tkinter import filedialog)
+        -&gt; initial.is_dir    (local variable or parameter)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; str    (builtin)
+        -&gt; variable.get    (local variable or parameter)    x2
+        -&gt; variable.get().strip    (method or call on an expression)    x2
+        -&gt; variable.set    (local variable or parameter)
+    _choose_cc_lib_dir()    1636
+        -&gt; filedialog.askdirectory    (from tkinter import filedialog)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; Path(initial).is_dir    (method or call on an expression)
+        -&gt; self.cc_lib_dir_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.cc_lib_dir_var.get().strip    (method or call on an expression)
+        -&gt; self.cc_lib_dir_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _clean_stem()    2592
+        -&gt; re.sub    (import re)
+        -&gt; re.sub(&#x27;\\s+&#x27;, &#x27;_&#x27;, stem.strip()).lower    (method or call on an expression)
+        -&gt; stem.strip    (local variable or parameter)
+    _clean_tag_name()    3772
+        -&gt; messagebox.showerror    (from tkinter import messagebox)    x2
+        -&gt; str    (builtin)
+        -&gt; str(raw).strip    (method or call on an expression)
+        -&gt; str(raw).strip().lower    (method or call on an expression)
+    _current_navigation_index()    2916
+        -&gt; enumerate    (builtin)
+        -&gt; self._tag_navigation_records    (this class, line 2906)
+    _directory_is_valid()    2283
+        -&gt; Path    (from pathlib import Path)
+        -&gt; path.is_dir    (local variable or parameter)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+    _dispatch_embedded_key()    2278
+        -&gt; handler    (local variable or parameter)
+        -&gt; self._embedded_tab_is_active    (this class, line 2267)
+    _embedded_tab_is_active()    2267
+        -&gt; isinstance    (builtin)
+        -&gt; parent.select    (local variable or parameter)
+        -&gt; str    (builtin)
+    _export_html()    4523
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; page.resolve    (local variable or parameter)
+        -&gt; page.resolve().as_uri    (method or call on an expression)
+        -&gt; self._write_tree_html    (this class, line 4531)
+        -&gt; webbrowser.open    (import webbrowser)
+    _files_display_records()    2930
+        -&gt; getattr    (builtin)    x2
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)    x2
+        -&gt; list    (builtin)
+        -&gt; tree.get_children    (local variable or parameter)
+    _finish_file_scan()    2403
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; r.get    (local variable or parameter)
+        -&gt; record.get    (local variable or parameter)
+        -&gt; self._apply_filter_and_sort    (this class, line 3198)
+        -&gt; self._apply_song_filter_and_sort    (this class, line 4034)
+        -&gt; self._populate_imagedb_tree    (this class, line 4230)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._title_slug    (this class, line 3966)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.load_image    (this class, line 2733)
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.position_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; str    (builtin)    x3
+        -&gt; str(r.get(&#x27;filename&#x27;, &#x27;&#x27;)).lower    (method or call on an expression)
+        -&gt; str(self.config.get(&#x27;last_record_id&#x27;, &#x27;…    (method or call on an expression)
+        -&gt; sum    (builtin)
+    _finish_imagedb()    4451
+        -&gt; counts.values    (local variable or parameter)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().strftime    (method or call on an expression)
+        -&gt; len    (builtin)    x3
+        -&gt; self._populate_imagedb_tree    (this class, line 4230)    x2
+        -&gt; self.imagedb_status_var.set    (attribute of self (inherited or set at run time))    x4
+        -&gt; sum    (builtin)
+    _finish_mongo_check()    762
+        -&gt; bool    (builtin)
+        -&gt; self.notebook.forget    (attribute of self (inherited or set at run time))
+        -&gt; self.on_tab_changed    (this class, line 4477)
+    _finish_preview()    2854
+        -&gt; len    (builtin)
+        -&gt; self._apply_preview    (this class, line 2876)
+        -&gt; self._preview_cache.pop    (attribute of self (inherited or set at run time))
+        -&gt; self._preview_cache_order.append    (attribute of self (inherited or set at run time))
+        -&gt; self._preview_cache_order.pop    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.configure    (attribute of self (inherited or set at run time))
+    _finish_song_load()    4006
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)
+        -&gt; record.get    (local variable or parameter)
+        -&gt; self._apply_song_filter_and_sort    (this class, line 4034)
+        -&gt; self.song_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; sum    (builtin)
+    _fmt_ts()    4224
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)
+        -&gt; datetime.fromtimestamp(float(value)).st…    (method or call on an expression)
+        -&gt; float    (builtin)
+    _focus_quietly()    4586
+        -&gt; widget.focus_set    (local variable or parameter)
+    _image_dimensions()    4317
+        -&gt; im.getexif    (local variable or parameter)
+        -&gt; im.getexif().get    (method or call on an expression)
+        -&gt; Image.open    (from PIL import Image)
+        -&gt; int    (builtin)    x2
+    _image_names_under()    4156
+        -&gt; name.lower    (local variable or parameter)
+        -&gt; names.add    (local variable or parameter)
+        -&gt; os.path.splitext    (import os)
+        -&gt; os.path.splitext(name)[1].lower    (method or call on an expression)
+        -&gt; os.walk    (import os)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; Path(directory).is_dir    (method or call on an expression)
+        -&gt; set    (builtin)
+    _imagedb_target_text()    4171
+        -&gt; self.image_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_database_var.get().strip    (method or call on an expression)
+    _imagedb_worker()    4341
+        -&gt; &#x27;, &#x27;.join    (method or call on an expression)
+        -&gt; abs    (builtin)
+        -&gt; client.admin.command    (local variable or parameter)
+        -&gt; client.close    (local variable or parameter)
+        -&gt; col.bulk_write    (local variable or parameter)
+        -&gt; col.delete_many    (local variable or parameter)    x2
+        -&gt; col.find    (local variable or parameter)    x3
+        -&gt; d.get    (local variable or parameter)    x10
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)    x2
+        -&gt; doc.get    (local variable or parameter)
+        -&gt; docs.append    (local variable or parameter)
+        -&gt; docs.sort    (local variable or parameter)
+        -&gt; existing.get    (local variable or parameter)
+        -&gt; float    (builtin)
+        -&gt; fmt    (local variable or parameter)    x2
+        -&gt; ImageDbClearRefused    (this file, line 422)    x2
+        -&gt; int    (builtin)    x3
+        -&gt; len    (builtin)    x2
+        -&gt; MongoClient    (from pymongo import MongoClient)
+        -&gt; ops.append    (local variable or parameter)
+        -&gt; range    (builtin)
+        -&gt; self._image_dimensions    (this class, line 4317)
+        -&gt; self._image_names_under    (this class, line 4156)
+        -&gt; self._shape_code    (this class, line 4333)    x2
+        -&gt; self._worker_results.put    (attribute of self (inherited or set at run time))    x4
+        -&gt; set    (builtin)
+        -&gt; str    (builtin)    x6
+        -&gt; str(d[&#x27;_id&#x27;]).lower    (method or call on an expression)
+        -&gt; UpdateOne    (from pymongo import UpdateOne)
+        -&gt; x[&#x27;filename&#x27;].lower    (method or call on an expression)
+        fmt()    4347
+            -&gt; isinstance    (builtin)
+            -&gt; str    (builtin)
+            -&gt; value.strftime    (local variable or parameter)
+    _initial_choose_directory()    812
+        -&gt; self.choose_directory    (this class, line 2287)
+        -&gt; self.root.winfo_exists    (attribute of self (inherited or set at run time))
+    _load_common_optional_tabs()    948
+        -&gt; GatewayController    (from gateway_controller import GatewayController)
+        -&gt; self._build_ui_choices_tab    (this class, line 1654)
+        -&gt; self.notebook.forget    (attribute of self (inherited or set at run time))
+        -&gt; ttk.Label    (from tkinter import ttk)
+        -&gt; ttk.Label(self.ui_choices_tab, text=f&#x27;U…    (method or call on an expression)
+    _load_config()    820
+        -&gt; cleaned.append    (local variable or parameter)
+        -&gt; isinstance    (builtin)    x2
+        -&gt; json.loads    (import json)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; seen.add    (local variable or parameter)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.config.update    (attribute of self (inherited or set at run time))
+        -&gt; self.config_path.exists    (attribute of self (inherited or set at run time))
+        -&gt; self.config_path.read_text    (attribute of self (inherited or set at run time))
+        -&gt; set    (builtin)
+        -&gt; str    (builtin)
+        -&gt; str(tag).strip    (method or call on an expression)
+        -&gt; str(tag).strip().lower    (method or call on an expression)
+    _load_songs_worker()    3999
+        -&gt; load_song_records    (from song_data import load_song_records)
+        -&gt; record.get    (local variable or parameter)
+        -&gt; self._title_slug    (this class, line 3966)
+        -&gt; self._worker_results.put    (attribute of self (inherited or set at run time))
+        -&gt; sum    (builtin)
+    _mongo_check_worker()    744
+        -&gt; client.admin.command    (local variable or parameter)
+        -&gt; client.close    (local variable or parameter)
+        -&gt; MongoClient    (from pymongo import MongoClient)
+        -&gt; self._worker_results.put    (attribute of self (inherited or set at run time))    x3
+        -&gt; str    (builtin)
+    _move_thumb_cache()    3542
+        -&gt; new_cache.parent.mkdir    (local variable or parameter)
+        -&gt; old_cache.is_file    (local variable or parameter)
+        -&gt; old_cache.replace    (local variable or parameter)
+        -&gt; thumb_cache_path    (this file, line 434)    x2
+    _notes_jump()    1020
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+    _on_count_tag_selected()    3820
+        -&gt; self.counts_tree.item    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_tag_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _on_f5()    4624
+        -&gt; self.refresh_files    (this class, line 2309)
+    _on_imagedb_search_change()    4205
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    _on_left_key()    4636
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._text_widget_has_focus    (this class, line 4628)
+        -&gt; self.previous_image    (this class, line 2977)
+    _on_number_change()    3162
+        -&gt; self._update_live_filename_preview    (this class, line 3108)
+        -&gt; self.number_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.get().strip    (method or call on an expression)
+    _on_preview_resize()    2886
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._show_preview    (this class, line 2800)
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_exists    (attribute of self (inherited or set at run time))
+    _on_right_key()    4643
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._text_widget_has_focus    (this class, line 4628)
+        -&gt; self.next_image    (this class, line 2974)
+    _on_search_change()    3183
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+        -&gt; self.search_var.get    (attribute of self (inherited or set at run time))
+    _on_song_search_change()    4020
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+        -&gt; self.song_search_var.get    (attribute of self (inherited or set at run time))
+    _on_tag_image_set_changed()    2925
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.tag_image_set_var.get    (attribute of self (inherited or set at run time))
+    _on_wheel()    4592
+        -&gt; getattr    (builtin)
+        -&gt; self._embedded_tab_is_active    (this class, line 2267)
+        -&gt; self._tab_visible    (this class, line 2765)    x2
+        -&gt; self._thumbs_schedule_redraw    (this class, line 1224)
+        -&gt; self.root.focus_get    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_containing    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_canvas.yview_scroll    (attribute of self (inherited or set at run time))
+        -&gt; widget.yview_scroll    (local variable or parameter)
+    _only_copies_in_tag_dirs()    3509
+        -&gt; (expected_by_tag or {}).get    (method or call on an expression)
+        -&gt; child.is_file    (local variable or parameter)
+        -&gt; child.suffix.lower    (local variable or parameter)
+        -&gt; folder.is_dir    (local variable or parameter)
+        -&gt; folder.iterdir    (local variable or parameter)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; set    (builtin)
+    _poll_worker_results()    2377
+        -&gt; self._finish_file_scan    (this class, line 2403)
+        -&gt; self._finish_imagedb    (this class, line 4451)
+        -&gt; self._finish_mongo_check    (this class, line 762)
+        -&gt; self._finish_preview    (this class, line 2854)
+        -&gt; self._finish_song_load    (this class, line 4006)
+        -&gt; self._worker_results.get_nowait    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+    _populate_file_tree()    3219
+        -&gt; getattr    (builtin)
+        -&gt; hasattr    (builtin)
+        -&gt; len    (builtin)
+        -&gt; list    (builtin)
+        -&gt; self._populate_file_tree_batch    (this class, line 3260)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self.files_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.get_children    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    _populate_file_tree_batch()    3260
+        -&gt; &#x27;, &#x27;.join    (method or call on an expression)
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; len    (builtin)    x2
+        -&gt; min    (builtin)
+        -&gt; range    (builtin)
+        -&gt; self._restore_bulk_selection    (this class, line 3429)
+        -&gt; self._select_current_in_tree    (this class, line 3279)
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _populate_imagedb_tree()    4230
+        -&gt; &#x27; &#x27;.join    (method or call on an expression)
+        -&gt; &#x27; &#x27;.join([doc[&#x27;filename&#x27;], doc[&#x27;tags&#x27;],…    (method or call on an expression)
+        -&gt; all    (builtin)
+        -&gt; enumerate    (builtin)
+        -&gt; hasattr    (builtin)
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; self.imagedb_search_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.imagedb_search_var.get().strip    (method or call on an expression)
+        -&gt; self.imagedb_search_var.get().strip().l…    (method or call on an expression)    x2
+        -&gt; self.imagedb_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.imagedb_tree.get_children    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _populate_song_tree()    4049
+        -&gt; len    (builtin)
+        -&gt; list    (builtin)
+        -&gt; self._populate_song_tree_batch    (this class, line 4059)
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.song_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.song_tree.get_children    (attribute of self (inherited or set at run time))
+    _populate_song_tree_batch()    4059
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; len    (builtin)    x2
+        -&gt; min    (builtin)
+        -&gt; range    (builtin)
+        -&gt; record.get    (local variable or parameter)    x4
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _prebuild_files_tree()    3246
+        -&gt; hasattr    (builtin)
+        -&gt; list    (builtin)
+        -&gt; self._populate_file_tree    (this class, line 3219)
+        -&gt; self._populate_file_tree_batch    (this class, line 3260)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self.files_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.get_children    (attribute of self (inherited or set at run time))
+    _preview_worker()    2841
+        -&gt; image.convert    (local variable or parameter)
+        -&gt; image.copy    (local variable or parameter)
+        -&gt; Image.open    (from PIL import Image)
+        -&gt; image.thumbnail    (local variable or parameter)
+        -&gt; ImageOps.exif_transpose    (from PIL import ImageOps)
+        -&gt; self._worker_results.put    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _rebuild_tag_buttons()    3031
+        -&gt; button.grid    (local variable or parameter)
+        -&gt; child.destroy    (local variable or parameter)
+        -&gt; enumerate    (builtin)
+        -&gt; existing.items    (local variable or parameter)
+        -&gt; getattr    (builtin)
+        -&gt; list    (builtin)    x2
+        -&gt; range    (builtin)
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self._style_tag_button    (this class, line 3003)    x2
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.dark_colors.get    (attribute of self (inherited or set at run time))
+        -&gt; self.extra_tag_buttons.clear    (attribute of self (inherited or set at run time))
+        -&gt; self.tag_buttons.clear    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_button_frame.grid_columnconfigure    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_button_frame.winfo_children    (attribute of self (inherited or set at run time))
+        -&gt; self.toggle_tag    (this class, line 3147)
+        -&gt; tag.isdigit    (local variable or parameter)
+        -&gt; tk.Button    (import tkinter as tk)
+        -&gt; tk.Label    (import tkinter as tk)
+        -&gt; tk.Label(self.tags_button_frame, text=&#x27;…    (method or call on an expression)
+        -&gt; tuple    (builtin)    x2
+    _refresh_bulk_tag_values()    3307
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self.bulk_tag_combo.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.bulk_tag_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.bulk_tag_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+    _refresh_counts()    3467
+        -&gt; folder.is_dir    (local variable or parameter)
+        -&gt; folder.iterdir    (local variable or parameter)
+        -&gt; hasattr    (builtin)
+        -&gt; insert_row    (from cpc_treeviews import insert_row)
+        -&gt; len    (builtin)    x4
+        -&gt; list    (builtin)
+        -&gt; p.is_file    (local variable or parameter)
+        -&gt; p.suffix.lower    (local variable or parameter)
+        -&gt; r.get    (local variable or parameter)    x2
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; self._tagged_records    (this class, line 3464)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.counts_summary_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.delete    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.get_children    (attribute of self (inherited or set at run time))
+        -&gt; self.root.update_idletasks    (attribute of self (inherited or set at run time))
+        -&gt; sorted    (builtin)
+        -&gt; str    (builtin)    x3
+        -&gt; str(t).isdigit    (method or call on an expression)    x2
+        -&gt; sum    (builtin)    x3
+    _refresh_xfer_tag_values()    3529
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.xfer_tag_combo.configure    (attribute of self (inherited or set at run time))
+    _rescan_after_rename()    2671
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)
+        -&gt; datetime.fromtimestamp(modified_ts).str…    (method or call on an expression)
+        -&gt; new_path.stat    (local variable or parameter)
+        -&gt; record.update    (local variable or parameter)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._update_file_row    (this class, line 2705)
+        -&gt; self.split_filename    (this class, line 2476)
+    _resize_tag_button_frame()    3176
+        -&gt; self.tags_canvas.itemconfigure    (attribute of self (inherited or set at run time))
+    _restore_bulk_selection()    3429
+        -&gt; enumerate    (builtin)
+        -&gt; getattr    (builtin)
+        -&gt; self.files_tree.exists    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.see    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.selection_set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)    x2
+    _run_scheduled_preview()    2780
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._show_preview    (this class, line 2800)
+    _run_scheduled_save()    2795
+        -&gt; self.save_config    (this class, line 848)
+    _scan_files_worker()    2348
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)
+        -&gt; datetime.fromtimestamp(stat.st_mtime).s…    (method or call on an expression)
+        -&gt; directory.iterdir    (local variable or parameter)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; path.is_file    (local variable or parameter)
+        -&gt; path.stat    (local variable or parameter)
+        -&gt; path.suffix.lower    (local variable or parameter)
+        -&gt; records.append    (local variable or parameter)
+        -&gt; self._worker_results.put    (attribute of self (inherited or set at run time))
+        -&gt; self.split_filename    (this class, line 2476)
+        -&gt; str    (builtin)
+    _schedule_preview()    2771
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._run_scheduled_preview    (this class, line 2780)
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    _schedule_save_config()    2786
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    _select_current_in_tree()    3279
+        -&gt; enumerate    (builtin)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.files_tree.exists    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.focus    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.see    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.selection_set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _selected_count_tags()    3501
+        -&gt; self.counts_tree.item    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; tags.append    (local variable or parameter)
+    _selected_file_records()    3317
+        -&gt; int    (builtin)
+        -&gt; records.append    (local variable or parameter)
+        -&gt; self.files_tree.selection    (attribute of self (inherited or set at run time))
+    _shape_code()    4333
+    _show_preview()    2800
+        -&gt; Path    (from pathlib import Path)
+        -&gt; path.exists    (local variable or parameter)
+        -&gt; path.stat    (local variable or parameter)
+        -&gt; self._apply_preview    (this class, line 2876)
+        -&gt; self._preview_cache.get    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.winfo_height    (attribute of self (inherited or set at run time))
+        -&gt; self.preview_label.winfo_width    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_exists    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._preview_w…    (method or call on an expression)
+    _song_poster_count()    3971
+        -&gt; record.get    (local variable or parameter)
+        -&gt; self._title_slug    (this class, line 3966)
+        -&gt; str    (builtin)
+        -&gt; str(record.get(&#x27;filename&#x27;, &#x27;&#x27;)).lower    (method or call on an expression)
+        -&gt; sum    (builtin)
+    _sort_tags_desc()    3024
+        -&gt; dict.fromkeys    (builtin)
+        -&gt; list    (builtin)
+        -&gt; sorted    (builtin)    x2
+        -&gt; str    (builtin)
+        -&gt; t.isdigit    (local variable or parameter)    x2
+    _split_tags()    4218
+        -&gt; str    (builtin)    x2
+        -&gt; str(t).isdigit    (method or call on an expression)    x2
+    _start_imagedb()    4278
+        -&gt; bool    (builtin)
+        -&gt; float    (builtin)    x2
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)
+        -&gt; r.get    (local variable or parameter)    x4
+        -&gt; records.append    (local variable or parameter)
+        -&gt; self._split_tags    (this class, line 4218)
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.image_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.imagedb_status_var.set    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_database_var.get().strip    (method or call on an expression)
+        -&gt; self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_uri_var.get().strip    (method or call on an expression)
+        -&gt; str    (builtin)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._imagedb_w…    (method or call on an expression)
+    _step_image()    2948
+        -&gt; enumerate    (builtin)    x2
+        -&gt; len    (builtin)
+        -&gt; next    (builtin)    x2
+        -&gt; self._files_display_records    (this class, line 2930)    x2
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.load_image    (this class, line 2733)
+    _style_tag_button()    3003
+        -&gt; button.configure    (local variable or parameter)
+        -&gt; getattr    (builtin)
+        -&gt; self.dark_colors.get    (attribute of self (inherited or set at run time))
+    _sync_rename_entry()    2575
+        -&gt; hasattr    (builtin)
+        -&gt; self.rename_ext_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.rename_stem_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.root.focus_get    (attribute of self (inherited or set at run time))
+    _sync_row_colors()    778
+        -&gt; colors.get    (local variable or parameter)    x4
+        -&gt; dict    (builtin)
+        -&gt; getattr    (builtin)
+        -&gt; tree.tag_configure    (local variable or parameter)    x2
+    _tab_visible()    2765
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _tag_directory()    3460
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; str    (builtin)
+    _tag_navigation_records()    2906
+        -&gt; hasattr    (builtin)
+        -&gt; list    (builtin)    x2
+        -&gt; record.get    (local variable or parameter)    x2
+        -&gt; self.tag_image_set_var.get    (attribute of self (inherited or set at run time))
+    _tagged_records()    3464
+        -&gt; record.get    (local variable or parameter)
+    _text_widget_has_focus()    4628
+        -&gt; isinstance    (builtin)
+        -&gt; self.root.focus_get    (attribute of self (inherited or set at run time))
+    _thumbs_build_list()    1149
+        -&gt; allowed.add    (local variable or parameter)
+        -&gt; allowed.update    (local variable or parameter)
+        -&gt; name    (local variable or parameter)    x4
+        -&gt; r.get    (local variable or parameter)    x4
+        -&gt; r[&#x27;filename&#x27;].lower    (method or call on an expression)
+        -&gt; r[&#x27;path&#x27;].suffix.lower    (method or call on an expression)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x3
+        -&gt; set    (builtin)
+        -&gt; sorted    (builtin)
+    _thumbs_cached_photo()    1294
+        -&gt; self._thumbs_photo_cache.get    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_photo_cache.move_to_end    (attribute of self (inherited or set at run time))
+    _thumbs_canvas_configured()    1203
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))
+    _thumbs_clear_selection()    1457
+        -&gt; self._thumbs_redraw    (this class, line 1233)
+        -&gt; self._thumbs_selected.clear    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_update_info    (this class, line 1190)
+    _thumbs_click()    1428
+        -&gt; self._thumbs_index_from_event    (this class, line 1412)
+        -&gt; self._thumbs_redraw    (this class, line 1233)
+        -&gt; self._thumbs_selected.add    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_selected.discard    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_update_info    (this class, line 1190)
+        -&gt; self.thumbs_canvas.focus_set    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_name_var.set    (attribute of self (inherited or set at run time))
+    _thumbs_cycle_sort()    1133
+        -&gt; len    (builtin)
+        -&gt; modes.index    (local variable or parameter)
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+        -&gt; self._thumbs_update_buttons    (this class, line 1113)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+    _thumbs_double_click()    1443
+        -&gt; self._thumbs_index_from_event    (this class, line 1412)
+        -&gt; self.load_image    (this class, line 2733)
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_name_var.set    (attribute of self (inherited or set at run time))
+    _thumbs_index_from_event()    1412
+        -&gt; c.canvasx    (local variable or parameter)
+        -&gt; c.canvasy    (local variable or parameter)
+        -&gt; c.winfo_width    (local variable or parameter)
+        -&gt; int    (builtin)    x2
+        -&gt; len    (builtin)
+        -&gt; max    (builtin)    x2
+    _thumbs_min_bytes()    1142
+        -&gt; float    (builtin)
+        -&gt; int    (builtin)
+        -&gt; max    (builtin)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; str(self.config.get(&#x27;gallery_cache_min_…    (method or call on an expression)
+    _thumbs_move_cache()    1402
+        -&gt; old_cache.is_file    (local variable or parameter)
+        -&gt; old_cache.replace    (local variable or parameter)
+        -&gt; thumb_cache_path    (this file, line 434)    x2
+    _thumbs_on_show()    1181
+        -&gt; len    (builtin)
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+        -&gt; self._thumbs_schedule_poll    (this class, line 1371)
+        -&gt; self._thumbs_start_cache    (this class, line 1343)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _thumbs_photo_ready()    1322
+        -&gt; ImageTk.PhotoImage    (from PIL import ImageTk)
+        -&gt; len    (builtin)
+        -&gt; self._thumbs_photo_cache.move_to_end    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_photo_cache.popitem    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_photo_state.pop    (attribute of self (inherited or set at run time))    x2
+        -&gt; self._thumbs_schedule_redraw    (this class, line 1224)    x2
+    _thumbs_poll_cache()    1376
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._thumbs_cache_queue.get_nowait    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_schedule_poll    (this class, line 1371)
+        -&gt; self._thumbs_update_info    (this class, line 1190)
+    _thumbs_redraw()    1233
+        -&gt; c.canvasy    (local variable or parameter)
+        -&gt; c.create_image    (local variable or parameter)
+        -&gt; c.create_rectangle    (local variable or parameter)
+        -&gt; c.create_text    (local variable or parameter)    x3
+        -&gt; c.delete    (local variable or parameter)
+        -&gt; c.winfo_height    (local variable or parameter)    x2
+        -&gt; c.winfo_width    (local variable or parameter)    x2
+        -&gt; colors.get    (local variable or parameter)    x5
+        -&gt; divmod    (builtin)
+        -&gt; int    (builtin)    x2
+        -&gt; len    (builtin)    x2
+        -&gt; max    (builtin)    x7
+        -&gt; min    (builtin)
+        -&gt; range    (builtin)
+        -&gt; self._thumbs_cached_photo    (this class, line 1294)
+        -&gt; self._thumbs_photo_refs.clear    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_request_photo    (this class, line 1301)
+        -&gt; set    (builtin)
+    _thumbs_redraw_fire()    1228
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._thumbs_redraw    (this class, line 1233)
+    _thumbs_reflow()    1211
+        -&gt; c.configure    (local variable or parameter)
+        -&gt; c.winfo_width    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; max    (builtin)    x3
+        -&gt; self._thumbs_redraw    (this class, line 1233)
+    _thumbs_refresh()    1168
+        -&gt; self._thumbs_build_list    (this class, line 1149)
+        -&gt; self._thumbs_reflow    (this class, line 1211)
+        -&gt; self._thumbs_update_info    (this class, line 1190)
+    _thumbs_refresh_bulk_values()    1464
+        -&gt; self._sort_tags_desc    (this class, line 3024)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_combo.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_var.set    (attribute of self (inherited or set at run time))
+    _thumbs_refresh_clicked()    1174
+        -&gt; self._thumbs_photo_cache.clear    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_photo_state.clear    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+    _thumbs_request_photo()    1301
+        -&gt; self._thumbs_loader.submit    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_min_bytes    (this class, line 1142)
+        -&gt; self._thumbs_photo_ready    (this class, line 1322)
+        -&gt; self._thumbs_photo_state.get    (attribute of self (inherited or set at run time))
+        work()    1309
+            -&gt; Path    (from pathlib import Path)
+            -&gt; Path(display).stat    (method or call on an expression)
+            -&gt; str    (builtin)
+            -&gt; thumb_decode    (this file, line 485)
+            -&gt; thumb_ensure_cached_file    (this file, line 449)
+    _thumbs_schedule_poll()    1371
+        -&gt; getattr    (builtin)
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+    _thumbs_schedule_redraw()    1224
+        -&gt; self.root.after    (attribute of self (inherited or set at run time))
+    _thumbs_select_all()    1452
+        -&gt; self._thumbs_redraw    (this class, line 1233)
+        -&gt; self._thumbs_update_info    (this class, line 1190)
+    _thumbs_start_cache()    1343
+        -&gt; len    (builtin)
+        -&gt; p.name.lower    (unknown, not imported or defined here)
+        -&gt; self._thumbs_min_bytes    (this class, line 1142)
+        -&gt; self._thumbs_schedule_poll    (this class, line 1371)
+        -&gt; sorted    (builtin)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=worker, daemon=…    (method or call on an expression)
+        worker()    1355
+            -&gt; self._thumbs_cache_queue.put    (attribute of self (inherited or set at run time))    x2
+            -&gt; str    (builtin)
+            -&gt; thumb_ensure_cached_file    (this file, line 449)
+            -&gt; time.sleep    (import time)    x2
+    _thumbs_toggle_jpg()    1121
+        -&gt; bool    (builtin)
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+        -&gt; self._thumbs_update_buttons    (this class, line 1113)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+    _thumbs_toggle_png()    1127
+        -&gt; bool    (builtin)
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+        -&gt; self._thumbs_update_buttons    (this class, line 1113)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+    _thumbs_update_buttons()    1113
+        -&gt; bool    (builtin)    x2
+        -&gt; label.get    (local variable or parameter)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.thumbs_jpg_button.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_png_button.configure    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_sort_button.configure    (attribute of self (inherited or set at run time))
+    _thumbs_update_info()    1190
+        -&gt; len    (builtin)    x2
+        -&gt; self.thumbs_info_var.set    (attribute of self (inherited or set at run time))
+    _thumbs_yview()    1220
+        -&gt; self._thumbs_schedule_redraw    (this class, line 1224)
+        -&gt; self.thumbs_canvas.yview    (attribute of self (inherited or set at run time))
+    _title_slug()    3966
+        -&gt; re.sub    (import re)
+        -&gt; str    (builtin)
+        -&gt; str(title or &#x27;&#x27;).strip    (method or call on an expression)
+        -&gt; str(title or &#x27;&#x27;).strip().lower    (method or call on an expression)
+        -&gt; text.strip    (local variable or parameter)
+    _transfer_records()    3553
+        -&gt; dest.mkdir    (local variable or parameter)
+        -&gt; failed.append    (local variable or parameter)    x2
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; self._move_thumb_cache    (this class, line 3542)
+        -&gt; shutil.copy2    (import shutil)
+        -&gt; shutil.move    (import shutil)
+        -&gt; skipped.append    (local variable or parameter)
+        -&gt; source.exists    (local variable or parameter)
+        -&gt; str    (builtin)    x2
+        -&gt; target.exists    (local variable or parameter)
+    _transfer_report()    3585
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; len    (builtin)    x4
+    _update_bulk_status()    3313
+        -&gt; len    (builtin)
+        -&gt; self.bulk_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.selection    (attribute of self (inherited or set at run time))
+    _update_file_row()    2705
+        -&gt; &#x27;, &#x27;.join    (method or call on an expression)
+        -&gt; enumerate    (builtin)
+        -&gt; hasattr    (builtin)
+        -&gt; len    (builtin)
+        -&gt; list    (builtin)
+        -&gt; next    (builtin)
+        -&gt; self.files_tree.exists    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.item    (attribute of self (inherited or set at run time))    x2
+        -&gt; str    (builtin)
+    _update_live_filename_preview()    3108
+        -&gt; final_tags.append    (local variable or parameter)
+        -&gt; seen.add    (local variable or parameter)
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.make_filename    (this class, line 2487)
+        -&gt; self.number_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.get().strip    (method or call on an expression)
+        -&gt; self.split_filename    (this class, line 2476)
+        -&gt; set    (builtin)
+        -&gt; str    (builtin)    x2
+        -&gt; str(tag).isdigit    (method or call on an expression)
+        -&gt; str(tag).strip    (method or call on an expression)
+        -&gt; str(tag).strip().lower    (method or call on an expression)
+        -&gt; tags.append    (local variable or parameter)
+    _update_position_text()    2980
+        -&gt; enumerate    (builtin)
+        -&gt; hasattr    (builtin)
+        -&gt; len    (builtin)    x3
+        -&gt; self._current_navigation_index    (this class, line 2916)
+        -&gt; self._tag_navigation_records    (this class, line 2906)
+        -&gt; self.position_var.set    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.ref_number_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.tag_image_set_var.get    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    _update_tag_scrollregion()    3173
+        -&gt; self.tags_canvas.bbox    (attribute of self (inherited or set at run time))
+        -&gt; self.tags_canvas.configure    (attribute of self (inherited or set at run time))
+    _write_tree_html()    4531
+        -&gt; &#x27;&#x27;.join    (method or call on an expression)    x2
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().strftime    (method or call on an expression)
+        -&gt; enumerate    (builtin)
+        -&gt; esc    (local variable or parameter)    x6
+        -&gt; handle.write    (local variable or parameter)
+        -&gt; html_lib.escape    (import html as html_lib)
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)    x2
+        -&gt; list    (builtin)    x2
+        -&gt; Path    (from pathlib import Path)
+        -&gt; rows.append    (local variable or parameter)
+        -&gt; str    (builtin)    x4
+        -&gt; str(c).isdigit    (method or call on an expression)
+        -&gt; tempfile.NamedTemporaryFile    (import tempfile)
+        -&gt; tree.get_children    (local variable or parameter)
+        -&gt; tree.heading    (local variable or parameter)
+        -&gt; tree.item    (local variable or parameter)
+    add_tag_to_selected()    3326
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)
+        -&gt; datetime.fromtimestamp(modified_ts).str…    (method or call on an expression)
+        -&gt; failed.append    (local variable or parameter)    x2
+        -&gt; len    (builtin)    x5
+        -&gt; list    (builtin)    x2
+        -&gt; lookup.get    (local variable or parameter)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)    x2
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; new_path.exists    (local variable or parameter)
+        -&gt; new_path.stat    (local variable or parameter)
+        -&gt; old_path.rename    (local variable or parameter)
+        -&gt; old_path.with_name    (local variable or parameter)
+        -&gt; record.update    (local variable or parameter)
+        -&gt; renamed.append    (local variable or parameter)
+        -&gt; self._apply_filter_and_sort    (this class, line 3198)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._selected_file_records    (this class, line 3317)    x2
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self.bulk_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.bulk_tag_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.bulk_tag_var.get().strip    (method or call on an expression)
+        -&gt; self.bulk_tag_var.get().strip().lower    (method or call on an expression)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.make_filename    (this class, line 2487)
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.split_filename    (this class, line 2476)    x3
+        -&gt; str    (builtin)    x3
+        -&gt; str(t).strip    (method or call on an expression)    x2
+        -&gt; str(t).strip().lower    (method or call on an expression)
+        -&gt; t.isdigit    (local variable or parameter)    x3
+        -&gt; tag.isdigit    (local variable or parameter)
+    choose_directory()    2287
+        -&gt; filedialog.askdirectory    (from tkinter import filedialog)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; Path(initial).is_dir    (method or call on an expression)
+        -&gt; Path.home    (from pathlib import Path)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.directory_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.refresh_files    (this class, line 2309)
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; str    (builtin)
+    choose_xfer_dir()    3534
+        -&gt; filedialog.askdirectory    (from tkinter import filedialog)
+        -&gt; self.xfer_dir_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.xfer_dir_var.get().strip    (method or call on an expression)
+        -&gt; self.xfer_dir_var.set    (attribute of self (inherited or set at run time))
+    clear_imagedb_all()    4176
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; self._imagedb_target_text    (this class, line 4171)
+        -&gt; self._start_imagedb    (this class, line 4278)
+    clear_imagedb_missing()    4188
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; Path(directory).is_dir    (method or call on an expression)
+        -&gt; self._imagedb_target_text    (this class, line 4171)
+        -&gt; self._start_imagedb    (this class, line 4278)
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.imagedb_status_var.set    (attribute of self (inherited or set at run time))
+    clear_selected_tag_dirs()    3678
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; child.is_dir    (local variable or parameter)
+        -&gt; child.unlink    (local variable or parameter)
+        -&gt; errors.append    (local variable or parameter)
+        -&gt; folder.exists    (local variable or parameter)
+        -&gt; folder.iterdir    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self._only_copies_in_tag_dirs    (this class, line 3509)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._selected_count_tags    (this class, line 3501)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; shutil.rmtree    (import shutil)
+    commit_current_image()    2495
+        -&gt; deduped.append    (local variable or parameter)
+        -&gt; final_tags.append    (local variable or parameter)
+        -&gt; list    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)    x4
+        -&gt; new_path.exists    (local variable or parameter)
+        -&gt; number_text.isdigit    (local variable or parameter)
+        -&gt; old_path.rename    (local variable or parameter)
+        -&gt; os.path.abspath    (import os)    x2
+        -&gt; os.path.normcase    (import os)    x2
+        -&gt; seen.add    (local variable or parameter)
+        -&gt; self._rescan_after_rename    (this class, line 2671)
+        -&gt; self.current_path.exists    (attribute of self (inherited or set at run time))
+        -&gt; self.current_path.with_name    (attribute of self (inherited or set at run time))
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.make_filename    (this class, line 2487)
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+        -&gt; self.number_entry.focus_set    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.get().strip    (method or call on an expression)
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.split_filename    (this class, line 2476)
+        -&gt; set    (builtin)
+        -&gt; str    (builtin)
+        -&gt; str(tag).strip    (method or call on an expression)
+        -&gt; str(tag).strip().lower    (method or call on an expression)
+        -&gt; tag.isdigit    (local variable or parameter)
+    edit_selected_songs()    4075
+        -&gt; datetime.now    (from datetime import datetime)
+        -&gt; datetime.now().timestamp    (method or call on an expression)
+        -&gt; editor.is_file    (local variable or parameter)
+        -&gt; int    (builtin)
+        -&gt; json.dumps    (import json)
+        -&gt; len    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)    x2
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; os.getpid    (import os)
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; selection_file.write_text    (local variable or parameter)
+        -&gt; self.song_edit_path_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_edit_path_var.get().strip    (method or call on an expression)
+        -&gt; self.song_tree.item    (attribute of self (inherited or set at run time))
+        -&gt; self.song_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)    x4
+        -&gt; str(values[1]).strip    (method or call on an expression)
+        -&gt; subprocess.Popen    (import subprocess)
+        -&gt; tempfile.gettempdir    (import tempfile)
+        -&gt; titles.append    (local variable or parameter)
+    launch_selected_tag_dir()    3747
+        -&gt; browser.is_file    (local variable or parameter)
+        -&gt; folder.mkdir    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)    x3
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._selected_count_tags    (this class, line 3501)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; self.image_browser_path_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_browser_path_var.get().strip    (method or call on an expression)
+        -&gt; str    (builtin)    x3
+        -&gt; subprocess.Popen    (import subprocess)
+    load_image()    2733
+        -&gt; list    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; path.exists    (local variable or parameter)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._schedule_preview    (this class, line 2771)
+        -&gt; self._schedule_save_config    (this class, line 2786)
+        -&gt; self._select_current_in_tree    (this class, line 3279)
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.split_filename    (this class, line 2476)
+        -&gt; tag.isdigit    (local variable or parameter)
+    make_filename()    2487
+        -&gt; marker.join    (unknown, not imported or defined here)
+        -&gt; str    (builtin)    x2
+        -&gt; str(tag).strip    (method or call on an expression)    x2
+        -&gt; str(tag).strip().lower    (method or call on an expression)
+    move_selected_tag_dirs()    3642
+        -&gt; failed.append    (local variable or parameter)
+        -&gt; handled.update    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._selected_count_tags    (this class, line 3501)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; self._tagged_records    (this class, line 3464)
+        -&gt; self._transfer_records    (this class, line 3553)
+        -&gt; self._transfer_report    (this class, line 3585)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.counts_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.refresh_files    (this class, line 2309)
+        -&gt; set    (builtin)
+    next_image()    2974
+        -&gt; self._step_image    (this class, line 2948)
+    on_close()    4709
+        -&gt; self.root.destroy    (attribute of self (inherited or set at run time))
+        -&gt; self.shutdown    (this class, line 4651)
+    on_tab_changed()    4477
+        -&gt; id    (builtin)    x4
+        -&gt; self._focus_quietly    (this class, line 4586)
+        -&gt; self._populate_file_tree    (this class, line 3219)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._select_current_in_tree    (this class, line 3279)
+        -&gt; self._start_imagedb    (this class, line 4278)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._thumbs_on_show    (this class, line 1181)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.gateway_controller.refresh    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.index    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.refresh_songs_data    (this class, line 3977)
+        -&gt; self.root.after_idle    (attribute of self (inherited or set at run time))
+        -&gt; self.root.nametowidget    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; {id(self.tag_tab): self.tag_tab, id(sel…    (method or call on an expression)
+    on_tree_double_click()    3442
+        -&gt; item.get    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; next    (builtin)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.files_tree.item    (attribute of self (inherited or set at run time))
+        -&gt; self.files_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; self.load_image    (this class, line 2733)
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+    on_tree_select()    3295
+        -&gt; int    (builtin)
+        -&gt; len    (builtin)
+        -&gt; self.files_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; self.load_image    (this class, line 2733)
+    previous_image()    2977
+        -&gt; self._step_image    (this class, line 2948)
+    quick_add_tag()    3794
+        -&gt; self._clean_tag_name    (this class, line 3772)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._update_live_filename_preview    (this class, line 3108)
+        -&gt; self.config.setdefault    (attribute of self (inherited or set at run time))
+        -&gt; self.current_tags.append    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.quick_tag_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.quick_tag_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; tag.isdigit    (local variable or parameter)
+        -&gt; tags.append    (local variable or parameter)
+    refresh_files()    2309
+        -&gt; bool    (builtin)
+        -&gt; directory.is_dir    (local variable or parameter)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._populate_file_tree    (this class, line 3219)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.position_var.set    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.preview_label.configure    (attribute of self (inherited or set at run time))
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._scan_file…    (method or call on an expression)
+    refresh_imagedb()    4267
+        -&gt; self._start_imagedb    (this class, line 4278)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.imagedb_status_var.set    (attribute of self (inherited or set at run time))
+    refresh_songs_data()    3977
+        -&gt; record.get    (local variable or parameter)
+        -&gt; self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_database_var.get().strip    (method or call on an expression)
+        -&gt; self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_uri_var.get().strip    (method or call on an expression)
+        -&gt; self.notebook.tab    (attribute of self (inherited or set at run time))
+        -&gt; self.song_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.song_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; str(record.get(&#x27;filename&#x27;, &#x27;&#x27;)).lower    (method or call on an expression)
+        -&gt; threading.Thread    (import threading)
+        -&gt; threading.Thread(target=self._load_song…    (method or call on an expression)
+    rename_current_file()    2596
+        -&gt; fail    (local variable or parameter)    x4
+        -&gt; len    (builtin)
+        -&gt; list    (builtin)
+        -&gt; new_path.exists    (local variable or parameter)
+        -&gt; new_stem.endswith    (local variable or parameter)
+        -&gt; new_stem.lower    (local variable or parameter)
+        -&gt; new_stem.lower().endswith    (method or call on an expression)
+        -&gt; new_stem[:-len(old_path.suffix)].strip    (method or call on an expression)
+        -&gt; old_path.rename    (local variable or parameter)
+        -&gt; old_path.suffix.lower    (local variable or parameter)
+        -&gt; old_path.with_name    (local variable or parameter)
+        -&gt; os.path.abspath    (import os)    x2
+        -&gt; os.path.normcase    (import os)    x2
+        -&gt; re.search    (import re)
+        -&gt; self._clean_stem    (this class, line 2592)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._rescan_after_rename    (this class, line 2671)
+        -&gt; self._sync_rename_entry    (this class, line 2575)
+        -&gt; self._update_position_text    (this class, line 2980)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x2
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_stem_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_stem_var.get().strip    (method or call on an expression)
+        -&gt; self.rename_stem_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.root.focus_set    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.split_filename    (this class, line 2476)
+        -&gt; str    (builtin)
+        -&gt; suffix.lower    (local variable or parameter)
+        -&gt; t.isdigit    (local variable or parameter)
+        fail()    2616
+            -&gt; messagebox.showerror    (from tkinter import messagebox)
+            -&gt; self.rename_entry.focus_set    (attribute of self (inherited or set at run time))
+            -&gt; self.rename_entry.icursor    (attribute of self (inherited or set at run time))
+            -&gt; self.rename_stem_var.set    (attribute of self (inherited or set at run time))
+    rename_selected_tag()    3831
+        -&gt; deduped.append    (local variable or parameter)
+        -&gt; enumerate    (builtin)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)    x5
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; new_tag.isdigit    (local variable or parameter)
+        -&gt; os.path.abspath    (import os)    x3
+        -&gt; os.path.normcase    (import os)    x3
+        -&gt; record[&#x27;path&#x27;].with_name    (method or call on an expression)
+        -&gt; rename_jobs.append    (local variable or parameter)
+        -&gt; seen.add    (local variable or parameter)
+        -&gt; self._clean_tag_name    (this class, line 3772)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.item    (attribute of self (inherited or set at run time))
+        -&gt; self.counts_tree.selection    (attribute of self (inherited or set at run time))
+        -&gt; self.make_filename    (this class, line 2487)
+        -&gt; self.refresh_files    (this class, line 2309)    x2
+        -&gt; self.rename_tag_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.rename_tag_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; set    (builtin)    x2
+        -&gt; source.rename    (local variable or parameter)
+        -&gt; str    (builtin)
+        -&gt; target.exists    (local variable or parameter)
+        -&gt; target_norms.add    (local variable or parameter)
+    save_config()    848
+        -&gt; &#x27;, &#x27;.join    (method or call on an expression)
+        -&gt; current_tab_text    (from cpc_ui_state import current_tab_text)
+        -&gt; hasattr    (builtin)    x7
+        -&gt; int    (builtin)    x2
+        -&gt; json.dumps    (import json)
+        -&gt; list    (builtin)
+        -&gt; max    (builtin)    x2
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -&gt; normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -&gt; self.app_title_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.app_title_var.get().strip    (method or call on an expression)
+        -&gt; self.cc_lib_dir_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.cc_lib_dir_var.get().strip    (method or call on an expression)
+        -&gt; self.config.get    (attribute of self (inherited or set at run time))    x3
+        -&gt; self.config_path.write_text    (attribute of self (inherited or set at run time))
+        -&gt; self.density_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.image_browser_path_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_browser_path_var.get().strip    (method or call on an expression)
+        -&gt; self.image_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.image_ext_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.image_ext_var.get().strip    (method or call on an expression)
+        -&gt; self.marker_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.marker_var.get().strip    (method or call on an expression)
+        -&gt; self.mongo_database_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_database_var.get().strip    (method or call on an expression)
+        -&gt; self.mongo_uri_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.mongo_uri_var.get().strip    (method or call on an expression)
+        -&gt; self.notebook.index    (attribute of self (inherited or set at run time))
+        -&gt; self.notebook.select    (attribute of self (inherited or set at run time))
+        -&gt; self.poster_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.poster_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.root.winfo_height    (attribute of self (inherited or set at run time))
+        -&gt; self.root.winfo_width    (attribute of self (inherited or set at run time))
+        -&gt; self.search_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_collection_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_collection_var.get().strip    (method or call on an expression)
+        -&gt; self.song_edit_path_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.song_edit_path_var.get().strip    (method or call on an expression)
+        -&gt; self.tag_image_set_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.theme_var.get    (attribute of self (inherited or set at run time))
+        -&gt; sorted    (builtin)
+        -&gt; str    (builtin)
+    shutdown()    4651
+        -&gt; getattr    (builtin)
+        -&gt; self._embedded_bindings.clear    (attribute of self (inherited or set at run time))
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.root.after_cancel    (attribute of self (inherited or set at run time))    x4
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; setattr    (builtin)
+        -&gt; widget.unbind    (local variable or parameter)
+    split_filename()    2476
+        -&gt; Path    (from pathlib import Path)
+        -&gt; stem.split    (local variable or parameter)
+    thumbs_add_tag_to_selected()    1470
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; datetime.fromtimestamp    (from datetime import datetime)
+        -&gt; datetime.fromtimestamp(modified_ts).str…    (method or call on an expression)
+        -&gt; failed.append    (local variable or parameter)    x2
+        -&gt; len    (builtin)    x5
+        -&gt; list    (builtin)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)    x2
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; new_path.exists    (local variable or parameter)
+        -&gt; new_path.stat    (local variable or parameter)
+        -&gt; old_path.rename    (local variable or parameter)
+        -&gt; old_path.with_name    (local variable or parameter)
+        -&gt; record.update    (local variable or parameter)
+        -&gt; renamed.append    (local variable or parameter)
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._tab_visible    (this class, line 2765)
+        -&gt; self._thumbs_move_cache    (this class, line 1402)
+        -&gt; self._thumbs_photo_cache.pop    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_photo_state.pop    (attribute of self (inherited or set at run time))
+        -&gt; self._thumbs_refresh    (this class, line 1168)
+        -&gt; self._update_file_row    (this class, line 2705)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.filename_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.make_filename    (this class, line 2487)
+        -&gt; self.number_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.save_config    (this class, line 848)
+        -&gt; self.split_filename    (this class, line 2476)    x3
+        -&gt; self.thumbs_bulk_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.thumbs_bulk_var.get().strip    (method or call on an expression)
+        -&gt; self.thumbs_bulk_var.get().strip().lower    (method or call on an expression)
+        -&gt; str    (builtin)    x3
+        -&gt; str(t).strip    (method or call on an expression)    x2
+        -&gt; str(t).strip().lower    (method or call on an expression)
+        -&gt; t.isdigit    (local variable or parameter)    x3
+        -&gt; tag.isdigit    (local variable or parameter)
+    toggle_tag()    3147
+        -&gt; self._rebuild_tag_buttons    (this class, line 3031)
+        -&gt; self._update_live_filename_preview    (this class, line 3108)
+        -&gt; self.current_tags.append    (attribute of self (inherited or set at run time))
+        -&gt; self.current_tags.remove    (attribute of self (inherited or set at run time))
+        -&gt; str    (builtin)
+        -&gt; str(tag).strip    (method or call on an expression)
+        -&gt; str(tag).strip().lower    (method or call on an expression)
+    transfer_files_by_tag()    3595
+        -&gt; any    (builtin)
+        -&gt; dest.resolve    (local variable or parameter)
+        -&gt; len    (builtin)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; messagebox.showerror    (from tkinter import messagebox)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)    x4
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; Path    (from pathlib import Path)    x2
+        -&gt; Path(dest_text).expanduser    (method or call on an expression)
+        -&gt; Path(self.directory_var.get().strip()).…    (method or call on an expression)
+        -&gt; r.get    (local variable or parameter)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._tagged_records    (this class, line 3464)
+        -&gt; self._transfer_records    (this class, line 3553)
+        -&gt; self._transfer_report    (this class, line 3585)
+        -&gt; self.commit_current_image    (this class, line 2495)
+        -&gt; self.counts_status_var.set    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.directory_var.get().strip    (method or call on an expression)
+        -&gt; self.refresh_files    (this class, line 2309)
+        -&gt; self.xfer_dir_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.xfer_dir_var.get().strip    (method or call on an expression)
+        -&gt; self.xfer_tag_var.get    (attribute of self (inherited or set at run time))
+        -&gt; self.xfer_tag_var.get().strip    (method or call on an expression)
+        -&gt; str    (builtin)
+        -&gt; str(t).isdigit    (method or call on an expression)
+    update_selected_tag_dirs()    3708
+        -&gt; &#x27;\n&#x27;.join    (method or call on an expression)
+        -&gt; child.is_file    (local variable or parameter)
+        -&gt; child.suffix.lower    (local variable or parameter)
+        -&gt; child.unlink    (local variable or parameter)
+        -&gt; errors.append    (local variable or parameter)
+        -&gt; folder.iterdir    (local variable or parameter)
+        -&gt; folder.mkdir    (local variable or parameter)
+        -&gt; messagebox.askyesno    (from tkinter import messagebox)
+        -&gt; messagebox.showinfo    (from tkinter import messagebox)
+        -&gt; messagebox.showwarning    (from tkinter import messagebox)
+        -&gt; Path    (from pathlib import Path)
+        -&gt; self._only_copies_in_tag_dirs    (this class, line 3509)
+        -&gt; self._refresh_counts    (this class, line 3467)
+        -&gt; self._selected_count_tags    (this class, line 3501)
+        -&gt; self._tag_directory    (this class, line 3460)
+        -&gt; self._tagged_records    (this class, line 3464)    x2
+        -&gt; shutil.copy2    (import shutil)
+        -&gt; source.stat    (local variable or parameter)    x2
+        -&gt; target.exists    (local variable or parameter)
+        -&gt; target.stat    (local variable or parameter)    x2
+(module level)
+    -&gt; (_boot_dir / CONFIG_FILE).read_text    (method or call on an expression)
+    -&gt; _boot.get    (unknown, not imported or defined here)    x4
+    -&gt; e.strip    (unknown, not imported or defined here)    x2
+    -&gt; e.strip().lower    (method or call on an expression)
+    -&gt; e.strip().lower().lstrip    (method or call on an expression)
+    -&gt; getattr    (builtin)
+    -&gt; isinstance    (builtin)
+    -&gt; json.loads    (import json)
+    -&gt; main    (this file, line 4730)
+    -&gt; Path    (from pathlib import Path)    x3
+    -&gt; Path(__file__).resolve    (method or call on an expression)    x2
+    -&gt; Path(sys.executable).resolve    (method or call on an expression)
+    -&gt; set    (builtin)
+    -&gt; str    (builtin)    x6
+    -&gt; str(_boot.get(&#x27;app_title&#x27;) or APP_TITLE…    (method or call on an expression)
+    -&gt; str(_boot.get(&#x27;cc_lib_dir&#x27;) or CC_LIB_D…    (method or call on an expression)
+    -&gt; str(_boot.get(&#x27;image_extensions&#x27;) or &#x27;&#x27;…    (method or call on an expression)
+    -&gt; str(_boot.get(&#x27;marker&#x27;) or marker).strip    (method or call on an expression)
+    -&gt; sys.path.insert    (import sys)    x2
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

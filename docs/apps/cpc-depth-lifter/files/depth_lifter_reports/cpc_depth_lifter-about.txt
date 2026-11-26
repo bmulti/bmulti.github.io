@@ -1,0 +1,83 @@
+Python Code Depth Lifter 4.7
+Dissect a python file
+project: Python
+
+Folders in use
+    Settings   \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\cc_depth_lifter.json
+    Reports    X:\cc_lib\_pub\cpc_depth_lifter\depth_lifter_reports
+    Backups    \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\backups
+    Crash log  \\192.168.1.10\shared\cc_lib\_pub\cpc_depth_lifter\depth_lifter.log
+
+File        cpc_depth_lifter.py
+Modified    2026-11-23 10:35:51
+Encoding    UTF-8
+Line ends   LF (Unix, GitHub)
+
+Cautions
+    Caution 1 of 35 imports do not name the source file at the call: from pathlib import Path
+
+Statistics
+    Lines                         3950   (code 3479, comments 49, blank 422)
+    Classes                       1
+    Functions and methods         227   (module level 77, methods 112, nested 38, async 0)
+    Deepest nesting               2
+    Function length (lines)       average 15.2   median 9   shortest 2 (_ai_current_label)   longest 91 (calls_tree)
+    Longest functions             calls_tree 91, _build_ui 86, __init__ 75, _text_widget 70, vars_tree 69
+    Over 50 lines                 12   (calls_tree, _build_ui, __init__, _text_widget, vars_tree, publish_structure, install_file_drop, _sort_body)
+    Parameters per function       average 1.2   most 6 (html_page_shell)
+    With a docstring              89 of 227   (39%)   module docstring: yes
+    With a return type            0 of 227   (0%)
+    Decorated                     0
+    Variables                     module 60, class 0, self attributes 75, in functions 687
+    Call sites                    2156   (788 distinct callees)
+
+Imports
+    35 imports: 34 by module or alias, 1 by bare name, 0 star
+    The source file is named at the call for 97% of them
+
+Named by module or alias (good: a call reads os.path.join or np.array, so the source shows)
+    import sys                                     standard library               line 269   used 15x
+    import argparse                                standard library               line 294   used 1x
+    import ast                                     standard library               line 295   used 84x
+    import builtins                                standard library               line 296   used 1x
+    import codecs                                  standard library               line 297   used 1x
+    import collections as col                      standard library               line 298   used 3x
+    import copy                                    standard library               line 299   used 2x
+    import html as hl                              standard library               line 300   used 14x
+    import json                                    standard library               line 301   used 5x
+    import os                                      standard library               line 302   used 50x
+    import pathlib as pl                           standard library               line 303   used 35x
+    import re                                      standard library               line 304   used 6x
+    import shutil                                  standard library               line 305   used 4x
+    import subprocess                              standard library               line 306   used 2x
+    import sys                                     standard library               line 307   used 15x
+    import time                                    standard library               line 308   used 17x
+    import io                                      standard library               line 309   used 0x
+    import keyword                                 standard library               line 310   used 3x
+    import tokenize                                standard library               line 311   used 0x
+    import tkinter as tk                           standard library               line 312   used 32x
+    import tkinter.filedialog as tkfd              standard library               line 313   used 2x
+    import tkinter.messagebox as tkmb              standard library               line 314   used 24x
+    import tkinter.ttk as ttk                      standard library               line 315   used 124x
+    import traceback                               standard library               line 316   used 2x
+    import types                                   standard library               line 317   used 1x
+    import urllib.parse as urlp                    standard library               line 318   used 1x
+    import webbrowser                              standard library               line 319   used 2x
+    import cpc_ui_choices as ui_choices            third party or your own file   line 330   used 2x
+    import gateway_controller as gwc               third party or your own file   line 335   used 2x
+    import cpc_notes                               third party or your own file   line 342   used 2x
+    import cpc_ui_theme as uit                     third party or your own file   line 348   used 15x
+    import cpc_treeviews as cct                    third party or your own file   line 358   used 18x
+    import ctypes                                  standard library               line 1838  used 9x
+    import ctypes.wintypes as wt                   standard library               line 1839  used 22x
+
+Bare names (a call reads Path(...) and does not say it came from pathlib;
+prefer: import pathlib, then pathlib.Path(...), or import pathlib as pl)
+    from pathlib import Path                       standard library               line 268   used 2x
+
+Star imports (names cannot be traced to a file)
+    none
+
+Imported but never used (may be re-exported)
+    import io    line 309
+    import tokenize    line 311

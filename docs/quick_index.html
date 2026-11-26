@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick index · portfolio</title>
+<style>
+/* Shared portfolio header and footer */
+:root{color-scheme:light dark;--bg:#f4f7fa;--ink:#17212f;--muted:#566779;--card:#fff;--line:#d6dfe8;--a1:#146c77;--on:#fff;--soft:#e6f2f4;--shadow:0 3px 10px #1e3a5a1a;--hh:64px;--fh:56px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141c;--ink:#e8eef6;--muted:#9fb0c4;--card:#18212d;--line:#2a374a;--a1:#7cc8d0;--on:#0b1b1f;--soft:#1c2c38;--shadow:0 3px 12px #0009}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + var(--fh) + 12px)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--a1)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8f40;outline-offset:2px}
+
+/* top bar: brand, funding badge, language (wide screens), hamburger (narrow screens) */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 4px 22px #28444c10}
+.top-inner{max-width:1280px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0;font-weight:850;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.02em}
+.brand span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:11px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 13px #17394615;flex:none;background:#fff}
+.funding-alert{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.funding-flash{background:#c81729;color:#fff;border:1px solid #9c1023;box-shadow:0 0 0 2px #ffffffa1;letter-spacing:.07em;border-radius:7px;padding:6px 9px;font:900 11px/1.1 system-ui,sans-serif;animation:fund-flash 1.6s ease-in-out infinite}
+.funding-status{display:none;color:#b3202d;font:740 11px/1.25 system-ui,sans-serif;max-width:190px}
+@media (prefers-color-scheme:dark){.funding-status{color:#ff9aa6}}
+@keyframes fund-flash{0%,100%{background:#bb1126;box-shadow:0 0 0 2px #ffffffa1}50%{background:#ff304b;box-shadow:0 0 0 3px #ffb0bb}}
+.lang select,.dr-lang select{font:inherit;padding:7px 9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.burger{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hamburger drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dr-head strong{font-size:16px}
+.dr-head button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:12px 14px 24px;overscroll-behavior:contain}
+.dr-body h2,.side h2{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.dr-lang{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}.dr-lang select{font-size:16px;width:100%;padding:10px}
+.dr-fund{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px;border:1px solid #c8162933;border-radius:10px;text-decoration:none;color:#b3202d;font:740 12px/1.3 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.dr-fund{color:#ff9aa6}}
+.dr-body>.btn{margin-top:18px}
+
+/* bottom: funding and links */
+.footer{background:#16434d;color:#fff5e8;padding:46px 0 34px;border-top:6px solid #efb75f;margin-top:10px}
+.footer .wrap{padding-top:0;padding-bottom:0}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.footer .kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850;margin:0 0 7px;color:#e9bb7d}
+.footer h2{font:650 clamp(26px,3.2vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#fff6e7;margin:0 0 13px}
+.footer p{color:#d4e4e1;max-width:500px;font-size:15px}
+.footer-brand-logo{display:block;width:78px;height:78px;object-fit:contain;border-radius:15px;border:1px solid #8cb6b2;margin-bottom:18px;background:#fff}
+.footer .funding-note{margin-top:20px;padding:16px 18px;border-left:4px solid #efb75f;background:#ffffff12;border-radius:0 9px 9px 0;color:#f3e5cc;max-width:520px}
+.footer .funding-note strong{color:#fff8e7}
+.support-art{display:flex;align-items:center;gap:12px;max-width:450px;font-size:13px;color:#e2ead9;margin-top:16px}
+.support-art img{width:65px;flex:0 0 65px;height:65px;border-radius:9px;object-fit:cover}
+.support-art span{line-height:1.55}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-links a{display:block;border:1px solid #668d90;padding:14px;border-radius:10px;text-decoration:none;background:#ffffff0c;color:#ebf7f3;font-weight:720;font-size:13px;overflow-wrap:anywhere}
+.footer-links a:hover{background:#ffffff1e}
+.footer-links a span{display:block;font-size:11px;color:#b3ccca;font-weight:500;margin-top:3px}
+.footer-links a.support-link{border-color:#e5b874;background:#ecb75a15}.footer-links a.support-link:hover{background:#ecb75a30}
+.footer-bottom{border-top:1px solid #5b8183;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#c1d4d0}
+.footer-bottom a{color:#ffdc9b}
+
+/* poster overlay: 95% of the screen, zoomable, easy to leave */
+dialog#viewer{width:95vw;height:95vh;max-width:95vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:12px;background:#0a1418;color:#fff;overflow:hidden}
+dialog#viewer::backdrop{background:#000b}
+dialog#viewer[open]{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000a;flex:none}
+.v-bar strong{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{cursor:pointer;color:#fff;font:700 14px/1 system-ui,sans-serif;background:#fff2;border:1px solid #fff7;border-radius:18px;padding:8px 13px}
+.v-bar button:hover{background:#fff4}.v-bar .close{background:#b91c1c;border-color:#fff9}
+.v-stage{flex:1;overflow:auto;display:flex;padding:10px}
+.v-stage a{display:block;margin:auto;flex:none;cursor:pointer}
+.v-stage img{display:block;max-width:calc(95vw - 20px);max-height:calc(95vh - 76px);width:auto;height:auto;object-fit:contain}
+.v-hint{flex:none;text-align:center;font-size:12px;color:#c3d4d8;padding:4px 8px 7px}
+
+
+
+/* index: hero, sticky filter bar, cards */
+.layout{max-width:1280px;margin:auto;padding:14px 14px 24px}
+.hero{display:flow-root;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a1);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero h1{font-size:1.6rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+.pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.intro{color:var(--muted);max-width:820px;margin:8px 0 0}.intro p{margin:6px 0}
+.hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--a1);border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--a1);background:transparent}
+.btn:hover{background:var(--soft)}
+.filters{position:sticky;top:var(--hh);z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);margin:0 -14px 12px;padding:8px 14px 6px;border-bottom:1px solid var(--line)}
+.fb-row{display:flex;align-items:center;gap:10px;max-width:1252px;margin:auto}
+.fb-row input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.count{flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:7px 0 2px;max-width:1252px;margin:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+.chip{flex:none;scroll-snap-align:start;font:700 12.5px/1 system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.chip small{color:var(--muted);font-weight:600;margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--a1);border-color:var(--a1);color:var(--on)}.chip[aria-pressed="true"] small{color:inherit}
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}.empty .btn{margin-top:8px;cursor:pointer;font-family:inherit}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a,.toc button{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;padding:9px 10px;border:0;border-left:3px solid transparent;border-radius:8px;background:none;text-align:left;text-decoration:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.toc a:hover,.toc button:hover{background:var(--soft)}.toc [aria-pressed="true"]{background:var(--soft);border-left-color:var(--a1);font-weight:700}
+.toc small{color:var(--muted)}
+.toc.links a{display:block;font-size:13px}.toc.links a span{display:block;font-size:11px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;align-items:stretch}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;text-align:center;font-size:13px;line-height:1.4;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .title{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;background:color-mix(in srgb,var(--cc,#475569) 72%,#000);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.03em;text-transform:uppercase;font-size:15px;line-height:1.2;border-bottom:3px solid #0003}
+.card .title:hover{filter:brightness(1.12)}.card .title span{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card .mid{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px 0}
+.card .cat{flex:1;min-width:0;text-align:left;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cc,#475569);overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){.card .cat{color:var(--ink)}}
+.card .splash{flex:0 0 46%;max-width:46%;height:56px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.card .splash img{display:block;width:100%!important;max-width:100%!important;height:54px!important;max-height:54px!important;object-fit:contain}
+.card img{max-width:100%}
+.card .desc{display:block;margin:8px 12px 8px;text-align:left;color:var(--ink)}
+.card-details{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center;gap:10px;margin:0 12px 10px;padding-top:9px;border-top:1px solid var(--line)}
+.card-details.no-poster{grid-template-columns:minmax(0,1fr)}
+.poster-preview{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;border:0;background:none;padding:0;color:var(--ink);font:700 11px/1.3 system-ui,sans-serif;cursor:zoom-in}
+.poster-preview img{display:block;width:min(100%,100px);height:auto;aspect-ratio:210/297;object-fit:contain;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.features{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px;text-align:left;min-width:0}
+.feature,.features .poster-btn{display:inline-flex;align-items:center;gap:4px;max-width:100%;font:700 11.5px/1.25 system-ui,sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg);padding:5px 9px;border-radius:999px;margin:0;cursor:pointer;min-height:26px;white-space:normal;overflow-wrap:anywhere}
+.feature a{color:inherit;text-decoration:none}
+.feature:hover{border-color:var(--cc,var(--a1));text-decoration:underline}
+.features .poster-btn img,.features .poster-btn .glyph{width:14px;height:14px;max-height:14px;margin:0;border-radius:3px}
+.badge{display:inline-block;padding:0 6px;border-radius:99px;border:1px solid var(--line);font-size:11px;font-weight:700}
+.card .stats,.card .repo,.card .brochure{margin:2px 10px;color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+.card .author{margin:auto 0 0;padding:8px 10px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}.card .author a{color:inherit}
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px}}
+@media (min-width:700px){.funding-status{display:block}}
+@media (min-width:1000px){.layout{padding-top:18px}.hero{padding:20px 26px}.hero h1{font-size:1.9rem}}
+@media (max-width:560px){.layout{padding:10px 10px 18px}.filters{margin:0 -10px 10px;padding:7px 10px 5px}.hero{padding:13px;border-radius:12px}.grid{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.brand-logo{width:36px;height:36px}}
+@media (max-width:360px){.funding-flash{padding:5px 6px;font-size:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.funding-flash{animation:none}.drawer,.scrim,.burger span,.card{transition:none}}
+@media print{.funding-flash{animation:none}.topbar,.filters{position:static}.burger,.drawer,.scrim,.chips{display:none!important}}
+
+</style>
+<style>
+.qlist{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.qrow{display:grid;grid-template-columns:minmax(0,14ch) minmax(0,1.2fr) minmax(0,3fr) auto;gap:10px 14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:11px 14px}
+.qrow .file{font:700 12px/1.3 ui-monospace,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.qrow .named{font-weight:800;text-decoration:none;overflow-wrap:anywhere}.qrow .named small{color:var(--muted);font-weight:600;margin-left:6px}
+.qrow .qdesc{color:var(--ink);font-size:13.5px;overflow-wrap:anywhere}
+.qrow .qrepo{font:700 12px/1 system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.qrow .qrepo:hover{border-color:var(--a1)}
+@media (max-width:700px){.qrow{grid-template-columns:minmax(0,1fr);gap:4px}.qrow .qrepo{justify-self:start;margin-top:4px}}
+</style>
+</head><body id="top">
+<header class="topbar" id="topbar"><div class="top-inner">
+  <a class="brand" href="index.html" aria-label="Application index home"><span>Mr Bmulti<small>Quick index</small></span></a>
+  <a class="btn" href="index.html">Application index</a>
+</div></header>
+<div class="layout">
+<section class="hero" id="intro">
+  <h1>Quick index</h1> <span class="pill">30 applications</span>
+  <p class="hint">Sorted by source file. Tap a name to open the application page, or Repository to open it on GitHub.</p>
+</section>
+<div class="filters" id="filters" role="search"><div class="fb-row">
+  <input id="search" type="search" placeholder="Search file, name or description" aria-label="Search the quick index">
+  <span class="count" id="shown"></span>
+</div></div>
+<main id="application"><ul class="qlist" id="rows">
+<li class="qrow"><span class="file">cpc_browse_chris.py</span><a class="named" href="apps/cpc-browse-chris/index.html">Browse Chris Explorer<small>56</small></a><span class="qdesc">Source File Checker Browser</span><a class="qrepo" href="https://github.com/bmulti/browse-chris-explorer">Repository</a></li>
+<li class="qrow"><span class="file">cpc_depth_lifter.py</span><a class="named" href="apps/cpc-depth-lifter/index.html">Python Code Depth Lifter<small>4.8</small></a><span class="qdesc">Dissect a python file</span><a class="qrepo" href="https://github.com/bmulti/python-code-depth-lifter">Repository</a></li>
+<li class="qrow"><span class="file">cpc_dir_contents.py</span><a class="named" href="apps/cpc-dir-contents/index.html">Directory Contents Builder<small>23</small></a><span class="qdesc">Simple common-standard directory browser</span><a class="qrepo" href="https://github.com/bmulti/directory-contents-builder">Repository</a></li>
+<li class="qrow"><span class="file">cpc_dir_sub_fit.py</span><a class="named" href="apps/cpc-dir-sub-fit/index.html">Directory Subcontents Fitter<small>11</small></a><span class="qdesc">Sub directory move to</span><a class="qrepo" href="https://github.com/bmulti/directory-subcontents-fitter">Repository</a></li>
+<li class="qrow"><span class="file">cpc_directory_guide_builder.py</span><a class="named" href="apps/cpc-directory-guide-builder/index.html">Directory Guide Builder<small>44</small></a><span class="qdesc">Updataing Prompt Recorder — general prompt library and structured field-prompt recorder</span><a class="qrepo" href="https://github.com/bmulti/directory-guide-builder">Repository</a></li>
+<li class="qrow"><span class="file">cpc_files_declutter.py</span><a class="named" href="apps/cpc-files-declutter/index.html">DeClutter<small>23</small></a><span class="qdesc">Catalogue stored file scans, find checksum duplicates, show changed files, and provide recoverable cleanup</span><a class="qrepo" href="https://github.com/bmulti/declutter">Repository</a></li>
+<li class="qrow"><span class="file">cpc_forage.py</span><a class="named" href="apps/cpc-forage/index.html">Forage<small>31</small></a><span class="qdesc">Databased backup version collecion</span><a class="qrepo" href="https://github.com/bmulti/forage">Repository</a></li>
+<li class="qrow"><span class="file">cpc_github_code_publisher.py</span><a class="named" href="apps/cpc-github-code-publisher/index.html">GitHub Publish<small>40</small></a><span class="qdesc">Put a repository to GitHub and add Portfolio</span><a class="qrepo" href="https://github.com/bmulti/github-publish">Repository</a></li>
+<li class="qrow"><span class="file">cpc_github_doc_publisher.py</span><a class="named" href="apps/cpc-github-doc-publisher/index.html">GitHub Document Publisher and Index<small>1.0.2</small></a><span class="qdesc">Move files to GitHub and Index</span><a class="qrepo" href="https://github.com/bmulti/github-document-publisher-and-index">Repository</a></li>
+<li class="qrow"><span class="file">cpc_guest_menus.py</span><a class="named" href="apps/cpc-guest-menus/index.html">Guest Menu Manager<small>1.0.0</small></a><span class="qdesc">Mongo stored menu catalogue, configurable fields, categories, notes, image management, website publishing and printable output</span><a class="qrepo" href="https://github.com/bmulti/guest-menu-manager">Repository</a></li>
+<li class="qrow"><span class="file">cpc_icon_manager.py</span><a class="named" href="apps/cpc-icon-manager/index.html">Icon Manager<small>34</small></a><span class="qdesc">Splash editor plus startup display of this application splash image</span><a class="qrepo" href="https://github.com/bmulti/icon-manager">Repository</a></li>
+<li class="qrow"><span class="file">cpc_image_browser.py</span><a class="named" href="apps/cpc-image-browser/index.html">Image Browser<small>45</small></a><span class="qdesc">Image Browser</span><a class="qrepo" href="https://github.com/bmulti/image-browser">Repository</a></li>
+<li class="qrow"><span class="file">cpc_image_poster.py</span><a class="named" href="apps/cpc-image-poster/index.html">Poster Designs Store<small>34</small></a><span class="qdesc">Stores poster design prompts and keeps a sample image for each one</span><a class="qrepo" href="https://github.com/bmulti/poster-designs-store">Repository</a></li>
+<li class="qrow"><span class="file">cpc_image_renamer.py</span><a class="named" href="apps/cpc-image-renamer/index.html">Image renamer<small>52</small></a><span class="qdesc">Rename and tag image files, review tag counts, and relate images to song data</span><a class="qrepo" href="https://github.com/bmulti/image-renamer">Repository</a></li>
+<li class="qrow"><span class="file">cpc_image_thumb_maker.py</span><a class="named" href="apps/cpc-image-thumb-maker/index.html">Thumb Maker<small>14</small></a><span class="qdesc">A folder of images into small web thumbnails.</span><a class="qrepo" href="https://github.com/bmulti/thumb-maker">Repository</a></li>
+<li class="qrow"><span class="file">cpc_live_template_publisher.py</span><a class="named" href="apps/cpc-live-template-publisher/index.html">Test Server Live Template Publisher<small>1.0</small></a><span class="qdesc">Serves the text editor, HTML template, and live preview locally</span><a class="qrepo" href="https://github.com/bmulti/test-server-live-template-publisher">Repository</a></li>
+<li class="qrow"><span class="file">cpc_mongo_copy.py</span><a class="named" href="apps/cpc-mongo-copy/index.html">URL Mongo<small>32</small></a><span class="qdesc">Mongo Copy Manager Stand Alone</span><a class="qrepo" href="https://github.com/bmulti/url-mongo">Repository</a></li>
+<li class="qrow"><span class="file">cpc_mongo_generic_editor.py</span><a class="named" href="apps/cpc-mongo-generic-editor/index.html">Generic Mongo Editor<small>1.0.1</small></a><span class="qdesc">Complex Editor in Progress</span><a class="qrepo" href="https://github.com/bmulti/generic-mongo-editor">Repository</a></li>
+<li class="qrow"><span class="file">cpc_normaize_json.py</span><a class="named" href="apps/cpc-normaize-json/index.html">JSON Normalizer<small>2</small></a><span class="qdesc">Standalone and attachable JSON cleaning and record-normalization utility</span><a class="qrepo" href="https://github.com/bmulti/json-normalizer">Repository</a></li>
+<li class="qrow"><span class="file">cpc_notes.py</span><a class="named" href="apps/cpc-framework/index.html">cc_Notes<small>13</small></a><span class="qdesc">cpc_ system addon to show index and help guild muti-language</span><a class="qrepo" href="https://github.com/bmulti/cc-notes">Repository</a></li>
+<li class="qrow"><span class="file">cpc_notes.py</span><a class="named" href="apps/cpc-framework/index.html">cc_Notes<small>13</small></a><span class="qdesc">cpc_ system addon to show index and help guild muti-language</span><a class="qrepo" href="https://github.com/bmulti/cc-notes">Repository</a></li>
+<li class="qrow"><span class="file">cpc_poster_prompt_studio.py</span><a class="named" href="apps/cpc-poster-prompt-studio/index.html">Poster Prompt Studio<small>21</small></a><span class="qdesc">Poster creation workflow manager</span><a class="qrepo" href="https://github.com/bmulti/poster-prompt-studio">Repository</a></li>
+<li class="qrow"><span class="file">cpc_python_compiler.py</span><a class="named" href="apps/cpc-python-compiler/index.html">Python Compiler<small>43</small></a><span class="qdesc">Complete complie package</span><a class="qrepo" href="https://github.com/bmulti/python-compiler">Repository</a></li>
+<li class="qrow"><span class="file">cpc_python_cutter.py</span><a class="named" href="apps/cpc-python-cutter/index.html">Python Cutter<small>4.5.0</small></a><span class="qdesc">Scans Python source files and catalogues definitions with the abstract syntax tree</span><a class="qrepo" href="https://github.com/bmulti/python-cutter">Repository</a></li>
+<li class="qrow"><span class="file">cpc_rental_catalouge.py</span><a class="named" href="apps/cpc-rental-catalouge/index.html">Rental Catalog<small>1.0.0</small></a><span class="qdesc">Mongo DB based equipment rental catalogue</span><a class="qrepo" href="https://github.com/bmulti/rental-catalog">Repository</a></li>
+<li class="qrow"><span class="file">cpc_scram.py</span><a class="named" href="apps/cpc-scram/index.html">Python Unscramble<small>8</small></a><span class="qdesc">Code browser utiltiy</span><a class="qrepo" href="https://github.com/bmulti/python-unscramble">Repository</a></li>
+<li class="qrow"><span class="file">cpc_sweep.py</span><a class="named" href="apps/cpc-sweep/index.html">Sweep<small>21</small></a><span class="qdesc">Find related names, exact duplicates, and matching code edges</span><a class="qrepo" href="https://github.com/bmulti/sweep">Repository</a></li>
+<li class="qrow"><span class="file">cpc_treeviews.py</span><a class="named" href="apps/gateway/index.html">cc treeview standard<small>23</small></a><span class="qdesc">Treeview sort, tooltip, update standards</span><a class="qrepo" href="https://github.com/bmulti/treeview-methods">Repository</a></li>
+<li class="qrow"><span class="file">cpc_ui_choices.py</span><a class="named" href="apps/cpc-ui-choices/index.html">UI Choices<small>47</small></a><span class="qdesc">Shared comprehensive universal untility for all TK apps</span><a class="qrepo" href="https://github.com/bmulti/ui-choices">Repository</a></li>
+<li class="qrow"><span class="file">mrbmulti_template_site</span><a class="named" href="apps/mrbmulti-template-site/index.html">mrbmulti_template_site<small>1.0.0</small></a><span class="qdesc"></span><a class="qrepo" href="https://github.com/bmulti/mrbmulti-template-site">Repository</a></li>
+</ul>
+<div class="empty" id="empty" hidden><p>No application matches this search.</p></div></main>
+</div>
+<script>
+(function(){var s=document.getElementById("search"),rows=Array.from(document.querySelectorAll(".qrow")),shown=document.getElementById("shown"),empty=document.getElementById("empty");
+function update(){var q=s.value.toLowerCase().trim(),n=0;rows.forEach(function(r){var ok=r.textContent.toLowerCase().indexOf(q)>-1;r.hidden=!ok;if(ok)n++;});
+shown.textContent=n===rows.length?n+" applications":n+" of "+rows.length;empty.hidden=n>0;}
+s.addEventListener("input",update);update();
+function sizes(){var r=document.documentElement.style;r.setProperty("--hh",document.getElementById("topbar").offsetHeight+"px");r.setProperty("--fh",document.getElementById("filters").offsetHeight+"px");}
+addEventListener("resize",sizes);sizes();})();
+</script>
+</body></html>

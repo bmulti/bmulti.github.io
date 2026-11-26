@@ -1,0 +1,108 @@
+source_file = cpc_mongo_copy.py
+source_modified = 2026-11-18 13:21:18
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+from pathlib import Path    standard library    line 147    CAUTION: source file not named at the call
+        Path    x8    called by (module level), _load_app_config, attach, CopyMongoDB.__init__, CopyMongoDB._save_local_config, process
+import sys    standard library    line 148
+        sys.path.insert    x1    called by (module level)
+import sys    standard library    line 168
+        sys.path.insert    x1    called by (module level)
+import os    standard library    line 168
+        os.path.abspath    x1    called by JobStore.__init__
+        os.path.basename    x1    called by (module level)
+        os.path.dirname    x1    called by JobStore.__init__
+        os.path.exists    x1    called by JobStore.load
+        os.path.join    x1    called by JobStore.__init__
+        os.path.splitext    x1    called by (module level)
+import logging    standard library    line 168
+        (no calls through this import)
+import tkinter as tk    standard library    line 193
+        tk.BooleanVar    x4    called by CopyMongoDB.__init__, CopyMongoDB._build_job_editor, CopyMongoDB.init_ui, CopyMongoDB.tab_mirror_controls
+        tk.Button    x18    called by CopyMongoDB.build_job_card, CopyMongoDB.init_ui, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report
+        tk.Canvas    x1    called by CopyMongoDB.tab_jobs
+        tk.Checkbutton    x2    called by CopyMongoDB.init_ui, CopyMongoDB.tab_mirror_controls
+        tk.Entry    x6    called by CopyMongoDB.init_ui
+        tk.Frame    x23    called by CopyMongoDB._show_inspection_window, CopyMongoDB.build_job_card, CopyMongoDB.init_ui, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report
+        tk.Label    x13    called by CopyMongoDB._show_inspection_window, CopyMongoDB.build_job_card, CopyMongoDB.init_ui, CopyMongoDB.render_job_cards, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report
+        tk.LabelFrame    x10    called by CopyMongoDB.build_job_card, CopyMongoDB.init_ui, CopyMongoDB.tab_mirror_controls
+        tk.Listbox    x2    called by CopyMongoDB.init_ui
+        tk.PanedWindow    x1    called by CopyMongoDB._show_inspection_window
+        tk.Radiobutton    x8    called by CopyMongoDB.init_ui, CopyMongoDB.tab_mirror_controls
+        tk.StringVar    x26    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor, CopyMongoDB._show_inspection_window, CopyMongoDB.init_ui, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report, CopyMongoDB.tab_summary, Tk_Root._build_config_tab, Tk_Root._build_ui_choices_tab
+        tk.Tk    x1    called by Tk_Root.__init__
+        tk.Toplevel    x4    called by CopyMongoDB._show_compare_window, CopyMongoDB._show_inspection_window, CopyMongoDB._show_server_compare_window, open_window
+from tkinter import messagebox    standard library    line 194    CAUTION: source file not named at the call
+        messagebox.askyesno    x2    called by CopyMongoDB.delete_job, CopyMongoDB.start_server_mirror
+        messagebox.showerror    x6    called by CopyMongoDB._save_job_editor, CopyMongoDB.copy_col_data, CopyMongoDB.copy_db_data, CopyMongoDB.inspect_job, CopyMongoDB.start_col_copy, CopyMongoDB.start_db_copy
+        messagebox.showwarning    x7    called by CopyMongoDB._explorer_load, CopyMongoDB.copy_col_data, CopyMongoDB.copy_db_data, CopyMongoDB.make_server_report, CopyMongoDB.start_col_copy, CopyMongoDB.start_db_copy, CopyMongoDB.start_server_mirror
+from tkinter import ttk    standard library    line 194    CAUTION: source file not named at the call
+        ttk.Button    x9    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor, CopyMongoDB.tab_explorer, CopyMongoDB.tab_jobs, CopyMongoDB.tab_summary, Tk_Root._build_config_tab, Tk_Root._build_ui_choices_tab
+        ttk.Checkbutton    x1    called by CopyMongoDB._build_job_editor
+        ttk.Combobox    x8    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor, CopyMongoDB._show_inspection_window, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report, Tk_Root._build_ui_choices_tab
+        ttk.Entry    x5    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor.add_entry, Tk_Root._build_config_tab, Tk_Root._build_ui_choices_tab
+        ttk.Frame    x23    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor, CopyMongoDB.tab_explorer, CopyMongoDB.tab_guide, CopyMongoDB.tab_job_editor, CopyMongoDB.tab_jobs, CopyMongoDB.tab_server_mirror, CopyMongoDB.tab_summary, Tk_Root.__init__, Tk_Root._build_ui_choices_tab
+        ttk.Label    x19    called by CopyMongoDB._build_explorer_side, CopyMongoDB._build_job_editor, CopyMongoDB._build_job_editor.add_entry, CopyMongoDB.tab_explorer, CopyMongoDB.tab_jobs, CopyMongoDB.tab_summary, Tk_Root._build_config_tab, Tk_Root._build_gateway_tab, Tk_Root._build_ui_choices_tab
+        ttk.LabelFrame    x4    called by CopyMongoDB._build_explorer_side, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_summary
+        ttk.Notebook    x4    called by attach, CopyMongoDB.tab_server_mirror, open_window, Tk_Root.__init__
+        ttk.PanedWindow    x4    called by CopyMongoDB._build_explorer_side, CopyMongoDB.tab_explorer, CopyMongoDB.tab_jobs, CopyMongoDB.tab_summary
+        ttk.Radiobutton    x7    called by CopyMongoDB._build_job_editor, Tk_Root._build_ui_choices_tab
+        ttk.Scrollbar    x1    called by CopyMongoDB.tab_jobs
+        ttk.Treeview    x3    called by CopyMongoDB._build_explorer_side, CopyMongoDB.tab_summary
+from pymongo import MongoClient    third party or your own file    line 195    CAUTION: source file not named at the call
+        MongoClient    x1    called by CopyMongoDB._make_client
+from tkinter.scrolledtext import ScrolledText    standard library    line 196    CAUTION: source file not named at the call
+        ScrolledText    x11    called by CopyMongoDB._build_explorer_side, CopyMongoDB._show_compare_window, CopyMongoDB._show_inspection_window, CopyMongoDB._show_server_compare_window, CopyMongoDB.init_ui, CopyMongoDB.tab_guide, CopyMongoDB.tab_jobs, CopyMongoDB.tab_mirror_controls, CopyMongoDB.tab_server_report, CopyMongoDB.tab_summary
+import threading    standard library    line 197
+        threading.local    x1    called by CopyMongoDB.__init__
+        threading.Thread    x9    called by CopyMongoDB._explorer_collection_selected, CopyMongoDB._explorer_load, CopyMongoDB.check_connections, CopyMongoDB.compare_job, CopyMongoDB.make_server_report, CopyMongoDB.run_job, CopyMongoDB.start_col_copy, CopyMongoDB.start_db_copy, CopyMongoDB.start_server_mirror
+import queue    standard library    line 198
+        queue.Queue    x2    called by CopyMongoDB.__init__
+import json    standard library    line 199
+        json.dump    x1    called by JobStore.save
+        json.dumps    x6    called by CopyMongoDB._explorer_document_selected, CopyMongoDB._explorer_show_docs, CopyMongoDB._save_local_config, CopyMongoDB._show_inspection_window.render, Tk_Root.save_state
+        json.load    x1    called by JobStore.load
+        json.loads    x1    called by _load_app_config
+import uuid    standard library    line 200
+        uuid.uuid4    x1    called by CopyMongoDB._save_job_editor
+from datetime import datetime    standard library    line 201    CAUTION: source file not named at the call
+        datetime.fromisoformat    x1    called by CopyMongoDB._days_ago
+        datetime.now    x9    called by CopyMongoDB._append_job_history, CopyMongoDB._days_ago, CopyMongoDB._record_action, CopyMongoDB._run_job_worker, CopyMongoDB._save_job_editor, CopyMongoDB._server_report_worker, CopyMongoDB.core_copy_collection, CopyMongoDB.core_copy_db
+from datetime import timezone    standard library    line 201    CAUTION: source file not named at the call
+        (no calls through this import)
+from pathlib import Path    standard library    line 203    CAUTION: source file not named at the call
+        Path    x8    called by (module level), _load_app_config, attach, CopyMongoDB.__init__, CopyMongoDB._save_local_config, process
+import cpc_ui_choices as ui_choices    third party or your own file    line 206
+        ui_choices.attach    x1    called by Tk_Root._build_ui_choices_tab
+from cpc_ui_theme import apply_theme    third party or your own file    line 211    CAUTION: source file not named at the call
+        apply_theme    x3    called by Tk_Root.__init__, Tk_Root.apply_ui_choices, Tk_Root.finish_startup
+from cpc_ui_theme import apply_app_icon    third party or your own file    line 211    CAUTION: source file not named at the call
+        apply_app_icon    x1    called by Tk_Root.__init__
+from cpc_ui_theme import density_names    third party or your own file    line 211    CAUTION: source file not named at the call
+        density_names    x2    called by normalize_density_name, Tk_Root._build_ui_choices_tab
+from cpc_ui_theme import normalize_density_name    third party or your own file    line 211    CAUTION: source file not named at the call
+        normalize_density_name    x2    called by _load_app_config, Tk_Root.apply_ui_choices
+from cpc_ui_theme import normalize_theme_name    third party or your own file    line 211    CAUTION: source file not named at the call
+        normalize_theme_name    x2    called by _load_app_config, Tk_Root.apply_ui_choices
+from cpc_ui_theme import theme_names    third party or your own file    line 211    CAUTION: source file not named at the call
+        theme_names    x1    called by Tk_Root._build_ui_choices_tab
+from gateway_controller import GatewayController    third party or your own file    line 222    CAUTION: source file not named at the call
+        GatewayController    x1    called by Tk_Root._build_gateway_tab
+from cpc_treeviews import build_treeview    third party or your own file    line 228    CAUTION: source file not named at the call
+        build_treeview    x3    called by CopyMongoDB._build_explorer_side, CopyMongoDB.tab_summary
+from cpc_treeviews import insert_row    third party or your own file    line 228    CAUTION: source file not named at the call
+        insert_row    x2    called by CopyMongoDB._explorer_show_collections, CopyMongoDB.refresh_summary
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        by_name.get    x1    called by CopyMongoDB._show_inspection_window.render
+        DEFAULT_APP_CONFIG.get    x1    called by Tk_Root._build_config_tab
+        dst_txt.delete    x1    called by CopyMongoDB._show_inspection_window.render
+        dst_txt.insert    x2    called by CopyMongoDB._show_inspection_window.render
+        job.get    x2    called by CopyMongoDB._show_inspection_window.render
+        LogErr    x7    called by CopyMongoDB._save_local_config, CopyMongoDB.log_message, CopyMongoDB.poll_ui_queue, CopyMongoDB.run_job, CopyMongoDB.start_server_mirror, Tk_Root.save_operational_config, Tk_Root.save_state
+        LogOk    x1    called by CopyMongoDB.log_message
+        selected.get    x1    called by CopyMongoDB._show_inspection_window.render
+        src_txt.delete    x1    called by CopyMongoDB._show_inspection_window.render
+        src_txt.insert    x2    called by CopyMongoDB._show_inspection_window.render
+        x.get    x1    called by CopyMongoDB._summary_rows

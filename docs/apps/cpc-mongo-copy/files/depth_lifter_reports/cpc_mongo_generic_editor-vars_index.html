@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cpc_mongo_generic_editor-vars_index.html</title>
+<style id="cpc-code-css">
+:root{--code-font:'JetBrains Mono','Cascadia Code','Fira Code',Consolas,Menlo,monospace;--code-size:13px;--code-lh:1.55;--tab:4;--maxw:1300px}
+html[data-mode="projector"]{--code-size:22px;--code-lh:1.6;--maxw:none}
+html[data-theme="light"]{--page:#ffffff;--text:#1f2328;--panel:#f6f8fa;--border:#d0d7de;--muted:#59636e;--link:#0969da;--accent:#0969da;--on-accent:#ffffff;--shadow:0 1px 2px rgba(31,35,40,.06),0 4px 14px rgba(31,35,40,.06);--keyword:#cf222e;--builtin:#0550ae;--string:#0a3069;--comment:#6a737d;--number:#0550ae;--operator:#24292f;--definition:#8250df;--decorator:#953800}
+html[data-theme="dark"]{--page:#0d1117;--text:#e6edf3;--panel:#161b22;--border:#30363d;--muted:#8b949e;--link:#58a6ff;--accent:#1f6feb;--on-accent:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);--keyword:#ff7b72;--builtin:#79c0ff;--string:#a5d6ff;--comment:#8b949e;--number:#79c0ff;--operator:#e6edf3;--definition:#d2a8ff;--decorator:#ffa657}
+
+
+/* cpc_code_html_template.css
+   Page and code-card styles for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   It is placed AFTER the generated theme/root variables (--page, --text,
+   --code-size ...), so a rule or variable here overrides them, e.g.
+       :root { --code-size: 15px; }
+       html[data-theme='dark'] { --accent: #f78166; }
+*/
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+html[data-mode='projector'][data-theme='light'] {
+  --page: #ffffff;
+  --text: #000000;
+  --muted: #2f3640;
+  --border: #9aa4b2;
+}
+html[data-mode='projector'][data-theme='dark'] {
+  --page: #000000;
+  --text: #ffffff;
+  --panel: #0b0f14;
+  --muted: #c9d1d9;
+  --border: #586374;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    15px/1.6 system-ui,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  padding: 0 26px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-mode='projector'] body {
+  font-size: 20px;
+}
+#cpc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -26px;
+  padding: 9px 26px;
+  background: var(--page);
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.cpc-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.cpc-logo {
+  height: 26px;
+  width: auto;
+  border-radius: 5px;
+  display: block;
+}
+.cpc-home {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 2px;
+}
+.cpc-home:hover {
+  color: var(--link);
+}
+.cpc-grow {
+  flex: 1;
+}
+.cpc-btn {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cpc-btn:hover {
+  border-color: var(--accent);
+}
+.cpc-btn[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.cpc-btn:focus-visible,
+.cpc-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cpc-seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cpc-seg .cpc-btn {
+  border: 0;
+  border-radius: 0;
+  border-left: 1px solid var(--border);
+}
+.cpc-seg .cpc-btn:first-child {
+  border-left: 0;
+}
+main {
+  max-width: var(--maxw);
+  margin: 22px auto;
+}
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 12px 0 6px;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+a {
+  color: var(--link);
+}
+.meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+}
+.cpc-card {
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cpc-card[hidden] {
+  display: none;
+}
+.cpc-card.code {
+  margin-left: 36px;
+}
+.cpc-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cpc-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cpc-copy:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--page);
+}
+.cpc-copy.done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.cpc-card pre.source {
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--code-size) + var(--code-delta, 0px));
+  line-height: var(--code-lh);
+  tab-size: var(--tab);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.cpc-card code {
+  font: inherit;
+}
+.source-line {
+  display: block;
+  white-space: pre;
+  padding: 0 16px 0 0;
+  border-left: 3px solid transparent;
+  scroll-margin-top: 96px;
+}
+.source-line:target {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-left-color: var(--accent);
+}
+.line-number {
+  display: inline-block;
+  box-sizing: content-box;
+  width: var(--gut, 3ch);
+  padding: 0 10px 0 12px;
+  margin-right: 14px;
+  text-align: right;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  user-select: none;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+a.line-number:hover {
+  color: var(--link);
+}
+html[data-lines='off'] .line-number {
+  display: none;
+}
+html[data-lines='off'] .source-line {
+  padding-left: 16px;
+}
+html[data-wrap='on'] .source-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tok-keyword {
+  color: var(--keyword);
+  font-weight: 600;
+}
+.tok-builtin {
+  color: var(--builtin);
+}
+.tok-string {
+  color: var(--string);
+}
+.tok-comment {
+  color: var(--comment);
+  font-style: italic;
+}
+.tok-number {
+  color: var(--number);
+}
+.tok-operator {
+  color: var(--operator);
+}
+.tok-definition {
+  color: var(--definition);
+  font-weight: 600;
+}
+.tok-decorator {
+  color: var(--decorator);
+}
+.index-list {
+  columns: 2;
+  column-width: 270px;
+  padding-left: 22px;
+}
+.index-list li {
+  break-inside: avoid;
+  margin: 2px 0;
+}
+.index-list a {
+  overflow-wrap: anywhere;
+}
+.index-list small {
+  color: var(--muted);
+}
+html[data-mode='projector'] nav[aria-label='Definitions'] {
+  display: none;
+}
+#cpc-filter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 4px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+#cpc-filter:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+#nav,
+#bottom-nav {
+  display: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --code-size: 12px;
+  }
+  body {
+    padding: 0 10px 32px;
+  }
+  #cpc-bar {
+    margin: 0 -10px;
+    padding: 8px 10px;
+  }
+  .index-list {
+    columns: 1;
+  }
+  .cpc-card.code {
+    margin-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  #cpc-bar {
+    display: none;
+  }
+  body {
+    padding: 0;
+  }
+  .cpc-card {
+    box-shadow: none;
+  }
+  .cpc-copy {
+    display: none;
+  }
+}
+
+</style>
+<script id="cpc-code-js">
+
+/* cpc_code_html_template.js
+   Control bar (theme / projector / size / lines / wrap / reset), copy buttons
+   and keyboard shortcuts (t, p, /) for the published source pages.
+
+   OPTIONAL: if this file is missing it is re-created from the copy built into
+   cpc_treeviews.py; if it is present, it is used exactly as written.
+
+   Keep the config placeholder on the first 'var C =' line: it is replaced with
+   the page's config (theme, mode, logo, index_href ...) when the page is built.
+*/
+(function () {
+  var C = {"theme": "light", "mode": "normal", "line_numbers": true, "wrap": false, "logo": "logo.png", "host_address": "", "index_href": "index.html", "storage_key": "cpc_code_view"},
+    KEY = C.storage_key,
+    root = document.documentElement;
+  var S = { theme: C.theme, mode: C.mode, delta: 0, lines: C.line_numbers, wrap: C.wrap };
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        for (var k in S) {
+          if (o && o[k] !== undefined) S[k] = o[k];
+        }
+      } else {
+        var old = localStorage.getItem('depth_lifter_html_theme');
+        if (old === 'light' || old === 'dark') S.theme = old;
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {}
+  }
+  function apply() {
+    root.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = S.mode === 'projector' ? 'projector' : 'normal';
+    root.dataset.lines = S.lines ? 'on' : 'off';
+    root.dataset.wrap = S.wrap ? 'on' : 'off';
+    root.style.setProperty('--code-delta', S.delta + 'px');
+    var P = {
+      'theme:light': S.theme !== 'dark',
+      'theme:dark': S.theme === 'dark',
+      projector: S.mode === 'projector',
+      lines: !!S.lines,
+      wrap: !!S.wrap,
+    };
+    var bs = document.querySelectorAll('[data-cpc]');
+    for (var i = 0; i < bs.length; i++) {
+      var k = bs[i].dataset.cpc;
+      if (k in P) bs[i].setAttribute('aria-pressed', String(P[k]));
+    }
+  }
+  function act(n) {
+    if (n === 'theme:light' || n === 'theme:dark') S.theme = n.slice(6);
+    else if (n === 'projector') S.mode = S.mode === 'projector' ? 'normal' : 'projector';
+    else if (n === 'lines') S.lines = !S.lines;
+    else if (n === 'wrap') S.wrap = !S.wrap;
+    else if (n === 'bigger') S.delta = Math.min(S.delta + 1, 20);
+    else if (n === 'smaller') S.delta = Math.max(S.delta - 1, -4);
+    else if (n === 'reset') {
+      S.theme = C.theme;
+      S.mode = C.mode;
+      S.delta = 0;
+      S.lines = C.line_numbers;
+      S.wrap = C.wrap;
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+      return;
+    }
+    apply();
+    save();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(label, name, title, parent) {
+    var b = el('button', 'cpc-btn', label);
+    b.type = 'button';
+    b.dataset.cpc = name;
+    b.title = title || label;
+    b.addEventListener('click', function () {
+      act(name);
+    });
+    parent.appendChild(b);
+    return b;
+  }
+  function url(p) {
+    return C.host_address ? C.host_address.replace(/\/+$/, '') + '/' + p.replace(/^\/+/, '') : p;
+  }
+  function build() {
+    var bar = document.getElementById('cpc-bar');
+    if (!bar) return;
+    bar.textContent = '';
+    var row = el('div', 'cpc-bar-in');
+    if (C.logo) {
+      var img = el('img', 'cpc-logo');
+      img.alt = '';
+      img.src = url(C.logo);
+      img.addEventListener('error', function () {
+        img.remove();
+      });
+      if (C.index_href) {
+        var la = el('a');
+        la.href = url(C.index_href);
+        la.appendChild(img);
+        row.appendChild(la);
+      } else row.appendChild(img);
+    }
+    if (C.index_href) {
+      var h = el('a', 'cpc-home', '\u2190 Index');
+      h.href = url(C.index_href);
+      row.appendChild(h);
+    }
+    row.appendChild(el('span', 'cpc-grow'));
+    var seg = el('span', 'cpc-seg');
+    btn('Light', 'theme:light', 'Light theme (t)', seg);
+    btn('Dark', 'theme:dark', 'Dark theme (t)', seg);
+    row.appendChild(seg);
+    btn('Projector', 'projector', 'Projector mode (p)', row);
+    var sz = el('span', 'cpc-seg');
+    btn('A\u2212', 'smaller', 'Smaller code', sz);
+    btn('A+', 'bigger', 'Larger code', sz);
+    row.appendChild(sz);
+    if (document.querySelector('.source-line')) {
+      btn('# Lines', 'lines', 'Line numbers', row);
+      btn('Wrap', 'wrap', 'Wrap long lines', row);
+    }
+    btn('Reset', 'reset', 'Back to the page defaults', row);
+    bar.appendChild(row);
+    apply();
+  }
+  function cardText(card) {
+    var pre = card.querySelector('pre');
+    if (!pre) return card.textContent;
+    var rows = pre.querySelectorAll('.source-line');
+    if (!rows.length) return pre.textContent;
+    return Array.prototype.map
+      .call(rows, function (r) {
+        var c = r.cloneNode(true),
+          n = c.querySelector('.line-number');
+        if (n) n.remove();
+        return c.textContent;
+      })
+      .join('\n');
+  }
+  function fallback(t, ok) {
+    var a = document.createElement('textarea');
+    a.value = t;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    a.select();
+    try {
+      if (document.execCommand('copy')) ok();
+    } catch (e) {}
+    document.body.removeChild(a);
+  }
+  function copyText(t, b) {
+    function ok() {
+      b.classList.add('done');
+      b.title = 'Copied';
+      setTimeout(function () {
+        b.classList.remove('done');
+        b.title = 'Copy code';
+      }, 1200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(t).then(ok, function () {
+        fallback(t, ok);
+      });
+    else fallback(t, ok);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cpc-copy');
+    if (!b) return;
+    var card = b.closest('.cpc-card');
+    if (card) copyText(cardText(card), b);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 't') act(S.theme === 'dark' ? 'theme:light' : 'theme:dark');
+    else if (e.key === 'p') act('projector');
+    else if (e.key === '/') {
+      var f = document.getElementById('cpc-filter');
+      if (f) {
+        e.preventDefault();
+        f.focus();
+      }
+    }
+  });
+  window.chooseTheme = function (t) {
+    act('theme:' + (t === 'dark' ? 'dark' : 'light'));
+  };
+  load();
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+
+</script>
+<style id="page-css"></style></head><body><header id="cpc-bar"></header><div id="nav" hidden></div><main><h1>cpc_mongo_generic_editor-vars_index.html</h1><pre class="report">source_file = cpc_mongo_generic_editor.py
+source_modified = 2026-11-19 17:39:38
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_TITLE = &#x27;Generic Mongo Editor&#x27;    164
+CONFIG_FILE = &#x27;mongo_generic_editor.json&#x27;    165
+DEFAULT_CONFIG = {&#x27;ui_theme_name&#x27;: &#x27;Graphite&#x27;, &#x27;ui_density&#x27;: &#x27;Norm…    221
+description = &#x27;Complex Editor in Progress&#x27;    117
+EV_MONGO_EDITOR = {&#x27;1&#x27;: {&#x27;name&#x27;: &#x27;Short&#x27;, &#x27;lines&#x27;: 1}, &#x27;2&#x27;: {&#x27;name&#x27;…    214
+HISTORY_FILE = &#x27;mongo_generic_editor_history.jsonl&#x27;    166
+MongoClient = None    146
+named = &#x27;Generic Mongo Editor&#x27;    115
+ObjectId = None    141
+project = &#x27;Site&#x27;    118
+shared_path = Path(__file__).resolve().parent.parent    106
+TV_EDIT_FIELDS = {&#x27;title&#x27;: &#x27;edit_fields&#x27;, &#x27;columns&#x27;: (&#x27;order&#x27;, &#x27;fi…    190
+TV_HISTORY = {&#x27;title&#x27;: &#x27;history&#x27;, &#x27;columns&#x27;: (&#x27;time&#x27;, &#x27;action&#x27;…    200
+TV_MONGO_EDITOR = {&#x27;title&#x27;: &#x27;records&#x27;, &#x27;columns&#x27;: (&#x27;ref&#x27;,), &#x27;labels…    170
+TV_TREE_FIELDS = {&#x27;title&#x27;: &#x27;tree_fields&#x27;, &#x27;columns&#x27;: (&#x27;order&#x27;, &#x27;fi…    180
+version = &#x27;11&#x27;    116
+VERSION = &#x27;1.0.1&#x27;    167
+main()
+    root
+class GenericMongoEditor    246-1625
+    self._dynamic_tree_container = None    284, 474
+    self._poll_after = None    259, 1347, 1407
+    self._search_after = None    260, 577, 580
+    self.colors = apply_theme(self.master, normalize_theme_name(sel…    394, 401, 1302, 1316
+    self.config = copy.deepcopy(DEFAULT_CONFIG)    255, 351
+    self.config_path = self.script_dir / CONFIG_FILE    254
+    self.config_tab = None    322, 414
+    self.current_page = 0    269, 546, 581, 1377
+    self.current_record = None    267, 703, 1391
+    self.current_record_id = None    266, 538, 704, 1390
+    self.edit_field_items = {}    275, 627, 1084
+    self.edit_field_var = tk.StringVar(master=master)    309
+    self.edit_fields_tree = None    281, 996
+    self.edit_form = ttk.Frame(self.edit_tab, padding=10)    663
+    self.edit_index_var = tk.BooleanVar(master=master, value=False)    313
+    self.edit_label_var = tk.StringVar(master=master)    310
+    self.edit_lines_var = tk.StringVar(master=master, value=&#x27;1&#x27;)    312
+    self.edit_tab = None    319, 411
+    self.edit_type_var = tk.StringVar(master=master, value=&#x27;1&#x27;)    311
+    self.edit_types = {}    283, 672
+    self.edit_widgets = {}    282, 671
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    249
+    self.fields_notebook = None    317, 927
+    self.fields_tab = None    321, 413
+    self.gateway_controller = None    325, 433
+    self.gateway_tab = None    324, 416
+    self.history_detail = None    315, 839
+    self.history_file_var = tk.StringVar(master=master, value=str(self.config…    295
+    self.history_tab = None    320, 412
+    self.history_tree = None    279, 826
+    self.host_context = host_context if isinstance(host_context, dict) el…    252
+    self.list_tab = None    318, 410
+    self.master = master    248
+    self.mongo_client = None    262, 1368
+    self.mongo_collection = None    264, 1370
+    self.mongo_collection_var = tk.StringVar(master=master, value=str(self.config…    293
+    self.mongo_database = None    263, 1369
+    self.mongo_database_var = tk.StringVar(master=master, value=str(self.config…    292
+    self.mongo_uri_var = tk.StringVar(master=master, value=str(self.config…    291
+    self.notebook = None    316, 407
+    self.notes_refresh = None    327, 441
+    self.original_record = None    268, 705, 1392
+    self.page_record_ids = []    270, 622
+    self.page_records = {}    271, 623
+    self.page_size_var = tk.StringVar(master=master, value=str(self.config…    294
+    self.page_var = tk.StringVar(master=master, value=&#x27;&#x27;)    287
+    self.record_id_to_tree_item = {}    273, 625
+    self.record_tree = None    278, 515
+    self.ref_field_var = tk.StringVar(master=master, value=str(self.config…    296
+    self.script_dir = Path(__file__).resolve().parent    253
+    self.search_field_var = tk.StringVar(master=master, value=str(self.config…    289
+    self.search_var = tk.StringVar(master=master, value=str(self.config…    288
+    self.status_var = tk.StringVar(master=master, value=&#x27;Not connected&#x27;)    286
+    self.total_records = 0    276, 628
+    self.tree_align_var = tk.StringVar(master=master, value=&#x27;w&#x27;)    306
+    self.tree_field_items = {}    274, 626, 1061
+    self.tree_field_var = tk.StringVar(master=master)    303
+    self.tree_fields_tree = None    280, 958
+    self.tree_index_var = tk.BooleanVar(master=master, value=False)    307
+    self.tree_item_to_record_id = {}    272, 624
+    self.tree_label_var = tk.StringVar(master=master)    304
+    self.tree_width_var = tk.StringVar(master=master, value=&#x27;140&#x27;)    305
+    self.ui_choices_controller = None    326, 1265
+    self.ui_choices_tab = None    323, 415
+    self.ui_density_var = tk.StringVar(master=master, value=normalize_densi…    299
+    self.ui_queue = queue.Queue()    258
+    self.ui_theme_var = tk.StringVar(master=master, value=normalize_theme…    298
+    self.window_height_var = tk.StringVar(master=master, value=str(self.config…    301
+    self.window_width_var = tk.StringVar(master=master, value=str(self.config…    300
+    _append_history()
+        entry
+        handle
+        path
+    _apply_edit_field()
+        field
+        row
+        rows
+    _apply_initial_theme()
+        height
+        width
+    _apply_records()
+        doc
+        end
+        fields
+        item
+        record_id
+        start
+        values
+    _apply_tree_field()
+        field
+        row
+        rows
+    _apply_ui_choices()
+        height
+        width
+    _build_config_tab()
+        actions
+        frame
+        label
+        labels
+        row
+        state
+        var
+    _build_edit_fields_editor()
+        editor
+        holder
+        top
+    _build_edit_tab()
+        actions
+    _build_fields_tab()
+        edit_tab
+        special_tab
+        tree_tab
+    _build_history_tab()
+        detail_holder
+        tree_holder
+    _build_list_tab()
+        bottom
+        controls
+        search_entry
+        tab
+    _build_tree_fields_editor()
+        editor
+        holder
+        top
+    _current_ref_value()
+        ref_field
+    _edit_field_selected()
+        field
+        row
+        selected
+    _get_dotted()
+        current
+        part
+    _history_path()
+        path
+        raw
+    _history_selected()
+        entry
+        selected
+    _insert_history_entry()
+        item
+    _insert_standard_row()
+        after
+        before
+        item
+        result
+    _list_request_values()
+        field
+        fields
+        page_size
+        projection
+        query
+        ref_field
+        search_field
+        search_text
+        skip
+        sort_direction
+        sort_field
+    _load_config()
+        data
+    _load_history_view()
+        entry
+        item
+        line
+        path
+    _merge_field_candidates()
+        existing
+        field
+        key
+        rows
+    _move_field()
+        field
+        index
+        key
+        new_index
+        rows
+        selected
+        target_item
+        tree
+    _move_in_visible_order()
+        current_item
+        pos
+        target
+        visible
+    _ordered_fields()
+        rows
+    _poll_ui_queue()
+        kind
+        old_client
+        payload
+        record_id
+        status
+    _populate_edit_form()
+        field
+        text
+        value
+        widget
+    _read_edit_form()
+        field
+        new_value
+        old_value
+        raw
+        updated
+        widget
+    _rebuild_edit_form()
+        child
+        field
+        label
+        lines
+        row_index
+        rows
+        spec
+        type_number
+        widget
+        width
+    _rebuild_record_tree()
+        holder
+    _record_selected()
+        record_id
+        selected
+    _record_tv_definition()
+        aligns
+        columns
+        labels
+        minwidths
+        rows
+        widths
+    _refresh_edit_fields_tree()
+        field
+        item
+        ref_field
+        row
+    _refresh_tree_fields_tree()
+        field
+        item
+        ref_field
+        row
+    _remove_field()
+        field
+        key
+        selected
+        tree
+    _renumber_fields()
+        index
+        row
+        rows
+    _restore_last_record_selection()
+        item
+        record_id
+    _rotate_history_file()
+        counter
+        path
+        raw
+        rotated
+        stamp
+    _safe_int()
+        result
+    _set_dotted()
+        child
+        current
+        part
+        parts
+    _start_worker()
+        runner()
+            result
+    _tree_field_selected()
+        field
+        row
+        selected
+    _worker_connect()
+        client
+        collection
+        database
+    _worker_copy_record()
+        result
+    _worker_delete_record()
+        result
+    _worker_field_candidates()
+        cursor
+        doc
+        fields
+    _worker_load_record()
+        query
+    _worker_load_records()
+        collection
+        cursor
+        docs
+        total
+    _worker_update_record()
+        result
+    connect_and_refresh()
+        collection_name
+        database_name
+        uri
+    copy_record()
+        new_doc
+    delete_record()
+        before
+        query
+        ref
+    next_page()
+        page_size
+    open_record()
+        ref_field
+    refresh_records()
+        limit
+        projection
+        query
+        skip
+        sort_direction
+        sort_field
+    update_record()
+        before
+        old_without_id
+        query
+        updated
+</pre></main><div id="bottom-nav" hidden></div><script></script></body></html>

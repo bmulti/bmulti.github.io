@@ -1,0 +1,1143 @@
+source_file = cpc_browse_chris.py
+source_modified = 2026-11-25 08:06:43
+function()    first line;  -> what it calls    (where that comes from)    xN = times
+
+apply_app_icon()    267
+    -> icon.is_file    (local variable or parameter)
+    -> master.iconbitmap    (local variable or parameter)
+    -> Path    (from pathlib import Path)
+    -> Path(file_path).resolve    (method or call on an expression)
+    -> Path(file_path).resolve().with_suffix    (method or call on an expression)
+    -> str    (builtin)
+apply_theme()    264
+    -> theme_palette    (from cpc_ui_theme import theme_palette)
+attach()    2592
+    -> BrowseChris    (this file, line 348)
+current_tab_text()    301
+    -> notebook.select    (local variable or parameter)
+    -> notebook.tab    (local variable or parameter)
+density_names()    252
+load_json_dict()    278
+    -> data.update    (local variable or parameter)
+    -> dict    (builtin)
+    -> isinstance    (builtin)
+    -> json.loads    (import json)
+    -> p.is_file    (local variable or parameter)
+    -> p.read_text    (local variable or parameter)
+    -> Path    (from pathlib import Path)
+main()    2597
+    -> BrowseChris    (this file, line 348)
+    -> root.mainloop    (local variable or parameter)
+    -> root.title    (local variable or parameter)
+    -> tk.Tk    (import tkinter as tk)
+normalize_density_name()    246
+    -> str    (builtin)
+normalize_theme_name()    243
+    -> str    (builtin)
+process()    2605
+    -> main    (this file, line 2597)
+save_json_dict()    290
+    -> json.dumps    (import json)
+    -> p.parent.mkdir    (local variable or parameter)
+    -> p.with_suffix    (local variable or parameter)
+    -> Path    (from pathlib import Path)
+    -> tmp.replace    (local variable or parameter)
+    -> tmp.write_text    (local variable or parameter)
+select_tab_by_text()    307
+    -> notebook.select    (local variable or parameter)
+    -> notebook.tab    (local variable or parameter)
+    -> notebook.tabs    (local variable or parameter)
+theme_names()    249
+theme_palette()    255
+class BrowseChris    348-2589
+    __init__()    441
+        -> apply_app_icon    (from cpc_ui_theme import apply_app_icon)
+        -> apply_theme    (from cpc_ui_theme import apply_theme)
+        -> bool    (builtin)    x5
+        -> dict    (builtin)    x2
+        -> isinstance    (builtin)
+        -> list    (builtin)
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> Path    (from pathlib import Path)
+        -> Path(__file__).resolve    (method or call on an expression)
+        -> self._build_in    (this class, line 672)
+        -> self._initial_backup_directory    (this class, line 567)
+        -> self._initial_directory    (this class, line 561)
+        -> self._load_config    (this class, line 555)
+        -> self._log_status    (this class, line 2580)    x2
+        -> self._normalise_extension    (this class, line 574)
+        -> self._normalise_time_period    (this class, line 582)
+        -> self._validated_window_size    (this class, line 586)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x12
+        -> self.DEFAULTS.items    (attribute of self (inherited or set at run time))
+        -> self.host_context.get    (attribute of self (inherited or set at run time))    x4
+        -> self.master.geometry    (attribute of self (inherited or set at run time))
+        -> self.master.minsize    (attribute of self (inherited or set at run time))
+        -> self.master.protocol    (attribute of self (inherited or set at run time))
+        -> status_var.trace_add    (local variable or parameter)
+        -> str    (builtin)    x8
+        -> theme_palette    (from cpc_ui_theme import theme_palette)
+        -> tk.BooleanVar    (import tkinter as tk)    x2
+        -> tk.StringVar    (import tkinter as tk)    x22
+        -> var.get    (unknown, not imported or defined here)
+    _apply_scan()    1638
+        -> bool    (builtin)
+        -> insert_row    (from cpc_treeviews import insert_row)
+        -> len    (builtin)    x4
+        -> record.get    (local variable or parameter)    x7
+        -> self._records_by_iid.clear    (attribute of self (inherited or set at run time))
+        -> self._remember_directory    (this class, line 1724)
+        -> self._restore_selection    (this class, line 1688)
+        -> self._sorted_records    (this class, line 1675)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x2
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.file_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.file_tree.get_children    (attribute of self (inherited or set at run time))
+        -> self.file_tree.insert    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 628)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))
+        -> stats.get    (local variable or parameter)    x6
+        -> str    (builtin)
+        -> sum    (builtin)
+    _apply_ui_theme_choice()    2537
+        -> apply_theme    (from cpc_ui_theme import apply_theme)
+        -> dict    (builtin)
+        -> int    (builtin)    x2
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self._configure_preview_tags    (this class, line 999)
+        -> self._configure_tree_tags    (this class, line 1308)
+        -> self.host_context.get    (attribute of self (inherited or set at run time))    x2
+        -> self.master.geometry    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 628)
+        -> self.ui_density_var.get    (attribute of self (inherited or set at run time))
+        -> self.ui_density_var.set    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_status_var.set    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.get    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.get    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.get().strip    (method or call on an expression)
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.get    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.get().strip    (method or call on an expression)
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+        -> theme_palette    (from cpc_ui_theme import theme_palette)
+    _attach_notes()    724
+        -> cpc_notes.attach    (import cpc_notes)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))
+    _build_browse_tab()    785
+        -> body.add    (local variable or parameter)    x2
+        -> body.bind    (local variable or parameter)
+        -> body.grid    (local variable or parameter)
+        -> bottom.columnconfigure    (local variable or parameter)
+        -> bottom.grid    (local variable or parameter)
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> buttons.grid    (local variable or parameter)
+        -> ext_combo.bind    (local variable or parameter)
+        -> ext_combo.grid    (local variable or parameter)
+        -> filters.columnconfigure    (local variable or parameter)
+        -> filters.grid    (local variable or parameter)
+        -> location.columnconfigure    (local variable or parameter)
+        -> location.grid    (local variable or parameter)
+        -> period_combo.bind    (local variable or parameter)
+        -> period_combo.grid    (local variable or parameter)
+        -> prefix.bind    (local variable or parameter)
+        -> prefix.grid    (local variable or parameter)
+        -> search.bind    (local variable or parameter)
+        -> search.grid    (local variable or parameter)
+        -> selected_entry.grid    (local variable or parameter)
+        -> self._build_quick_preview    (this class, line 1949)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.directory_combo.bind    (attribute of self (inherited or set at run time))    x2
+        -> self.directory_combo.grid    (attribute of self (inherited or set at run time))
+        -> self.refresh    (this class, line 1597)    x6
+        -> self.run_selected    (this class, line 1764)
+        -> self.scan_button.grid    (attribute of self (inherited or set at run time))
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> tree_frame.grid    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x10
+        -> ttk.Button(buttons, text='Backup Select…    (method or call on an expression)
+        -> ttk.Button(buttons, text='Copy To…', co…    (method or call on an expression)
+        -> ttk.Button(buttons, text='Open Folder',…    (method or call on an expression)
+        -> ttk.Button(buttons, text='Open Natively…    (method or call on an expression)
+        -> ttk.Button(buttons, text='Run / Open', …    (method or call on an expression)
+        -> ttk.Button(filters, text='Reset Filters…    (method or call on an expression)
+        -> ttk.Button(filters, text='×', width=3, …    (method or call on an expression)
+        -> ttk.Button(location, text='Browse…', co…    (method or call on an expression)
+        -> ttk.Button(location, text='Up', command…    (method or call on an expression)
+        -> ttk.Checkbutton    (from tkinter import ttk)
+        -> ttk.Checkbutton(filters, text='Include …    (method or call on an expression)
+        -> ttk.Combobox    (from tkinter import ttk)    x3
+        -> ttk.Entry    (from tkinter import ttk)    x3
+        -> ttk.Frame    (from tkinter import ttk)    x6
+        -> ttk.Label    (from tkinter import ttk)    x8
+        -> ttk.Label(bottom, text='Selected:').grid    (method or call on an expression)
+        -> ttk.Label(buttons, textvariable=self.st…    (method or call on an expression)
+        -> ttk.Label(filters, text='Modified:').gr…    (method or call on an expression)
+        -> ttk.Label(filters, text='Prefix:').grid    (method or call on an expression)
+        -> ttk.Label(filters, text='Search:').grid    (method or call on an expression)
+        -> ttk.Label(filters, text='Type:').grid    (method or call on an expression)
+        -> ttk.Label(location, text='Folder:').grid    (method or call on an expression)
+        -> ttk.Label(tree_frame, text=f'File table…    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)
+        -> ttk.Panedwindow    (from tkinter import ttk)
+        -> tuple    (builtin)
+        -> upper.columnconfigure    (local variable or parameter)
+        -> upper.rowconfigure    (local variable or parameter)
+        place_sash()    842
+            -> body.after    (unknown, not imported or defined here)
+            -> body.sashpos    (unknown, not imported or defined here)
+            -> int    (builtin)
+    _build_config_tab()    2344
+        -> actions.grid    (local variable or parameter)
+        -> bind_wheel    (local variable or parameter)
+        -> canvas.bind    (local variable or parameter)    x2
+        -> canvas.configure    (local variable or parameter)
+        -> canvas.create_window    (local variable or parameter)
+        -> canvas.grid    (local variable or parameter)
+        -> dirs.columnconfigure    (local variable or parameter)
+        -> dirs.grid    (local variable or parameter)
+        -> horizontal.grid    (local variable or parameter)
+        -> outer.columnconfigure    (local variable or parameter)
+        -> outer.rowconfigure    (local variable or parameter)
+        -> save_bar.grid    (local variable or parameter)
+        -> scan.grid    (local variable or parameter)
+        -> scroll.grid    (local variable or parameter)
+        -> self.config_save_button.pack    (attribute of self (inherited or set at run time))
+        -> tab.bind    (local variable or parameter)
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tk.Canvas    (import tkinter as tk)
+        -> ttk.Button    (from tkinter import ttk)    x9
+        -> ttk.Button(actions, text='Browse File +…    (method or call on an expression)
+        -> ttk.Button(actions, text='Open Backup F…    (method or call on an expression)
+        -> ttk.Button(actions, text='Open Scan Fol…    (method or call on an expression)
+        -> ttk.Button(actions, text='Quick HTML Ex…    (method or call on an expression)
+        -> ttk.Button(actions, text='Scan Folder',…    (method or call on an expression)
+        -> ttk.Button(dirs, text='Choose…', comman…    (method or call on an expression)    x3
+        -> ttk.Checkbutton    (from tkinter import ttk)
+        -> ttk.Checkbutton(scan, text='Include sub…    (method or call on an expression)
+        -> ttk.Combobox    (from tkinter import ttk)    x2
+        -> ttk.Combobox(scan, textvariable=self.ex…    (method or call on an expression)
+        -> ttk.Combobox(scan, textvariable=self.ti…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x4
+        -> ttk.Entry(dirs, textvariable=self.backu…    (method or call on an expression)
+        -> ttk.Entry(dirs, textvariable=self.direc…    (method or call on an expression)
+        -> ttk.Entry(dirs, textvariable=self.html_…    (method or call on an expression)
+        -> ttk.Entry(scan, textvariable=self.name_…    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x2
+        -> ttk.Label    (from tkinter import ttk)    x8
+        -> ttk.Label(dirs, text='Backup folder:').…    (method or call on an expression)
+        -> ttk.Label(dirs, text='Default scan fold…    (method or call on an expression)
+        -> ttk.Label(dirs, text='HTML Tree publish…    (method or call on an expression)
+        -> ttk.Label(save_bar, textvariable=self.c…    (method or call on an expression)
+        -> ttk.Label(scan, text='File type:').grid    (method or call on an expression)
+        -> ttk.Label(scan, text='Filename prefix:'…    (method or call on an expression)
+        -> ttk.Label(scan, text='Modified:').grid    (method or call on an expression)
+        -> ttk.Label(tab, text='Config contains Br…    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)    x3
+        -> ttk.Scrollbar    (from tkinter import ttk)    x2
+        bind_wheel()    2417
+            -> bind_wheel    (unknown, not imported or defined here)
+            -> widget.bind    (local variable or parameter)
+            -> widget.winfo_children    (local variable or parameter)
+        fit()    2364
+            -> canvas.bbox    (unknown, not imported or defined here)
+            -> canvas.configure    (unknown, not imported or defined here)
+            -> canvas.itemconfigure    (unknown, not imported or defined here)
+            -> canvas.winfo_width    (unknown, not imported or defined here)
+            -> max    (builtin)
+            -> tab.winfo_reqwidth    (unknown, not imported or defined here)
+        wheel()    2413
+            -> canvas.yview_scroll    (unknown, not imported or defined here)
+            -> int    (builtin)
+    _build_html_publish_panel()    1920
+        -> folder_row.columnconfigure    (local variable or parameter)
+        -> folder_row.grid    (local variable or parameter)
+        -> panel.columnconfigure    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x5
+        -> ttk.Button(folder_row, text='…', width=…    (method or call on an expression)
+        -> ttk.Button(panel, text='Open Publish Fo…    (method or call on an expression)
+        -> ttk.Button(panel, text='Publish Files +…    (method or call on an expression)
+        -> ttk.Button(panel, text='Publish Python …    (method or call on an expression)
+        -> ttk.Button(panel, text='Rebuild + Open …    (method or call on an expression)
+        -> ttk.Checkbutton    (from tkinter import ttk)
+        -> ttk.Checkbutton(panel, text='Selected r…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x4
+        -> ttk.Entry(folder_row, textvariable=self…    (method or call on an expression)
+        -> ttk.Entry(panel, textvariable=self.html…    (method or call on an expression)    x3
+        -> ttk.Frame    (from tkinter import ttk)
+        -> ttk.Label    (from tkinter import ttk)    x6
+        -> ttk.Label(panel, text='Document').grid    (method or call on an expression)
+        -> ttk.Label(panel, text='Named').grid    (method or call on an expression)
+        -> ttk.Label(panel, text='Publish folder')…    (method or call on an expression)
+        -> ttk.Label(panel, text='Publishes select…    (method or call on an expression)
+        -> ttk.Label(panel, text='Title').grid    (method or call on an expression)
+        -> ttk.Label(panel, textvariable=self.html…    (method or call on an expression)
+        -> ttk.Separator    (from tkinter import ttk)
+        -> ttk.Separator(panel).grid    (method or call on an expression)
+    _build_html_tab()    2236
+        -> area.add    (local variable or parameter)    x2
+        -> area.grid    (local variable or parameter)
+        -> bar.grid    (local variable or parameter)
+        -> build_treeview    (from cpc_treeviews import build_treeview)
+        -> canvas.bbox    (local variable or parameter)
+        -> canvas.bind    (local variable or parameter)
+        -> canvas.configure    (local variable or parameter)    x2
+        -> canvas.create_window    (local variable or parameter)
+        -> canvas.grid    (local variable or parameter)
+        -> canvas.itemconfigure    (local variable or parameter)
+        -> content.bind    (local variable or parameter)
+        -> heads.columnconfigure    (local variable or parameter)
+        -> heads.grid    (local variable or parameter)
+        -> listing.columnconfigure    (local variable or parameter)
+        -> listing.rowconfigure    (local variable or parameter)
+        -> panel.columnconfigure    (local variable or parameter)
+        -> panel.rowconfigure    (local variable or parameter)
+        -> scroll.grid    (local variable or parameter)
+        -> self._build_html_publish_panel    (this class, line 1920)
+        -> self.launch_published_file    (this class, line 2330)
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> tk.Canvas    (import tkinter as tk)
+        -> tree_frame.grid    (local variable or parameter)
+        -> ttk.Button    (from tkinter import ttk)    x2
+        -> ttk.Button(bar, text='Open', command=se…    (method or call on an expression)
+        -> ttk.Button(bar, text='Refresh List', co…    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x4
+        -> ttk.Label    (from tkinter import ttk)    x6
+        -> ttk.Label(bar, text='Double-click a fil…    (method or call on an expression)
+        -> ttk.Label(heads, text='Selected file', …    (method or call on an expression)
+        -> ttk.Label(heads, text='Selected folder'…    (method or call on an expression)
+        -> ttk.Label(heads, textvariable=self.dire…    (method or call on an expression)
+        -> ttk.Label(heads, textvariable=self.sele…    (method or call on an expression)
+        -> ttk.Label(tree_frame, text=f'File table…    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)    x2
+        -> ttk.Panedwindow    (from tkinter import ttk)
+        -> ttk.Scrollbar    (from tkinter import ttk)
+    _build_in()    672
+        -> int    (builtin)
+        -> len    (builtin)
+        -> select_tab_by_text    (from cpc_ui_state import select_tab_by_text)
+        -> self._build_browse_tab    (this class, line 785)
+        -> self._build_config_tab    (this class, line 2344)
+        -> self._build_html_tab    (this class, line 2236)
+        -> self._build_preview_tab    (this class, line 892)
+        -> self.config.get    (attribute of self (inherited or set at run time))    x2
+        -> self.master.after    (attribute of self (inherited or set at run time))    x2
+        -> self.notebook.add    (attribute of self (inherited or set at run time))    x6
+        -> self.notebook.bind    (attribute of self (inherited or set at run time))
+        -> self.notebook.pack    (attribute of self (inherited or set at run time))
+        -> self.notebook.select    (attribute of self (inherited or set at run time))    x2
+        -> self.notebook.tab    (attribute of self (inherited or set at run time))
+        -> self.notebook.tabs    (attribute of self (inherited or set at run time))    x2
+        -> str    (builtin)
+        -> str(self.config.get('last_tab', '') or …    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x6
+        -> ttk.Notebook    (from tkinter import ttk)
+    _build_preview_tab()    892
+        -> actions.grid    (local variable or parameter)
+        -> body.columnconfigure    (local variable or parameter)
+        -> body.grid    (local variable or parameter)
+        -> body.rowconfigure    (local variable or parameter)
+        -> head.columnconfigure    (local variable or parameter)
+        -> head.grid    (local variable or parameter)
+        -> meta.columnconfigure    (local variable or parameter)
+        -> meta.grid    (local variable or parameter)
+        -> self._configure_preview_tags    (this class, line 999)
+        -> self._refresh_preview    (this class, line 1061)
+        -> self._set_preview    (this class, line 1056)
+        -> self.preview_text.bind    (attribute of self (inherited or set at run time))
+        -> self.preview_text.configure    (attribute of self (inherited or set at run time))
+        -> self.preview_text.grid    (attribute of self (inherited or set at run time))
+        -> tab.columnconfigure    (local variable or parameter)
+        -> tab.rowconfigure    (local variable or parameter)
+        -> tk.Text    (import tkinter as tk)
+        -> ttk.Button    (from tkinter import ttk)    x4
+        -> ttk.Button(actions, text='Open Folder',…    (method or call on an expression)
+        -> ttk.Button(actions, text='Open Natively…    (method or call on an expression)
+        -> ttk.Button(actions, text='Refresh Previ…    (method or call on an expression)
+        -> ttk.Button(actions, text='Run / Open', …    (method or call on an expression)
+        -> ttk.Frame    (from tkinter import ttk)    x4
+        -> ttk.Label    (from tkinter import ttk)    x3
+        -> ttk.Label(head, textvariable=self.previ…    (method or call on an expression)
+        -> ttk.Label(meta, textvariable=self.previ…    (method or call on an expression)    x2
+        -> ttk.Scrollbar    (from tkinter import ttk)    x2
+        -> xscroll.grid    (local variable or parameter)
+        -> yscroll.grid    (local variable or parameter)
+    _build_quick_preview()    1949
+        -> parent.columnconfigure    (local variable or parameter)
+        -> parent.rowconfigure    (local variable or parameter)
+        -> quick_x.grid    (local variable or parameter)
+        -> quick_y.grid    (local variable or parameter)
+        -> self._update_quick_preview    (this class, line 1962)
+        -> self.quick_preview_text.configure    (attribute of self (inherited or set at run time))
+        -> self.quick_preview_text.grid    (attribute of self (inherited or set at run time))
+        -> tk.Text    (import tkinter as tk)
+        -> ttk.Scrollbar    (from tkinter import ttk)    x2
+    _build_ui_choices_tab()    2456
+        -> action.grid    (local variable or parameter)
+        -> appearance.columnconfigure    (local variable or parameter)
+        -> appearance.grid    (local variable or parameter)
+        -> density_frame.grid    (local variable or parameter)
+        -> density_names    (from cpc_ui_theme import density_names)
+        -> Path    (from pathlib import Path)    x2
+        -> Path(__file__).resolve    (method or call on an expression)    x2
+        -> size.grid    (local variable or parameter)
+        -> str    (builtin)    x2
+        -> tab.columnconfigure    (local variable or parameter)
+        -> theme_names    (from cpc_ui_theme import theme_names)
+        -> ttk.Button    (from tkinter import ttk)    x2
+        -> ttk.Button(action, text='Apply + Save',…    (method or call on an expression)
+        -> ttk.Button(size, text='Use Current Size…    (method or call on an expression)
+        -> ttk.Combobox    (from tkinter import ttk)
+        -> ttk.Combobox(appearance, textvariable=s…    (method or call on an expression)
+        -> ttk.Entry    (from tkinter import ttk)    x2
+        -> ttk.Entry(size, textvariable=self.windo…    (method or call on an expression)    x2
+        -> ttk.Frame    (from tkinter import ttk)    x2
+        -> ttk.Label    (from tkinter import ttk)    x7
+        -> ttk.Label(action, textvariable=self.ui_…    (method or call on an expression)
+        -> ttk.Label(appearance, text='Density:').…    (method or call on an expression)
+        -> ttk.Label(appearance, text='Theme:').gr…    (method or call on an expression)
+        -> ttk.Label(self.ui_choices_tab, text=f'F…    (method or call on an expression)
+        -> ttk.Label(size, text='Height').grid    (method or call on an expression)
+        -> ttk.Label(size, text='Width').grid    (method or call on an expression)
+        -> ttk.Label(tab, text='Theme, density and…    (method or call on an expression)
+        -> ttk.LabelFrame    (from tkinter import ttk)    x2
+        -> ttk.Radiobutton    (from tkinter import ttk)
+        -> ttk.Radiobutton(density_frame, text=val…    (method or call on an expression)
+        -> ui_choices.attach    (import cpc_ui_choices as ui_choices)
+    _capture_current_window_size()    2530
+        -> max    (builtin)    x2
+        -> self.master.winfo_height    (attribute of self (inherited or set at run time))
+        -> self.master.winfo_width    (attribute of self (inherited or set at run time))
+        -> self.window_height_var.set    (attribute of self (inherited or set at run time))
+        -> self.window_width_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+    _clear_preview_syntax_tags()    1131
+        -> self.preview_text.tag_remove    (attribute of self (inherited or set at run time))
+    _configure_preview_tags()    999
+        -> self._preview_palette    (this class, line 957)
+        -> self.colors.get    (attribute of self (inherited or set at run time))    x3
+        -> self.preview_text.configure    (attribute of self (inherited or set at run time))
+        -> self.preview_text.tag_configure    (attribute of self (inherited or set at run time))
+    _configure_tree_tags()    1308
+        -> self.colors.get    (attribute of self (inherited or set at run time))    x2
+        -> self.file_tree.tag_configure    (attribute of self (inherited or set at run time))    x2
+    _decode_preview()    1045
+        -> raw.decode    (local variable or parameter)    x4
+        -> raw.startswith    (local variable or parameter)
+    _format_size()    1404
+        -> float    (builtin)
+        -> int    (builtin)
+    _hex_luminance()    947
+        -> ''.join    (method or call on an expression)
+        -> int    (builtin)    x3
+        -> len    (builtin)
+        -> str    (builtin)
+        -> str(value).lstrip    (method or call on an expression)
+    _highlight_generic_code()    1278
+        -> '|'.join    (method or call on an expression)
+        -> match.end    (local variable or parameter)    x4
+        -> match.start    (local variable or parameter)    x4
+        -> re.escape    (import re)
+        -> re.finditer    (import re)    x4
+        -> self._tag_offsets    (this class, line 1210)    x4
+    _highlight_json()    1219
+        -> match.end    (local variable or parameter)    x2
+        -> match.group    (local variable or parameter)
+        -> match.start    (local variable or parameter)
+        -> re.compile    (import re)
+        -> re.match    (import re)
+        -> self._tag_offsets    (this class, line 1210)
+        -> token_re.finditer    (local variable or parameter)
+        -> value.startswith    (local variable or parameter)
+    _highlight_markdown()    1249
+        -> match.end    (local variable or parameter)    x5
+        -> match.start    (local variable or parameter)    x5
+        -> re.finditer    (import re)    x5
+        -> self._tag_offsets    (this class, line 1210)    x5
+    _highlight_markup()    1234
+        -> attr.end    (local variable or parameter)
+        -> attr.start    (local variable or parameter)
+        -> match.end    (local variable or parameter)    x2
+        -> match.group    (local variable or parameter)
+        -> match.start    (local variable or parameter)    x6
+        -> quoted.end    (local variable or parameter)
+        -> quoted.start    (local variable or parameter)
+        -> re.finditer    (import re)    x4
+        -> self._tag_offsets    (this class, line 1210)    x4
+    _highlight_preview()    1150
+        -> path.suffix.lower    (local variable or parameter)
+        -> self._highlight_generic_code    (this class, line 1278)
+        -> self._highlight_json    (this class, line 1219)
+        -> self._highlight_markdown    (this class, line 1249)
+        -> self._highlight_markup    (this class, line 1234)
+        -> self._highlight_python    (this class, line 1172)
+        -> self._highlight_script    (this class, line 1261)
+        -> suffix.lstrip    (local variable or parameter)
+        -> suffix.lstrip('.').upper    (method or call on an expression)
+    _highlight_python()    1172
+        -> hasattr    (builtin)
+        -> io.StringIO    (import io)
+        -> keyword.iskeyword    (import keyword)
+        -> match.end    (local variable or parameter)
+        -> match.start    (local variable or parameter)
+        -> re.finditer    (import re)
+        -> self._tag_offsets    (this class, line 1210)
+        -> self._tag_span    (this class, line 1141)
+        -> self._tk_index    (this class, line 1147)    x2
+        -> tokenize.generate_tokens    (import tokenize)
+    _highlight_script()    1261
+        -> match.end    (local variable or parameter)    x3
+        -> match.start    (local variable or parameter)    x3
+        -> re.finditer    (import re)    x3
+        -> self._tag_offsets    (this class, line 1210)    x3
+    _html_publisher()    1994
+        -> directory.mkdir    (local variable or parameter)
+        -> HtmlTree    (from cc_htmltreepub import HtmlTree)
+        -> Path    (from pathlib import Path)
+        -> RuntimeError    (builtin)
+        -> self.colors.get    (attribute of self (inherited or set at run time))    x4
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.html_tree.set_reports_dir    (attribute of self (inherited or set at run time))
+    _initial_backup_directory()    567
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+        -> str(self.config.get('backup_directory',…    (method or call on an expression)
+    _initial_directory()    561
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x2
+        -> str(self.config.get('directory', '') or…    (method or call on an expression)
+    _inspect_python_source()    1420
+        -> '\n\n'.join    (method or call on an expression)
+        -> descs.append    (local variable or parameter)
+        -> match.group    (local variable or parameter)    x2
+        -> match.group(1).strip    (method or call on an expression)
+        -> path.read_text    (local variable or parameter)
+        -> path.suffix.lower    (local variable or parameter)
+        -> pattern.search    (local variable or parameter)    x2
+        -> patterns.items    (local variable or parameter)
+        -> re.compile    (import re)    x7
+        -> re.search    (import re)
+        -> self._strip_empty_lines    (this class, line 1412)
+    _iter_candidate_files()    1463
+        -> bool    (builtin)
+        -> directory.iterdir    (local variable or parameter)
+        -> directory.resolve    (local variable or parameter)
+        -> directory.rglob    (local variable or parameter)
+        -> path.is_file    (local variable or parameter)
+        -> path.resolve    (local variable or parameter)
+        -> path.resolve().is_relative_to    (method or call on an expression)
+        -> self.include_subdirs_var.get    (attribute of self (inherited or set at run time))
+    _load_config()    555
+        -> isinstance    (builtin)
+        -> load_json_dict    (from cpc_ui_state import load_json_dict)
+    _load_gateway()    747
+        -> GatewayController    (from gateway_controller import GatewayController)
+        -> getattr    (builtin)
+        -> ttk.Label    (from tkinter import ttk)
+        -> ttk.Label(self.gateway_tab, text=f'Gate…    (method or call on an expression)
+    _load_ui_choices()    738
+        -> getattr    (builtin)    x2
+        -> self._build_ui_choices_tab    (this class, line 2456)
+    _log_status()    2580
+        -> callable    (builtin)
+        -> cpc_treeviews.Log    (import cpc_treeviews)
+        -> getattr    (builtin)
+    _looks_textual()    1030
+        -> len    (builtin)
+        -> max    (builtin)
+        -> suffix.lower    (local variable or parameter)
+    _matches_date()    1485
+        -> (now - timedelta(days=1)).date    (method or call on an expression)
+        -> datetime.fromtimestamp    (from datetime import datetime)
+        -> datetime.now    (from datetime import datetime)
+        -> modified.date    (local variable or parameter)    x2
+        -> now.date    (local variable or parameter)
+        -> self.time_period_var.get    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.get().strip    (method or call on an expression)
+        -> time.time    (import time)    x2
+        -> timedelta    (from datetime import timedelta)
+    _matches_extension()    1478
+        -> path.suffix.lower    (local variable or parameter)
+        -> selected.lower    (local variable or parameter)
+        -> self._normalise_extension    (this class, line 574)
+        -> self.extension_var.get    (attribute of self (inherited or set at run time))
+    _normalise_extension()    574
+        -> str    (builtin)
+        -> str(value or '').strip    (method or call on an expression)
+        -> value.lower    (local variable or parameter)    x2
+        -> value.startswith    (local variable or parameter)
+    _normalise_time_period()    582
+        -> str    (builtin)
+        -> str(value or 'All dates').strip    (method or call on an expression)
+    _on_tab_changed()    760
+        -> current_tab_text    (from cpc_ui_state import current_tab_text)
+        -> getattr    (builtin)
+        -> self._refresh_preview    (this class, line 1061)
+        -> self.gateway_controller.refresh    (attribute of self (inherited or set at run time))
+        -> self.master.after_idle    (attribute of self (inherited or set at run time))    x2
+        -> self.refresh_published_files    (this class, line 2294)
+        -> self.save_config    (this class, line 628)
+    _period_window()    1349
+        -> (now - timedelta(days=day_windows[perio…    (method or call on an expression)
+        -> (now - timedelta(hours=hour_windows[per…    (method or call on an expression)
+        -> datetime.now    (from datetime import datetime)
+        -> end.timestamp    (local variable or parameter)    x2
+        -> now.replace    (local variable or parameter)    x2
+        -> now.timestamp    (local variable or parameter)    x2
+        -> self.time_period_var.get    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.get().strip    (method or call on an expression)
+        -> start.timestamp    (local variable or parameter)    x2
+        -> timedelta    (from datetime import timedelta)    x4
+    _preview_palette()    957
+        -> self._hex_luminance    (this class, line 947)
+        -> self.colors.get    (attribute of self (inherited or set at run time))    x2
+    _preview_select_all()    941
+        -> self.preview_text.tag_add    (attribute of self (inherited or set at run time))
+    _publish_html_tree()    2015
+        -> bool    (builtin)    x3
+        -> publish_treeview_htmltree    (from cpc_treeviews import publish_treeview_htmltree)
+        -> self._html_publisher    (this class, line 1994)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.html_publish_document_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_document_var.get().st…    (method or call on an expression)
+        -> self.html_publish_named_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_named_var.get().strip    (method or call on an expression)
+        -> self.html_publish_selected_only_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_status_var.set    (attribute of self (inherited or set at run time))    x3
+        -> self.html_publish_title_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_title_var.get().strip    (method or call on an expression)
+        -> self.refresh_published_files    (this class, line 2294)
+        -> self.save_config    (this class, line 628)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+    _publish_selected_sources()    2190
+        -> '; '.join    (method or call on an expression)
+        -> len    (builtin)
+        -> self._source_publish_files    (this class, line 2151)
+        -> self._source_rebuild_index    (this class, line 2178)
+        -> self.html_publish_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.refresh_published_files    (this class, line 2294)
+        -> self.save_config    (this class, line 628)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+    _refresh_preview()    1061
+        -> chr    (builtin)
+        -> datetime.fromtimestamp    (from datetime import datetime)
+        -> datetime.fromtimestamp(stat.st_mtime).s…    (method or call on an expression)
+        -> fh.read    (local variable or parameter)
+        -> len    (builtin)
+        -> Path    (from pathlib import Path)
+        -> path.is_file    (local variable or parameter)
+        -> path.open    (local variable or parameter)
+        -> path.stat    (local variable or parameter)
+        -> path.suffix.lower    (local variable or parameter)
+        -> path.suffix.lower().lstrip    (method or call on an expression)
+        -> path.suffix.lower().lstrip('.').upper    (method or call on an expression)
+        -> self._clear_preview_syntax_tags    (this class, line 1131)
+        -> self._decode_preview    (this class, line 1045)
+        -> self._highlight_preview    (this class, line 1150)
+        -> self._looks_textual    (this class, line 1030)
+        -> self.preview_kind_var.set    (attribute of self (inherited or set at run time))    x6
+        -> self.preview_meta_var.set    (attribute of self (inherited or set at run time))    x5
+        -> self.preview_text.configure    (attribute of self (inherited or set at run time))    x7
+        -> self.preview_text.delete    (attribute of self (inherited or set at run time))
+        -> self.preview_text.insert    (attribute of self (inherited or set at run time))    x6
+        -> self.preview_title_var.set    (attribute of self (inherited or set at run time))    x2
+        -> str    (builtin)    x4
+        -> text.count    (local variable or parameter)
+    _remember_directory()    1724
+        -> hasattr    (builtin)
+        -> history.insert    (local variable or parameter)
+        -> list    (builtin)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> tuple    (builtin)
+    _remember_file()    1734
+        -> history.insert    (local variable or parameter)
+        -> list    (builtin)
+        -> self.config.get    (attribute of self (inherited or set at run time))
+    _restore_selection()    1688
+        -> record.get    (local variable or parameter)
+        -> self._records_by_iid.items    (attribute of self (inherited or set at run time))
+        -> self.config.get    (attribute of self (inherited or set at run time))
+        -> self.file_tree.focus    (attribute of self (inherited or set at run time))
+        -> self.file_tree.see    (attribute of self (inherited or set at run time))
+        -> self.file_tree.selection_set    (attribute of self (inherited or set at run time))
+        -> self.on_row_selected    (this class, line 1700)
+        -> str    (builtin)
+    _scan()    1531
+        -> ' '.join    (method or call on an expression)
+        -> ' '.join((str(record.get(k, '')) for k …    (method or call on an expression)
+        -> datetime.fromtimestamp    (from datetime import datetime)
+        -> datetime.fromtimestamp(stat.st_mtime).s…    (method or call on an expression)
+        -> directory.is_dir    (local variable or parameter)
+        -> FileNotFoundError    (builtin)
+        -> len    (builtin)
+        -> os.path.expanduser    (import os)
+        -> os.path.expandvars    (import os)
+        -> Path    (from pathlib import Path)
+        -> path.name.lower    (local variable or parameter)
+        -> path.name.lower().startswith    (method or call on an expression)
+        -> path.stat    (local variable or parameter)
+        -> record.get    (local variable or parameter)
+        -> records.append    (local variable or parameter)
+        -> self._format_size    (this class, line 1404)
+        -> self._inspect_python_source    (this class, line 1420)
+        -> self._iter_candidate_files    (this class, line 1463)
+        -> self._matches_date    (this class, line 1485)
+        -> self._matches_extension    (this class, line 1478)
+        -> str    (builtin)    x7
+        -> ValueError    (builtin)
+    _scan_settings()    1520
+        -> bool    (builtin)
+        -> self._normalise_extension    (this class, line 574)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.extension_var.get    (attribute of self (inherited or set at run time))
+        -> self.include_subdirs_var.get    (attribute of self (inherited or set at run time))
+        -> self.name_prefix_var.get    (attribute of self (inherited or set at run time))
+        -> self.name_prefix_var.get().strip    (method or call on an expression)
+        -> self.name_prefix_var.get().strip().lower    (method or call on an expression)
+        -> self.search_var.get    (attribute of self (inherited or set at run time))
+        -> self.search_var.get().strip    (method or call on an expression)
+        -> self.search_var.get().strip().lower    (method or call on an expression)
+        -> self.time_period_var.get    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.get().strip    (method or call on an expression)
+    _selected_path()    1720
+        -> Path    (from pathlib import Path)
+        -> self.selected_path_var.get    (attribute of self (inherited or set at run time))
+        -> self.selected_path_var.get().strip    (method or call on an expression)
+    _set_preview()    1056
+        -> Path    (from pathlib import Path)
+        -> self._refresh_preview    (this class, line 1061)
+    _set_title_status()    661
+        -> self._log_status    (this class, line 2580)
+        -> self.master.title    (attribute of self (inherited or set at run time))
+        -> self.status_var.get    (attribute of self (inherited or set at run time))
+    _sorted_records()    1675
+        -> sorted    (builtin)
+        key()    1676
+            -> record.get    (local variable or parameter)    x3
+            -> str    (builtin)
+            -> str(record.get(column, '')).lower    (method or call on an expression)
+    _source_publish_css()    2049
+    _source_publish_definitions()    2077
+        -> ast.parse    (import ast)
+        -> sorted    (builtin)
+        -> walk    (local variable or parameter)
+        walk()    2083
+            -> ast.iter_child_nodes    (import ast)
+            -> found.append    (unknown, not imported or defined here)
+            -> isinstance    (builtin)
+            -> walk    (unknown, not imported or defined here)    x2
+    _source_publish_files()    2151
+        -> directory.mkdir    (local variable or parameter)
+        -> errors.append    (local variable or parameter)
+        -> hashlib.sha256    (import hashlib)
+        -> hashlib.sha256(str(path.resolve()).enco…    (method or call on an expression)
+        -> html.escape    (import html)    x2
+        -> min    (builtin)
+        -> output.write_text    (local variable or parameter)
+        -> Path    (from pathlib import Path)
+        -> path.resolve    (local variable or parameter)
+        -> published.append    (local variable or parameter)
+        -> self._source_publish_definitions    (this class, line 2077)
+        -> self._source_publish_highlight    (this class, line 2094)
+        -> self._source_publish_paths    (this class, line 2134)
+        -> self._source_publish_wrap    (this class, line 2065)
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> str    (builtin)    x6
+        -> str(path.resolve()).encode    (method or call on an expression)
+        -> stream.read    (local variable or parameter)
+        -> tokenize.open    (import tokenize)
+        -> ValueError    (builtin)
+    _source_publish_highlight()    2094
+        -> ''.join    (method or call on an expression)
+        -> '\n'.join    (method or call on an expression)
+        -> enumerate    (builtin)
+        -> html.escape    (import html)    x3
+        -> io.StringIO    (import io)
+        -> keyword.iskeyword    (import keyword)
+        -> len    (builtin)    x4
+        -> line.rstrip    (local variable or parameter)
+        -> max    (builtin)
+        -> min    (builtin)
+        -> offsets.append    (local variable or parameter)
+        -> parts.append    (local variable or parameter)    x3
+        -> rendered.append    (local variable or parameter)
+        -> source.splitlines    (local variable or parameter)
+        -> spans.append    (local variable or parameter)
+        -> str    (builtin)    x2
+        -> tokenize.generate_tokens    (import tokenize)
+    _source_publish_paths()    2134
+        -> Path    (from pathlib import Path)
+        -> path.is_file    (local variable or parameter)
+        -> path.suffix.lower    (local variable or parameter)
+        -> paths.append    (local variable or parameter)
+        -> record.get    (local variable or parameter)
+        -> self._records_by_iid.get    (attribute of self (inherited or set at run time))
+        -> self.file_tree.get_children    (attribute of self (inherited or set at run time))    x2
+        -> self.file_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.html_publish_selected_only_var.get    (attribute of self (inherited or set at run time))
+        -> set    (builtin)
+    _source_publish_wrap()    2065
+        -> html.escape    (import html)
+        -> self._source_publish_css    (this class, line 2049)
+        -> str    (builtin)
+    _source_rebuild_index()    2178
+        -> directory.iterdir    (local variable or parameter)
+        -> html.escape    (import html)
+        -> index_path.write_text    (local variable or parameter)
+        -> len    (builtin)    x2
+        -> p.is_file    (local variable or parameter)
+        -> p.name.casefold    (local variable or parameter)
+        -> p.name.lower    (local variable or parameter)
+        -> p.suffix.lower    (local variable or parameter)
+        -> quote    (from urllib.parse import quote)
+        -> self._source_publish_wrap    (this class, line 2065)
+        -> self.html_publish_title_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_title_var.get().strip    (method or call on an expression)
+        -> sorted    (builtin)
+        -> str    (builtin)
+    _strip_empty_lines()    1412
+        -> '\n'.join    (method or call on an expression)
+        -> lines.pop    (local variable or parameter)    x2
+        -> lines[-1].strip    (method or call on an expression)
+        -> lines[0].strip    (method or call on an expression)
+        -> str    (builtin)
+        -> str(text or '').splitlines    (method or call on an expression)
+    _tag_offsets()    1210
+        -> self._tag_span    (this class, line 1141)
+        -> self._tk_index    (this class, line 1147)    x2
+        -> text.count    (local variable or parameter)    x2
+        -> text.rfind    (local variable or parameter)    x2
+    _tag_span()    1141
+        -> self.preview_text.tag_add    (attribute of self (inherited or set at run time))
+    _tk_index()    1147
+        -> int    (builtin)    x2
+        -> max    (builtin)    x2
+    _update_quick_preview()    1962
+        -> len    (builtin)
+        -> Path    (from pathlib import Path)    x2
+        -> Path(path).open    (method or call on an expression)
+        -> Path(path).suffix.lower    (method or call on an expression)
+        -> self._decode_preview    (this class, line 1045)
+        -> source.read    (local variable or parameter)
+        -> widget.configure    (local variable or parameter)    x2
+        -> widget.delete    (local variable or parameter)
+        -> widget.insert    (local variable or parameter)    x3
+        -> widget.xview_moveto    (local variable or parameter)
+        -> widget.yview_moveto    (local variable or parameter)
+    _validated_window_size()    586
+        -> int    (builtin)    x2
+        -> self.config.get    (attribute of self (inherited or set at run time))    x2
+    backup_file()    1821
+        -> backup_dir.mkdir    (local variable or parameter)
+        -> datetime.now    (from datetime import datetime)
+        -> datetime.now().strftime    (method or call on an expression)
+        -> Path    (from pathlib import Path)    x2
+        -> self.backup_directory_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.backup_directory_var.get().strip    (method or call on an expression)    x2
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x4
+        -> shutil.copy2    (import shutil)
+        -> source.is_file    (local variable or parameter)
+    backup_now()    1855
+        -> self.backup_selected_file    (this class, line 1841)
+    backup_selected_file()    1841
+        -> self._selected_path    (this class, line 1720)
+        -> self.backup_file    (this class, line 1821)
+    browse_file_and_backup()    1847
+        -> filedialog.askopenfilename    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> Path(current).is_dir    (method or call on an expression)
+        -> self.backup_file    (this class, line 1821)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> str    (builtin)
+    choose_backup_directory()    2425
+        -> filedialog.askdirectory    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> Path(current).is_dir    (method or call on an expression)
+        -> self.backup_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.backup_directory_var.get().strip    (method or call on an expression)
+        -> self.backup_directory_var.set    (attribute of self (inherited or set at run time))
+        -> self.save_config    (this class, line 628)
+        -> str    (builtin)
+    choose_directory()    1331
+        -> filedialog.askdirectory    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> Path(current).is_dir    (method or call on an expression)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.directory_var.set    (attribute of self (inherited or set at run time))
+        -> self.refresh    (this class, line 1597)
+        -> str    (builtin)
+    choose_html_publish_directory()    1984
+        -> filedialog.askdirectory    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> Path(current).is_dir    (method or call on an expression)
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.html_publish_directory_var.set    (attribute of self (inherited or set at run time))
+        -> self.refresh_published_files    (this class, line 2294)
+        -> self.save_config    (this class, line 628)
+        -> str    (builtin)    x2
+    clear_search()    1320
+        -> self.refresh    (this class, line 1597)
+        -> self.search_var.set    (attribute of self (inherited or set at run time))
+    close()    652
+        -> self.master.destroy    (attribute of self (inherited or set at run time))
+        -> self.shutdown    (this class, line 642)
+    download_selected()    1858
+        -> filedialog.askdirectory    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> self._selected_path    (this class, line 1720)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x3
+        -> shutil.copy2    (import shutil)
+        -> source.is_file    (local variable or parameter)
+    dual_drop()    1902
+        -> Path    (from pathlib import Path)    x2
+        -> self._remember_directory    (this class, line 1724)    x2
+        -> self._remember_file    (this class, line 1734)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.save_config    (this class, line 628)
+        -> self.selected_path_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)    x7
+    export_html()    2434
+        -> export_treeview_html    (from cpc_treeviews import export_treeview_html)
+        -> self.master.winfo_toplevel    (attribute of self (inherited or set at run time))
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x3
+    go_up()    1340
+        -> current.is_dir    (local variable or parameter)
+        -> Path    (from pathlib import Path)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.directory_var.set    (attribute of self (inherited or set at run time))
+        -> self.refresh    (this class, line 1597)
+        -> str    (builtin)
+    launch_published_file()    2330
+        -> self._published_by_iid.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.published_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.status_var.get    (attribute of self (inherited or set at run time))
+    llabel()    2577
+        -> self.status_var.set    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    log()    2584
+        -> datetime.now    (from datetime import datetime)
+        -> datetime.now().strftime    (method or call on an expression)
+        -> print    (builtin)
+        -> self._log_status    (this class, line 2580)
+    on_row_selected()    1700
+        -> record.get    (local variable or parameter)    x3
+        -> self._records_by_iid.get    (attribute of self (inherited or set at run time))
+        -> self._remember_file    (this class, line 1734)
+        -> self._set_preview    (this class, line 1056)    x2
+        -> self._update_quick_preview    (this class, line 1962)    x2
+        -> self.file_tree.selection    (attribute of self (inherited or set at run time))
+        -> self.selected_path_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.status_var.set    (attribute of self (inherited or set at run time))
+    open_backup_dir()    1809
+        -> Path    (from pathlib import Path)
+        -> path.mkdir    (local variable or parameter)
+        -> self.backup_directory_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.backup_directory_var.get().strip    (method or call on an expression)    x2
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+    open_file_natively()    1745
+        -> os.startfile    (import os)
+        -> Path    (from pathlib import Path)
+        -> path.exists    (local variable or parameter)
+        -> platform.system    (import platform)    x2
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x3
+        -> str    (builtin)    x3
+        -> subprocess.Popen    (import subprocess)    x2
+    open_html_publish_directory()    2228
+        -> Path    (from pathlib import Path)
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.open_path_in_explorer    (attribute of self (inherited or set at run time))
+        -> target.mkdir    (local variable or parameter)
+    open_html_tree_index()    2217
+        -> directory.mkdir    (local variable or parameter)
+        -> Path    (from pathlib import Path)
+        -> self._source_rebuild_index    (this class, line 2178)
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.html_publish_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.refresh_published_files    (this class, line 2294)
+    open_selected_folder()    1788
+        -> folder.is_dir    (local variable or parameter)
+        -> Path    (from pathlib import Path)    x3
+        -> Path(path).is_file    (method or call on an expression)
+        -> self._selected_path    (this class, line 1720)
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+    open_selected_natively()    1761
+        -> self._selected_path    (this class, line 1720)
+        -> self.open_file_natively    (this class, line 1745)
+    open_source_dir()    1799
+        -> Path    (from pathlib import Path)
+        -> path.is_dir    (local variable or parameter)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))    x2
+        -> self.directory_var.get().strip    (method or call on an expression)    x2
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+    pick_source_file()    1873
+        -> filedialog.askopenfilename    (from tkinter import filedialog)
+        -> Path    (from pathlib import Path)
+        -> self.directory_var.set    (attribute of self (inherited or set at run time))
+        -> self.refresh    (this class, line 1597)
+        -> str    (builtin)
+        select_chosen()    1878
+            -> Path    (from pathlib import Path)
+            -> record.get    (local variable or parameter)
+            -> self._records_by_iid.items    (attribute of self (inherited or set at run time))
+            -> self.file_tree.see    (attribute of self (inherited or set at run time))
+            -> self.file_tree.selection_set    (attribute of self (inherited or set at run time))
+            -> self.on_row_selected    (this class, line 1700)
+            -> str    (builtin)
+    publish_html_tree_index()    2214
+        -> self._publish_selected_sources    (this class, line 2190)
+    publish_html_tree_page()    2211
+        -> self._publish_selected_sources    (this class, line 2190)
+    refresh()    1597
+        -> self._scan_settings    (this class, line 1520)
+        -> self._set_title_status    (this class, line 661)
+        -> self.master.after    (attribute of self (inherited or set at run time))
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+        -> threading.Thread    (import threading)
+        -> worker.start    (local variable or parameter)
+        poll()    1618
+            -> on_done    (unknown, not imported or defined here)
+            -> self._apply_scan    (this class, line 1638)
+            -> self._set_title_status    (this class, line 661)
+            -> self.master.after    (attribute of self (inherited or set at run time))
+            -> self.status_var.set    (attribute of self (inherited or set at run time))    x2
+            -> str    (builtin)
+            -> worker.is_alive    (unknown, not imported or defined here)
+        work()    1607
+            -> self._scan    (this class, line 1531)
+    refresh_managed_state()    2588
+        -> self.refresh    (this class, line 1597)
+    refresh_published_files()    2294
+        -> datetime.fromtimestamp    (from datetime import datetime)
+        -> datetime.fromtimestamp(modified_ts).str…    (method or call on an expression)
+        -> directory.is_dir    (local variable or parameter)
+        -> directory.iterdir    (local variable or parameter)
+        -> insert_row    (from cpc_treeviews import insert_row)
+        -> len    (builtin)    x2
+        -> Path    (from pathlib import Path)
+        -> path.is_file    (local variable or parameter)
+        -> path.stat    (local variable or parameter)
+        -> path.suffix.lower    (local variable or parameter)
+        -> path.suffix.lower().lstrip    (method or call on an expression)
+        -> rows.append    (local variable or parameter)
+        -> rows.sort    (local variable or parameter)
+        -> self._format_size    (this class, line 1404)
+        -> self._published_by_iid.clear    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.html_publish_status_var.set    (attribute of self (inherited or set at run time))    x3
+        -> self.published_tree.delete    (attribute of self (inherited or set at run time))
+        -> self.published_tree.get_children    (attribute of self (inherited or set at run time))
+        -> self.published_tree.insert    (attribute of self (inherited or set at run time))
+        -> str    (builtin)
+    reset_filters()    1324
+        -> self.extension_var.set    (attribute of self (inherited or set at run time))
+        -> self.name_prefix_var.set    (attribute of self (inherited or set at run time))
+        -> self.refresh    (this class, line 1597)
+        -> self.search_var.set    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.set    (attribute of self (inherited or set at run time))
+    run_path()    1784
+        -> self.run_selected    (this class, line 1764)
+    run_selected()    1764
+        -> path.is_file    (local variable or parameter)
+        -> path.suffix.lower    (local variable or parameter)
+        -> platform.system    (import platform)
+        -> self._selected_path    (this class, line 1720)
+        -> self.open_file_natively    (this class, line 1745)
+        -> self.status_var.set    (attribute of self (inherited or set at run time))    x3
+        -> str    (builtin)    x6
+        -> subprocess.Popen    (import subprocess)    x3
+    save_config()    628
+        -> messagebox.showerror    (from tkinter import messagebox)
+        -> save_json_dict    (from cpc_ui_state import save_json_dict)
+        -> self.master.winfo_toplevel    (attribute of self (inherited or set at run time))
+        -> self.sync_config_to_dict    (this class, line 598)
+    save_config_from_button()    645
+        -> self.config_save_status_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.save_config    (this class, line 628)
+    scan_files()    1590
+        -> self._scan    (this class, line 1531)
+        -> self._scan_settings    (this class, line 1520)
+    shutdown()    642
+        -> self.save_config    (this class, line 628)
+    split_file()    1897
+        -> os.path.split    (import os)
+        -> os.path.splitext    (import os)
+        -> str    (builtin)
+    sync_config_to_dict()    598
+        -> bool    (builtin)    x2
+        -> current_tab_text    (from cpc_ui_state import current_tab_text)
+        -> int    (builtin)    x2
+        -> max    (builtin)    x2
+        -> min    (builtin)    x2
+        -> normalize_density_name    (from cpc_ui_theme import normalize_density_name)
+        -> normalize_theme_name    (from cpc_ui_theme import normalize_theme_name)
+        -> self.backup_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.backup_directory_var.get().strip    (method or call on an expression)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.extension_var.get    (attribute of self (inherited or set at run time))
+        -> self.extension_var.get().strip    (method or call on an expression)
+        -> self.html_publish_directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_directory_var.get().s…    (method or call on an expression)
+        -> self.html_publish_document_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_document_var.get().st…    (method or call on an expression)
+        -> self.html_publish_named_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_named_var.get().strip    (method or call on an expression)
+        -> self.html_publish_selected_only_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_title_var.get    (attribute of self (inherited or set at run time))
+        -> self.html_publish_title_var.get().strip    (method or call on an expression)
+        -> self.include_subdirs_var.get    (attribute of self (inherited or set at run time))
+        -> self.master.winfo_height    (attribute of self (inherited or set at run time))
+        -> self.master.winfo_width    (attribute of self (inherited or set at run time))
+        -> self.name_prefix_var.get    (attribute of self (inherited or set at run time))
+        -> self.name_prefix_var.get().strip    (method or call on an expression)
+        -> self.notebook.index    (attribute of self (inherited or set at run time))
+        -> self.notebook.select    (attribute of self (inherited or set at run time))
+        -> self.search_var.get    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.get    (attribute of self (inherited or set at run time))
+        -> self.time_period_var.get().strip    (method or call on an expression)
+        -> self.ui_density_var.get    (attribute of self (inherited or set at run time))
+        -> self.ui_theme_var.get    (attribute of self (inherited or set at run time))
+    ui()    733
+        -> self.refresh    (this class, line 1597)
+    use_path()    1888
+        -> Path    (from pathlib import Path)
+        -> self.directory_var.get    (attribute of self (inherited or set at run time))
+        -> self.directory_var.get().strip    (method or call on an expression)
+        -> self.directory_var.set    (attribute of self (inherited or set at run time))    x2
+        -> self.refresh    (this class, line 1597)    x2
+        -> str    (builtin)    x2
+        -> target.is_dir    (local variable or parameter)
+        -> target.is_file    (local variable or parameter)
+(module level)
+    -> FileRegister.init    (from cpc_File_Register import FileRegister)
+    -> main    (this file, line 2597)
+    -> Path    (from pathlib import Path)    x2
+    -> Path(__file__).resolve    (method or call on an expression)
+    -> str    (builtin)    x5
+    -> sys.path.append    (import sys)
+    -> sys.path.insert    (import sys)
+    -> x_path.is_dir    (unknown, not imported or defined here)

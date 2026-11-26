@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Template Publisher — Mr Bmulti</title>
+<style>
+:root{color-scheme:dark;--bg:#101c29;--panel:#17283a;--line:#40566c;--text:#e6edf3;--a:#d9b979}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,sans-serif;color:var(--text);background:var(--bg)}
+header{padding:13px 20px;background:#0b1825;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:650;color:#f5deac}header p{margin:4px 0 0;color:#b7c4d1}
+.controls{display:flex;flex-wrap:wrap;gap:9px;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);align-items:center}
+button,.file-label,select{font:600 12px system-ui,sans-serif;color:var(--text);background:#253a4e;border:1px solid #667d90;border-radius:5px;padding:9px 12px;cursor:pointer}
+button:hover,.file-label:hover{background:#375066}button:focus-visible,.file-label:focus-visible{outline:2px solid var(--a)}
+button.primary{background:#876736;color:#fff9ee;border-color:#d4ac70}.file-label input{position:absolute;opacity:0;width:1px;height:1px}
+.workspace{display:grid;grid-template-columns:42% 58%;height:calc(100vh - 190px);min-height:400px}
+.editor-pane,.preview-pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+.editor-pane{border-right:2px solid var(--line)}.pane-title{background:var(--panel);padding:9px 14px;display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:42px}
+textarea{display:block;flex:1;resize:none;width:100%;background:#0c1824;color:#eef1ed;border:0;outline:0;padding:20px;white-space:pre-wrap;overflow:auto;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+#preview-frame{flex:1;min-height:0;display:flex;justify-content:center;overflow:auto;background:#41576a}
+#preview{width:100%;height:100%;background:#fff;border:0;box-shadow:0 0 14px #0003}
+#preview-frame.mobile{padding:10px}#preview-frame.mobile iframe{flex:0 0 390px;max-width:100%;height:100%}
+.statusbar{padding:9px 17px;background:#102031;border-top:1px solid var(--line);display:flex;gap:20px;flex-wrap:wrap;color:#d6dce3;font-size:12px}
+#messages{padding:9px 17px;margin:0;white-space:pre-wrap;max-height:92px;overflow:auto;font:12px/1.4 ui-monospace,monospace;color:#c5d9cc}
+#messages.error{color:#ffb8ad}#frozen-hash{font-size:11px;overflow-wrap:anywhere;color:#b8c8d6}
+@media(max-width:850px){.workspace{display:flex;flex-direction:column;height:auto;min-height:0}.editor-pane{height:45vh;border:0;border-bottom:2px solid var(--line)}.preview-pane{height:72vh}.controls{gap:6px}.statusbar{gap:10px}}
+</style>
+</head>
+<body>
+<header><div><h1>Mr Bmulti · Live Template Publisher</h1><p>Plain-text authoring · original page template · deterministic preview</p></div><span id="frozen-hash">No checksum</span></header>
+<div class="controls">
+<label class="file-label">Open TXT<input type="file" accept=".txt,text/plain" id="open-txt"></label>
+<label class="file-label">Open HTML template<input type="file" accept=".html,text/html" id="open-template"></label>
+<button id="save-source">Save current TXT</button>
+<button id="freeze" class="primary">Freeze version</button>
+<button id="show-frozen">Preview frozen</button>
+<button id="export-html">Export frozen HTML</button>
+<button id="export-frozen-txt">Export frozen TXT</button>
+<button id="export-manifest">Export manifest</button>
+</div>
+<div class="workspace">
+  <div class="editor-pane"><div class="pane-title"><strong>Article source · editable TXT</strong><small>Changes preview automatically</small></div><textarea spellcheck="false" id="source" aria-label="Editable article source"></textarea></div>
+  <div class="preview-pane"><div class="pane-title"><strong>Live article preview</strong><label>Viewport <select id="preview-mode"><option value="desktop">Desktop</option><option value="mobile">Mobile 390px</option></select></label></div><div id="preview-frame"><iframe id="preview" sandbox="allow-scripts" title="Rendered article preview"></iframe></div></div>
+</div>
+<div class="statusbar"><span id="status">No article loaded</span><span id="frozen-status">No frozen version</span></div>
+<pre id="messages" aria-live="polite">Load the TXT and template files to begin</pre>
+<script src="publisher.js"></script>
+</body></html>

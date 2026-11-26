@@ -1,0 +1,341 @@
+source_file = cpc_mongo_generic_editor.py
+source_modified = 2026-11-19 17:39:38
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+APP_TITLE = 'Generic Mongo Editor'    164
+CONFIG_FILE = 'mongo_generic_editor.json'    165
+DEFAULT_CONFIG = {'ui_theme_name': 'Graphite', 'ui_density': 'Norm…    221
+description = 'Complex Editor in Progress'    117
+EV_MONGO_EDITOR = {'1': {'name': 'Short', 'lines': 1}, '2': {'name'…    214
+HISTORY_FILE = 'mongo_generic_editor_history.jsonl'    166
+MongoClient = None    146
+named = 'Generic Mongo Editor'    115
+ObjectId = None    141
+project = 'Site'    118
+shared_path = Path(__file__).resolve().parent.parent    106
+TV_EDIT_FIELDS = {'title': 'edit_fields', 'columns': ('order', 'fi…    190
+TV_HISTORY = {'title': 'history', 'columns': ('time', 'action'…    200
+TV_MONGO_EDITOR = {'title': 'records', 'columns': ('ref',), 'labels…    170
+TV_TREE_FIELDS = {'title': 'tree_fields', 'columns': ('order', 'fi…    180
+version = '11'    116
+VERSION = '1.0.1'    167
+main()
+    root
+class GenericMongoEditor    246-1625
+    self._dynamic_tree_container = None    284, 474
+    self._poll_after = None    259, 1347, 1407
+    self._search_after = None    260, 577, 580
+    self.colors = apply_theme(self.master, normalize_theme_name(sel…    394, 401, 1302, 1316
+    self.config = copy.deepcopy(DEFAULT_CONFIG)    255, 351
+    self.config_path = self.script_dir / CONFIG_FILE    254
+    self.config_tab = None    322, 414
+    self.current_page = 0    269, 546, 581, 1377
+    self.current_record = None    267, 703, 1391
+    self.current_record_id = None    266, 538, 704, 1390
+    self.edit_field_items = {}    275, 627, 1084
+    self.edit_field_var = tk.StringVar(master=master)    309
+    self.edit_fields_tree = None    281, 996
+    self.edit_form = ttk.Frame(self.edit_tab, padding=10)    663
+    self.edit_index_var = tk.BooleanVar(master=master, value=False)    313
+    self.edit_label_var = tk.StringVar(master=master)    310
+    self.edit_lines_var = tk.StringVar(master=master, value='1')    312
+    self.edit_tab = None    319, 411
+    self.edit_type_var = tk.StringVar(master=master, value='1')    311
+    self.edit_types = {}    283, 672
+    self.edit_widgets = {}    282, 671
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    249
+    self.fields_notebook = None    317, 927
+    self.fields_tab = None    321, 413
+    self.gateway_controller = None    325, 433
+    self.gateway_tab = None    324, 416
+    self.history_detail = None    315, 839
+    self.history_file_var = tk.StringVar(master=master, value=str(self.config…    295
+    self.history_tab = None    320, 412
+    self.history_tree = None    279, 826
+    self.host_context = host_context if isinstance(host_context, dict) el…    252
+    self.list_tab = None    318, 410
+    self.master = master    248
+    self.mongo_client = None    262, 1368
+    self.mongo_collection = None    264, 1370
+    self.mongo_collection_var = tk.StringVar(master=master, value=str(self.config…    293
+    self.mongo_database = None    263, 1369
+    self.mongo_database_var = tk.StringVar(master=master, value=str(self.config…    292
+    self.mongo_uri_var = tk.StringVar(master=master, value=str(self.config…    291
+    self.notebook = None    316, 407
+    self.notes_refresh = None    327, 441
+    self.original_record = None    268, 705, 1392
+    self.page_record_ids = []    270, 622
+    self.page_records = {}    271, 623
+    self.page_size_var = tk.StringVar(master=master, value=str(self.config…    294
+    self.page_var = tk.StringVar(master=master, value='')    287
+    self.record_id_to_tree_item = {}    273, 625
+    self.record_tree = None    278, 515
+    self.ref_field_var = tk.StringVar(master=master, value=str(self.config…    296
+    self.script_dir = Path(__file__).resolve().parent    253
+    self.search_field_var = tk.StringVar(master=master, value=str(self.config…    289
+    self.search_var = tk.StringVar(master=master, value=str(self.config…    288
+    self.status_var = tk.StringVar(master=master, value='Not connected')    286
+    self.total_records = 0    276, 628
+    self.tree_align_var = tk.StringVar(master=master, value='w')    306
+    self.tree_field_items = {}    274, 626, 1061
+    self.tree_field_var = tk.StringVar(master=master)    303
+    self.tree_fields_tree = None    280, 958
+    self.tree_index_var = tk.BooleanVar(master=master, value=False)    307
+    self.tree_item_to_record_id = {}    272, 624
+    self.tree_label_var = tk.StringVar(master=master)    304
+    self.tree_width_var = tk.StringVar(master=master, value='140')    305
+    self.ui_choices_controller = None    326, 1265
+    self.ui_choices_tab = None    323, 415
+    self.ui_density_var = tk.StringVar(master=master, value=normalize_densi…    299
+    self.ui_queue = queue.Queue()    258
+    self.ui_theme_var = tk.StringVar(master=master, value=normalize_theme…    298
+    self.window_height_var = tk.StringVar(master=master, value=str(self.config…    301
+    self.window_width_var = tk.StringVar(master=master, value=str(self.config…    300
+    _append_history()
+        entry
+        handle
+        path
+    _apply_edit_field()
+        field
+        row
+        rows
+    _apply_initial_theme()
+        height
+        width
+    _apply_records()
+        doc
+        end
+        fields
+        item
+        record_id
+        start
+        values
+    _apply_tree_field()
+        field
+        row
+        rows
+    _apply_ui_choices()
+        height
+        width
+    _build_config_tab()
+        actions
+        frame
+        label
+        labels
+        row
+        state
+        var
+    _build_edit_fields_editor()
+        editor
+        holder
+        top
+    _build_edit_tab()
+        actions
+    _build_fields_tab()
+        edit_tab
+        special_tab
+        tree_tab
+    _build_history_tab()
+        detail_holder
+        tree_holder
+    _build_list_tab()
+        bottom
+        controls
+        search_entry
+        tab
+    _build_tree_fields_editor()
+        editor
+        holder
+        top
+    _current_ref_value()
+        ref_field
+    _edit_field_selected()
+        field
+        row
+        selected
+    _get_dotted()
+        current
+        part
+    _history_path()
+        path
+        raw
+    _history_selected()
+        entry
+        selected
+    _insert_history_entry()
+        item
+    _insert_standard_row()
+        after
+        before
+        item
+        result
+    _list_request_values()
+        field
+        fields
+        page_size
+        projection
+        query
+        ref_field
+        search_field
+        search_text
+        skip
+        sort_direction
+        sort_field
+    _load_config()
+        data
+    _load_history_view()
+        entry
+        item
+        line
+        path
+    _merge_field_candidates()
+        existing
+        field
+        key
+        rows
+    _move_field()
+        field
+        index
+        key
+        new_index
+        rows
+        selected
+        target_item
+        tree
+    _move_in_visible_order()
+        current_item
+        pos
+        target
+        visible
+    _ordered_fields()
+        rows
+    _poll_ui_queue()
+        kind
+        old_client
+        payload
+        record_id
+        status
+    _populate_edit_form()
+        field
+        text
+        value
+        widget
+    _read_edit_form()
+        field
+        new_value
+        old_value
+        raw
+        updated
+        widget
+    _rebuild_edit_form()
+        child
+        field
+        label
+        lines
+        row_index
+        rows
+        spec
+        type_number
+        widget
+        width
+    _rebuild_record_tree()
+        holder
+    _record_selected()
+        record_id
+        selected
+    _record_tv_definition()
+        aligns
+        columns
+        labels
+        minwidths
+        rows
+        widths
+    _refresh_edit_fields_tree()
+        field
+        item
+        ref_field
+        row
+    _refresh_tree_fields_tree()
+        field
+        item
+        ref_field
+        row
+    _remove_field()
+        field
+        key
+        selected
+        tree
+    _renumber_fields()
+        index
+        row
+        rows
+    _restore_last_record_selection()
+        item
+        record_id
+    _rotate_history_file()
+        counter
+        path
+        raw
+        rotated
+        stamp
+    _safe_int()
+        result
+    _set_dotted()
+        child
+        current
+        part
+        parts
+    _start_worker()
+        runner()
+            result
+    _tree_field_selected()
+        field
+        row
+        selected
+    _worker_connect()
+        client
+        collection
+        database
+    _worker_copy_record()
+        result
+    _worker_delete_record()
+        result
+    _worker_field_candidates()
+        cursor
+        doc
+        fields
+    _worker_load_record()
+        query
+    _worker_load_records()
+        collection
+        cursor
+        docs
+        total
+    _worker_update_record()
+        result
+    connect_and_refresh()
+        collection_name
+        database_name
+        uri
+    copy_record()
+        new_doc
+    delete_record()
+        before
+        query
+        ref
+    next_page()
+        page_size
+    open_record()
+        ref_field
+    refresh_records()
+        limit
+        projection
+        query
+        skip
+        sort_direction
+        sort_field
+    update_record()
+        before
+        old_without_id
+        query
+        updated

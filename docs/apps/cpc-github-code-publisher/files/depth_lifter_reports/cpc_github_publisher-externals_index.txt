@@ -1,0 +1,155 @@
+source_file = cpc_github_publisher.py
+source_modified = 2026-11-20 16:29:29
+import   origin   line;  indented: external name   xN calls   called by (def paths)
+
+import copy    standard library    line 283
+        copy.deepcopy    x6    called by generate_portfolio, generate_project, PublisherApp.project_snapshot, PublisherApp.start_publish, PublisherAppPartA.upload_checked_repositories, PublisherAppPartA.upload_portfolio_pages
+import hashlib    standard library    line 284
+        hashlib.sha256    x1    called by sha256
+import html    standard library    line 285
+        html.escape    x2    called by safe_url, text_html
+import json    standard library    line 286
+        json.dumps    x1    called by write_json
+        json.loads    x5    called by copy_managed_files, load_uploads, PublisherApp.__init__, PublisherAppPartA.__init__, PublisherAppPartA.save_project_json
+import os    standard library    line 287
+        os.scandir    x9    called by copy_selected_files, make_release, part_a_directories, part_a_file_inventory, part_a_matched_files, PublisherApp.add_folder, PublisherApp.add_matching_files, scan_source_apps
+        os.startfile    x2    called by PublisherApp.open_folder, PublisherAppPartA.open_folder
+        os.walk    x4    called by part_a_matched_files, PublisherApp.add_folder, PublisherApp.add_matching_files, scan_source_apps
+import queue    standard library    line 288
+        queue.Queue    x2    called by PublisherApp.__init__, PublisherAppPartA.upload_portfolio_pages
+import re    standard library    line 289
+        re.fullmatch    x12    called by eligible_for_upload, ensure_repo, generate_portfolio, generate_project, PublisherApp.start_publish, PublisherAppPartA._portfolio_selection, valid_code
+        re.search    x3    called by part_a_language, publish_portfolio, repository_file_counts
+        re.sub    x3    called by clean_version, compiler_output_slug, slugify
+import shutil    standard library    line 290
+        shutil.copy2    x6    called by add_repository_copies, copy_managed_files, copy_selected_files, generate_project, image_paths, PublisherAppPartA._copy_files
+        shutil.copytree    x1    called by generate_portfolio
+        shutil.which    x5    called by check_tools, PublisherAppPartA.upload_checked_repositories, PublisherAppPartA.upload_portfolio_pages
+import subprocess    standard library    line 291
+        subprocess.Popen    x4    called by PublisherApp.open_folder, PublisherAppPartA.open_folder
+        subprocess.run    x5    called by enable_pages, ensure_repo, publish_release, PublisherApp.start_publish.operation, run_cmd
+import sys    standard library    line 292
+        sys.path.insert    x1    called by (module level)
+import tempfile    standard library    line 298
+        tempfile.gettempdir    x1    called by ensure_repo
+        tempfile.mkdtemp    x4    called by generate_portfolio, generate_project, PublisherAppPartA.preview_pages, PublisherAppPartA.preview_publish_page
+import threading    standard library    line 299
+        threading.Thread    x4    called by PublisherApp.refresh_source_apps, PublisherApp.worker, PublisherAppPartA._start_upload_worker, PublisherAppPartA.upload_portfolio_pages
+import time    standard library    line 300
+        time.sleep    x1    called by PublisherApp.capture_screenshot
+import traceback    standard library    line 301
+        (no calls through this import)
+import webbrowser    standard library    line 302
+        webbrowser.open    x6    called by PublisherApp.open_site, PublisherApp.preview_application, PublisherApp.preview_portfolio, PublisherAppPartA.preview_pages, PublisherAppPartA.preview_publish_page, PublisherAppPartA.preview_selected_uploads
+import zipfile    standard library    line 303
+        zipfile.ZipFile    x2    called by make_release
+from datetime import datetime    standard library    line 304    CAUTION: source file not named at the call
+        datetime.fromtimestamp    x2    called by scan_source_apps
+        datetime.now    x7    called by PublisherApp.process_events, PublisherApp.save_captured_image, PublisherApp.start_publish.operation, PublisherAppPartA._start_upload_worker.do_upload, update_progress
+from pathlib import Path    standard library    line 305    CAUTION: source file not named at the call
+        Path    x139    called by (module level), add_repository_copies, app_dir, control_file_paths, copy_managed_files, copy_selected_files, ensure_repo, file_image_size, generate_portfolio, generate_project, image_paths, load_uploads, locate_compiler_executable, make_release, matching_associated_files, part_a_directories, part_a_file_inventory, part_a_file_type, part_a_language, part_a_matched_files, publish_portfolio, PublisherApp.__init__, PublisherApp.add_files, PublisherApp.add_folder, PublisherApp.add_matching_files, PublisherApp.add_screenshots, PublisherApp.change_repository_root, PublisherApp.drop_files, PublisherApp.import_python, PublisherApp.import_source_selected, PublisherApp.open_notes, PublisherApp.paste_screenshot, PublisherApp.prepare_project, PublisherApp.preview_application, PublisherApp.preview_image, PublisherApp.preview_portfolio, PublisherApp.preview_selected_file, PublisherApp.refresh_files, PublisherApp.refresh_shots, PublisherApp.save_state, PublisherApp.source_directory_up, PublisherApp.start_publish.operation, PublisherApp.toggle_file, PublisherAppPartA.__init__, PublisherAppPartA._copy_files, PublisherAppPartA.add_manager_files, PublisherAppPartA.change_repository_root, PublisherAppPartA.delete_manager_files, PublisherAppPartA.find_manager_files, PublisherAppPartA.find_matches, PublisherAppPartA.new_github_text, PublisherAppPartA.open_folder, PublisherAppPartA.preview_manager_file, PublisherAppPartA.preview_pages, PublisherAppPartA.preview_publish_page, PublisherAppPartA.preview_selected_file, PublisherAppPartA.preview_selected_uploads, PublisherAppPartA.refresh_file_manager, PublisherAppPartA.refresh_files, PublisherAppPartA.refresh_portfolio_templates, PublisherAppPartA.refresh_template_list, PublisherAppPartA.rename_file, PublisherAppPartA.rename_manager_file, PublisherAppPartA.save_config_only, PublisherAppPartA.save_page_settings, PublisherAppPartA.save_portfolio_template, PublisherAppPartA.upload_portfolio_pages, render_catalogue, render_local_template, repository_file_counts, repository_stem, safe_managed_target, scan_source_apps, set_repository_enabled, unique_path_name, upload_folder, uploaded_files, write_text
+        Path.home    x2    called by (module level), PublisherApp.browse_source_directory
+from urllib.parse import quote    standard library    line 306    CAUTION: source file not named at the call
+        quote    x1    called by render_catalogue
+from urllib.parse import urlsplit    standard library    line 306    CAUTION: source file not named at the call
+        urlsplit    x1    called by safe_url
+import tkinter as tk    standard library    line 308
+        tk.BooleanVar    x8    called by PublisherApp.create_config_tab, PublisherApp.create_source_apps_tab, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_repo_edit
+        tk.Canvas    x3    called by PublisherApp.create_config_tab, PublisherApp.create_shots_tab, PublisherAppPartA._build_config
+        tk.DoubleVar    x1    called by PublisherApp.create_config_tab
+        tk.Frame    x1    called by PublisherApp.refresh_shots
+        tk.Listbox    x2    called by PublisherApp.add_matching_files, PublisherApp.select_window_capture
+        tk.PhotoImage    x1    called by PublisherApp.preview_image
+        tk.StringVar    x51    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_languages_tab, PublisherApp.create_projects_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherApp.enable_repository, PublisherAppPartA._build_config, PublisherAppPartA._build_directories, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github, PublisherAppPartA._build_github_pages, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_part_a, PublisherAppPartA._build_repo_edit, PublisherAppPartA._build_repositories
+        tk.Toplevel    x4    called by PublisherApp.add_matching_files, PublisherApp.enable_repository, PublisherApp.select_window_capture, PublisherAppPartA.add_manager_files
+from tkinter import filedialog    standard library    line 309    CAUTION: source file not named at the call
+        filedialog.askdirectory    x6    called by PublisherApp._config_browse, PublisherApp.add_folder, PublisherApp.browse_repository_root, PublisherApp.browse_source_directory, PublisherAppPartA._config_browse, PublisherAppPartA.browse_repository_root
+        filedialog.askopenfilename    x3    called by PublisherApp.browse_project_file, PublisherApp.import_python, PublisherApp.set_poster
+        filedialog.askopenfilenames    x4    called by PublisherApp.add_files, PublisherApp.add_screenshots, PublisherAppPartA._browse_manager_files, PublisherAppPartA.add_files
+from tkinter import messagebox    standard library    line 309    CAUTION: source file not named at the call
+        messagebox.askyesno    x14    called by PublisherApp.capture_screenshot, PublisherApp.close_app, PublisherApp.delete_project, PublisherApp.disable_repository, PublisherApp.remove_language, PublisherApp.start_publish, PublisherApp.toggle_file, PublisherAppPartA._copy_files, PublisherAppPartA.delete_manager_files, PublisherAppPartA.disable_repository, PublisherAppPartA.toggle_file, PublisherAppPartA.upload_checked_repositories, PublisherAppPartA.upload_portfolio_pages
+        messagebox.showerror    x56    called by PublisherApp.__init__, PublisherApp.add_language, PublisherApp.capture_screenshot, PublisherApp.change_repository_root, PublisherApp.disable_repository, PublisherApp.enable_repository, PublisherApp.enable_repository.enable, PublisherApp.import_python, PublisherApp.paste_screenshot, PublisherApp.prepare_portfolio, PublisherApp.prepare_project, PublisherApp.preview_application, PublisherApp.process_events, PublisherApp.save_state, PublisherApp.select_window_capture.capture_selected, PublisherApp.start_publish, PublisherAppPartA.__init__, PublisherAppPartA._manager_copy, PublisherAppPartA.change_repository_root, PublisherAppPartA.delete_manager_files, PublisherAppPartA.disable_repository, PublisherAppPartA.enable_repository, PublisherAppPartA.find_manager_files, PublisherAppPartA.load_github_control, PublisherAppPartA.new_github_text, PublisherAppPartA.preview_pages, PublisherAppPartA.preview_publish_page, PublisherAppPartA.preview_selected_uploads, PublisherAppPartA.protect_local_json, PublisherAppPartA.rename_file, PublisherAppPartA.rename_manager_file, PublisherAppPartA.save_config_only, PublisherAppPartA.save_github_control, PublisherAppPartA.save_page_settings, PublisherAppPartA.save_portfolio_template, PublisherAppPartA.save_project_json, PublisherAppPartA.save_repository, PublisherAppPartA.toggle_portfolio_membership, PublisherAppPartA.upload_checked_repositories, PublisherAppPartA.upload_portfolio_pages
+        messagebox.showinfo    x19    called by PublisherApp.add_files, PublisherApp.add_matching_files, PublisherApp.add_screenshots, PublisherApp.capture_screenshot, PublisherApp.enable_repository, PublisherApp.open_notes, PublisherApp.paste_screenshot, PublisherApp.process_events, PublisherApp.refresh_source_apps, PublisherApp.save_captured_image, PublisherApp.select_window_capture, PublisherAppPartA._copy_files, PublisherAppPartA.disable_repository, PublisherAppPartA.enable_repository, PublisherAppPartA.preview_selected_uploads, PublisherAppPartA.rename_manager_file
+        messagebox.showwarning    x8    called by PublisherApp.import_python, PublisherApp.import_source_selected, PublisherApp.worker, PublisherAppPartA._manager_copy, PublisherAppPartA.add_manager_files, PublisherAppPartA.rename_file, PublisherAppPartA.rename_manager_file, PublisherAppPartA.upload_portfolio_pages
+from tkinter import scrolledtext    standard library    line 309    CAUTION: source file not named at the call
+        scrolledtext.ScrolledText    x15    called by PublisherApp.create_docs_tab, PublisherApp.create_languages_tab, PublisherApp.create_log_tab, PublisherApp.create_portfolio_tab, PublisherApp.create_projects_tab, PublisherApp.create_publish_tab, PublisherAppPartA._build_config, PublisherAppPartA._build_github_controls, PublisherAppPartA._build_part_a, PublisherAppPartA._build_repositories
+from tkinter import simpledialog    standard library    line 309    CAUTION: source file not named at the call
+        simpledialog.askstring    x6    called by PublisherApp.add_language, PublisherApp.add_project, PublisherApp.change_file_target, PublisherAppPartA.new_github_text, PublisherAppPartA.rename_file, PublisherAppPartA.rename_manager_file
+from tkinter import ttk    standard library    line 309    CAUTION: source file not named at the call
+        ttk.Button    x73    called by PublisherApp.add_matching_files, PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_docs_tab, PublisherApp.create_files_tab, PublisherApp.create_languages_tab, PublisherApp.create_log_tab, PublisherApp.create_portfolio_tab, PublisherApp.create_projects_tab, PublisherApp.create_publish_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherApp.enable_repository, PublisherApp.refresh_shots, PublisherApp.select_window_capture, PublisherAppPartA._build_config, PublisherAppPartA._build_directories, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github_controls, PublisherAppPartA._build_github_pages, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_github_upload, PublisherAppPartA._build_repo_edit, PublisherAppPartA._build_repo_files, PublisherAppPartA._build_repositories, PublisherAppPartA.add_manager_files
+        ttk.Checkbutton    x9    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_source_apps_tab, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_repo_edit, PublisherAppPartA.add_manager_files
+        ttk.Combobox    x23    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_languages_tab, PublisherApp.create_projects_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherApp.enable_repository, PublisherAppPartA._build_config, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github, PublisherAppPartA._build_github_pages, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_repo_edit, PublisherAppPartA._build_repositories
+        ttk.Entry    x16    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_projects_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherAppPartA._build_config, PublisherAppPartA._build_repo_edit, PublisherAppPartA.add_manager_files
+        ttk.Frame    x66    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_docs_tab, PublisherApp.create_files_tab, PublisherApp.create_languages_tab, PublisherApp.create_portfolio_tab, PublisherApp.create_projects_tab, PublisherApp.create_publish_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherApp.refresh_shots, PublisherAppPartA._build_config, PublisherAppPartA._build_directories, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github, PublisherAppPartA._build_github_controls, PublisherAppPartA._build_github_pages, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_github_upload, PublisherAppPartA._build_part_a, PublisherAppPartA._build_repo_edit, PublisherAppPartA._build_repo_files, PublisherAppPartA._build_repositories, PublisherAppPartA.add_manager_files
+        ttk.Label    x78    called by PublisherApp.add_matching_files, PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_docs_tab, PublisherApp.create_files_tab, PublisherApp.create_languages_tab, PublisherApp.create_portfolio_tab, PublisherApp.create_projects_tab, PublisherApp.create_publish_tab, PublisherApp.create_shots_tab, PublisherApp.create_source_apps_tab, PublisherApp.enable_repository, PublisherApp.refresh_shots, PublisherApp.select_window_capture, PublisherAppPartA._build_config, PublisherAppPartA._build_directories, PublisherAppPartA._build_file_manager, PublisherAppPartA._build_github, PublisherAppPartA._build_github_controls, PublisherAppPartA._build_github_pages, PublisherAppPartA._build_github_publish, PublisherAppPartA._build_github_upload, PublisherAppPartA._build_part_a, PublisherAppPartA._build_repo_edit, PublisherAppPartA._build_repositories, PublisherAppPartA.add_manager_files
+        ttk.LabelFrame    x4    called by PublisherApp.build_ui, PublisherApp.create_config_tab, PublisherApp.create_shots_tab
+        ttk.Notebook    x5    called by PublisherApp.build_ui, PublisherApp.create_projects_tab, PublisherAppPartA._build_github, PublisherAppPartA._build_part_a, PublisherAppPartA._build_repositories
+        ttk.Panedwindow    x1    called by PublisherAppPartA._build_repositories
+        ttk.Progressbar    x1    called by PublisherApp.create_config_tab
+        ttk.Radiobutton    x1    called by PublisherAppPartA.add_manager_files
+        ttk.Scrollbar    x3    called by PublisherApp.create_config_tab, PublisherApp.create_shots_tab, PublisherAppPartA._build_config
+        ttk.Style    x1    called by PublisherApp.build_ui
+from PIL import Image    third party or your own file    line 1278    CAUTION: source file not named at the call
+        Image.open    x3    called by file_image_size, PublisherApp.preview_image, PublisherAppPartA.preview_manager_file
+from PIL import ImageTk    third party or your own file    line 1278    CAUTION: source file not named at the call
+        ImageTk.PhotoImage    x2    called by PublisherApp.preview_image, PublisherAppPartA.preview_manager_file
+from PIL import ImageGrab    third party or your own file    line 1278    CAUTION: source file not named at the call
+        ImageGrab.grab    x2    called by PublisherApp.capture_screenshot, PublisherApp.select_window_capture.capture_selected
+        ImageGrab.grabclipboard    x1    called by PublisherApp.paste_screenshot
+from tkinterdnd2 import DND_FILES    third party or your own file    line 1283    CAUTION: source file not named at the call
+        (no calls through this import)
+from tkinterdnd2 import TkinterDnD    third party or your own file    line 1283    CAUTION: source file not named at the call
+        (no calls through this import)
+import cpc_treeviews as treeviews    third party or your own file    line 1339
+        (no calls through this import)
+import cc_treeviews as treeviews    third party or your own file    line 1341
+        (no calls through this import)
+import cpc_ui_choices as ui_choices    third party or your own file    line 1343
+        (no calls through this import)
+import ui_choices    third party or your own file    line 1345
+        (no calls through this import)
+import cpc_notes    third party or your own file    line 1808
+        cpc_notes.attach    x2    called by PublisherApp.attach_notes, PublisherAppPartA._attach_part_a_notes
+import ctypes    standard library    line 2555
+        ctypes.create_unicode_buffer    x1    called by PublisherApp.select_window_capture.each_window
+        ctypes.WINFUNCTYPE    x1    called by PublisherApp.select_window_capture
+import cpc_treeviews as treeviews    third party or your own file    line 3318
+        (no calls through this import)
+import cc_treeviews as treeviews    third party or your own file    line 3320
+        (no calls through this import)
+import cpc_ui_choices as ui_choices    third party or your own file    line 3322
+        (no calls through this import)
+import ui_choices    third party or your own file    line 3324
+        (no calls through this import)
+import cpc_notes    third party or your own file    line 3543
+        cpc_notes.attach    x2    called by PublisherApp.attach_notes, PublisherAppPartA._attach_part_a_notes
+from queue import Queue    standard library    line 4513    CAUTION: source file not named at the call
+        Queue    x1    called by PublisherAppPartA._start_upload_worker
+from argparse import ArgumentParser    standard library    line 4828    CAUTION: source file not named at the call
+        ArgumentParser    x1    called by (module level)
+
+Unknown source (not imported or defined in this file)
+    unknown, not imported or defined here
+        box.curselection    x1    called by PublisherApp.add_matching_files.commit
+        choices.curselection    x1    called by PublisherApp.select_window_capture.capture_selected
+        chosen.get    x1    called by PublisherApp.enable_repository.enable
+        events.empty    x2    called by PublisherAppPartA._start_upload_worker.pump, PublisherAppPartA.upload_portfolio_pages.pump
+        events.get_nowait    x2    called by PublisherAppPartA._start_upload_worker.pump, PublisherAppPartA.upload_portfolio_pages.pump
+        events.put    x8    called by PublisherAppPartA._start_upload_worker.do_upload, PublisherAppPartA._start_upload_worker.record, PublisherAppPartA.upload_portfolio_pages.work
+        item.name.casefold    x2    called by load_uploads, matching_associated_files
+        owner.lower    x1    called by PublisherApp.start_publish.operation
+        p.casefold    x1    called by part_a_matched_files
+        p.name.casefold    x2    called by part_a_file_inventory, PublisherAppPartA.refresh_template_list
+        p.stem.casefold    x1    called by part_a_file_inventory
+        parser.add_argument    x1    called by (module level)
+        parser.parse_args    x1    called by (module level)
+        popup.destroy    x1    called by PublisherApp.select_window_capture.capture_selected
+        settings.get    x4    called by PublisherApp.start_publish.operation
+        task    x1    called by PublisherApp.worker.go
+        user32.GetWindowRect    x1    called by PublisherApp.select_window_capture.capture_selected
+        user32.GetWindowTextLengthW    x1    called by PublisherApp.select_window_capture.each_window
+        user32.GetWindowTextW    x1    called by PublisherApp.select_window_capture.each_window
+        user32.IsWindowVisible    x1    called by PublisherApp.select_window_capture.each_window
+        win.destroy    x2    called by PublisherApp.add_matching_files.commit, PublisherApp.enable_repository.enable
+        windows.append    x1    called by PublisherApp.select_window_capture.each_window
+        x.name.casefold    x1    called by PublisherApp.enable_repository

@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forage</title>
+<link rel="icon" href="images/favicon-icon.png">
+<style>
+/* Shared portfolio header and footer */
+:root{color-scheme:light dark;--bg:#f4f7fa;--ink:#17212f;--muted:#566779;--card:#fff;--line:#d6dfe8;--a1:#146c77;--on:#fff;--soft:#e6f2f4;--shadow:0 3px 10px #1e3a5a1a;--hh:64px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141c;--ink:#e8eef6;--muted:#9fb0c4;--card:#18212d;--line:#2a374a;--a1:#7cc8d0;--on:#0b1b1f;--soft:#1c2c38;--shadow:0 3px 12px #0009}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 56px)}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+a{color:var(--a1)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df8f40;outline-offset:2px}
+
+/* top bar: brand, funding badge, language (wide screens), hamburger (narrow screens) */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 4px 22px #28444c10}
+.top-inner{max-width:1280px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0;font-weight:850;color:var(--ink);text-decoration:none;line-height:1.15;letter-spacing:-.02em}
+.brand span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650;font-size:11px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.brand-logo{display:block;width:40px;height:40px;object-fit:contain;border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 13px #17394615;flex:none;background:#fff}
+.funding-alert{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.funding-flash{background:#c81729;color:#fff;border:1px solid #9c1023;box-shadow:0 0 0 2px #ffffffa1;letter-spacing:.07em;border-radius:7px;padding:6px 9px;font:900 11px/1.1 system-ui,sans-serif;animation:fund-flash 1.6s ease-in-out infinite}
+.funding-status{display:none;color:#b3202d;font:740 11px/1.25 system-ui,sans-serif;max-width:190px}
+@media (prefers-color-scheme:dark){.funding-status{color:#ff9aa6}}
+@keyframes fund-flash{0%,100%{background:#bb1126;box-shadow:0 0 0 2px #ffffffa1}50%{background:#ff304b;box-shadow:0 0 0 3px #ffb0bb}}
+.lang{display:none;align-items:center;gap:6px;font-size:13px}
+.lang select,.dr-lang select{font:inherit;padding:7px 9px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.burger{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* step tracker: sits under the top bar on narrow screens while the tour is on screen */
+.tourbar{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 14px #0000001a}
+.tb-row{display:flex;align-items:center;gap:8px;padding:5px 10px;max-width:1280px;margin:auto}
+.tb-row button{flex:none;width:38px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:700 18px/1 system-ui,sans-serif;cursor:pointer}
+.tb-row button:disabled{opacity:.35;cursor:default}
+.tb-txt{flex:1;min-width:0;line-height:1.25;font-size:13px}
+.tb-txt b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--a1)}
+.tb-txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tb-prog{height:3px;background:var(--line)}.tb-prog i{display:block;height:100%;width:0;background:var(--a1);transition:width .25s}
+
+/* hamburger drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(88vw,360px);background:var(--card);border-left:1px solid var(--line);box-shadow:-10px 0 30px #0004;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dr-head strong{font-size:16px}
+.dr-head button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px/1 system-ui,sans-serif;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:12px 14px 24px;overscroll-behavior:contain}
+.dr-body h2,.side h2{font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.dr-lang{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650}.dr-lang select{font-size:16px;width:100%;padding:10px}
+.dr-fund{display:flex;align-items:center;gap:10px;margin:14px 0 2px;padding:10px;border:1px solid #c8162933;border-radius:10px;text-decoration:none;color:#b3202d;font:740 12px/1.3 system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.dr-fund{color:#ff9aa6}}
+.dr-body>.btn{margin-top:18px}
+
+/* page index (sidebar on wide screens, drawer on narrow screens) */
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:7px 9px;border-radius:8px;border-left:3px solid transparent;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+.toc a.lv2{margin-left:10px;color:var(--muted)}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--a1);color:var(--ink);font-weight:700}
+.toc .n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--a1);color:var(--on);font:800 11px/20px system-ui,sans-serif;text-align:center}
+.side{display:none}
+
+/* page layout */
+.layout{max-width:1280px;margin:auto;padding:14px 14px 24px;display:block}
+.hero,.panel{display:flow-root;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{border-top:4px solid var(--a1)}
+.hero h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}.pill{display:inline-block;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.hero h2,.panel>h2{font-size:1.1rem;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.panel>h2{margin-top:0}
+.hero p,.panel p{margin:6px 0}.panel ul,.panel ol{margin:6px 0;padding-left:22px}.panel pre{overflow:auto;background:var(--bg);padding:8px;border-radius:8px}.panel table{max-width:100%;display:block;overflow:auto}
+.splash{float:right;width:30%;max-width:190px;margin:0 0 8px 14px}.splash img{width:100%;max-height:110px;object-fit:contain;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0!important}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid var(--a1);border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--a1);background:transparent}
+.btn.pri{background:var(--a1);color:var(--on)}
+.btn:hover{background:var(--soft)}.btn.pri:hover{filter:brightness(1.1);background:var(--a1)}
+
+/* guided tour: numbered steps, screenshot between the text blocks */
+.tour-meta{margin:2px 0 14px!important;font-size:12.5px;color:var(--muted)}
+.langtext{display:flow-root}
+.langtext img{max-width:100%;height:auto}
+.lead{margin:0 0 16px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;position:relative;scroll-margin-top:calc(var(--hh) + 56px)}
+.step-n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--a1);color:var(--on);font:800 15px/36px system-ui,sans-serif;text-align:center;margin-top:1px;transition:box-shadow .2s}
+.step::before{content:"";position:absolute;left:17px;top:40px;bottom:-4px;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step.cur .step-n{box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 28%,transparent)}
+.step-body{min-width:0;padding-bottom:26px}
+.step-body>h2,.step-body>h3,.step-body>h4{margin:5px 0 6px;font-size:1.15rem;line-height:1.3;border:0;padding:0}
+.step-body>p:first-of-type{margin-top:4px}
+.shot{margin:12px 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);max-width:880px}
+.shot .bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:color-mix(in srgb,var(--ink) 7%,var(--card));font-size:12px;color:var(--muted)}
+.shot .bar i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent)}
+.shot .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.langtext .shot img,.shot img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff;cursor:zoom-in}
+.shot figcaption{padding:6px 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.next{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:650;text-decoration:none;max-width:100%}
+.next:hover{background:var(--soft)}.next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* gallery, posters, files */
+.gallery,.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gallery figure,.posters a{margin:0;border:1px solid var(--line);border-radius:8px;padding:5px;min-width:0;background:var(--bg)}
+.gallery img,.posters img{display:block;width:100%;height:100px;object-fit:contain;cursor:zoom-in}.posters img{height:150px}
+figcaption{font-size:11px;line-height:1.35;color:var(--muted)}
+#features-body:empty{display:none}
+#repository-files ul{columns:2 250px;column-gap:28px;list-style:none;padding-left:0}#repository-files li{break-inside:avoid;padding:2px 0}
+#repository-files a{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+
+@media (min-width:700px){.funding-status{display:block}}
+@media (min-width:1000px){
+  .burger,.tourbar{display:none!important}.lang{display:flex}.side{display:block}
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding-top:18px}
+  .side{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;padding:2px 4px 14px 0}
+  .side h2:first-child{margin-top:0}
+  .hero,.panel{padding:20px 26px}
+  .hero h1{font-size:1.8rem}
+}
+@media (max-width:560px){
+  .layout{padding:10px 10px 18px}.hero,.panel{padding:13px 13px;border-radius:12px}
+  .splash{float:none;width:100%;max-width:none;margin:0 0 10px}.splash img{max-height:130px}
+  .step{grid-template-columns:28px minmax(0,1fr);column-gap:10px}
+  .step-n{width:28px;height:28px;font-size:13px;line-height:28px}.step::before{left:13px;top:32px}
+  .brand small{display:none}.brand-logo{width:36px;height:36px}
+}
+@media (max-width:360px){.funding-flash{padding:5px 6px;font-size:10px}}
+/* bottom: funding and links */
+.footer{background:#16434d;color:#fff5e8;padding:46px 0 34px;border-top:6px solid #efb75f;margin-top:10px}
+.footer .wrap{padding-top:0;padding-bottom:0}
+.footer-top{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.footer .kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:850;margin:0 0 7px;color:#e9bb7d}
+.footer h2{font:650 clamp(26px,3.2vw,40px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#fff6e7;margin:0 0 13px}
+.footer p{color:#d4e4e1;max-width:500px;font-size:15px}
+.footer-brand-logo{display:block;width:78px;height:78px;object-fit:contain;border-radius:15px;border:1px solid #8cb6b2;margin-bottom:18px;background:#fff}
+.footer .funding-note{margin-top:20px;padding:16px 18px;border-left:4px solid #efb75f;background:#ffffff12;border-radius:0 9px 9px 0;color:#f3e5cc;max-width:520px}
+.footer .funding-note strong{color:#fff8e7}
+.support-art{display:flex;align-items:center;gap:12px;max-width:450px;font-size:13px;color:#e2ead9;margin-top:16px}
+.support-art img{width:65px;flex:0 0 65px;height:65px;border-radius:9px;object-fit:cover}
+.support-art span{line-height:1.55}
+.footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-links a{display:block;border:1px solid #668d90;padding:14px;border-radius:10px;text-decoration:none;background:#ffffff0c;color:#ebf7f3;font-weight:720;font-size:13px;overflow-wrap:anywhere}
+.footer-links a:hover{background:#ffffff1e}
+.footer-links a span{display:block;font-size:11px;color:#b3ccca;font-weight:500;margin-top:3px}
+.footer-links a.support-link{border-color:#e5b874;background:#ecb75a15}.footer-links a.support-link:hover{background:#ecb75a30}
+.footer-bottom{border-top:1px solid #5b8183;margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:#c1d4d0}
+.footer-bottom a{color:#ffdc9b}
+
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.funding-flash{animation:none}.drawer,.scrim,.burger span,.tb-prog i{transition:none}}
+@media print{.funding-flash{animation:none}.topbar{position:static}.burger,.drawer,.scrim,.tourbar,.side{display:none!important}.layout{display:block}}
+.footer .wrap{max-width:1280px;margin:auto;padding:0 16px}.footer{text-align:left;padding:20px 0 16px}.footer-top{gap:20px}.footer h2{font-size:24px}.footer p{font-size:13px}.footer-brand-logo{width:44px;height:44px;margin-bottom:8px}.footer-links a{padding:7px}.footer-bottom{margin-top:14px;padding-top:10px}
+/* poster overlay: 95% of the screen, zoomable, easy to leave */
+dialog#viewer{width:95vw;height:95vh;max-width:95vw;max-height:95vh;margin:auto;padding:0;border:0;border-radius:12px;background:#0a1418;color:#fff;overflow:hidden}
+dialog#viewer::backdrop{background:#000b}
+dialog#viewer[open]{display:flex;flex-direction:column}
+.v-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#000a;flex:none}
+.v-bar strong{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-bar button{cursor:pointer;color:#fff;font:700 14px/1 system-ui,sans-serif;background:#fff2;border:1px solid #fff7;border-radius:18px;padding:8px 13px}
+.v-bar button:hover{background:#fff4}.v-bar .close{background:#b91c1c;border-color:#fff9}
+.v-stage{flex:1;overflow:auto;display:flex;padding:10px}
+.v-stage a{display:block;margin:auto;flex:none;cursor:pointer}
+.v-stage img{display:block;max-width:calc(95vw - 20px);max-height:calc(95vh - 76px);width:auto;height:auto;object-fit:contain}
+.v-hint{flex:none;text-align:center;font-size:12px;color:#c3d4d8;padding:4px 8px 7px}
+
+
+</style>
+</head><body id="top">
+<header class="topbar" id="topbar"><div class="top-inner">
+  <a class="brand" href="../../index.html" aria-label="Return to portfolio">
+    <img class="brand-logo" src="images/logo-logo.png" alt="" width="40" height="40">
+    <span>Forage<small id="header-description">Python</small></span>
+  </a>
+  <a class="funding-alert" href="#connect" aria-label="Funding request and support links"><strong class="funding-flash">FUNDING</strong><span class="funding-status">Nov 2026 sites and links will work with funding</span></a>
+  <div class="lang"><label for="doclang" data-i="lang">Language</label><select id="doclang"><option value="en" selected>EN</option><option value="ar">AR</option><option value="ceb">CEB</option><option value="de">DE</option><option value="es">ES</option><option value="es-mx">ES-MX</option><option value="fr">FR</option><option value="id">ID</option><option value="it">IT</option><option value="ja">JA</option><option value="ko">KO</option><option value="ms">MS</option><option value="nl">NL</option><option value="pt">PT</option><option value="ru">RU</option><option value="zh">ZH</option></select></div>
+  <button type="button" class="burger" id="burger" aria-label="Menu" data-ia="menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</div>
+<div class="tourbar" id="tourbar" hidden><div class="tb-row"><button type="button" id="tb-prev" aria-label="Previous" data-ia="prev">‹</button><div class="tb-txt"><b id="tb-step"></b><span id="tb-title"></span></div><button type="button" id="tb-next" aria-label="Next" data-ia="next">›</button></div><div class="tb-prog"><i id="tb-fill"></i></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" data-ia="menu" aria-hidden="true">
+  <div class="dr-head"><strong data-i="menu">Menu</strong><button type="button" id="dr-close" aria-label="Close" data-ia="close">✕</button></div>
+  <div class="dr-body">
+    <div class="dr-lang"><label for="doclang2" data-i="lang">Language</label><span id="dr-sel"></span></div>
+    <a class="dr-fund" href="#connect"><strong class="funding-flash">FUNDING</strong><span>Nov 2026 sites and links will work with funding</span></a>
+    <h2 data-i="onpage">On this page</h2><div class="toc" id="toc-m"></div>
+    <div id="extra-m" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links-m"></div></div>
+    <a class="btn" href="../../index.html">Portfolio</a>
+  </div>
+</aside>
+<div class="layout">
+<nav class="side" id="page-index" aria-label="Page index"><h2 data-i="onpage">On this page</h2><div class="toc" id="toc"></div><div id="extra-pages" hidden><h2 data-i="more">More pages</h2><div class="toc" id="extra-links"></div></div></nav>
+<main id="application">
+  <section class="hero" id="description">
+    <a class="splash" href="../../index.html"><img src="images/splash-cpc-forage-spash.webp" alt="Application title image"></a>
+    <h1>Forage</h1><span class="pill">Python · v31</span>
+    <h2>Description</h2><div id="description-text"><p>Databased backup version collecion</p></div>
+    <p class="actions"><a class="btn pri" href="#about" data-i="start">Start the tour</a><a class="btn" href="https://github.com/bmulti/forage">Repository</a><a class="btn" href="../../index.html">Portfolio</a></p>
+  </section>
+  
+  <section class="panel tour" id="about"><h2>About this application (16 languages)</h2>
+    <p class="tour-meta" id="tour-meta"></p>
+    <div id="langtexts"><div class="langtext" data-lang="en"><p style="white-space:pre-wrap">[intro]
+# Forage — what this application does
+Forage keeps a dated history of files in software and technical projects.
+A Job defines a project folder, file types, MongoDB storage and retention
+rules. A scan records added, changed, reappeared and removed files; unchanged
+files keep their existing revisions. Each run also records a project snapshot
+so the versions of related files can be identified together.
+
+Begin in Jobs to define a project, then Run Job or use Summary to check all
+saved Jobs. Review revisions in Browser and recent activity in Recent. ZIPs
+provides separate physical project backups. Restoring a revision changes the
+working file, and pruning can permanently remove historical content. Keep
+independent backups before changing or removing important project data.
+
+[tab:summary]
+# Summary
+Summary displays Today and This Week, with recent file changes, recent
+Job runs and a compact list of saved Jobs. Show changes filters by Python,
+Go, JSON, Markdown, Web, Images or All. The reminder identifies Jobs not
+checked today. Refresh Summary reloads this information.
+
+Select a Job and use Run Selected Job, or Check All to run every saved Job.
+ZIP All creates full project ZIPs for all saved Jobs using their saved
+backup destinations. The last ZIP and current ZIP activity appear above
+the lists. Select rows before HTML or CSV export to export only those rows.
+
+[tab:jobs]
+# Jobs
+New starts a Job definition. Enter a Job name, project name, project
+folder, file extensions, optional filename begins or ignore rules, and
+ignored folders. Set the maximum size of stored file contents; zero means
+unlimited. Choose whether to store file contents and image thumbnails.
+
+History storage settings select the Mongo server, database, file history
+collection and run collection. Save / Update saves the definition;
+Duplicate prepares an editable copy; Refresh reloads saved Jobs. Run Job
+checks the selected project and stores changed revisions and a snapshot.
+Delete removes the Job definition after confirmation but leaves its
+existing file and run history in storage.
+
+[tab:recent]
+# Recent
+Changes lists revisions across Jobs. Filter by Today, 7 Days, 30 Days or
+All, choose a Job or All, set the row limit, and select Refresh. Double-click
+a change to open the corresponding file history in Browser.
+
+Runs shows the recent operations and their status. Use Refresh Runs and the
+Rows field to control the displayed history. Both views support HTML and
+CSV export of selected rows or all visible rows.
+
+[tab:browser]
+# Browser
+Choose a Job and Refresh to load its dated file revisions. History lists
+revision date, state, change type, filename, path, language, declared source
+version, size and payload availability. Search filters the history; Search
+stored text also looks inside saved text content when available.
+
+Select a revision to see its stored text or image thumbnail. Restore
+Selected asks for confirmation and restores a present historical revision
+from MongoDB or an available ZIP archive. Before overwriting the working
+file, Forage attempts to preserve the current disk revision if it is not
+already recoverable. Edit Current opens the current disk file in the
+configured editor. Run Current runs Python or Go files using configured
+commands, or opens other file types using the system application.
+
+[tab:zips]
+# ZIPs
+Choose a Job and a ZIP directory. Select Entire project, Files in project
+root, or individual top-level folders, then Create ZIP. The ZIP is a
+physical backup separate from MongoDB version history. Backup All to ZIP
+asks for one destination and creates a complete ZIP for every saved Job.
+Refresh ZIPs updates the archive history and activity display.
+
+Save ZIP / Prune Settings stores retention rules for the Job. Keep at
+least versions and Keep all versions for days protect recent history;
+Prune removed paths after days controls old removed-file records. Older
+history action delete removes records, while payload removes stored
+content but retains metadata. Only prune revisions already protected by
+a ZIP restricts pruning to archived revisions. Prune automatically after
+a successful project scan and Prune after successful ZIP control when
+pruning occurs. Prune Now applies the stored policy. Pruning history is
+not the same as deleting ZIP archives and can be irreversible.
+
+[tab:log]
+# Log
+The activity log displays status and diagnostic messages while Forage
+checks projects, creates ZIP files, restores revisions or prunes history.
+Clear empties the displayed log. Review failures here before relying on
+a backup or restore operation.
+
+[tab:guide]
+# Guide
+The built-in Guide explains Jobs, Summary, Recent, Browser, safe restore,
+ZIP backups, pruning, supported file types and exports. Use it to review
+the relationship between dated MongoDB revisions and separate project ZIPs.
+
+[tab:config]
+# Config
+Global Configuration controls the default Mongo URI, Job catalogue
+database, Jobs collection, default file and run collections, Python and
+Go commands, viewer font size and external editor paths. These defaults
+are distinct from a Job&#x27;s own project and storage settings.
+
+Save Config stores changes in cpc_forage.json. Reload rereads saved
+settings, and Edit JSON opens that file in the configured system editor.
+
+[tab:ui-choices]
+# UI Choices
+Choose the interface theme, density and window dimensions. Use Current
+Size where offered to capture the window size, then Apply or Save to use
+and retain the selections. The shared UI Choices module is used when
+available; otherwise the application provides local appearance controls.
+
+[tab:gateway]
+# Gateway
+The shared Gateway provides access to registered applications and other
+launcher items when gateway_controller is available. Opening a Gateway
+item is separate from running a Forage Job or restoring a revision.
+</p></div><div class="langtext" data-lang="ar" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — وظيفة هذا التطبيق
+يحتفظ Forage بسجل مؤرخ للملفات في مشروعات البرمجيات والمشروعات التقنية. تحدد المهمة Job مجلد المشروع
+وأنواع الملفات والتخزين في MongoDB وقواعد الاحتفاظ بالسجلات. يسجل كل فحص الملفات المضافة والمعدلة
+والتي ظهرت مجدداً والمحذوفة، بينما تحتفظ الملفات التي لم تتغير بمراجعاتها السابقة. وتسجل كل عملية
+تشغيل أيضاً لقطة لحالة المشروع لتسهيل تحديد إصدارات الملفات المرتبطة بعضها ببعض.
+
+ابدأ من Jobs لتعريف مشروع، ثم استخدم Run Job أو Summary لفحص جميع المهام Jobs المحفوظة. راجع
+الإصدارات السابقة في Browser والأنشطة الأخيرة في Recent. توفر ZIPs نسخاً احتياطية فعلية منفصلة
+للمشروعات. تؤدي استعادة مراجعة إلى تغيير ملف العمل، وقد تؤدي عملية تنظيف السجل إلى حذف المحتوى
+القديم نهائياً. احتفظ بنسخ احتياطية مستقلة قبل تعديل بيانات المشروع المهمة أو حذفها.
+
+[tab:summary]
+# الملخص
+يعرض Summary قسمي Today وThis Week مع أحدث تغييرات الملفات وعمليات تشغيل Jobs الأخيرة وقائمة مختصرة
+بالمهام المحفوظة. يتيح Show changes التصفية حسب Python أو Go أو JSON أو Markdown أو Web أو Images أو
+All. يحدد التذكير المهام التي لم تُفحص اليوم. يعيد Refresh Summary تحميل هذه المعلومات.
+
+حدد مهمة Job واستخدم Run Selected Job، أو استخدم Check All لتشغيل جميع المهام المحفوظة. ينشئ ZIP All
+أرشيفات ZIP كاملة لجميع المشروعات في وجهات النسخ الاحتياطي المحفوظة لكل منها. يظهر آخر ملف ZIP ونشاط
+إنشاء الأرشيف الجاري أعلى القوائم. حدد الصفوف قبل التصدير إلى HTML أو CSV إذا كنت تريد تصدير الصفوف
+المحددة فقط.
+
+[tab:jobs]
+# المهام
+يبدأ New تعريف مهمة Job جديدة. أدخل اسم المهمة واسم المشروع ومجلده وامتدادات الملفات والقواعد
+الاختيارية لبدايات أسماء الملفات أو استثنائها والمجلدات المتجاهلة. حدد الحد الأقصى لحجم محتويات
+الملفات المخزنة؛ تعني القيمة صفر عدم وجود حد. اختر ما إذا كنت تريد تخزين محتويات الملفات والصور
+المصغرة.
+
+تحدد إعدادات تخزين السجل خادم Mongo وقاعدة البيانات ومجموعة سجل الملفات ومجموعة عمليات التشغيل. يحفظ
+Save / Update التعريف، ويجهز Duplicate نسخة قابلة للتعديل، ويعيد Refresh تحميل Jobs المحفوظة. يفحص
+Run Job المشروع المحدد ويخزن المراجعات المتغيرة ولقطة لحالته. يحذف Delete تعريف المهمة بعد التأكيد،
+لكنه يترك سجل الملفات وعمليات التشغيل الموجودة في التخزين.
+
+[tab:recent]
+# الأحداث الأخيرة
+يعرض Changes المراجعات عبر جميع Jobs. صفِّ حسب Today أو 7 Days أو 30 Days أو All، واختر مهمة معينة
+أو All، وحدد الحد الأقصى للصفوف، ثم اضغط Refresh. انقر نقراً مزدوجاً على أحد التغييرات لفتح سجل
+الملف المقابل في Browser.
+
+يعرض Runs العمليات الأخيرة وحالاتها. استخدم Refresh Runs وحقل Rows للتحكم في السجل المعروض. تتيح
+كلتا طريقتي العرض تصدير الصفوف المحددة أو جميع الصفوف الظاهرة إلى HTML وCSV.
+
+[tab:browser]
+# المستعرض
+اختر مهمة Job واضغط Refresh لتحميل مراجعات ملفاتها المؤرخة. يعرض History تاريخ المراجعة والحالة ونوع
+التغيير واسم الملف ومساره واللغة وإصدار المصدر المعلن والحجم ومدى توفر المحتوى المخزن. يقوم Search
+بتصفية السجل؛ ويبحث Search stored text أيضاً داخل النصوص المخزنة إذا كانت متاحة.
+
+حدد مراجعة لمشاهدة النص المخزن أو الصورة المصغرة. يطلب Restore Selected التأكيد ثم يستعيد مراجعة
+تاريخية موجودة من MongoDB أو من أرشيف ZIP متاح. قبل استبدال ملف العمل، يحاول Forage الاحتفاظ
+بالمراجعة الحالية على القرص إذا لم تكن قابلة للاستعادة بالفعل. يفتح Edit Current الملف الحالي في
+المحرر المحدد في الإعدادات. يشغل Run Current ملفات Python أو Go باستخدام الأوامر المضبوطة أو يفتح
+أنواع الملفات الأخرى بواسطة تطبيق النظام.
+
+[tab:zips]
+# أرشيفات ZIP
+اختر مهمة Job ودليل ZIP. حدد Entire project أو Files in project root أو مجلدات منفردة من المستوى
+الأعلى، ثم اضغط Create ZIP. يمثل ZIP نسخة احتياطية فعلية مستقلة عن سجل الإصدارات في MongoDB. يطلب
+Backup All to ZIP وجهة واحدة وينشئ ملف ZIP كاملاً لكل مهمة محفوظة. يحدث Refresh ZIPs سجل الأرشيفات
+وعرض الأنشطة.
+
+يحفظ Save ZIP / Prune Settings قواعد الاحتفاظ بسجل المهمة. يحمي Keep at least versions وKeep all
+versions for days السجل الحديث، ويتحكم Prune removed paths after days في السجلات القديمة للملفات
+المحذوفة. يزيل الإجراء delete السجلات، بينما يزيل payload المحتوى المخزن مع الإبقاء على البيانات
+الوصفية. يقصر Only prune revisions already protected by a ZIP عملية التنظيف على المراجعات المؤرشفة
+مسبقاً. يتحكم Prune automatically after a successful project scan وPrune after successful ZIP في
+موعد تنفيذ التنظيف. يطبق Prune Now السياسة المحفوظة. يختلف تنظيف السجل عن حذف أرشيفات ZIP وقد يتعذر
+التراجع عنه.
+
+[tab:log]
+# السجل
+يعرض سجل النشاط رسائل الحالة والتشخيص أثناء فحص Forage للمشروعات أو إنشاء ملفات ZIP أو استعادة
+المراجعات أو تنظيف السجل. يمسح Clear السجل المعروض. راجع حالات الفشل هنا قبل الاعتماد على نسخة
+احتياطية أو عملية استعادة.
+
+[tab:guide]
+# الدليل
+يشرح Guide المدمج وظائف Jobs وSummary وRecent وBrowser والاستعادة الآمنة ونسخ ZIP الاحتياطية وتنظيف
+السجل وأنواع الملفات المدعومة والتصدير. استخدمه لفهم العلاقة بين مراجعات MongoDB المؤرخة وأرشيفات
+ZIP المستقلة لكل مشروع.
+
+[tab:config]
+# الإعدادات
+يتحكم Global Configuration في عنوان Mongo URI الافتراضي وقاعدة بيانات فهرس Jobs ومجموعة Jobs
+والمجموعات الافتراضية للملفات وعمليات التشغيل وأوامر Python وGo وحجم خط العارض ومسارات المحررات
+الخارجية. تختلف هذه القيم الافتراضية عن إعدادات المشروع والتخزين الخاصة بكل مهمة.
+
+يحفظ Save Config التغييرات في cpc_forage.json. يعيد Reload قراءة الإعدادات المحفوظة، بينما يفتح Edit
+JSON الملف في محرر النظام المحدد في الإعدادات.
+
+[tab:ui-choices]
+# خيارات الواجهة
+اختر سمة الواجهة وكثافة العرض وأبعاد النافذة. استخدم Current Size عند توفره لتسجيل الحجم الحالي
+للنافذة، ثم Apply أو Save لتطبيق الاختيارات والاحتفاظ بها. تُستخدم الوحدة المشتركة UI Choices إذا
+كانت متاحة؛ وإلا يوفر التطبيق أدوات محلية للتحكم في المظهر.
+
+[tab:gateway]
+# Gateway
+يوفر Gateway المشترك الوصول إلى التطبيقات المسجلة وعناصر المشغل الأخرى عند توفر gateway_controller.
+فتح عنصر في Gateway عملية مستقلة عن تشغيل مهمة Forage Job أو استعادة مراجعة.
+</p></div><div class="langtext" data-lang="ceb" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — unsay gibuhat niini nga aplikasyon
+Ang Forage nagtipig ug kasaysayan nga adunay petsa sa mga file sa mga proyekto sa software ug
+teknikal nga mga proyekto. Ang usa ka Job nagtakda sa folder sa proyekto, mga klase sa file,
+pagtipig sa MongoDB, ug mga lagda sa pagpabilin sa datos. Ang matag scan nagrekord sa mga file nga
+gidugang, giusab, mibalik pagpakita, ug gitangtang; ang wala mausab nga mga file magpabilin sa daan
+nilang mga rebisyon. Ang matag pagpadagan nagrekord usab ug hulagway sa kahimtang sa tibuok proyekto
+aron mailhan nga magkauban ang mga bersiyon sa mga file nga may kalabotan.
+
+Pagsugod sa Jobs aron magtakda ug proyekto, dayon gamita ang Run Job o ang Summary aron susihon ang
+tanang gitipig nga Jobs. Tan-awa ang mga rebisyon sa Browser ug ang bag-ong mga lihok sa Recent. Ang
+ZIPs naghatag ug lahi nga pisikal nga mga backup sa proyekto. Ang pagpahiuli sa rebisyon mousab sa
+file nga gigamit karon, ug ang pagpanglimpyo sa kasaysayan mahimong permanenteng makatanggal sa
+karaang sulod. Paghimo ug lahing mga backup sa dili pa mag-usab o magtangtang ug importante nga
+datos sa proyekto.
+
+[tab:summary]
+# Kinatibuk-ang hulagway
+Ang Summary nagpakita sa Today ug This Week uban sa bag-ong mga kausaban sa file, bag-ong pagpadagan
+sa Jobs, ug mubo nga lista sa gitipig nga Jobs. Ang Show changes makasala sumala sa Python, Go,
+JSON, Markdown, Web, Images, o All. Ang pahinumdom mopakita sa mga Jobs nga wala pa masusi karong
+adlawa. Ang Refresh Summary mokarga pag-usab niining impormasyon.
+
+Pagpili ug Job ug gamita ang Run Selected Job, o gamita ang Check All aron padaganon ang tanang
+gitipig nga Jobs. Ang ZIP All mohimo ug kompleto nga ZIP sa tanang proyekto sa ilang gitakdang
+destinasyon sa backup. Ang kataposang ZIP ug ang kasamtangang kalihokan sa ZIP makita sa ibabaw sa
+mga lista. Pilia daan ang mga laray sa dili pa mag-export ngadto sa HTML o CSV kon ang piniling mga
+laray lamang ang ipagawas.
+
+[tab:jobs]
+# Mga buluhaton
+Ang New magsugod ug bag-ong paghubit sa Job. Isulod ang ngalan sa Job, ngalan sa proyekto, folder sa
+proyekto, mga extension sa file, opsiyonal nga mga lagda sa sinugdanan sa ngalan sa file o paglikay
+niini, ug mga folder nga dili apilon. Itakda ang kinadak-ang gidak-on sa sulod sa file nga tipigan;
+ang zero nagpasabot nga walay limitasyon. Pilia kon tipigan ba ang sulod sa file ug gagmayng
+hulagway sa mga imahe.
+
+Ang mga setting sa kasaysayan mopili sa Mongo server, database, koleksiyon sa kasaysayan sa file, ug
+koleksiyon sa mga pagpadagan. Ang Save / Update motipig sa paghubit; ang Duplicate maghimo ug kopya
+nga mausab; ang Refresh mokarga pag-usab sa gitipig nga Jobs. Ang Run Job mosusi sa piniling
+proyekto ug motipig sa nausab nga mga rebisyon ug usa ka snapshot. Ang Delete motangtang sa paghubit
+sa Job human sa kumpirmasyon, apan magpabilin sa tipiganan ang daang kasaysayan sa mga file ug
+pagpadagan.
+
+[tab:recent]
+# Bag-ong nahitabo
+Ang Changes naglista sa mga rebisyon gikan sa tanang Jobs. Salaa pinaagi sa Today, 7 Days, 30 Days o
+All, pagpili ug Job o All, itakda ang limitasyon sa mga laray, ug pindota ang Refresh. Doble nga
+i-klik ang usa ka kausaban aron maablihan ang katugbang nga kasaysayan sa file sa Browser.
+
+Ang Runs nagpakita sa bag-ong mga operasyon ug sa ilang kahimtang. Gamita ang Refresh Runs ug ang
+Rows aron makontrol ang gidaghanon sa kasaysayan nga gipakita. Ang duha ka pagtan-aw makapag-export
+sa HTML ug CSV sa piniling mga laray o sa tanang makita nga laray.
+
+[tab:browser]
+# Browser
+Pagpili ug Job ug pindota ang Refresh aron ikarga ang iyang mga rebisyon sa file nga adunay petsa.
+Ang History naglista sa petsa sa rebisyon, kahimtang, matang sa kausaban, ngalan sa file, agianan,
+pinulongan, gideklarang bersiyon sa source, gidak-on, ug kon anaa ba ang gitipig nga sulod. Ang
+Search mosala sa kasaysayan; ang Search stored text mangita usab sulod sa gitipig nga teksto kon
+anaa.
+
+Pagpili ug rebisyon aron makita ang gitipig nga teksto o gamayng hulagway sa imahe. Ang Restore
+Selected mangayo ug kumpirmasyon ug mopahiuli sa anaa nga karaang rebisyon gikan sa MongoDB o sa
+magamit nga ZIP archive. Sa dili pa pulihan ang file nga gigamit karon, ang Forage mosulay sa
+pagpreserbar sa kasamtangang rebisyon sa disk kon dili pa kini mahimong makuha pag-usab. Ang Edit
+Current moabli sa kasamtangang file sa gipiling editor. Ang Run Current mopadagan sa Python o Go nga
+mga file pinaagi sa gitakdang mga command, o moabli sa ubang mga klase sa file gamit ang aplikasyon
+sa sistema.
+
+[tab:zips]
+# Mga ZIP nga arkibo
+Pagpili ug Job ug ZIP nga direktoryo. Pilia ang Entire project, Files in project root, o tagsa-tagsa
+ka folder sa pinakataas nga lebel, dayon ang Create ZIP. Ang ZIP usa ka pisikal nga backup nga lahi
+sa kasaysayan sa mga bersiyon sa MongoDB. Ang Backup All to ZIP mangayo ug usa ka destinasyon ug
+mohimo ug kompleto nga ZIP alang sa matag gitipig nga Job. Ang Refresh ZIPs mag-update sa kasaysayan
+sa mga archive ug sa gipakitang kalihokan.
+
+Ang Save ZIP / Prune Settings motipig sa mga lagda sa pagpabilin sa kasaysayan alang sa Job. Ang
+Keep at least versions ug Keep all versions for days manalipod sa bag-ong kasaysayan; ang Prune
+removed paths after days mokontrol sa karaang mga rekord sa mga file nga natangtang. Ang delete nga
+aksiyon motangtang sa rekord, samtang ang payload motangtang sa gitipig nga sulod apan magpabilin
+ang metadata. Ang Only prune revisions already protected by a ZIP molimita sa paglimpyo ngadto sa
+mga rebisyon nga na-archive na. Ang Prune automatically after a successful project scan ug Prune
+after successful ZIP motakda kon kanus-a himoon ang paglimpyo. Ang Prune Now mogamit sa gitipig nga
+polisiya. Ang paglimpyo sa kasaysayan dili pareho sa pagtangtang sa ZIP archives ug mahimong dili na
+mabalik.
+
+[tab:log]
+# Log
+Ang log sa kalihokan nagpakita sa mga mensahe sa kahimtang ug pag-ila sa sayop samtang gisusi sa
+Forage ang mga proyekto, nagbuhat ug ZIP, nagpahiuli sa mga rebisyon, o naglimpyo sa kasaysayan. Ang
+Clear mohawan sa gipakitang log. Tan-awa dinhi ang mga kapakyasan sa dili pa mosalig sa usa ka
+backup o pagpahiuli.
+
+[tab:guide]
+# Giya
+Ang sulod nga Guide nagpasabot sa Jobs, Summary, Recent, Browser, luwas nga pagpahiuli, ZIP backups,
+paglimpyo sa kasaysayan, suportadong mga klase sa file, ug export. Gamita kini aron masabtan ang
+kalabotan sa mga rebisyon sa MongoDB nga adunay petsa ug sa lahing mga ZIP sa proyekto.
+
+[tab:config]
+# Konpigurasyon
+Ang Global Configuration mokontrol sa default nga Mongo URI, database sa katalogo sa Jobs,
+koleksiyon sa Jobs, default nga mga koleksiyon sa file ug pagpadagan, mga command sa Python ug Go,
+gidak-on sa letra sa viewer, ug mga agianan sa gawasnong mga editor. Kini nga mga default lahi sa
+mga setting sa proyekto ug tipiganan sa matag Job.
+
+Ang Save Config motipig sa mga kausaban sa cpc_forage.json. Ang Reload mobasa pag-usab sa gitipig
+nga mga setting, ug ang Edit JSON moabli sa maong file sa editor sa sistema nga gitakda.
+
+[tab:ui-choices]
+# Mga kapilian sa hitsura
+Pilia ang tema sa interface, kadensidad sa display, ug mga sukod sa bintana. Gamita ang Current Size
+kon anaa aron makuha ang kasamtangang sukod sa bintana, dayon ang Apply o Save aron gamiton ug
+tipigan ang gipili. Ang gipaambit nga UI Choices nga module gamiton kon magamit; kon wala, ang
+aplikasyon maghatag ug lokal nga mga kontrol sa hitsura.
+
+[tab:gateway]
+# Gateway
+Ang gipaambit nga Gateway nagtugot sa pag-abli sa mga rehistradong aplikasyon ug ubang mga item sa
+launcher kon magamit ang gateway_controller. Ang pag-abli sa usa ka item sa Gateway lahi sa
+pagpadagan sa Forage Job o pagpahiuli sa rebisyon.
+</p></div><div class="langtext" data-lang="de" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — Funktion dieser Anwendung
+Forage führt einen datierten Verlauf der Dateien aus Software- und Technikprojekten. Ein Job legt
+den Projektordner, die Dateitypen, die Speicherung in MongoDB und die Aufbewahrungsregeln fest.
+Jeder Scan erfasst hinzugefügte, geänderte, erneut aufgetauchte und entfernte Dateien; unveränderte
+Dateien behalten ihre bisherigen Revisionen. Jeder Lauf speichert außerdem einen
+Projektschnappschuss, damit Versionen zusammengehöriger Dateien gemeinsam ermittelt werden können.
+
+Definieren Sie zuerst unter Jobs ein Projekt und verwenden Sie anschließend Run Job oder Summary, um
+alle gespeicherten Jobs zu prüfen. Unter Browser finden Sie Revisionen, unter Recent die letzten
+Aktivitäten. ZIPs erstellt separate physische Projektsicherungen. Das Wiederherstellen einer
+Revision verändert die Arbeitsdatei; das Bereinigen kann historische Inhalte dauerhaft löschen.
+Erstellen Sie unabhängige Sicherungen, bevor Sie wichtige Projektdaten ändern oder entfernen.
+
+[tab:summary]
+# Übersicht
+Summary zeigt Today und This Week mit den letzten Dateiänderungen, Job-Ausführungen und einer
+kompakten Liste der gespeicherten Jobs. Show changes filtert nach Python, Go, JSON, Markdown, Web,
+Images oder All. Eine Erinnerung kennzeichnet Jobs, die heute noch nicht geprüft wurden. Refresh
+Summary lädt die Angaben neu.
+
+Wählen Sie einen Job aus und starten Sie Run Selected Job oder verwenden Sie Check All für alle
+gespeicherten Jobs. ZIP All erstellt vollständige ZIP-Sicherungen aller Projekte an ihren
+gespeicherten Sicherungsorten. Die letzte ZIP-Datei und die aktuellen ZIP-Aktivitäten werden
+oberhalb der Listen angezeigt. Markieren Sie vor dem HTML- oder CSV-Export die Zeilen, wenn nur
+diese exportiert werden sollen.
+
+[tab:jobs]
+# Aufträge
+New beginnt die Definition eines Jobs. Geben Sie Jobname, Projektname, Projektordner, Dateiendungen,
+optionale Regeln für Dateinamenanfänge oder Ausschlüsse sowie ignorierte Ordner ein. Legen Sie die
+maximale Größe gespeicherter Dateiinhalte fest; null bedeutet unbegrenzt. Bestimmen Sie, ob
+Dateiinhalte und Bildminiaturen gespeichert werden sollen.
+
+In den Verlaufseinstellungen wählen Sie Mongo-Server, Datenbank, Dateiverlaufssammlung und
+Ausführungssammlung. Save / Update speichert die Definition; Duplicate erstellt eine bearbeitbare
+Kopie; Refresh lädt gespeicherte Jobs neu. Run Job prüft das ausgewählte Projekt und speichert
+geänderte Revisionen sowie einen Schnappschuss. Delete entfernt nach Bestätigung die Jobdefinition,
+lässt aber den bisherigen Datei- und Ausführungsverlauf im Speicher bestehen.
+
+[tab:recent]
+# Zuletzt
+Changes listet Revisionen aller Jobs auf. Filtern Sie nach Today, 7 Days, 30 Days oder All, wählen
+Sie einen Job oder All, legen Sie die Zeilenbegrenzung fest und klicken Sie Refresh. Ein Doppelklick
+auf eine Änderung öffnet den entsprechenden Dateiverlauf im Browser.
+
+Runs zeigt die letzten Vorgänge und ihren Status. Mit Refresh Runs und dem Feld Rows steuern Sie die
+angezeigte Historie. Beide Ansichten ermöglichen den HTML- und CSV-Export ausgewählter oder aller
+sichtbaren Zeilen.
+
+[tab:browser]
+# Browser
+Wählen Sie einen Job und klicken Sie Refresh, um seine datierten Dateirevisionen zu laden. History
+zeigt Revisionsdatum, Status, Änderungstyp, Dateiname, Pfad, Sprache, deklarierte Quellversion,
+Größe und Verfügbarkeit der Nutzdaten. Search filtert den Verlauf; Search stored text durchsucht bei
+Verfügbarkeit auch gespeicherte Textinhalte.
+
+Wählen Sie eine Revision, um ihren gespeicherten Text oder ein Vorschaubild zu sehen. Restore
+Selected fordert eine Bestätigung an und stellt eine vorhandene frühere Revision aus MongoDB oder
+einem verfügbaren ZIP-Archiv wieder her. Vor dem Überschreiben der Arbeitsdatei versucht Forage, den
+aktuellen Stand auf der Festplatte zu sichern, sofern er nicht bereits wiederherstellbar ist. Edit
+Current öffnet die aktuelle Datei im konfigurierten Editor. Run Current führt Python- oder
+Go-Dateien mit den eingestellten Befehlen aus oder öffnet andere Dateitypen mit der zugeordneten
+Systemanwendung.
+
+[tab:zips]
+# ZIP-Archive
+Wählen Sie einen Job und einen ZIP-Ordner. Markieren Sie Entire project, Files in project root oder
+einzelne Ordner der obersten Ebene und anschließend Create ZIP. Das ZIP ist eine physische Sicherung
+unabhängig vom MongoDB-Versionsverlauf. Backup All to ZIP fragt nach einem Ziel und erstellt für
+jeden gespeicherten Job ein vollständiges ZIP. Refresh ZIPs aktualisiert die Archivhistorie und
+Aktivitätsanzeige.
+
+Save ZIP / Prune Settings speichert die Aufbewahrungsregeln des Jobs. Keep at least versions und
+Keep all versions for days schützen den jüngeren Verlauf; Prune removed paths after days regelt alte
+Einträge entfernter Dateien. Die Aktion delete löscht Datensätze, während payload nur gespeicherte
+Inhalte entfernt und Metadaten behält. Only prune revisions already protected by a ZIP beschränkt
+das Bereinigen auf archivierte Revisionen. Prune automatically after a successful project scan und
+Prune after successful ZIP bestimmen, wann bereinigt wird. Prune Now wendet die gespeicherte Regel
+an. Eine Verlaufsbereinigung ist nicht dasselbe wie das Löschen von ZIP-Archiven und kann
+unumkehrbar sein.
+
+[tab:log]
+# Protokoll
+Das Aktivitätsprotokoll zeigt Status- und Diagnosemeldungen, während Forage Projekte prüft,
+ZIP-Dateien erstellt, Revisionen wiederherstellt oder den Verlauf bereinigt. Clear leert die
+angezeigten Einträge. Prüfen Sie hier Fehler, bevor Sie sich auf eine Sicherung oder
+Wiederherstellung verlassen.
+
+[tab:guide]
+# Anleitung
+Die integrierte Guide-Seite erklärt Jobs, Summary, Recent, Browser, sichere Wiederherstellung,
+ZIP-Sicherungen, Verlaufsbereinigung, unterstützte Dateitypen und Exporte. Sie erläutert den
+Zusammenhang zwischen datierten MongoDB-Revisionen und separaten Projekt-ZIP-Dateien.
+
+[tab:config]
+# Konfiguration
+Global Configuration steuert die standardmäßige Mongo-URI, die Jobkatalog-Datenbank, die
+Jobs-Sammlung, die voreingestellten Datei- und Ausführungssammlungen, Python- und Go-Befehle,
+Schriftgröße der Anzeige und Pfade zu externen Editoren. Diese Vorgaben gelten unabhängig von den
+Projekt- und Speichereinstellungen einzelner Jobs.
+
+Save Config schreibt Änderungen in cpc_forage.json. Reload liest die gespeicherten Einstellungen
+erneut ein und Edit JSON öffnet die Datei im konfigurierten Systemeditor.
+
+[tab:ui-choices]
+# Oberflächeneinstellungen
+Wählen Sie Oberflächendesign, Darstellungsdichte und Fensterabmessungen. Verwenden Sie
+gegebenenfalls Current Size, um die aktuelle Fenstergröße zu übernehmen, und danach Apply oder Save,
+um die Auswahl anzuwenden und zu speichern. Ist das gemeinsame Modul UI Choices vorhanden, wird es
+verwendet; andernfalls stehen lokale Darstellungseinstellungen bereit.
+
+[tab:gateway]
+# Gateway
+Das gemeinsame Gateway ermöglicht Zugriff auf registrierte Anwendungen und weitere Starteinträge,
+wenn gateway_controller verfügbar ist. Das Öffnen eines Gateway-Eintrags ist unabhängig vom
+Ausführen eines Forage-Jobs oder dem Wiederherstellen einer Revision.
+</p></div><div class="langtext" data-lang="es" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — qué hace esta aplicación
+Forage conserva un historial fechado de los archivos de proyectos de software y técnicos. Un Job
+define la carpeta del proyecto, los tipos de archivo, el almacenamiento en MongoDB y las reglas de
+conservación. Cada análisis registra archivos añadidos, modificados, reaparecidos y eliminados; los
+archivos sin cambios conservan sus revisiones existentes. Cada ejecución también registra una
+instantánea del proyecto para identificar conjuntamente las versiones de los archivos relacionados.
+
+Empiece en Jobs para definir un proyecto; después utilice Run Job o Summary para revisar todos los
+Jobs guardados. Consulte las revisiones en Browser y la actividad reciente en Recent. ZIPs permite
+crear copias físicas independientes de los proyectos. Restaurar una revisión modifica el archivo de
+trabajo y la depuración puede eliminar definitivamente contenido histórico. Guarde copias de
+seguridad independientes antes de modificar o borrar datos importantes.
+
+[tab:summary]
+# Resumen
+Summary muestra Today y This Week, con cambios recientes de archivos, ejecuciones recientes de Jobs
+y una lista compacta de los Jobs guardados. Show changes filtra por Python, Go, JSON, Markdown, Web,
+Images o All. Un aviso identifica los Jobs que no se han comprobado hoy. Refresh Summary vuelve a
+cargar esta información.
+
+Seleccione un Job y utilice Run Selected Job, o Check All para ejecutar todos los Jobs guardados.
+ZIP All crea archivos ZIP completos de todos los proyectos en los destinos de copia de seguridad
+guardados. El último ZIP y la actividad actual de creación aparecen sobre las listas. Seleccione las
+filas antes de exportar a HTML o CSV si desea exportar solamente esas filas.
+
+[tab:jobs]
+# Trabajos
+New inicia la definición de un Job. Introduzca el nombre del Job, el nombre y la carpeta del
+proyecto, las extensiones de archivo, las reglas opcionales de inicio de nombre o exclusión y las
+carpetas ignoradas. Establezca el tamaño máximo del contenido almacenado; cero significa sin límite.
+Elija si desea guardar el contenido de los archivos y las miniaturas de imágenes.
+
+La configuración del historial selecciona el servidor Mongo, la base de datos, la colección de
+historial de archivos y la colección de ejecuciones. Save / Update guarda la definición; Duplicate
+prepara una copia editable; Refresh recarga los Jobs guardados. Run Job examina el proyecto
+seleccionado y guarda las revisiones modificadas y una instantánea. Delete elimina la definición del
+Job tras confirmar, pero conserva en el almacenamiento el historial de archivos y ejecuciones.
+
+[tab:recent]
+# Recientes
+Changes enumera las revisiones de todos los Jobs. Filtre por Today, 7 Days, 30 Days o All, elija un
+Job o All, establezca el límite de filas y pulse Refresh. Haga doble clic en un cambio para abrir su
+historial de archivos en Browser.
+
+Runs muestra las operaciones recientes y su estado. Utilice Refresh Runs y el campo Rows para
+controlar el historial mostrado. Ambas vistas permiten exportar a HTML y CSV las filas seleccionadas
+o todas las visibles.
+
+[tab:browser]
+# Explorador
+Elija un Job y pulse Refresh para cargar sus revisiones fechadas. History muestra la fecha de
+revisión, el estado, el tipo de cambio, el nombre del archivo, la ruta, el lenguaje, la versión de
+origen declarada, el tamaño y la disponibilidad del contenido. Search filtra el historial; Search
+stored text también examina el texto almacenado cuando está disponible.
+
+Seleccione una revisión para ver su texto guardado o su miniatura. Restore Selected solicita
+confirmación y restaura una revisión histórica disponible desde MongoDB o desde un archivo ZIP.
+Antes de sobrescribir el archivo de trabajo, Forage intenta conservar la revisión actual del disco
+si todavía no se puede recuperar. Edit Current abre el archivo actual del disco en el editor
+configurado. Run Current ejecuta archivos Python o Go mediante los comandos configurados o abre
+otros tipos de archivo con la aplicación del sistema.
+
+[tab:zips]
+# Archivos ZIP
+Elija un Job y una carpeta ZIP. Seleccione Entire project, Files in project root o carpetas
+individuales del nivel superior y después Create ZIP. El ZIP es una copia física separada del
+historial de versiones en MongoDB. Backup All to ZIP solicita un único destino y crea un ZIP
+completo de cada Job guardado. Refresh ZIPs actualiza el historial y la actividad de los archivos.
+
+Save ZIP / Prune Settings guarda las reglas de conservación del Job. Keep at least versions y Keep
+all versions for days protegen el historial reciente; Prune removed paths after days controla los
+registros antiguos de archivos eliminados. La acción delete borra registros antiguos; payload
+elimina el contenido almacenado, pero conserva los metadatos. Only prune revisions already protected
+by a ZIP limita la depuración a las revisiones archivadas. Prune automatically after a successful
+project scan y Prune after successful ZIP determinan cuándo se realiza la depuración. Prune Now
+aplica la política guardada. Depurar el historial no es lo mismo que borrar archivos ZIP y puede ser
+irreversible.
+
+[tab:log]
+# Registro
+El registro de actividad muestra mensajes de estado y diagnóstico mientras Forage comprueba
+proyectos, crea archivos ZIP, restaura revisiones o depura el historial. Clear vacía el registro
+visible. Revise los errores aquí antes de confiar en una copia de seguridad o restauración.
+
+[tab:guide]
+# Guía
+La Guide incorporada explica Jobs, Summary, Recent, Browser, la restauración segura, las copias ZIP,
+la depuración, los tipos de archivo admitidos y la exportación. Úsela para comprender la relación
+entre las revisiones fechadas de MongoDB y los archivos ZIP independientes de los proyectos.
+
+[tab:config]
+# Configuración
+Global Configuration controla la URI de Mongo predeterminada, la base de datos del catálogo de Jobs,
+la colección Jobs, las colecciones predeterminadas de archivos y ejecuciones, los comandos Python y
+Go, el tamaño de fuente del visor y las rutas de los editores externos. Estos valores
+predeterminados son distintos de las opciones de proyecto y almacenamiento de cada Job.
+
+Save Config guarda los cambios en cpc_forage.json. Reload vuelve a leer las opciones guardadas y
+Edit JSON abre ese archivo con el editor del sistema configurado.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Elija el tema de la interfaz, la densidad y las dimensiones de la ventana. Utilice Current Size,
+cuando esté disponible, para captar el tamaño de la ventana y después Apply o Save para aplicar y
+conservar la selección. Si está disponible, se utiliza el módulo compartido UI Choices; en caso
+contrario, la aplicación ofrece controles locales de apariencia.
+
+[tab:gateway]
+# Gateway
+El Gateway compartido permite acceder a las aplicaciones registradas y a otros elementos del
+lanzador cuando gateway_controller está disponible. Abrir un elemento de Gateway es independiente de
+ejecutar un Job de Forage o restaurar una revisión.
+</p></div><div class="langtext" data-lang="es-mx" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — qué hace esta aplicación
+Forage conserva un historial fechado de los archivos de proyectos de software y técnicos. Un Job
+define la carpeta del proyecto, los tipos de archivo, el almacenamiento en MongoDB y las reglas de
+conservación. Cada análisis registra archivos añadidos, modificados, reaparecidos y eliminados; los
+archivos sin cambios conservan sus revisiones existentes. Cada ejecución también registra una
+instantánea del proyecto para identificar conjuntamente las versiones de los archivos relacionados.
+
+Comience en Jobs para definir un proyecto; después utilice Run Job o Summary para revisar todos los
+Jobs guardados. Consulte las revisiones en Browser y la actividad reciente en Recent. ZIPs permite
+crear copias físicas independientes de los proyectos. Restaurar una revisión modifica el archivo de
+trabajo y la limpieza del historial puede eliminar definitivamente contenido histórico. Conserve
+respaldos independientes antes de modificar o borrar datos importantes.
+
+[tab:summary]
+# Resumen
+Summary muestra Today y This Week, con cambios recientes de archivos, ejecuciones recientes de Jobs
+y una lista compacta de los Jobs guardados. Show changes filtra por Python, Go, JSON, Markdown, Web,
+Images o All. Un aviso identifica los Jobs que no se han comprobado hoy. Refresh Summary vuelve a
+cargar esta información.
+
+Seleccione un Job y utilice Run Selected Job, o Check All para ejecutar todos los Jobs guardados.
+ZIP All crea archivos ZIP completos de todos los proyectos en los destinos de copia de seguridad
+guardados. El último ZIP y la actividad actual de creación aparecen sobre las listas. Seleccione las
+filas antes de exportar a HTML o CSV si desea exportar solamente esas filas.
+
+[tab:jobs]
+# Trabajos
+New inicia la definición de un Job. Introduzca el nombre del Job, el nombre y la carpeta del
+proyecto, las extensiones de archivo, las reglas opcionales de inicio de nombre o exclusión y las
+carpetas ignoradas. Establezca el tamaño máximo del contenido almacenado; cero significa sin límite.
+Elija si desea guardar el contenido de los archivos y las miniaturas de imágenes.
+
+La configuración del historial selecciona el servidor Mongo, la base de datos, la colección de
+historial de archivos y la colección de ejecuciones. Save / Update guarda la definición; Duplicate
+prepara una copia editable; Refresh recarga los Jobs guardados. Run Job examina el proyecto
+seleccionado y guarda las revisiones modificadas y una instantánea. Delete elimina la definición del
+Job tras confirmar, pero conserva en el almacenamiento el historial de archivos y ejecuciones.
+
+[tab:recent]
+# Recientes
+Changes enumera las revisiones de todos los Jobs. Filtre por Today, 7 Days, 30 Days o All, elija un
+Job o All, establezca el límite de filas y haga clic en Refresh. Dé doble clic en un cambio para
+abrir su historial de archivos en Browser.
+
+Runs muestra las operaciones recientes y su estado. Utilice Refresh Runs y el campo Rows para
+controlar el historial mostrado. Ambas vistas permiten exportar a HTML y CSV las filas seleccionadas
+o todas las visibles.
+
+[tab:browser]
+# Explorador
+Elija un Job y haga clic en Refresh para cargar sus revisiones fechadas. History muestra la fecha de
+revisión, el estado, el tipo de cambio, el nombre del archivo, la ruta, el lenguaje, la versión de
+origen declarada, el tamaño y la disponibilidad del contenido. Search filtra el historial; Search
+stored text también examina el texto almacenado cuando está disponible.
+
+Seleccione una revisión para ver su texto guardado o su miniatura. Restore Selected solicita
+confirmación y restaura una revisión histórica disponible desde MongoDB o desde un archivo ZIP.
+Antes de sobrescribir el archivo de trabajo, Forage intenta conservar la revisión actual del disco
+si todavía no se puede recuperar. Edit Current abre el archivo actual del disco en el editor
+configurado. Run Current ejecuta archivos Python o Go mediante los comandos configurados o abre
+otros tipos de archivo con la aplicación del sistema.
+
+[tab:zips]
+# Archivos ZIP
+Elija un Job y una carpeta ZIP. Seleccione Entire project, Files in project root o carpetas
+individuales del nivel superior y después Create ZIP. El ZIP es una copia física separada del
+historial de versiones en MongoDB. Backup All to ZIP solicita un único destino y crea un ZIP
+completo de cada Job guardado. Refresh ZIPs actualiza el historial y la actividad de los archivos.
+
+Save ZIP / Prune Settings guarda las reglas de conservación del Job. Keep at least versions y Keep
+all versions for days protegen el historial reciente; Prune removed paths after days controla los
+registros antiguos de archivos eliminados. La acción delete borra registros antiguos; payload
+elimina el contenido almacenado, pero conserva los metadatos. Only prune revisions already protected
+by a ZIP limita la limpieza del historial a las revisiones archivadas. Prune automatically after a
+successful project scan y Prune after successful ZIP determinan cuándo se realiza la limpieza del
+historial. Prune Now aplica la política guardada. Limpiar el historial no es lo mismo que borrar
+archivos ZIP y puede ser irreversible.
+
+[tab:log]
+# Registro
+El registro de actividad muestra mensajes de estado y diagnóstico mientras Forage comprueba
+proyectos, crea archivos ZIP, restaura revisiones o depura el historial. Clear vacía el registro
+visible. Revise los errores aquí antes de confiar en una copia de seguridad o restauración.
+
+[tab:guide]
+# Guía
+La Guide incorporada explica Jobs, Summary, Recent, Browser, la restauración segura, las copias ZIP,
+la limpieza del historial, los tipos de archivo admitidos y la exportación. Úsela para comprender la
+relación entre las revisiones fechadas de MongoDB y los archivos ZIP separados de los proyectos.
+
+[tab:config]
+# Configuración
+Global Configuration controla la URI de Mongo predeterminada, la base de datos del catálogo de Jobs,
+la colección Jobs, las colecciones predeterminadas de archivos y ejecuciones, los comandos Python y
+Go, el tamaño de fuente del visualizador y las rutas de los editores externos. Estos valores
+predeterminados son distintos de las opciones de proyecto y almacenamiento de cada Job.
+
+Save Config guarda los cambios en cpc_forage.json. Reload vuelve a leer las opciones guardadas y
+Edit JSON abre ese archivo con el editor del sistema configurado.
+
+[tab:ui-choices]
+# Opciones de interfaz
+Elija el tema de la interfaz, la densidad y las dimensiones de la ventana. Utilice Current Size,
+cuando esté disponible, para captar el tamaño de la ventana y después Apply o Save para aplicar y
+conservar la selección. Si está disponible, se utiliza el módulo compartido UI Choices; en caso
+contrario, la aplicación ofrece controles locales de apariencia.
+
+[tab:gateway]
+# Gateway
+El Gateway compartido permite acceder a las aplicaciones registradas y a otros elementos del
+lanzador cuando gateway_controller está disponible. Abrir un elemento de Gateway es independiente de
+ejecutar un Job de Forage o restaurar una revisión.
+</p></div><div class="langtext" data-lang="fr" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — fonctionnement de cette application
+Forage conserve un historique daté des fichiers de projets logiciels et techniques. Une tâche Job
+définit le dossier du projet, les types de fichiers, le stockage MongoDB et les règles de
+conservation. Chaque analyse enregistre les fichiers ajoutés, modifiés, réapparus ou supprimés ; les
+fichiers inchangés conservent leurs révisions existantes. Chaque exécution enregistre également un
+instantané du projet, afin de retrouver ensemble les versions des fichiers associés.
+
+Commencez dans Jobs pour définir un projet, puis utilisez Run Job ou Summary pour vérifier toutes
+les tâches enregistrées. Consultez les révisions dans Browser et les activités récentes dans Recent.
+ZIPs fournit des sauvegardes physiques distinctes. La restauration d’une révision modifie le fichier
+de travail ; la purge peut supprimer définitivement des données historiques. Conservez des
+sauvegardes indépendantes avant toute modification ou suppression importante.
+
+[tab:summary]
+# Résumé
+Summary affiche Today et This Week avec les modifications récentes de fichiers, les dernières
+exécutions de Jobs et une liste condensée des tâches enregistrées. Show changes filtre par Python,
+Go, JSON, Markdown, Web, Images ou All. Un rappel signale les tâches non vérifiées aujourd’hui.
+Refresh Summary recharge ces informations.
+
+Sélectionnez une tâche et utilisez Run Selected Job, ou Check All pour exécuter toutes les tâches
+enregistrées. ZIP All crée des archives ZIP complètes pour tous les projets dans leurs destinations
+de sauvegarde mémorisées. La dernière archive ZIP et les opérations ZIP en cours apparaissent
+au-dessus des listes. Sélectionnez des lignes avant l’exportation HTML ou CSV pour n’exporter que
+celles-ci.
+
+[tab:jobs]
+# Tâches
+New commence la définition d’une tâche Job. Saisissez le nom de la tâche, le nom du projet, son
+dossier, les extensions, les règles facultatives de préfixe ou d’exclusion des noms de fichiers et
+les dossiers ignorés. Fixez la taille maximale des contenus enregistrés ; zéro signifie illimitée.
+Choisissez si le contenu des fichiers et les miniatures d’images doivent être conservés.
+
+Les paramètres de l’historique déterminent le serveur Mongo, la base de données, la collection
+d’historique des fichiers et celle des exécutions. Save / Update enregistre la définition ;
+Duplicate prépare une copie modifiable ; Refresh recharge les tâches. Run Job vérifie le projet
+choisi et conserve les révisions modifiées et un instantané. Delete supprime la définition après
+confirmation, sans effacer l’historique existant des fichiers et des exécutions.
+
+[tab:recent]
+# Activité récente
+Changes énumère les révisions de toutes les tâches. Filtrez par Today, 7 Days, 30 Days ou All,
+sélectionnez une tâche ou All, définissez le nombre maximal de lignes et utilisez Refresh.
+Double-cliquez sur une modification pour ouvrir l’historique correspondant dans Browser.
+
+Runs présente les opérations récentes et leur état. Utilisez Refresh Runs et le champ Rows pour
+contrôler l’historique affiché. Les deux vues permettent l’exportation HTML et CSV des lignes
+sélectionnées ou de toutes les lignes visibles.
+
+[tab:browser]
+# Explorateur
+Choisissez une tâche et utilisez Refresh pour charger ses révisions datées. History affiche la date,
+l’état, le type de modification, le nom et le chemin du fichier, le langage, la version source
+déclarée, la taille et la disponibilité du contenu. Search filtre l’historique ; Search stored text
+recherche également dans le texte enregistré lorsqu’il existe.
+
+Sélectionnez une révision pour afficher son texte ou sa miniature. Restore Selected demande
+confirmation avant de restaurer une révision historique disponible depuis MongoDB ou une archive
+ZIP. Avant d’écraser le fichier de travail, Forage tente de préserver sa révision actuelle sur
+disque si elle n’est pas déjà récupérable. Edit Current ouvre le fichier courant dans l’éditeur
+configuré. Run Current exécute les fichiers Python ou Go à l’aide des commandes définies, ou ouvre
+les autres types de fichiers dans leur application système.
+
+[tab:zips]
+# Archives ZIP
+Choisissez une tâche et un dossier ZIP. Sélectionnez Entire project, Files in project root ou des
+dossiers de premier niveau, puis Create ZIP. L’archive ZIP est une sauvegarde physique distincte de
+l’historique MongoDB. Backup All to ZIP demande une destination unique et crée une archive complète
+pour chaque tâche enregistrée. Refresh ZIPs actualise l’historique des archives et leur activité.
+
+Save ZIP / Prune Settings conserve les règles de rétention de la tâche. Keep at least versions et
+Keep all versions for days protègent l’historique récent ; Prune removed paths after days gère les
+anciennes entrées des fichiers supprimés. L’action delete efface les enregistrements anciens, tandis
+que payload supprime leur contenu en conservant les métadonnées. Only prune revisions already
+protected by a ZIP limite la purge aux révisions archivées. Prune automatically after a successful
+project scan et Prune after successful ZIP définissent le moment de la purge. Prune Now applique la
+politique enregistrée. Purger l’historique ne revient pas à supprimer les archives ZIP et peut être
+irréversible.
+
+[tab:log]
+# Journal
+Le journal d’activité affiche des messages d’état et de diagnostic pendant la vérification des
+projets, la création des ZIP, la restauration et la purge de l’historique. Clear vide le journal
+affiché. Examinez les erreurs ici avant de vous fier à une sauvegarde ou à une restauration.
+
+[tab:guide]
+# Guide
+Le Guide intégré présente Jobs, Summary, Recent, Browser, la restauration sûre, les sauvegardes ZIP,
+la purge, les types de fichiers acceptés et les exportations. Il explique les relations entre les
+révisions MongoDB datées et les archives ZIP de projet distinctes.
+
+[tab:config]
+# Configuration
+Global Configuration définit l’URI Mongo par défaut, la base du catalogue de tâches, la collection
+Jobs, les collections de fichiers et d’exécutions par défaut, les commandes Python et Go, la taille
+du texte et les chemins des éditeurs externes. Ces valeurs par défaut sont distinctes des réglages
+de projet et de stockage de chaque tâche.
+
+Save Config enregistre les changements dans cpc_forage.json. Reload relit les paramètres enregistrés
+et Edit JSON ouvre ce fichier dans l’éditeur système configuré.
+
+[tab:ui-choices]
+# Choix d’interface
+Choisissez le thème, la densité de l’interface et les dimensions de la fenêtre. Utilisez Current
+Size, si disponible, pour relever la taille de la fenêtre, puis Apply ou Save pour appliquer et
+mémoriser les choix. Le module partagé UI Choices est utilisé s’il est disponible ; sinon, des
+commandes locales d’apparence sont proposées.
+
+[tab:gateway]
+# Gateway
+Le Gateway partagé donne accès aux applications enregistrées et aux autres éléments du lanceur
+lorsque gateway_controller est disponible. L’ouverture d’un élément Gateway est indépendante de
+l’exécution d’une tâche Forage ou de la restauration d’une révision.
+</p></div><div class="langtext" data-lang="id" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — fungsi aplikasi ini
+Forage menyimpan riwayat file bertanggal untuk proyek perangkat lunak dan proyek teknis. Sebuah Job
+menentukan folder proyek, jenis file, penyimpanan MongoDB, dan aturan retensi. Setiap pemindaian
+mencatat file yang ditambahkan, diubah, muncul kembali, atau dihapus; file yang tidak berubah tetap
+menggunakan revisi sebelumnya. Setiap proses juga menyimpan cuplikan keadaan proyek agar versi file
+yang saling terkait dapat diidentifikasi bersama.
+
+Mulailah di Jobs untuk menentukan proyek, lalu gunakan Run Job atau Summary untuk memeriksa semua
+Jobs yang tersimpan. Tinjau revisi di Browser dan aktivitas terbaru di Recent. ZIPs menyediakan
+cadangan fisik proyek yang terpisah. Memulihkan revisi mengubah file kerja, sedangkan pembersihan
+riwayat dapat menghapus isi lama secara permanen. Simpan cadangan independen sebelum mengubah atau
+menghapus data proyek yang penting.
+
+[tab:summary]
+# Ringkasan
+Summary menampilkan Today dan This Week, termasuk perubahan file terbaru, proses Jobs terbaru, dan
+daftar ringkas Jobs yang tersimpan. Show changes menyaring berdasarkan Python, Go, JSON, Markdown,
+Web, Images, atau All. Pengingat menunjukkan Jobs yang belum diperiksa hari ini. Refresh Summary
+memuat ulang informasi tersebut.
+
+Pilih Job dan gunakan Run Selected Job, atau gunakan Check All untuk menjalankan semua Jobs yang
+tersimpan. ZIP All membuat arsip ZIP lengkap untuk semua proyek pada lokasi cadangan masing-masing
+yang tersimpan. ZIP terakhir dan aktivitas ZIP yang sedang berlangsung ditampilkan di atas daftar.
+Pilih baris sebelum mengekspor ke HTML atau CSV jika hanya baris tersebut yang ingin diekspor.
+
+[tab:jobs]
+# Pekerjaan
+New memulai definisi Job. Masukkan nama Job, nama dan folder proyek, ekstensi file, aturan opsional
+untuk awalan nama file atau pengecualian, serta folder yang diabaikan. Tetapkan ukuran maksimum isi
+file yang disimpan; nol berarti tanpa batas. Pilih apakah isi file dan gambar mini akan disimpan.
+
+Pengaturan penyimpanan riwayat memilih server Mongo, basis data, koleksi riwayat file, dan koleksi
+proses. Save / Update menyimpan definisi; Duplicate menyiapkan salinan yang dapat diedit; Refresh
+memuat ulang Jobs yang tersimpan. Run Job memeriksa proyek terpilih dan menyimpan revisi yang
+berubah serta cuplikan proyek. Delete menghapus definisi Job setelah konfirmasi, tetapi riwayat file
+dan proses yang sudah ada tetap berada dalam penyimpanan.
+
+[tab:recent]
+# Terbaru
+Changes mencantumkan revisi dari semua Jobs. Saring berdasarkan Today, 7 Days, 30 Days, atau All,
+pilih satu Job atau All, tentukan batas baris, lalu tekan Refresh. Klik dua kali perubahan untuk
+membuka riwayat file terkait di Browser.
+
+Runs menunjukkan operasi terbaru beserta statusnya. Gunakan Refresh Runs dan kolom Rows untuk
+mengatur riwayat yang ditampilkan. Kedua tampilan mendukung ekspor HTML dan CSV untuk baris terpilih
+atau semua baris yang terlihat.
+
+[tab:browser]
+# Penjelajah
+Pilih Job dan tekan Refresh untuk memuat revisi file bertanggal. History menampilkan tanggal revisi,
+status, jenis perubahan, nama file, lokasi, bahasa, versi sumber yang dinyatakan, ukuran, dan
+ketersediaan konten tersimpan. Search menyaring riwayat; Search stored text juga menelusuri teks
+yang tersimpan bila tersedia.
+
+Pilih revisi untuk melihat teks yang tersimpan atau gambar mininya. Restore Selected meminta
+konfirmasi dan memulihkan revisi lama yang masih tersedia dari MongoDB atau arsip ZIP. Sebelum
+menimpa file kerja, Forage mencoba mempertahankan revisi saat ini pada disk apabila revisi itu belum
+dapat dipulihkan. Edit Current membuka file saat ini di editor yang telah diatur. Run Current
+menjalankan file Python atau Go dengan perintah yang ditentukan, atau membuka jenis file lain
+menggunakan aplikasi sistem.
+
+[tab:zips]
+# Arsip ZIP
+Pilih Job dan direktori ZIP. Pilih Entire project, Files in project root, atau folder tingkat
+teratas secara terpisah, lalu Create ZIP. ZIP merupakan cadangan fisik yang terpisah dari riwayat
+versi MongoDB. Backup All to ZIP meminta satu lokasi tujuan dan membuat ZIP lengkap untuk setiap Job
+yang tersimpan. Refresh ZIPs memperbarui riwayat arsip dan tampilan aktivitas.
+
+Save ZIP / Prune Settings menyimpan aturan retensi Job. Keep at least versions dan Keep all versions
+for days melindungi riwayat terbaru; Prune removed paths after days mengatur catatan lama untuk file
+yang telah dihapus. Tindakan delete menghapus catatan, sedangkan payload menghapus konten tersimpan
+tetapi mempertahankan metadata. Only prune revisions already protected by a ZIP membatasi
+pembersihan hanya pada revisi yang sudah dicadangkan dalam ZIP. Prune automatically after a
+successful project scan dan Prune after successful ZIP mengatur kapan pembersihan dilakukan. Prune
+Now menerapkan kebijakan yang tersimpan. Membersihkan riwayat berbeda dari menghapus arsip ZIP dan
+mungkin tidak dapat dibatalkan.
+
+[tab:log]
+# Log
+Log aktivitas menampilkan pesan status dan diagnostik ketika Forage memeriksa proyek, membuat file
+ZIP, memulihkan revisi, atau membersihkan riwayat. Clear mengosongkan log yang sedang ditampilkan.
+Periksa kegagalan di sini sebelum mengandalkan pencadangan atau pemulihan.
+
+[tab:guide]
+# Panduan
+Guide bawaan menjelaskan Jobs, Summary, Recent, Browser, pemulihan yang aman, cadangan ZIP,
+pembersihan riwayat, jenis file yang didukung, dan ekspor. Gunakan untuk memahami hubungan antara
+revisi MongoDB bertanggal dan arsip ZIP proyek yang terpisah.
+
+[tab:config]
+# Konfigurasi
+Global Configuration mengatur Mongo URI bawaan, basis data katalog Job, koleksi Jobs, koleksi file
+dan proses bawaan, perintah Python dan Go, ukuran huruf penampil, serta lokasi editor eksternal.
+Nilai bawaan ini berbeda dari pengaturan proyek dan penyimpanan milik masing-masing Job.
+
+Save Config menyimpan perubahan ke cpc_forage.json. Reload membaca ulang pengaturan yang tersimpan,
+sedangkan Edit JSON membuka file tersebut menggunakan editor sistem yang telah ditentukan.
+
+[tab:ui-choices]
+# Pilihan antarmuka
+Pilih tema antarmuka, kepadatan tampilan, dan ukuran jendela. Gunakan Current Size jika tersedia
+untuk mencatat ukuran jendela saat ini, lalu Apply atau Save untuk menerapkan dan menyimpan pilihan.
+Modul UI Choices bersama digunakan jika tersedia; jika tidak, aplikasi menyediakan kontrol tampilan
+lokal.
+
+[tab:gateway]
+# Gateway
+Gateway bersama memberikan akses ke aplikasi yang terdaftar dan item peluncur lain ketika
+gateway_controller tersedia. Membuka item Gateway merupakan tindakan yang terpisah dari menjalankan
+Forage Job atau memulihkan revisi.
+</p></div><div class="langtext" data-lang="it" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — funzione di questa applicazione
+Forage conserva una cronologia datata dei file nei progetti software e tecnici. Un Job definisce la
+cartella del progetto, i tipi di file, l&#x27;archiviazione MongoDB e le regole di conservazione. Ogni
+scansione registra file aggiunti, modificati, ricomparsi e rimossi; i file invariati mantengono le
+revisioni esistenti. Ogni esecuzione registra anche un&#x27;istantanea del progetto, così è possibile
+identificare insieme le versioni dei file correlati.
+
+Iniziare da Jobs per definire un progetto, quindi usare Run Job oppure Summary per controllare tutti
+i Jobs salvati. Consultare le revisioni in Browser e le attività recenti in Recent. ZIPs crea backup
+fisici separati dei progetti. Il ripristino di una revisione modifica il file di lavoro e la pulizia
+della cronologia può eliminare definitivamente contenuti passati. Conservare backup indipendenti
+prima di modificare o eliminare dati importanti.
+
+[tab:summary]
+# Riepilogo
+Summary visualizza Today e This Week, con le modifiche recenti ai file, le ultime esecuzioni dei
+Jobs e un elenco sintetico dei Jobs salvati. Show changes filtra per Python, Go, JSON, Markdown,
+Web, Images oppure All. Un promemoria segnala i Jobs non controllati oggi. Refresh Summary ricarica
+queste informazioni.
+
+Selezionare un Job e usare Run Selected Job, oppure Check All per eseguire tutti i Jobs salvati. ZIP
+All crea archivi ZIP completi per tutti i progetti nelle destinazioni di backup memorizzate.
+L&#x27;ultimo ZIP e l&#x27;attività ZIP corrente compaiono sopra gli elenchi. Selezionare le righe prima
+dell&#x27;esportazione HTML o CSV per esportare soltanto quelle.
+
+[tab:jobs]
+# Attività
+New avvia la definizione di un Job. Inserire nome del Job, nome e cartella del progetto, estensioni
+dei file, regole facoltative per l&#x27;inizio del nome o per le esclusioni e cartelle ignorate.
+Impostare la dimensione massima del contenuto dei file archiviati; zero indica nessun limite.
+Scegliere se conservare il contenuto dei file e le miniature delle immagini.
+
+Le impostazioni della cronologia selezionano il server Mongo, il database, la raccolta della
+cronologia dei file e la raccolta delle esecuzioni. Save / Update salva la definizione; Duplicate
+prepara una copia modificabile; Refresh ricarica i Jobs salvati. Run Job controlla il progetto
+scelto e memorizza le revisioni modificate e un&#x27;istantanea. Delete elimina la definizione del Job
+dopo conferma, ma lascia nell&#x27;archivio la cronologia esistente dei file e delle esecuzioni.
+
+[tab:recent]
+# Recenti
+Changes elenca le revisioni di tutti i Jobs. Filtrare per Today, 7 Days, 30 Days o All, scegliere un
+Job oppure All, impostare il limite di righe e premere Refresh. Fare doppio clic su una modifica per
+aprire la relativa cronologia dei file in Browser.
+
+Runs mostra le operazioni recenti e il loro stato. Usare Refresh Runs e il campo Rows per
+controllare la cronologia visualizzata. Entrambe le viste permettono di esportare in HTML e CSV le
+righe selezionate o tutte quelle visibili.
+
+[tab:browser]
+# Esplora
+Scegliere un Job e premere Refresh per caricare le revisioni datate dei suoi file. History mostra
+data della revisione, stato, tipo di modifica, nome e percorso del file, linguaggio, versione
+sorgente dichiarata, dimensioni e disponibilità del contenuto. Search filtra la cronologia; Search
+stored text cerca anche nel testo archiviato, quando disponibile.
+
+Selezionare una revisione per vedere il testo conservato o la miniatura. Restore Selected richiede
+conferma e ripristina una revisione storica presente in MongoDB o in un archivio ZIP disponibile.
+Prima di sovrascrivere il file di lavoro, Forage cerca di conservare la revisione attuale sul disco
+se non è già recuperabile. Edit Current apre il file corrente nell&#x27;editor configurato. Run Current
+esegue i file Python o Go tramite i comandi impostati oppure apre gli altri tipi di file con
+l&#x27;applicazione di sistema.
+
+[tab:zips]
+# Archivi ZIP
+Scegliere un Job e una cartella ZIP. Selezionare Entire project, Files in project root oppure
+singole cartelle di primo livello, quindi Create ZIP. Il file ZIP è un backup fisico distinto dalla
+cronologia delle versioni in MongoDB. Backup All to ZIP richiede una destinazione e crea uno ZIP
+completo per ogni Job salvato. Refresh ZIPs aggiorna la cronologia degli archivi e l&#x27;attività
+corrente.
+
+Save ZIP / Prune Settings salva le regole di conservazione del Job. Keep at least versions e Keep
+all versions for days proteggono la cronologia recente; Prune removed paths after days gestisce i
+vecchi record dei file rimossi. L&#x27;azione delete elimina i record, mentre payload elimina il
+contenuto archiviato ma conserva i metadati. Only prune revisions already protected by a ZIP limita
+la pulizia alle revisioni archiviate. Prune automatically after a successful project scan e Prune
+after successful ZIP controllano quando effettuare la pulizia. Prune Now applica le regole salvate.
+Pulire la cronologia non equivale a cancellare gli archivi ZIP e può essere irreversibile.
+
+[tab:log]
+# Registro
+Il registro delle attività mostra messaggi di stato e diagnostica mentre Forage controlla i
+progetti, crea file ZIP, ripristina revisioni o ripulisce la cronologia. Clear svuota il registro
+visualizzato. Esaminare gli errori qui prima di affidarsi a un backup o a un ripristino.
+
+[tab:guide]
+# Guida
+La Guide integrata descrive Jobs, Summary, Recent, Browser, il ripristino sicuro, i backup ZIP, la
+pulizia, i tipi di file supportati e le esportazioni. Serve a comprendere il rapporto tra le
+revisioni datate di MongoDB e gli ZIP separati dei progetti.
+
+[tab:config]
+# Configurazione
+Global Configuration gestisce l&#x27;URI Mongo predefinito, il database del catalogo Jobs, la raccolta
+Jobs, le raccolte predefinite di file ed esecuzioni, i comandi Python e Go, la dimensione del
+carattere del visualizzatore e i percorsi degli editor esterni. Questi valori predefiniti sono
+distinti dalle impostazioni di progetto e archiviazione di ogni Job.
+
+Save Config salva le modifiche in cpc_forage.json. Reload rilegge le impostazioni salvate ed Edit
+JSON apre il file nell&#x27;editor di sistema configurato.
+
+[tab:ui-choices]
+# Opzioni interfaccia
+Scegliere tema, densità dell&#x27;interfaccia e dimensioni della finestra. Se disponibile, usare Current
+Size per acquisire la dimensione corrente, poi Apply oppure Save per applicare e salvare le scelte.
+Il modulo condiviso UI Choices viene utilizzato quando disponibile; altrimenti l&#x27;applicazione offre
+controlli locali per l&#x27;aspetto.
+
+[tab:gateway]
+# Gateway
+Il Gateway condiviso consente di accedere alle applicazioni registrate e ad altri elementi di avvio
+quando gateway_controller è disponibile. Aprire un elemento Gateway è un&#x27;operazione separata
+dall&#x27;esecuzione di un Job Forage o dal ripristino di una revisione.
+</p></div><div class="langtext" data-lang="ja" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — このアプリケーションの機能
+Forage は、ソフトウェアおよび技術プロジェクトのファイルについて、日付付きの履歴を保持します。Job では、プロジェクトフォルダー、ファイルの種類、MongoDB
+の保存先、保存期間の規則を指定します。スキャンでは、追加、変更、再出現、削除されたファイルを記録し、変更のないファイルには既存のリビジョンをそのまま使用します。実行ごとにプロジェクトのスナップショットも記録され、関連するファイルのバージョンをまとめて識別できます。
+
+まず Jobs でプロジェクトを定義し、Run Job を実行するか、Summary ですべての保存済み Jobs を確認します。リビジョンは Browser で、最近の動作は Recent
+で確認できます。ZIPs
+は独立した物理的なプロジェクトバックアップを作成します。リビジョンを復元すると作業中のファイルが変更され、履歴の整理によって過去の内容が完全に失われる場合があります。重要なデータを変更または削除する前に、別のバックアップを保管してください。
+
+[tab:summary]
+# 概要
+Summary には Today と This Week が表示され、最近のファイル変更、Job の実行履歴、保存済み Jobs の簡潔な一覧を確認できます。Show changes は
+Python、Go、JSON、Markdown、Web、Images、All で絞り込めます。今日まだ確認していない Jobs は通知されます。Refresh Summary
+で情報を再読み込みします。
+
+Job を選択して Run Selected Job を使うか、Check All ですべての保存済み Jobs を実行します。ZIP All は、各 Job
+に保存されたバックアップ先に全プロジェクトの完全な ZIP を作成します。最後に作成した ZIP と現在の ZIP 処理状況は一覧の上部に表示されます。HTML または CSV
+に選択行だけを書き出す場合は、先に対象行を選択してください。
+
+[tab:jobs]
+# ジョブ
+New から Job の定義を開始します。Job
+名、プロジェクト名、プロジェクトフォルダー、拡張子、任意のファイル名の先頭一致条件または除外規則、無視するフォルダーを入力します。保存するファイル内容の最大サイズを指定し、ゼロの場合は無制限です。ファイル内容と画像のサムネイルを保存するかどうかも選択します。
+
+履歴保存の設定では、Mongo サーバー、データベース、ファイル履歴コレクション、実行履歴コレクションを指定します。Save / Update は定義を保存し、Duplicate
+は編集可能なコピーを作成し、Refresh は保存済み Jobs を再読み込みします。Run Job は選択したプロジェクトを確認し、変更されたリビジョンとスナップショットを保存します。Delete
+は確認後に Job の定義を削除しますが、既存のファイル履歴と実行履歴は保存先に残ります。
+
+[tab:recent]
+# 最近の記録
+Changes は複数の Jobs にまたがるリビジョンを一覧表示します。Today、7 Days、30 Days、All から期間を選び、Job または All、表示行数の上限を設定して
+Refresh を押します。変更項目をダブルクリックすると、対応するファイル履歴が Browser で開きます。
+
+Runs は最近の処理とその状態を表示します。Refresh Runs と Rows を使って表示する履歴を調整します。どちらの表示でも、選択した行または表示中のすべての行を HTML や CSV
+に出力できます。
+
+[tab:browser]
+# ブラウザー
+Job を選択して Refresh を押すと、日付付きのファイルリビジョンが読み込まれます。History
+には、リビジョン日時、状態、変更種別、ファイル名、パス、言語、宣言されたソースバージョン、サイズ、保存内容の有無が表示されます。Search は履歴を絞り込み、Search stored text
+は保存されたテキストがある場合にその内容も検索します。
+
+リビジョンを選ぶと、保存されたテキストまたは画像のサムネイルを確認できます。Restore Selected は確認を求め、MongoDB または利用可能な ZIP
+アーカイブから既存の過去のリビジョンを復元します。作業ファイルを上書きする前に、現在のディスク上のリビジョンがまだ復旧できない場合は、Forage がその内容を保護しようとします。Edit
+Current は設定したエディターで現在のファイルを開きます。Run Current は設定済みのコマンドで Python または Go
+ファイルを実行し、その他の種類のファイルはシステムのアプリケーションで開きます。
+
+[tab:zips]
+# ZIP アーカイブ
+Job と ZIP ディレクトリを選択します。Entire project、Files in project root、または個別の最上位フォルダーを選んでから Create ZIP
+を押します。ZIP は MongoDB のバージョン履歴とは別の物理的なバックアップです。Backup All to ZIP は保存先を一つ指定し、すべての保存済み Jobs に完全な ZIP
+を作成します。Refresh ZIPs はアーカイブ履歴と処理状況を更新します。
+
+Save ZIP / Prune Settings は Job の保存規則を記録します。Keep at least versions と Keep all versions for days
+は最近の履歴を保護し、Prune removed paths after days は削除されたファイルの古い記録を管理します。古い履歴に対する delete は記録を削除し、payload
+はメタデータを残して保存内容だけを削除します。Only prune revisions already protected by a ZIP は、ZIP
+に保存済みのリビジョンだけを整理対象にします。Prune automatically after a successful project scan と Prune after successful
+ZIP は整理の実行時期を指定します。Prune Now は保存済みの規則を適用します。履歴の整理は ZIP アーカイブの削除とは異なり、元に戻せない場合があります。
+
+[tab:log]
+# ログ
+操作ログには、Forage がプロジェクトを確認し、ZIP を作成し、リビジョンを復元し、履歴を整理する際の状態と診断メッセージが表示されます。Clear
+は表示中のログを消去します。バックアップや復元を信頼する前に、ここで失敗の記録を確認してください。
+
+[tab:guide]
+# ガイド
+内蔵の Guide は Jobs、Summary、Recent、Browser、安全な復元、ZIP バックアップ、履歴の整理、対応するファイル形式、エクスポートについて説明します。日付付きの
+MongoDB リビジョンと独立したプロジェクト ZIP の関係も確認できます。
+
+[tab:config]
+# 設定
+Global Configuration は、既定の Mongo URI、Job カタログ用データベース、Jobs コレクション、既定のファイル履歴と実行履歴のコレクション、Python と Go
+のコマンド、ビューアーの文字サイズ、外部エディターのパスを管理します。これらの既定値は、個々の Job のプロジェクト設定や保存設定とは別です。
+
+Save Config は変更を cpc_forage.json に保存します。Reload は保存済みの設定を読み直し、Edit JSON は指定されたシステムエディターでそのファイルを開きます。
+
+[tab:ui-choices]
+# 画面設定
+画面のテーマ、表示密度、ウィンドウサイズを選択します。Current Size がある場合は現在のサイズを取り込み、Apply または Save で設定を適用・保存します。共有の UI Choices
+モジュールが利用できれば使用し、なければアプリケーション内の表示設定が用意されます。
+
+[tab:gateway]
+# Gateway
+gateway_controller が利用可能なとき、共有 Gateway から登録済みアプリケーションや他の起動項目にアクセスできます。Gateway の項目を開くことは、Forage の Job
+を実行したりリビジョンを復元したりすることとは別の操作です。
+</p></div><div class="langtext" data-lang="ko" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — 이 애플리케이션의 기능
+Forage는 소프트웨어 및 기술 프로젝트의 파일에 대해 날짜가 기록된 변경 이력을 보관합니다. Job은 프로젝트 폴더, 파일 유형, MongoDB 저장소 및 보존 규칙을
+정의합니다. 스캔은 추가, 변경, 재등장 및 삭제된 파일을 기록하며 변경되지 않은 파일은 기존 수정본을 유지합니다. 또한 실행할 때마다 프로젝트 스냅샷을 저장하여 관련 파일들의
+버전을 함께 확인할 수 있습니다.
+
+먼저 Jobs에서 프로젝트를 정의하고 Run Job을 실행하거나 Summary를 사용하여 저장된 모든 Jobs를 확인합니다. Browser에서 수정본을, Recent에서 최근
+활동을 검토할 수 있습니다. ZIPs는 별도의 실제 프로젝트 백업을 만듭니다. 수정본을 복원하면 작업 파일이 변경되며 이력 정리를 수행하면 과거 내용이 영구적으로 삭제될 수
+있습니다. 중요한 프로젝트 데이터를 변경하거나 삭제하기 전에 별도의 백업을 보관하세요.
+
+[tab:summary]
+# 요약
+Summary는 Today 및 This Week에 해당하는 최근 파일 변경 사항, Job 실행 기록, 저장된 Jobs의 간단한 목록을 표시합니다. Show changes는
+Python, Go, JSON, Markdown, Web, Images 또는 All로 필터링합니다. 알림에는 오늘 확인하지 않은 Jobs가 표시됩니다. Refresh
+Summary는 정보를 다시 불러옵니다.
+
+Job을 선택하고 Run Selected Job을 실행하거나 Check All로 저장된 모든 Jobs를 실행합니다. ZIP All은 각 Job에 저장된 백업 위치에 모든 프로젝트의
+완전한 ZIP을 생성합니다. 마지막 ZIP과 현재 ZIP 작업 상황은 목록 위에 표시됩니다. HTML 또는 CSV로 선택한 행만 내보내려면 내보내기 전에 행을 선택하세요.
+
+[tab:jobs]
+# 작업
+New를 눌러 Job 정의를 시작합니다. Job 이름, 프로젝트 이름 및 폴더, 파일 확장자, 선택적인 파일명 접두사나 제외 규칙, 무시할 폴더를 입력합니다. 저장할 파일 내용의
+최대 크기를 설정하며 0은 제한 없음을 의미합니다. 파일 내용과 이미지 미리보기 그림을 저장할지도 선택합니다.
+
+이력 저장 설정에서는 Mongo 서버, 데이터베이스, 파일 이력 컬렉션 및 실행 이력 컬렉션을 선택합니다. Save / Update는 정의를 저장하고 Duplicate는 편집
+가능한 복사본을 준비하며 Refresh는 저장된 Jobs를 다시 불러옵니다. Run Job은 선택한 프로젝트를 확인하고 변경된 수정본과 스냅샷을 저장합니다. Delete는 확인 후
+Job 정의를 제거하지만 기존 파일 이력과 실행 이력은 저장소에 남겨 둡니다.
+
+[tab:recent]
+# 최근 기록
+Changes는 모든 Jobs의 수정본을 나열합니다. Today, 7 Days, 30 Days 또는 All로 기간을 필터링하고 Job 또는 All을 선택한 다음 행 수 제한을
+지정하고 Refresh를 누릅니다. 변경 항목을 두 번 클릭하면 해당 파일 이력이 Browser에서 열립니다.
+
+Runs는 최근 작업과 상태를 보여 줍니다. Refresh Runs와 Rows 입력란을 사용하여 표시할 이력을 조절합니다. 두 보기 모두 선택한 행이나 표시된 모든 행을 HTML
+및 CSV로 내보낼 수 있습니다.
+
+[tab:browser]
+# 브라우저
+Job을 선택하고 Refresh를 눌러 날짜별 파일 수정본을 불러옵니다. History에는 수정 날짜, 상태, 변경 유형, 파일명, 경로, 언어, 명시된 소스 버전, 크기 및 저장
+내용의 사용 가능 여부가 표시됩니다. Search는 이력을 필터링하며 Search stored text는 저장된 텍스트가 있을 때 그 안에서도 검색합니다.
+
+수정본을 선택하면 저장된 텍스트 또는 이미지 미리보기 그림을 볼 수 있습니다. Restore Selected는 확인을 요청한 후 MongoDB 또는 사용 가능한 ZIP 보관
+파일에서 존재하는 과거 수정본을 복원합니다. 작업 파일을 덮어쓰기 전에 현재 디스크 수정본을 아직 복구할 수 없다면 Forage가 먼저 보존하려고 시도합니다. Edit
+Current는 설정된 편집기로 현재 디스크 파일을 엽니다. Run Current는 설정된 명령으로 Python 또는 Go 파일을 실행하거나 다른 형식의 파일을 시스템 앱으로
+엽니다.
+
+[tab:zips]
+# ZIP 보관 파일
+Job과 ZIP 디렉터리를 선택합니다. Entire project, Files in project root 또는 개별 최상위 폴더를 선택한 후 Create ZIP을 누릅니다.
+ZIP은 MongoDB 버전 이력과 별도로 보관되는 실제 백업입니다. Backup All to ZIP은 하나의 저장 위치를 요청하고 저장된 모든 Job의 전체 ZIP을 생성합니다.
+Refresh ZIPs는 보관 파일 이력과 작업 상황을 갱신합니다.
+
+Save ZIP / Prune Settings는 Job의 보존 규칙을 저장합니다. Keep at least versions와 Keep all versions for days는 최근
+이력을 보호하며 Prune removed paths after days는 삭제된 파일의 오래된 기록을 관리합니다. 오래된 이력에 대한 delete는 기록을 제거하고 payload는
+메타데이터를 남긴 채 저장 내용만 제거합니다. Only prune revisions already protected by a ZIP은 ZIP으로 보호된 수정본만 정리하도록
+제한합니다. Prune automatically after a successful project scan과 Prune after successful ZIP은 정리 시점을
+설정합니다. Prune Now는 저장된 규칙을 적용합니다. 이력 정리는 ZIP 보관 파일 삭제와 다르며 되돌릴 수 없을 수 있습니다.
+
+[tab:log]
+# 로그
+활동 로그는 Forage가 프로젝트를 검사하고 ZIP을 생성하고 수정본을 복원하거나 이력을 정리하는 동안 상태 및 진단 메시지를 표시합니다. Clear는 표시된 로그를 비웁니다.
+백업이나 복원 결과를 신뢰하기 전에 여기서 실패 항목을 확인하세요.
+
+[tab:guide]
+# 안내
+내장 Guide는 Jobs, Summary, Recent, Browser, 안전한 복원, ZIP 백업, 이력 정리, 지원하는 파일 유형 및 내보내기를 설명합니다. 날짜가 기록된
+MongoDB 수정본과 별도의 프로젝트 ZIP 간의 관계를 이해하는 데 활용하세요.
+
+[tab:config]
+# 설정
+Global Configuration은 기본 Mongo URI, Job 목록 데이터베이스, Jobs 컬렉션, 기본 파일 및 실행 이력 컬렉션, Python 및 Go 명령, 뷰어
+글꼴 크기와 외부 편집기 경로를 제어합니다. 이 기본값은 각 Job의 프로젝트 및 저장 설정과 구별됩니다.
+
+Save Config는 변경 사항을 cpc_forage.json에 저장합니다. Reload는 저장된 설정을 다시 읽고 Edit JSON은 구성된 시스템 편집기에서 해당 파일을
+엽니다.
+
+[tab:ui-choices]
+# 화면 옵션
+인터페이스 테마, 표시 밀도 및 창 크기를 선택합니다. Current Size가 제공되면 현재 창 크기를 가져오고 Apply 또는 Save로 선택 사항을 적용하고 저장합니다. 공유
+UI Choices 모듈이 있으면 사용하며, 없으면 애플리케이션의 자체 화면 설정을 사용합니다.
+
+[tab:gateway]
+# Gateway
+gateway_controller를 사용할 수 있으면 공유 Gateway를 통해 등록된 애플리케이션과 기타 실행 항목에 접근할 수 있습니다. Gateway 항목을 여는 작업은
+Forage Job 실행이나 수정본 복원과 별개입니다.
+</p></div><div class="langtext" data-lang="ms" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — fungsi aplikasi ini
+Forage menyimpan sejarah fail bertarikh bagi projek perisian dan teknikal. Satu Job mentakrifkan
+folder projek, jenis fail, penyimpanan MongoDB dan peraturan pengekalan. Setiap imbasan merekodkan
+fail yang ditambah, diubah, muncul semula atau dibuang; fail yang tidak berubah mengekalkan semakan
+sedia ada. Setiap pelaksanaan turut merekodkan gambaran keseluruhan keadaan projek supaya versi fail
+yang berkaitan dapat dikenal pasti bersama.
+
+Mulakan di Jobs untuk mentakrifkan projek, kemudian gunakan Run Job atau Summary untuk memeriksa
+semua Jobs yang disimpan. Lihat semakan dalam Browser dan aktiviti terkini dalam Recent. ZIPs
+menyediakan sandaran fizikal projek yang berasingan. Memulihkan semakan mengubah fail kerja,
+manakala pembersihan sejarah boleh membuang kandungan lama secara kekal. Simpan sandaran bebas
+sebelum mengubah atau membuang data projek yang penting.
+
+[tab:summary]
+# Ringkasan
+Summary memaparkan Today dan This Week bersama perubahan fail terkini, pelaksanaan Jobs terkini dan
+senarai ringkas Jobs yang disimpan. Show changes menapis mengikut Python, Go, JSON, Markdown, Web,
+Images atau All. Peringatan mengenal pasti Jobs yang belum diperiksa hari ini. Refresh Summary
+memuat semula maklumat ini.
+
+Pilih satu Job dan gunakan Run Selected Job atau Check All untuk menjalankan semua Jobs yang
+disimpan. ZIP All menghasilkan arkib ZIP lengkap bagi semua projek pada lokasi sandaran
+masing-masing yang disimpan. ZIP terakhir dan aktiviti ZIP semasa dipaparkan di atas senarai. Pilih
+baris sebelum mengeksport ke HTML atau CSV jika hanya baris tersebut mahu dieksport.
+
+[tab:jobs]
+# Tugas
+New memulakan takrif Job. Masukkan nama Job, nama projek, folder projek, sambungan fail, peraturan
+pilihan bagi awalan nama fail atau pengecualian serta folder yang diabaikan. Tetapkan saiz maksimum
+kandungan fail yang disimpan; sifar bermaksud tiada had. Pilih sama ada kandungan fail dan imej
+kecil perlu disimpan.
+
+Tetapan penyimpanan sejarah memilih pelayan Mongo, pangkalan data, koleksi sejarah fail dan koleksi
+pelaksanaan. Save / Update menyimpan takrif; Duplicate menyediakan salinan yang boleh diedit;
+Refresh memuat semula Jobs yang disimpan. Run Job memeriksa projek yang dipilih dan menyimpan
+semakan yang berubah serta satu gambaran keadaan projek. Delete membuang takrif Job selepas
+pengesahan tetapi mengekalkan sejarah fail dan pelaksanaan sedia ada dalam storan.
+
+[tab:recent]
+# Terkini
+Changes menyenaraikan semakan daripada semua Jobs. Tapis mengikut Today, 7 Days, 30 Days atau All,
+pilih satu Job atau All, tetapkan had baris dan pilih Refresh. Klik dua kali pada perubahan untuk
+membuka sejarah fail berkenaan dalam Browser.
+
+Runs menunjukkan operasi terkini dan statusnya. Gunakan Refresh Runs dan medan Rows untuk mengawal
+sejarah yang dipaparkan. Kedua-dua paparan menyokong eksport HTML dan CSV bagi baris terpilih atau
+semua baris yang kelihatan.
+
+[tab:browser]
+# Pelayar
+Pilih Job dan Refresh untuk memuatkan semakan fail bertarikh. History memaparkan tarikh semakan,
+keadaan, jenis perubahan, nama fail, laluan, bahasa, versi sumber yang diisytiharkan, saiz dan
+ketersediaan kandungan tersimpan. Search menapis sejarah; Search stored text turut mencari dalam
+teks tersimpan jika tersedia.
+
+Pilih satu semakan untuk melihat teks tersimpan atau imej kecilnya. Restore Selected meminta
+pengesahan dan memulihkan semakan lama yang wujud daripada MongoDB atau arkib ZIP yang tersedia.
+Sebelum menulis ganti fail kerja, Forage cuba mengekalkan semakan semasa pada cakera jika ia belum
+boleh dipulihkan. Edit Current membuka fail cakera semasa dalam editor yang dikonfigurasikan. Run
+Current menjalankan fail Python atau Go menggunakan arahan yang ditetapkan, atau membuka jenis fail
+lain menggunakan aplikasi sistem.
+
+[tab:zips]
+# Arkib ZIP
+Pilih Job dan direktori ZIP. Pilih Entire project, Files in project root atau folder aras teratas
+secara individu, kemudian Create ZIP. ZIP ialah sandaran fizikal yang berasingan daripada sejarah
+versi MongoDB. Backup All to ZIP meminta satu destinasi dan menghasilkan ZIP lengkap bagi setiap Job
+yang disimpan. Refresh ZIPs mengemas kini sejarah arkib dan paparan aktiviti.
+
+Save ZIP / Prune Settings menyimpan peraturan pengekalan Job. Keep at least versions dan Keep all
+versions for days melindungi sejarah terkini; Prune removed paths after days mengawal rekod lama
+bagi fail yang telah dibuang. Tindakan delete membuang rekod, manakala payload membuang kandungan
+tersimpan tetapi mengekalkan metadata. Only prune revisions already protected by a ZIP menghadkan
+pembersihan kepada semakan yang sudah diarkibkan. Prune automatically after a successful project
+scan dan Prune after successful ZIP mengawal masa pembersihan dijalankan. Prune Now melaksanakan
+dasar tersimpan. Membersihkan sejarah tidak sama dengan memadam arkib ZIP dan tindakan itu mungkin
+tidak boleh dibatalkan.
+
+[tab:log]
+# Log
+Log aktiviti memaparkan mesej status dan diagnostik semasa Forage memeriksa projek, menghasilkan
+fail ZIP, memulihkan semakan atau membersihkan sejarah. Clear mengosongkan log yang dipaparkan.
+Semak kegagalan di sini sebelum bergantung pada sandaran atau proses pemulihan.
+
+[tab:guide]
+# Panduan
+Guide terbina dalam menerangkan Jobs, Summary, Recent, Browser, pemulihan selamat, sandaran ZIP,
+pembersihan sejarah, jenis fail yang disokong dan eksport. Gunakannya untuk memahami hubungan antara
+semakan MongoDB bertarikh dan arkib ZIP projek yang berasingan.
+
+[tab:config]
+# Konfigurasi
+Global Configuration mengawal Mongo URI lalai, pangkalan data katalog Job, koleksi Jobs, koleksi
+fail dan pelaksanaan lalai, arahan Python dan Go, saiz fon pemapar serta laluan editor luaran. Nilai
+lalai ini berbeza daripada tetapan projek dan storan bagi setiap Job.
+
+Save Config menyimpan perubahan dalam cpc_forage.json. Reload membaca semula tetapan yang disimpan,
+manakala Edit JSON membuka fail tersebut dalam editor sistem yang ditetapkan.
+
+[tab:ui-choices]
+# Pilihan antara muka
+Pilih tema antara muka, kepadatan paparan dan dimensi tetingkap. Gunakan Current Size jika tersedia
+untuk merekodkan saiz tetingkap semasa, kemudian Apply atau Save untuk menggunakan serta menyimpan
+pilihan. Modul UI Choices yang dikongsi digunakan apabila tersedia; jika tidak, aplikasi menyediakan
+kawalan penampilan setempat.
+
+[tab:gateway]
+# Gateway
+Gateway yang dikongsi membolehkan akses kepada aplikasi berdaftar dan item pelancar lain apabila
+gateway_controller tersedia. Membuka item Gateway berbeza daripada menjalankan Forage Job atau
+memulihkan semakan.
+</p></div><div class="langtext" data-lang="nl" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — wat deze toepassing doet
+Forage bewaart een gedateerde geschiedenis van bestanden in software- en technische projecten. Een
+Job bepaalt de projectmap, bestandstypen, MongoDB-opslag en bewaartermijnen. Elke scan registreert
+toegevoegde, gewijzigde, teruggekeerde en verwijderde bestanden; ongewijzigde bestanden behouden hun
+bestaande revisies. Elke uitvoering legt ook een momentopname van het project vast, zodat versies
+van bij elkaar horende bestanden samen kunnen worden herkend.
+
+Begin bij Jobs om een project te definiëren. Gebruik daarna Run Job of Summary om alle opgeslagen
+Jobs te controleren. Bekijk revisies in Browser en recente activiteiten in Recent. ZIPs maakt
+afzonderlijke fysieke projectback-ups. Het herstellen van een revisie wijzigt het werkbestand en
+opschonen kan historische inhoud definitief verwijderen. Bewaar onafhankelijke back-ups voordat u
+belangrijke projectgegevens wijzigt of verwijdert.
+
+[tab:summary]
+# Overzicht
+Summary toont Today en This Week met recente bestandswijzigingen, recente Job-uitvoeringen en een
+beknopte lijst van opgeslagen Jobs. Show changes filtert op Python, Go, JSON, Markdown, Web, Images
+of All. Een herinnering geeft aan welke Jobs vandaag niet zijn gecontroleerd. Refresh Summary laadt
+deze informatie opnieuw.
+
+Selecteer een Job en gebruik Run Selected Job, of Check All om alle opgeslagen Jobs uit te voeren.
+ZIP All maakt volledige project-ZIP-bestanden voor alle Jobs op hun opgeslagen back-uplocaties. De
+laatste ZIP en de huidige ZIP-activiteiten staan boven de lijsten. Selecteer eerst rijen als u bij
+HTML- of CSV-export alleen die rijen wilt meenemen.
+
+[tab:jobs]
+# Taken
+New begint met het definiëren van een Job. Vul de Job-naam, projectnaam, projectmap,
+bestandsextensies, optionele regels voor het begin van bestandsnamen of uitsluitingen en genegeerde
+mappen in. Stel de maximale grootte van opgeslagen bestandsinhoud in; nul betekent onbeperkt. Kies
+of bestandsinhoud en afbeeldingsminiaturen moeten worden opgeslagen.
+
+De geschiedenisinstellingen kiezen de Mongo-server, database, collectie voor bestandsgeschiedenis en
+collectie voor uitvoeringen. Save / Update bewaart de definitie; Duplicate maakt een bewerkbare
+kopie; Refresh laadt opgeslagen Jobs opnieuw. Run Job controleert het gekozen project en bewaart
+gewijzigde revisies en een momentopname. Delete verwijdert na bevestiging de Job-definitie, maar
+laat de bestaande bestands- en uitvoeringsgeschiedenis in de opslag staan.
+
+[tab:recent]
+# Recent
+Changes toont revisies uit alle Jobs. Filter op Today, 7 Days, 30 Days of All, kies een Job of All,
+stel het maximumaantal rijen in en selecteer Refresh. Dubbelklik op een wijziging om de bijbehorende
+bestandsgeschiedenis in Browser te openen.
+
+Runs toont recente bewerkingen en hun status. Gebruik Refresh Runs en het veld Rows om de
+weergegeven geschiedenis te bepalen. Beide weergaven ondersteunen HTML- en CSV-export van
+geselecteerde of alle zichtbare rijen.
+
+[tab:browser]
+# Browser
+Kies een Job en Refresh om gedateerde bestandsrevisies te laden. History toont revisiedatum, status,
+soort wijziging, bestandsnaam, pad, programmeertaal, opgegeven bronversie, grootte en
+beschikbaarheid van opgeslagen inhoud. Search filtert de geschiedenis; Search stored text doorzoekt
+ook opgeslagen tekst wanneer deze beschikbaar is.
+
+Selecteer een revisie om opgeslagen tekst of een afbeeldingsminiatuur te zien. Restore Selected
+vraagt om bevestiging en herstelt een beschikbare eerdere revisie uit MongoDB of een ZIP-archief.
+Voordat het werkbestand wordt overschreven, probeert Forage de huidige schijfversie te behouden als
+deze nog niet herstelbaar is. Edit Current opent het huidige bestand in de ingestelde editor. Run
+Current voert Python- of Go-bestanden uit met ingestelde opdrachten of opent andere bestanden met de
+systeemtoepassing.
+
+[tab:zips]
+# ZIP-archieven
+Kies een Job en een ZIP-map. Selecteer Entire project, Files in project root of afzonderlijke mappen
+op het hoogste niveau en vervolgens Create ZIP. Het ZIP-bestand is een fysieke back-up die losstaat
+van de MongoDB-versiegeschiedenis. Backup All to ZIP vraagt één bestemming en maakt voor elke
+opgeslagen Job een volledige ZIP. Refresh ZIPs vernieuwt de archiefgeschiedenis en
+activiteitenweergave.
+
+Save ZIP / Prune Settings bewaart de bewaarregels van de Job. Keep at least versions en Keep all
+versions for days beschermen recente geschiedenis; Prune removed paths after days regelt oude
+vermeldingen van verwijderde bestanden. De actie delete verwijdert records; payload verwijdert
+opgeslagen inhoud maar behoudt metagegevens. Only prune revisions already protected by a ZIP beperkt
+opschonen tot gearchiveerde revisies. Prune automatically after a successful project scan en Prune
+after successful ZIP regelen wanneer dit gebeurt. Prune Now past het opgeslagen beleid toe.
+Geschiedenis opschonen is niet hetzelfde als ZIP-archieven verwijderen en kan onomkeerbaar zijn.
+
+[tab:log]
+# Logboek
+Het activiteitenlogboek toont status- en diagnostische berichten terwijl Forage projecten
+controleert, ZIP-bestanden maakt, revisies herstelt of de geschiedenis opschoont. Clear wist de
+getoonde logregels. Controleer hier fouten voordat u op een back-up of herstelactie vertrouwt.
+
+[tab:guide]
+# Handleiding
+De ingebouwde Guide behandelt Jobs, Summary, Recent, Browser, veilig herstellen, ZIP-back-ups,
+opschonen, ondersteunde bestandstypen en export. Gebruik deze om het verband te begrijpen tussen
+gedateerde MongoDB-revisies en afzonderlijke project-ZIP-bestanden.
+
+[tab:config]
+# Configuratie
+Global Configuration beheert de standaard Mongo-URI, de database voor de Job-catalogus, de
+Jobs-collectie, standaardcollecties voor bestanden en uitvoeringen, Python- en Go-opdrachten, de
+lettergrootte in de viewer en paden naar externe editors. Deze standaarden staan los van de project-
+en opslaginstellingen van elke Job.
+
+Save Config schrijft wijzigingen naar cpc_forage.json. Reload leest de opgeslagen instellingen
+opnieuw en Edit JSON opent het bestand in de ingestelde systeemeditor.
+
+[tab:ui-choices]
+# Interfacekeuzes
+Kies thema, weergavedichtheid en vensterafmetingen. Gebruik Current Size indien beschikbaar om de
+actuele venstergrootte vast te leggen en daarna Apply of Save om de keuzes toe te passen en te
+bewaren. De gedeelde module UI Choices wordt gebruikt als deze aanwezig is; anders biedt de
+toepassing eigen vormgevingsinstellingen.
+
+[tab:gateway]
+# Gateway
+De gedeelde Gateway biedt toegang tot geregistreerde toepassingen en andere startitems wanneer
+gateway_controller beschikbaar is. Het openen van een Gateway-item staat los van het uitvoeren van
+een Forage-Job of het herstellen van een revisie.
+</p></div><div class="langtext" data-lang="pt" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — o que faz esta aplicação
+Forage mantém um histórico datado dos ficheiros de projetos de software e técnicos. Uma tarefa Job
+define a pasta do projeto, os tipos de ficheiro, o armazenamento MongoDB e as regras de retenção.
+Cada análise regista ficheiros adicionados, alterados, reaparecidos e removidos; os ficheiros
+inalterados mantêm as revisões existentes. Cada execução também guarda um instantâneo do projeto,
+permitindo identificar em conjunto as versões dos ficheiros relacionados.
+
+Comece em Jobs para definir um projeto e depois utilize Run Job ou Summary para verificar todas as
+tarefas guardadas. Consulte as revisões em Browser e a atividade recente em Recent. ZIPs fornece
+cópias de segurança físicas separadas. Restaurar uma revisão altera o ficheiro de trabalho e a
+eliminação de histórico pode remover definitivamente conteúdo antigo. Mantenha cópias de segurança
+independentes antes de alterar ou remover dados importantes.
+
+[tab:summary]
+# Resumo
+Summary apresenta Today e This Week, com alterações recentes de ficheiros, execuções recentes de
+Jobs e uma lista compacta das tarefas guardadas. Show changes filtra por Python, Go, JSON, Markdown,
+Web, Images ou All. Um lembrete identifica as tarefas que ainda não foram verificadas hoje. Refresh
+Summary atualiza estas informações.
+
+Selecione uma tarefa e utilize Run Selected Job ou Check All para executar todas as tarefas
+guardadas. ZIP All cria arquivos ZIP completos para todos os projetos nos destinos de cópia de
+segurança guardados. O último ZIP e a atividade ZIP atual aparecem acima das listas. Selecione
+linhas antes de exportar para HTML ou CSV para exportar apenas essas linhas.
+
+[tab:jobs]
+# Tarefas
+New inicia a definição de uma tarefa Job. Introduza o nome da tarefa, o nome e a pasta do projeto,
+as extensões, as regras opcionais de prefixo ou exclusão de nomes de ficheiros e as pastas
+ignoradas. Defina o tamanho máximo dos conteúdos guardados; zero significa sem limite. Escolha se
+pretende guardar o conteúdo dos ficheiros e as miniaturas das imagens.
+
+As definições do histórico selecionam o servidor Mongo, a base de dados, a coleção do histórico de
+ficheiros e a coleção de execuções. Save / Update guarda a definição; Duplicate prepara uma cópia
+editável; Refresh recarrega as tarefas guardadas. Run Job verifica o projeto selecionado e guarda as
+revisões alteradas e um instantâneo. Delete remove a definição após confirmação, mas mantém no
+armazenamento o histórico de ficheiros e execuções.
+
+[tab:recent]
+# Recentes
+Changes apresenta revisões de todas as tarefas. Filtre por Today, 7 Days, 30 Days ou All, escolha
+uma tarefa ou All, defina o limite de linhas e selecione Refresh. Faça duplo clique numa alteração
+para abrir o respetivo histórico no Browser.
+
+Runs apresenta as operações recentes e os respetivos estados. Utilize Refresh Runs e o campo Rows
+para controlar o histórico apresentado. Ambas as vistas permitem exportar para HTML e CSV as linhas
+selecionadas ou todas as visíveis.
+
+[tab:browser]
+# Navegador
+Escolha uma tarefa e utilize Refresh para carregar as revisões datadas dos ficheiros. History
+apresenta a data, o estado, o tipo de alteração, o nome do ficheiro, o caminho, a linguagem, a
+versão de origem declarada, o tamanho e a disponibilidade dos conteúdos. Search filtra o histórico;
+Search stored text também procura nos textos guardados, quando disponíveis.
+
+Selecione uma revisão para ver o texto guardado ou a miniatura. Restore Selected pede confirmação e
+recupera uma revisão histórica existente do MongoDB ou de um arquivo ZIP disponível. Antes de
+substituir o ficheiro de trabalho, Forage tenta preservar a revisão atual no disco se esta ainda não
+puder ser recuperada. Edit Current abre o ficheiro atual no editor configurado. Run Current executa
+ficheiros Python ou Go através dos comandos definidos ou abre outros tipos de ficheiro com a
+aplicação do sistema.
+
+[tab:zips]
+# Arquivos ZIP
+Escolha uma tarefa e uma pasta ZIP. Selecione Entire project, Files in project root ou pastas
+individuais de nível superior e depois Create ZIP. O ZIP é uma cópia física separada do histórico de
+versões MongoDB. Backup All to ZIP pede um destino e cria um ZIP completo por cada tarefa guardada.
+Refresh ZIPs atualiza o histórico e a atividade dos arquivos.
+
+Save ZIP / Prune Settings guarda as regras de retenção da tarefa. Keep at least versions e Keep all
+versions for days protegem o histórico recente; Prune removed paths after days controla registos
+antigos de ficheiros removidos. A ação delete remove registos, enquanto payload remove os conteúdos
+guardados mas mantém os metadados. Only prune revisions already protected by a ZIP restringe a
+limpeza às revisões arquivadas. Prune automatically after a successful project scan e Prune after
+successful ZIP controlam quando ocorre a limpeza. Prune Now aplica a política guardada. Limpar o
+histórico é diferente de apagar arquivos ZIP e pode ser irreversível.
+
+[tab:log]
+# Registo
+O registo de atividade apresenta mensagens de estado e diagnóstico enquanto Forage verifica
+projetos, cria ZIPs, restaura revisões ou limpa o histórico. Clear esvazia o registo apresentado.
+Verifique os erros aqui antes de confiar numa cópia de segurança ou recuperação.
+
+[tab:guide]
+# Guia
+O Guide integrado explica Jobs, Summary, Recent, Browser, a recuperação segura, as cópias ZIP, a
+limpeza, os tipos de ficheiro suportados e as exportações. Utilize-o para compreender a relação
+entre as revisões datadas de MongoDB e os ZIPs independentes dos projetos.
+
+[tab:config]
+# Configuração
+Global Configuration controla o URI Mongo predefinido, a base de dados do catálogo de tarefas, a
+coleção Jobs, as coleções predefinidas de ficheiros e execuções, os comandos Python e Go, o tamanho
+da letra do visualizador e os caminhos dos editores externos. Estes valores diferem das definições
+de projeto e armazenamento de cada tarefa.
+
+Save Config guarda as alterações em cpc_forage.json. Reload volta a ler as definições guardadas e
+Edit JSON abre o ficheiro no editor de sistema configurado.
+
+[tab:ui-choices]
+# Opções de interface
+Escolha o tema, a densidade da interface e as dimensões da janela. Utilize Current Size, quando
+disponível, para obter as dimensões atuais e depois Apply ou Save para aplicar e guardar as
+escolhas. O módulo partilhado UI Choices é utilizado quando existe; caso contrário, a aplicação
+oferece controlos locais de aparência.
+
+[tab:gateway]
+# Gateway
+O Gateway partilhado permite aceder a aplicações registadas e a outros itens do lançador quando
+gateway_controller está disponível. Abrir um item Gateway é diferente de executar uma tarefa Forage
+ou restaurar uma revisão.
+</p></div><div class="langtext" data-lang="ru" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — назначение приложения
+Forage ведёт датированную историю файлов программных и технических проектов. Задание Job определяет
+папку проекта, типы файлов, хранение в MongoDB и правила сохранения истории. Каждое сканирование
+фиксирует добавленные, изменённые, повторно появившиеся и удалённые файлы; неизменённые файлы
+сохраняют прежние ревизии. При каждом запуске также сохраняется снимок проекта, позволяющий
+определить взаимосвязанные версии файлов.
+
+Сначала определите проект на вкладке Jobs, затем используйте Run Job либо Summary для проверки всех
+сохранённых Jobs. Ревизии просматриваются в Browser, последние действия — в Recent. ZIPs создаёт
+отдельные физические резервные копии проектов. Восстановление ревизии меняет рабочий файл, а очистка
+истории может безвозвратно удалить старое содержимое. Перед изменением или удалением важных данных
+обязательно сохраняйте независимые резервные копии.
+
+[tab:summary]
+# Сводка
+Summary показывает разделы Today и This Week с последними изменениями файлов, запусками Jobs и
+кратким списком сохранённых заданий. Show changes позволяет фильтровать по Python, Go, JSON,
+Markdown, Web, Images или All. Напоминание показывает Jobs, которые ещё не проверялись сегодня.
+Refresh Summary обновляет сведения.
+
+Выберите Job и используйте Run Selected Job либо Check All для запуска всех сохранённых Jobs. ZIP
+All создаёт полные ZIP-архивы всех проектов в ранее указанных местах резервного копирования.
+Последний ZIP и текущие операции с ZIP отображаются над списками. Перед экспортом в HTML или CSV
+выделите строки, если нужно экспортировать только их.
+
+[tab:jobs]
+# Задания
+New начинает создание определения Job. Укажите имя задания, название проекта и его папку, расширения
+файлов, необязательные правила начальной части имён файлов или исключения и игнорируемые папки.
+Задайте максимальный размер сохраняемого содержимого файлов; ноль означает отсутствие ограничения.
+Выберите, нужно ли сохранять содержимое файлов и миниатюры изображений.
+
+Параметры хранения истории задают сервер Mongo, базу данных, коллекцию истории файлов и коллекцию
+запусков. Save / Update сохраняет определение; Duplicate создаёт редактируемую копию; Refresh
+повторно загружает Jobs. Run Job проверяет выбранный проект, сохраняя изменённые ревизии и снимок
+состояния. Delete удаляет определение задания после подтверждения, но существующая история файлов и
+запусков остаётся в хранилище.
+
+[tab:recent]
+# Последние события
+Changes показывает ревизии всех Jobs. Выберите период Today, 7 Days, 30 Days или All, конкретное
+задание либо All, установите максимальное число строк и нажмите Refresh. Двойной щелчок по изменению
+открывает соответствующую историю файла в Browser.
+
+Runs показывает последние операции и их состояние. Используйте Refresh Runs и поле Rows, чтобы
+управлять отображением истории. Оба представления поддерживают экспорт выбранных или всех видимых
+строк в HTML и CSV.
+
+[tab:browser]
+# Обозреватель
+Выберите Job и нажмите Refresh для загрузки датированных ревизий файлов. History показывает дату
+ревизии, состояние, тип изменения, имя файла, путь, язык, заявленную версию исходного файла, размер
+и доступность сохранённого содержимого. Search фильтрует историю; Search stored text при наличии
+данных ищет также внутри сохранённого текста.
+
+Выберите ревизию, чтобы увидеть сохранённый текст или миниатюру изображения. Restore Selected
+запрашивает подтверждение и восстанавливает существующую историческую ревизию из MongoDB или
+доступного ZIP-архива. Перед перезаписью рабочего файла Forage пытается сохранить текущую версию на
+диске, если её ещё нельзя восстановить. Edit Current открывает текущий файл в настроенном редакторе.
+Run Current запускает файлы Python или Go с заданными командами либо открывает другие типы файлов
+системным приложением.
+
+[tab:zips]
+# ZIP-архивы
+Выберите Job и каталог для ZIP. Укажите Entire project, Files in project root или отдельные папки
+верхнего уровня, затем нажмите Create ZIP. ZIP представляет собой физическую резервную копию,
+отдельную от истории версий MongoDB. Backup All to ZIP запрашивает один каталог назначения и создаёт
+полный ZIP для каждого сохранённого Job. Refresh ZIPs обновляет историю архивов и сведения об
+операциях.
+
+Save ZIP / Prune Settings сохраняет правила хранения истории для Job. Keep at least versions и Keep
+all versions for days защищают недавние ревизии; Prune removed paths after days управляет старыми
+записями об удалённых файлах. Действие delete удаляет записи истории, а payload удаляет только их
+содержимое, сохраняя метаданные. Only prune revisions already protected by a ZIP разрешает очистку
+лишь ревизий, защищённых ZIP-архивом. Prune automatically after a successful project scan и Prune
+after successful ZIP определяют момент очистки. Prune Now применяет сохранённую политику. Очистка
+истории отличается от удаления ZIP-архивов и может быть необратимой.
+
+[tab:log]
+# Журнал
+Журнал действий показывает сообщения о состоянии и диагностике, когда Forage проверяет проекты,
+создаёт ZIP-файлы, восстанавливает ревизии или очищает историю. Clear очищает отображаемый журнал.
+Проверьте ошибки здесь, прежде чем полагаться на резервную копию или восстановление.
+
+[tab:guide]
+# Руководство
+Встроенный Guide объясняет Jobs, Summary, Recent, Browser, безопасное восстановление, резервные
+ZIP-копии, очистку истории, поддерживаемые типы файлов и экспорт. Он помогает понять связь между
+датированными ревизиями MongoDB и отдельными ZIP-архивами проектов.
+
+[tab:config]
+# Настройки
+Global Configuration управляет стандартным Mongo URI, базой данных каталога Jobs, коллекцией Jobs,
+коллекциями файлов и запусков по умолчанию, командами Python и Go, размером шрифта средства
+просмотра и путями к внешним редакторам. Эти значения отличаются от настроек проекта и хранилища
+конкретного Job.
+
+Save Config сохраняет изменения в cpc_forage.json. Reload повторно читает сохранённые параметры, а
+Edit JSON открывает файл в настроенном системном редакторе.
+
+[tab:ui-choices]
+# Параметры интерфейса
+Выберите тему оформления, плотность интерфейса и размеры окна. Если доступна функция Current Size,
+она позволяет запомнить текущий размер окна; затем Apply или Save применяет и сохраняет выбор. Общий
+модуль UI Choices используется при наличии; в противном случае приложение предоставляет собственные
+настройки оформления.
+
+[tab:gateway]
+# Gateway
+Общий Gateway обеспечивает доступ к зарегистрированным приложениям и другим элементам запуска, если
+доступен gateway_controller. Открытие элемента Gateway не связано с выполнением Forage Job или
+восстановлением ревизии.
+</p></div><div class="langtext" data-lang="zh" hidden><p style="white-space:pre-wrap">[intro]
+# Forage — 本应用的功能
+Forage 为软件项目和技术项目中的文件保留带日期的历史记录。一个 Job 定义项目文件夹、文件类型、MongoDB
+存储位置和保留规则。扫描会记录新增、修改、重新出现和删除的文件；未发生变化的文件保留原有修订版本。每次运行还会记录项目快照，以便同时确定相关文件对应的版本。
+
+首先在 Jobs 中定义项目，然后使用 Run Job 执行任务，或通过 Summary 检查所有已保存的 Jobs。在 Browser 中查看历史修订，在 Recent 中查看近期活动。ZIPs
+提供独立的项目实体备份。恢复修订版本会更改工作文件，清理历史记录可能永久删除旧内容。更改或删除重要项目数据前，请另外保存独立备份。
+
+[tab:summary]
+# 摘要
+Summary 显示 Today 和 This Week，其中包括最近的文件变更、Job 运行情况以及已保存 Jobs 的简要列表。Show changes 可按
+Python、Go、JSON、Markdown、Web、Images 或 All 筛选。提醒信息指出今天尚未检查的 Jobs。Refresh Summary 重新加载这些信息。
+
+选择一个 Job，点击 Run Selected Job；也可以使用 Check All 运行所有已保存的 Jobs。ZIP All 根据各任务保存的备份目标，为所有项目创建完整 ZIP
+归档。上方列表显示上一次 ZIP 和当前 ZIP 活动。导出 HTML 或 CSV 之前，先选择行，即可仅导出所选行。
+
+[tab:jobs]
+# 任务
+New 开始定义新的 Job。输入 Job
+名称、项目名称、项目文件夹、文件扩展名、可选的文件名前缀或忽略规则以及要忽略的文件夹。设置存储文件内容的最大大小；零表示不限制。选择是否保存文件内容和图像缩略图。
+
+历史存储设置指定 Mongo 服务器、数据库、文件历史集合和运行记录集合。Save / Update 保存定义；Duplicate 创建可编辑的副本；Refresh 重新加载已保存的 Jobs。Run
+Job 检查所选项目，并保存发生变化的修订版本和快照。Delete 在确认后删除 Job 定义，但仍在存储中保留已有的文件历史和运行历史。
+
+[tab:recent]
+# 最近记录
+Changes 列出所有 Jobs 的修订记录。可按 Today、7 Days、30 Days 或 All 筛选，选择某个 Job 或 All，设置行数上限，然后点击
+Refresh。双击某条变更记录，即可在 Browser 中打开相应文件的历史记录。
+
+Runs 显示近期操作及其状态。使用 Refresh Runs 和 Rows 字段控制显示的历史记录。两个视图都支持将选中行或全部可见行导出为 HTML 和 CSV。
+
+[tab:browser]
+# 浏览器
+选择一个 Job，然后点击 Refresh 加载带日期的文件修订。History 显示修订日期、状态、更改类型、文件名、路径、语言、声明的源代码版本、文件大小以及存储内容是否可用。Search
+可筛选历史记录；Search stored text 还可以搜索已保存的文本内容（如果存在）。
+
+选择某个修订版本，可查看存储的文本或图像缩略图。Restore Selected 会要求确认，然后从 MongoDB 或可用 ZIP
+归档中恢复现存的历史修订。在覆盖工作文件之前，如果当前磁盘版本尚无法恢复，Forage 会尝试先将其保存。Edit Current 使用配置的编辑器打开磁盘上的当前文件。Run Current
+通过配置的命令运行 Python 或 Go 文件，或者使用系统应用程序打开其他文件类型。
+
+[tab:zips]
+# ZIP 归档
+选择一个 Job 和 ZIP 目录。选择 Entire project、Files in project root 或单独的顶层文件夹，然后点击 Create ZIP。ZIP 是独立于 MongoDB
+版本历史的实体备份。Backup All to ZIP 要求指定一个目标位置，并为每个已保存的 Job 创建完整 ZIP。Refresh ZIPs 更新归档历史和活动显示。
+
+Save ZIP / Prune Settings 保存 Job 的保留规则。Keep at least versions 和 Keep all versions for days
+用来保护近期历史；Prune removed paths after days 控制已删除文件的旧记录。旧历史操作 delete 会删除记录，而 payload 只删除存储的内容并保留元数据。Only
+prune revisions already protected by a ZIP 将清理范围限制为已归档的修订。Prune automatically after a successful
+project scan 和 Prune after successful ZIP 决定何时执行清理。Prune Now 应用已保存的策略。清理历史与删除 ZIP 归档不同，而且清理可能无法撤销。
+
+[tab:log]
+# 日志
+活动日志显示状态和诊断消息，记录 Forage 检查项目、创建 ZIP、恢复修订或清理历史的过程。Clear 会清空当前显示的日志。在依赖备份或恢复结果之前，请先查看这里的失败记录。
+
+[tab:guide]
+# 指南
+内置 Guide 介绍 Jobs、Summary、Recent、Browser、安全恢复、ZIP 备份、历史清理、支持的文件类型以及导出功能。可用它了解 MongoDB 带日期修订记录与独立项目
+ZIP 归档之间的关系。
+
+[tab:config]
+# 配置
+Global Configuration 控制默认 Mongo URI、Job 目录数据库、Jobs 集合、默认文件和运行集合、Python 与 Go
+命令、查看器字体大小以及外部编辑器路径。这些默认设置不同于各 Job 自身的项目和存储设置。
+
+Save Config 将更改保存到 cpc_forage.json。Reload 重新读取已保存的设置，而 Edit JSON 使用配置的系统编辑器打开该文件。
+
+[tab:ui-choices]
+# 界面选项
+选择界面主题、显示密度和窗口尺寸。若提供 Current Size，可用它记录当前窗口大小，再点击 Apply 或 Save 以应用并保存设置。可用时采用共享 UI Choices
+模块，否则应用程序提供本地外观控制功能。
+
+[tab:gateway]
+# Gateway
+如果 gateway_controller 可用，共享 Gateway 就能访问已注册的应用程序和其他启动器项目。打开 Gateway 项目与运行 Forage Job 或恢复修订是相互独立的操作。
+</p></div></div>
+  </section>
+  
+  <section class="panel" id="features"><h2>Features</h2><div id="features-body"><p>Features not supplied.</p></div></section>
+  
+  <section class="panel" id="primary-poster"><h2>Primary poster</h2><div class="posters"><a href="images/poster-cpc-forage-poster-01.webp"><img src="images/poster-cpc-forage-poster-01.webp" alt="Primary poster" loading="lazy"></a></div></section>
+  <section class="panel" id="posters"><h2>Posters (2)</h2><div class="posters"><a href="images/poster-cpc-forage-poster-01.webp"><img src="images/poster-cpc-forage-poster-01.webp" alt="cpc_forage_poster_01.webp" loading="lazy"></a><a href="images/005-cpc-forage-poster-02.webp"><img src="images/005-cpc-forage-poster-02.webp" alt="cpc_forage_poster_02.webp" loading="lazy"></a></div></section>
+  <section class="panel" id="repository-files"><h2>Repository files</h2><section class="panel"><h2>Additional HTML pages (3)</h2><ul><li><a href="files/cpc_forage-brochure.htm">cpc_forage-brochure.htm</a> (669,081 bytes)</li><li><a href="files/depth_lifter_learning_page.html">depth_lifter_learning_page.html</a> (4,346,458 bytes)</li><li><a href="files/learn.htm">learn.htm</a> (6,741,155 bytes)</li></ul></section></section>
+</main>
+</div>
+<footer class="footer" id="connect"><div class="wrap"><div class="footer-top"><div>
+<img class="footer-brand-logo" src="images/logo-logo.png" alt="" width="78" height="78">
+<p class="kicker">Keep exploring</p><h2>There is always another door.</h2>
+<p>Mr Bmulti is the creative and educational work of Christopher Patrick Cotton, bringing songs, learning resources, science, software, art, and questions together.</p>
+<p>Most importantly: keep the curiosity, and keep asking for evidence.</p>
+<p class="funding-note"><strong>Funding is very welcome, as I am a tourist on this planet.</strong> With funding to bring in some assistance, there will be 1,000 songs, more than 20 books, a peer-to-peer sharing app for media, and many more public applications and fun learning resources.</p>
+<div class="support-art"><img alt="Colourful illustrated record artwork about supporting music and creativity" loading="lazy" src="data:image/webp;base64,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"><span>Every contribution helps more songs, books and learning tools reach new people.</span></div>
+</div>
+<nav class="footer-links" aria-label="Projects, contact and funding">
+<a href="https://mrbmulti.com" rel="noopener noreferrer" target="_blank">Stories Songs Explorer<span>mrbmulti.com ↗</span></a>
+<a href="https://bmulti.github.io/portfolio/" rel="noopener noreferrer" target="_blank">Python AI Framework and Sample Applications<span>bmulti.github.io/portfolio ↗</span></a>
+<a href="https://oncotton.github.io/index/" rel="noopener noreferrer" target="_blank">Golang and JavaScript Shares<span>oncotton.github.io/index ↗</span></a>
+<a href="https://mrbmullti.github.io/index/" rel="noopener noreferrer" target="_blank">Gateway and few Wild ideas<span>mrbmullti.github.io/index ↗</span></a>
+<a href="https://x.com/Trumpocene" rel="noopener noreferrer" target="_blank">@Trumpocene<span>On X ↗</span></a>
+<a href="mailto:bmulti@gmail.com">Send an email<span>bmulti@gmail.com ↗</span></a>
+<a class="support-link" href="https://buymeacoffee.com/bmutli" rel="noopener noreferrer" target="_blank">Buy Me a Coffee<span>Support the learning projects ↗</span></a>
+<a class="support-link" href="https://www.paypal.com/ncp/payment/YTNE39LWA4WMN" rel="noopener noreferrer" target="_blank">PayPal<span>Contribute to future resources ↗</span></a>
+</nav></div>
+<div class="footer-bottom"><span>© <span id="footer-year"></span> Christopher Patrick Cotton · Mr Bmulti · A little museum of ideas</span><a href="#top">Back to the top ↑</a></div></div></footer>
+<dialog id="viewer" aria-label="Poster viewer">
+  <div class="v-bar"><strong id="v-title">Poster</strong>
+    <button type="button" id="v-out" aria-label="Zoom out">−</button><button type="button" id="v-fit">Fit</button><button type="button" id="v-in" aria-label="Zoom in">+</button>
+    <button type="button" class="close" id="v-close">Close ✕</button></div>
+  <div class="v-stage" id="v-stage"><a id="v-link" href="#" title="Open the repository index"><img id="v-img" alt="" src="data:,"></a></div>
+  <div class="v-hint">Click the poster to open its repository index · Esc or click outside to close · + − or Control and mouse wheel to zoom</div>
+</dialog>
+<script>
+
+var footerYear=document.getElementById("footer-year");
+if(footerYear&&!/^\d{4}$/.test(footerYear.textContent.trim()))footerYear.textContent=new Date().getFullYear();
+
+(function(){
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.from((r||document).querySelectorAll(s));};
+/* interface words follow the selected language; the documentation text itself comes from the language files */
+var T={
+"en":{menu:"Menu",close:"Close",lang:"Language",step:"Step {n} of {t}",steps:"{t} steps",min:"{m} min read",zoom:"Tap a screenshot to enlarge",next:"Next",prev:"Previous",onpage:"On this page",more:"More pages",start:"Start the tour"},
+"ceb":{menu:"Menu",close:"Isira",lang:"Pinulongan",step:"Lakang {n} sa {t}",steps:"{t} ka lakang",min:"{m} min nga basahon",zoom:"Pindota ang screenshot aron mapadako",next:"Sunod",prev:"Nauna",onpage:"Niining panid",more:"Dugang mga panid",start:"Sugdi ang tour"},
+"de":{menu:"Menü",close:"Schließen",lang:"Sprache",step:"Schritt {n} von {t}",steps:"{t} Schritte",min:"{m} Min. Lesezeit",zoom:"Screenshot antippen zum Vergrößern",next:"Weiter",prev:"Zurück",onpage:"Auf dieser Seite",more:"Weitere Seiten",start:"Tour starten"},
+"es":{menu:"Menú",close:"Cerrar",lang:"Idioma",step:"Paso {n} de {t}",steps:"{t} pasos",min:"{m} min de lectura",zoom:"Toca una captura para ampliarla",next:"Siguiente",prev:"Anterior",onpage:"En esta página",more:"Más páginas",start:"Empezar el recorrido"},
+"fr":{menu:"Menu",close:"Fermer",lang:"Langue",step:"Étape {n} sur {t}",steps:"{t} étapes",min:"{m} min de lecture",zoom:"Touchez une capture pour l’agrandir",next:"Suivant",prev:"Précédent",onpage:"Sur cette page",more:"Autres pages",start:"Commencer la visite"},
+"id":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} dari {t}",steps:"{t} langkah",min:"{m} mnt baca",zoom:"Ketuk tangkapan layar untuk memperbesar",next:"Berikutnya",prev:"Sebelumnya",onpage:"Di halaman ini",more:"Halaman lain",start:"Mulai tur"},
+"it":{menu:"Menu",close:"Chiudi",lang:"Lingua",step:"Passo {n} di {t}",steps:"{t} passi",min:"{m} min di lettura",zoom:"Tocca uno screenshot per ingrandirlo",next:"Avanti",prev:"Indietro",onpage:"In questa pagina",more:"Altre pagine",start:"Inizia il tour"},
+"ja":{menu:"メニュー",close:"閉じる",lang:"言語",step:"ステップ {n} / {t}",steps:"{t} ステップ",min:"読了目安 {m} 分",zoom:"スクリーンショットをタップすると拡大します",next:"次へ",prev:"前へ",onpage:"このページの内容",more:"その他のページ",start:"ツアーを始める"},
+"ko":{menu:"메뉴",close:"닫기",lang:"언어",step:"{t}단계 중 {n}단계",steps:"{t}단계",min:"읽는 시간 {m}분",zoom:"스크린샷을 누르면 확대됩니다",next:"다음",prev:"이전",onpage:"이 페이지 목차",more:"다른 페이지",start:"둘러보기 시작"},
+"ms":{menu:"Menu",close:"Tutup",lang:"Bahasa",step:"Langkah {n} daripada {t}",steps:"{t} langkah",min:"{m} min bacaan",zoom:"Ketik tangkapan skrin untuk membesarkan",next:"Seterusnya",prev:"Sebelumnya",onpage:"Pada halaman ini",more:"Halaman lain",start:"Mulakan lawatan"},
+"nl":{menu:"Menu",close:"Sluiten",lang:"Taal",step:"Stap {n} van {t}",steps:"{t} stappen",min:"{m} min leestijd",zoom:"Tik op een schermafbeelding om te vergroten",next:"Volgende",prev:"Vorige",onpage:"Op deze pagina",more:"Andere pagina’s",start:"Start de rondleiding"},
+"pt":{menu:"Menu",close:"Fechar",lang:"Idioma",step:"Passo {n} de {t}",steps:"{t} passos",min:"{m} min de leitura",zoom:"Toque numa captura para ampliar",next:"Seguinte",prev:"Anterior",onpage:"Nesta página",more:"Outras páginas",start:"Iniciar o percurso"},
+"ru":{menu:"Меню",close:"Закрыть",lang:"Язык",step:"Шаг {n} из {t}",steps:"Шагов: {t}",min:"{m} мин чтения",zoom:"Нажмите на скриншот, чтобы увеличить",next:"Далее",prev:"Назад",onpage:"На этой странице",more:"Другие страницы",start:"Начать обзор"},
+"zh":{menu:"菜单",close:"关闭",lang:"语言",step:"第 {n} 步，共 {t} 步",steps:"共 {t} 步",min:"阅读约 {m} 分钟",zoom:"点击截图可放大",next:"下一步",prev:"上一步",onpage:"本页内容",more:"更多页面",start:"开始导览"}
+};
+T["es-mx"]=T.es;
+var sel=document.getElementById("doclang"),sel2=null,storageKey="mrbmulti.documentation.language";
+function code(){var v=String((sel&&sel.value)||document.documentElement.lang||"en").toLowerCase().replace("_","-");return T[v]?v:(T[v.split("-")[0]]?v.split("-")[0]:"en");}
+function t(k,o){var s=(T[code()]||T.en)[k]||T.en[k]||"";if(o)for(var x in o)s=s.replace("{"+x+"}",o[x]);return s;}
+function i18n(){$$("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i);});$$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.ia));});}
+function normal(value){return String(value||"").normalize("NFKC").toLowerCase().replace(/\b(tab|screenshot|screen)\b/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+
+/* screenshots come from the gallery list, which stays at the end of the page */
+var shots=$$("#screenshots .gallery figure").map(function(f){var im=f.querySelector("img"),st=f.querySelector("strong"),cp=f.querySelector("figcaption");var title=st?st.textContent.trim():(im?im.alt:"");
+  return {src:im?im.getAttribute("src"):"",alt:im?im.alt:title,title:title,cap:cp?cp.textContent.replace(title,"").trim():"",key:normal(title)};});
+function find(name,used){if(!name)return -1;var i;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)return i;
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))return i;}
+  return -1;}
+function findAll(name,used){var r=[],i;if(!name)return r;
+  for(i=0;i<shots.length;i++)if(!used[i]&&shots[i].key===name)r.push(i);
+  for(i=0;i<shots.length;i++){var k=shots[i].key;if(r.indexOf(i)<0&&!used[i]&&k.length>=4&&name.length>=4&&(name.indexOf(k)>-1||k.indexOf(name)>-1))r.push(i);}
+  return r;}
+function makeShot(s){var f=document.createElement("figure");f.className="shot";
+  var bar=document.createElement("div");bar.className="bar";bar.innerHTML="<i></i><i></i><i></i>";var sp=document.createElement("span");sp.textContent=s.title;bar.appendChild(sp);
+  var im=document.createElement("img");im.src=s.src;im.alt=s.alt;im.loading="lazy";f.appendChild(bar);f.appendChild(im);
+  if(s.cap){var c=document.createElement("figcaption");c.textContent=s.cap;f.appendChild(c);}return f;}
+
+/* plain text blocks (description, features): screenshot directly after the matching heading */
+function placeInto(root){if(!root||root.dataset.placed)return;root.dataset.placed="1";var used={};
+  $$("h2,h3,h4,h5,h6",root).forEach(function(h){var i=find(normal(h.textContent),used);if(i>-1){used[i]=1;h.after(makeShot(shots[i]));}});}
+
+/* language text becomes a guided tour: one numbered step per heading, its screenshot after its text */
+function stepify(lt){if(lt.dataset.built)return;lt.dataset.built="1";
+  var c=code(),kids=Array.from(lt.childNodes),frag=document.createDocumentFragment(),cur=null,lead=null,n=0,used={},steps=[];
+  kids.forEach(function(node){
+    if(node.nodeType===1&&/^H[2-4]$/.test(node.tagName)){n++;
+      cur=document.createElement("section");cur.className="step";cur.dataset.n=n;
+      var num=document.createElement("div");num.className="step-n";num.textContent=n;num.setAttribute("aria-hidden","true");
+      var body=document.createElement("div");body.className="step-body";
+      cur.appendChild(num);cur.appendChild(body);if(!node.id)node.id="tour-"+c+"-"+n;body.appendChild(node);frag.appendChild(cur);steps.push({el:cur,body:body,h:node});}
+    else if(!cur){if(!lead){lead=document.createElement("div");lead.className="lead";frag.insertBefore(lead,frag.firstChild);}lead.appendChild(node);}
+    else steps[steps.length-1].body.appendChild(node);});
+  steps.forEach(function(s){findAll(normal(s.h.textContent),used).forEach(function(k){used[k]=1;s.body.appendChild(makeShot(shots[k]));});});
+  /* a screenshot with no matching heading goes after the first block of text that names it (the intro first) */
+  shots.forEach(function(s,k){if(used[k]||!s.key)return;var hosts=(lead?[lead]:[]).concat(steps.map(function(x){return x.body;}));
+    for(var j=0;j<hosts.length;j++)if(normal(hosts[j].textContent).indexOf(s.key)>-1){hosts[j].appendChild(makeShot(s));used[k]=1;break;}});
+  steps.forEach(function(s,i){
+    if(i<steps.length-1){var nx=steps[i+1],a=document.createElement("a");a.className="next";a.href="#"+nx.h.id;
+      var l=document.createElement("b");l.dataset.i="next";l.textContent=t("next");var sp=document.createElement("span");sp.textContent=nx.h.textContent;a.appendChild(l);a.appendChild(document.createTextNode("→"));a.appendChild(sp);s.body.appendChild(a);}});
+  lt.replaceChildren(frag);lt.dataset.steps=n;
+  var txt=lt.textContent||"",cjk=/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(txt);
+  lt.dataset.mins=Math.max(1,Math.round(cjk?txt.length/400:txt.split(/\s+/).length/200));}
+
+function meta(){var m=document.getElementById("tour-meta");if(!m)return;var lt=$(".langtext:not([hidden])");
+  if(!lt){m.textContent="";return;}var parts=[];if(+lt.dataset.steps)parts.push(t("steps",{t:lt.dataset.steps}));parts.push(t("min",{m:lt.dataset.mins||1}));if(shots.length)parts.push(t("zoom"));m.textContent=parts.join(" · ");}
+
+/* page index: sidebar (wide screens) and drawer (narrow screens) from the same headings */
+var items=[];
+function index(){var lists=[$("#toc"),$("#toc-m")].filter(Boolean);lists.forEach(function(l){l.replaceChildren();});items=[];
+  function add(el,id,text,sub,num){items.push({h:el,id:id});lists.forEach(function(l){var a=document.createElement("a");a.href="#"+id;a.className=sub?"lv2":"lv1";a.dataset.id=id;
+    if(num){var b=document.createElement("span");b.className="n";b.textContent=num;a.appendChild(b);}var s=document.createElement("span");s.textContent=text;a.appendChild(s);l.appendChild(a);});}
+  $$("#application h2,#application h3,#application h4,#application h5,#application h6").forEach(function(h,i){
+    if(h.closest("[hidden]"))return;if(!h.id)h.id="section-"+i;
+    var sub=!!h.closest(".langtext,#description-text,#features-body"),st=h.closest(".step");
+    add(h,h.id,h.textContent,sub,st?st.dataset.n:"");});
+  var f=document.getElementById("connect");if(f)add(f,"connect",t("contact")||"Contact and funding",false,"");}
+T.en.contact="Contact and funding";
+
+/* follow the reader: highlight in the index, step tracker on narrow screens */
+var raf=0,narrow=window.matchMedia("(max-width:999px)");
+function H(){var tb=document.getElementById("topbar");var h=tb?tb.offsetHeight:64;document.documentElement.style.setProperty("--hh",h+"px");return h;}
+function spy(){raf=0;var hh=H(),cur=null;
+  items.forEach(function(it){if(it.h.getBoundingClientRect().top<=hh+70)cur=it;});
+  $$(".toc a").forEach(function(a){a.classList.toggle("on",!!cur&&a.dataset.id===cur.id);});
+  var side=$(".side"),act=$("#toc a.on");
+  if(side&&act&&side.offsetParent!==null){var r=act.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30)side.scrollTop-=sr.top+30-r.top;else if(r.bottom>sr.bottom-10)side.scrollTop+=r.bottom-sr.bottom+10;}
+  var steps=$$(".langtext:not([hidden]) .step"),bar=document.getElementById("tourbar"),idx=-1;
+  steps.forEach(function(s,i){if(s.getBoundingClientRect().top<=hh+70)idx=i;s.classList.remove("cur");});
+  var on=narrow.matches&&steps.length&&idx>-1&&steps[steps.length-1].getBoundingClientRect().bottom>hh+10;
+  if(idx>-1)steps[idx].classList.add("cur");
+  bar.hidden=!on;if(on){$("#tb-step").textContent=t("step",{n:idx+1,t:steps.length});$("#tb-title").textContent=steps[idx].querySelector(".step-body>h2,.step-body>h3,.step-body>h4").textContent;
+    $("#tb-fill").style.width=((idx+1)/steps.length*100)+"%";$("#tb-prev").disabled=idx<1;$("#tb-next").disabled=idx>=steps.length-1;bar._steps=steps;bar._idx=idx;}}
+function req(){if(!raf)raf=requestAnimationFrame(spy);}
+function go(d){var bar=document.getElementById("tourbar"),s=bar._steps,i=bar._idx+d;if(s&&s[i])s[i].scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("tb-prev").onclick=function(){go(-1);};document.getElementById("tb-next").onclick=function(){go(1);};
+window.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);
+
+/* hamburger drawer */
+var drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim"),burger=document.getElementById("burger");
+function openMenu(){drawer.classList.add("open");scrim.classList.add("open");drawer.setAttribute("aria-hidden","false");burger.setAttribute("aria-expanded","true");document.documentElement.style.overflow="hidden";document.getElementById("dr-close").focus();}
+function closeMenu(back){drawer.classList.remove("open");scrim.classList.remove("open");drawer.setAttribute("aria-hidden","true");burger.setAttribute("aria-expanded","false");document.documentElement.style.overflow="";if(back)burger.focus();}
+burger.onclick=function(){drawer.classList.contains("open")?closeMenu(true):openMenu();};
+document.getElementById("dr-close").onclick=function(){closeMenu(true);};scrim.onclick=function(){closeMenu(true);};
+drawer.addEventListener("click",function(e){if(e.target.closest("a"))closeMenu(false);});
+document.addEventListener("keydown",function(e){if(!drawer.classList.contains("open"))return;
+  if(e.key==="Escape")closeMenu(true);
+  if(e.key==="Tab"){var f=$$("a[href],button,select",drawer).filter(function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+narrow.addEventListener&&narrow.addEventListener("change",function(){if(!narrow.matches)closeMenu(false);req();});
+
+/* language */
+function language(){
+  if(sel){$$(".langtext").forEach(function(d){d.hidden=d.dataset.lang!==sel.value;});document.documentElement.lang=sel.value;if(sel2)sel2.value=sel.value;}
+  $$(".langtext:not([hidden])").forEach(stepify);
+  i18n();meta();index();req();}
+placeInto(document.getElementById("description-text"));placeInto(document.getElementById("features-body"));
+if(sel){var saved="";try{saved=localStorage.getItem(storageKey)||"";}catch(e){}
+  var options=Array.from(sel.options);var choice=options.find(function(o){return o.value===saved;})||options.find(function(o){return /^en(?:[-_]|$)/i.test(o.value)||/^English$/i.test(o.textContent.trim());});if(choice)sel.value=choice.value;
+  var holder=document.getElementById("dr-sel");if(holder){sel2=sel.cloneNode(true);sel2.id="doclang2";sel2.value=sel.value;holder.replaceWith(sel2);}
+  function chosen(v){sel.value=v;try{localStorage.setItem(storageKey,sel.value);}catch(e){}language();}
+  sel.addEventListener("change",function(){chosen(sel.value);});
+  if(sel2)sel2.addEventListener("change",function(){chosen(sel2.value);});}
+
+var extra=document.getElementById("extra-links"),extraM=document.getElementById("extra-links-m"),seenPages=new Set();
+document.querySelectorAll("#repository-files a[href],#description-text a[href],#langtexts a[href],#features a[href]").forEach(function(a){
+  if(a.classList.contains("next"))return;
+  var url;try{url=new URL(a.getAttribute("href"),document.baseURI);}catch(e){return;}
+  if(!/\.html?$/i.test(url.pathname)||seenPages.has(url.href))return;seenPages.add(url.href);
+  [extra,extraM].forEach(function(box){if(!box)return;var copy=a.cloneNode(true);copy.className="lv1";box.appendChild(copy);});
+});
+if(extra&&extra.children.length){document.getElementById("extra-pages").hidden=false;document.getElementById("extra-m").hidden=false;}
+language();
+var description=document.getElementById("description-text").textContent.trim().replace(/\s+/g," ");if(description)document.getElementById("header-description").textContent=description.length>120?description.slice(0,117)+"…":description;
+H();req();
+})();
+var modal=document.getElementById("viewer"),img=document.getElementById("v-img"),link=document.getElementById("v-link"),stage=document.getElementById("v-stage"),vt=document.getElementById("v-title"),scale=1,fitW=0;
+function apply(){if(scale<=1){scale=1;img.style.maxWidth=img.style.maxHeight=img.style.width="";return;}img.style.maxWidth="none";img.style.maxHeight="none";img.style.width=Math.round(fitW*scale)+"px";}
+function zoom(f){if(scale===1)fitW=img.getBoundingClientRect().width;scale=Math.min(8,Math.max(1,scale*f));apply();}
+function shut(){modal.close();}
+document.getElementById("application").addEventListener("click",function(e){var picture=e.target.closest(".shot img,.gallery img,.posters img");if(!picture)return;e.preventDefault();scale=1;apply();img.src=picture.src;img.alt=picture.alt;link.href=picture.src;vt.textContent=picture.alt;modal.showModal();stage.scrollTop=stage.scrollLeft=0;});
+document.getElementById("v-in").onclick=function(){zoom(1.25);};document.getElementById("v-out").onclick=function(){zoom(.8);};document.getElementById("v-fit").onclick=function(){scale=1;apply();};document.getElementById("v-close").onclick=shut;
+modal.addEventListener("click",function(e){if(e.target===modal)shut();});stage.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.2:.83);}},{passive:false});
+
+</script>
+</body></html>

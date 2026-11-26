@@ -1,0 +1,954 @@
+source_file = cpc_image_browser.py
+source_modified = 2026-11-22 15:21:06
+name: annotation = value    line numbers   (functions: name() with their variables indented; classes: first-last)
+
+_datetime_value = None    307
+_infer_sort_mode = None    307
+_number_value = None    307
+_size_value = None    307
+APP_TITLE = 'Image Browser'    310
+CONFIG_FILE = 'image_browser.json'    312
+cpc_notes = None    298
+DEFAULT_SETTINGS = {'app_title': APP_TITLE, 'image_suffixes': sorted…    321
+description = 'Image Browser'    256
+IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png'}    313
+INVALID_NAME_CHARS = set('<>:"/\\|?*,')    316
+LAST_TAB = 'File Browser'    311
+MARKER_CHAR = MARKER_TOKEN[:1]    315
+MARKER_TOKEN = '@_'    314
+named = 'Image Browser'    257
+PHOTO_CACHE_LIMIT = 8000    317
+project = 'Image'    255
+shared_path = Path(__file__).resolve().parent.parent    244
+TV_BROWSER_DIRS = {'title': 'image_browser_folders', 'columns': ('f…    329
+TV_BROWSER_FILES = {'title': 'image_browser_files', 'columns': ('nam…    340
+TV_IMAGE_LIST = {'title': 'image_browser_list', 'columns': ('name…    351
+ui_choices = None    293
+version = '45'    258
+x_path = Path('X:\\cc_lib')    240
+main()
+    root
+class BackgroundLoader    363-437
+    self._counter = itertools.count(1)    380
+    self._jobs = queue.Queue()    375
+    self._latest = {}    377
+    self._lock = threading.Lock()    379
+    self._name = name    374
+    self._pending = 0    378
+    self._poll_after = None    382, 416, 418, 421
+    self._results = queue.Queue()    376
+    self._thread = None    381, 392
+    self.root = root    373
+    _poll()
+        busy
+        deadline
+        done
+        error
+        result
+    _run()
+        done
+        error
+        key
+        latest_only
+        result
+        stale
+        token
+        work
+    submit()
+        token
+class ImageBrowser    440-4064
+    self._built_tabs = set()    654
+    self._cache_created = 0    611, 2260
+    self._cache_directory = None    614, 2255
+    self._cache_done = 0    609, 2258, 2325
+    self._cache_failed = 0    612, 2261
+    self._cache_generation = 0    605
+    self._cache_hits = 0    610, 2259
+    self._cache_listing = False    646, 2257, 2322
+    self._cache_paused = False    634, 711, 1027, 1034
+    self._cache_poll_after = None    578, 2300, 2310
+    self._cache_queue = queue.Queue()    606
+    self._cache_skipped_small = 0    613, 2262
+    self._cache_thread = None    607, 2293
+    self._cache_total = 0    608, 2256, 2321
+    self._dims_cache = {}    632
+    self._dims_loader = BackgroundLoader(master, 'ImageBrowserDims')    631
+    self._dir_stats_generation = 0    579
+    self._display_selected_snapshot = set()    564, 2508
+    self._fb_callbacks = []    640, 1397
+    self._fb_edit_path = None    584, 1559, 1566, 1650, 2594
+    self._fb_filling = False    639, 1428, 1445, 1463
+    self._fb_generation = 0    638
+    self._fb_loader = BackgroundLoader(master, 'ImageBrowserScan')    625
+    self._fb_preview_after = None    588, 1605, 1608
+    self._fb_preview_loading = False    650, 1563, 1571, 1575, 1593
+    self._fb_preview_ref = None    587, 1625
+    self._fb_preview_source = None    586, 1562, 1570, 1594
+    self._file_metadata = {}    561, 1452
+    self._full_loaded_path = None    647, 2577, 3414, 3443, 3447
+    self._full_loading_path = None    648, 2579, 3416, 3433, 3440
+    self._full_resize_after = None    649, 3458, 3461
+    self._full_source_image = None    616, 3413, 3442, 3446, 3597, 3637
+    self._last_mouse_selected_path = None    562, 1118, 1131
+    self._last_tab_var = last_tab_var    3821
+    self._list_busy = False    633, 3204, 3231, 3243
+    self._list_display_snapshot = set()    575, 3278
+    self._list_generation = 0    641
+    self._list_loader = BackgroundLoader(master, 'ImageBrowserList')    629
+    self._list_search_after = None    576, 3075, 3197
+    self._list_signature = None    580, 2601, 3235
+    self._list_watch_after = None    581, 2984, 3047, 3054
+    self._photo_cache = OrderedDict()    567
+    self._photo_generation = 0    643
+    self._photo_state = {}    642
+    self._save_after = None    651, 729, 731, 734, 933
+    self._settings_vars = {key: tk.StringVar(master=self.master) for key in…    3816
+    self._sig_loader = BackgroundLoader(master, 'ImageBrowserFolderWatch…    630
+    self._stage_queue = []    656, 689
+    self._startup_done = False    655, 710
+    self._stats_loader = BackgroundLoader(master, 'ImageBrowserFolderStats…    626
+    self._tab_builders = {}    653, 983
+    self._thumb_check_busy = False    637, 3027, 3033
+    self._thumb_known = set()    636, 1932
+    self._thumb_loader = BackgroundLoader(master, 'ImageBrowserThumbs')    628
+    self._thumb_redraw_after = None    644, 2498, 2501
+    self._thumb_signature = None    635, 1931
+    self._thumbnail_cache_created = 0    602
+    self._thumbnail_cache_hits = 0    601
+    self._thumbnail_card_height = 166    554, 1751
+    self._thumbnail_card_width = 172    553, 1750
+    self._thumbnail_columns = 1    555, 1752, 1986
+    self._thumbnail_directory = None    603, 2232, 2376
+    self._thumbnail_failed = 0    600, 2391
+    self._thumbnail_filter_signature = None    604, 1089, 2233, 2246, 2377, 2512, 2600, 3039 …
+    self._thumbnail_generation = 0    596
+    self._thumbnail_loaded = 0    599, 2080, 2390
+    self._thumbnail_paths = []    598, 2387
+    self._thumbnail_reflow_after = None    597, 1781, 1982
+    self._thumbnail_visible_paths = set()    556, 1753, 2001, 2030, 2385
+    self._tree_sorts = {}    577
+    self._type_counts_cache = None    645, 2131, 2222, 2242, 2602, 3547
+    self._view_loader = BackgroundLoader(master, 'ImageBrowserViews')    627
+    self._window_icon_ref = None    546, 872
+    self.browser_directory_var = tk.StringVar(master=master, value=initial_directo…    511
+    self.browser_dirs_tree = None    548, 1199
+    self.browser_files_tree = None    549, 1206
+    self.browser_status_var = tk.StringVar(master=master, value='No folder load…    515
+    self.config = dict(self.DEFAULTS)    481, 885
+    self.config_path = self.script_dir / CONFIG_FILE    480
+    self.config_tab = None    541, 968
+    self.copyright_notice_var = tk.StringVar(master=master, value=str(self.config…    516
+    self.current_image_path = None    615, 2411, 2416, 2590, 3417, 3596, 3636
+    self.dark_colors = dict(self.host_context.get('colors') or theme_pal…    495, 3923, 3928
+    DEFAULTS = {'browser_directory': '', 'copyright_notice': '',…    441
+    self.display_mode = 'all'    563, 2227, 2506
+    self.display_mode_var = tk.StringVar(master=master, value='Showing: All')    565
+    self.embedded = bool(embedded or not isinstance(master, (tk.Tk, t…    466
+    self.fb_ext_var = tk.StringVar(master=master, value='')    583
+    self.fb_find_var = tk.StringVar(master=self.master, value='')    1150
+    self.fb_name_var = tk.StringVar(master=master, value='')    582
+    self.fb_preview_canvas = None    585, 1550
+    self.fb_replace_var = tk.StringVar(master=self.master, value='')    1151
+    self.file_browser_tab = None    538, 963
+    self.full_canvas = None    560, 3336
+    self.full_hover_dim_var = tk.StringVar(master=master, value='')    622
+    self.full_hover_frame = None    620, 3351
+    self.full_hover_window = None    621, 3505, 3516
+    self.full_image_ref = None    617, 3484, 3598, 3638
+    self.full_image_tab = None    540, 966
+    self.full_info_line1_var = tk.StringVar(master=master, value='No image selec…    618
+    self.full_info_line2_var = tk.StringVar(master=master, value='')    619
+    self.full_status_var = tk.StringVar(master=master, value='No image selec…    523
+    self.gateway_container = None    545
+    self.gateway_controller = None    652, 996, 1016
+    self.gateway_tab = None    542, 967
+    self.host_context = host_context or {}    470
+    self.host_frame = master    469
+    self.info_var = tk.StringVar(master=self.master, value='')    952
+    self.jpg_toggle_button = None    557, 1707
+    self.last_selected_line1_var = tk.StringVar(master=master, value='')    524
+    self.last_selected_line2_var = tk.StringVar(master=master, value='')    525
+    self.list_display_mode = 'all'    573, 2230, 3276
+    self.list_display_mode_var = tk.StringVar(master=master, value='Showing: All')    574
+    self.list_rename_name_var = tk.StringVar(master=master, value='')    572
+    self.list_search_var = tk.StringVar(master=master, value='')    570
+    self.list_status_var = tk.StringVar(master=master, value='')    571
+    self.list_tab = None    568, 965
+    self.list_tree = None    569, 2979
+    self.master = master    462
+    self.notebook = None    537, 957
+    self.notes_tab = ttk.Frame(self.notebook) if cpc_notes is None els…    962
+    self.png_toggle_button = None    558, 1709
+    self.refresh_notes = None    544, 1009
+    self.rename_name_var = tk.StringVar(master=master, value='')    566
+    self.script_dir = Path(__file__).resolve().parent    479
+    self.show_gateway = True if not self.embedded else bool(self.host_con…    471
+    self.show_jpg = bool(self.config.get('show_jpg', True))    520, 1756
+    self.show_png = bool(self.config.get('show_png', True))    521, 1762
+    self.show_ui_choices = True if not self.embedded else bool(self.host_con…    475
+    self.sort_buttons = []    559
+    self.sort_mode = str(self.config.get('sort_mode', 'last')).strip()…    533, 535, 1086
+    self.status_var = tk.StringVar(master=self.master, value='Ready')    951
+    self.thumb_status_var = tk.StringVar(master=master, value='No thumbnails …    522
+    self.thumbnail_cache_min_kb_var = tk.StringVar(master=master, value=str(self.config…    526
+    self.thumbnail_canvas = None    550, 1731
+    self.thumbnail_canvas_by_path = {}    593
+    self.thumbnail_frames = []    592
+    self.thumbnail_inner = None    551
+    self.thumbnail_photo_by_path = {}    594
+    self.thumbnail_photo_refs = []    590
+    self.thumbnail_selected_paths = set()    595
+    self.thumbnail_widgets = []    591
+    self.thumbnail_window = None    552
+    self.thumbnails_tab = None    539, 964
+    self.ui_choices_controller = ui_choices.attach(self.ui_choices_tab, window=sel…    3848, 3865
+    self.ui_choices_tab = None    543, 969
+    self.ui_density = normalize_density_name(self.config.get('ui_densit…    492, 3916
+    self.ui_density_var = tk.StringVar(master=master, value=self.ui_density)    530, 3860
+    self.ui_theme_name = normalize_theme_name(self.config.get('ui_theme_na…    491, 3915
+    self.ui_theme_var = tk.StringVar(master=master, value=self.ui_theme_n…    529, 3859
+    self.window_height_var = tk.StringVar(master=master, value=str(height))    532, 3862
+    self.window_width_var = tk.StringVar(master=master, value=str(width))    531, 3861
+    __init__()
+        external_dir
+        height
+        initial_directory
+        key
+        value
+        width
+    _after_files_removed()
+        p
+        removed
+    _all_image_paths()
+        current
+    _apply_rename_results()
+        active
+        iid
+        list_selected
+        new
+        old
+        p
+    _apply_settings()
+        APP_TITLE
+        c
+        error
+        IMAGE_SUFFIXES
+        INVALID_NAME_CHARS
+        MARKER_CHAR
+        MARKER_TOKEN
+        PHOTO_CACHE_LIMIT
+        settings
+    _apply_ui_choices()
+        height
+        width
+    _browser_file_mouse_click()
+        iid
+        path
+        selected_count
+    _build_browser_preview()
+        buttons
+        edit
+        entry
+        last_wrap
+        line1
+        line2
+        wrap_details()
+            wrap
+    _build_config_tab()
+        browser_frame
+        buttons
+        editable
+        i
+        label
+        last_tab_var
+        meta_frame
+        note
+        rows
+        settings_frame
+        tab
+        var
+    _build_file_browser_tab()
+        actions
+        body
+        dirs_frame
+        entry
+        files_export
+        files_frame
+        files_header
+        find_entry
+        frame
+        left_split
+        preview_frame
+        replace_entry
+        tab
+        top
+    _build_full_image_tab()
+        bar
+        compact
+        info
+        tab
+        top
+    _build_list_rows()
+        applied
+        meta
+        missing
+        mtime
+        path
+        paths
+        raw
+        rows
+        signature
+        size
+        cached_dims()
+            dims
+            mtime
+            size
+    _build_list_tab()
+        holder
+        list_export
+        search
+        tab
+        top
+    _build_rename_bar()
+        bar
+    _build_tabs_staged()
+        frame
+        order
+        seen
+    _build_thumbnails_tab()
+        holder
+        info
+        sort_button
+        tab
+        top
+        y_scroll
+    _build_ui()
+        bar
+        restored
+    _build_ui_choices_tab()
+        actions
+        combo
+        density_frame
+        size_frame
+        tab
+        theme_frame
+        value
+    _cache_is_current()
+        cache_path
+        source_path
+        stat
+    _cached_photo()
+        entry
+        meta
+    _chunked()
+        state
+        total
+        run()
+            deadline
+    _clean_name_chars()
+        stem
+    _commit_browser_rename()
+        done
+        errors
+        new_stem
+        path
+        target
+    _confirm_rename_dialog()
+        buttons
+        dialog
+        frame
+        height
+        parent
+        result
+        source
+        target
+        tree
+        width
+        x
+        xsb
+        y
+        ysb
+    _cycle_sort_mode()
+        index
+        modes
+    _decode_thumbnail()
+        cached
+        image
+    _directory_changed()
+        current
+    _directory_entered()
+        current
+    _ensure_cached_thumbnail_file()
+        cache_path
+        image
+        limit
+        source
+        source_path
+        stat
+        temp
+    _ensure_tab_built()
+        builder
+    _external_directory_from_argv()
+        args
+        candidate
+        path
+    _fb_run_callbacks()
+        callback
+        callbacks
+    _fb_scanned()
+        dirs
+        dtree
+        files
+        ftree
+        jobs
+        finished()
+            col
+            reverse
+    _fill_dims()
+        batch
+        batches
+        done
+        state
+        tree
+        work
+        make()
+            done()
+                dims
+                iid
+                path
+                saved
+    _filtered_image_paths()
+        _ns
+        allowed
+        current
+        mtime
+        path
+        paths
+        raw
+        size
+    _find_app_icon()
+        app_path
+        candidate
+        candidates
+        folder
+        folders
+        icons
+        seen
+        stem
+    _folder_stats()
+        child
+        count
+        modified
+        scan
+        size
+    _format_file_size()
+        size
+        unit
+    _full_image_motion()
+        source
+        x
+        y
+    _full_image_paths()
+        current_dir
+        p
+        paths
+    _heading_sort()
+        reverse
+    _image_type_counts()
+        cached
+        current
+        entry
+        jpg_count
+        now
+        png_count
+        result
+        scan
+        suffix
+    _insert_batched()
+        counts
+        step()
+            iid
+            n
+            tree
+            values
+    _list_built()
+        jobs
+        paths
+        tree
+        finished()
+            col
+            restore
+            reverse
+    _list_check()
+        current
+    _list_row_values()
+        height
+        width
+    _list_selection_changed()
+        path
+        selection
+    _list_watch_tick()
+        tab
+    _load_config()
+        data
+    _load_full_image_if_visible()
+        path
+        work()
+            source
+    _load_window_icon()
+        icon
+        icon_path
+        img
+    _make_tree()
+        col
+        tv
+    _metadata_for_path()
+        meta
+        path
+        stat
+    _move_cache()
+        old_cache
+        size
+    _on_tab_changed()
+        name
+        tab_text
+        tree
+    _open_list_image()
+        iid
+        tree
+    _open_selected_browser_directory()
+        selection
+        target
+    _open_selected_file_full()
+        path
+        selection
+    _parse_settings()
+        found
+        invalid
+        limit
+        marker
+        title
+    _perform_renames()
+        done
+        errors
+        source
+        target
+    _photo_ready()
+        image
+        key
+        kind
+        payload
+    _plan_renames()
+        _
+        n
+        name
+        plan
+        source
+        tail
+        taken
+        target
+    _poll_cache_queue()
+        active_thumb_tab
+        cache_path
+        error
+        generation
+        hit
+        path
+        processed
+        skipped_small
+        state
+    _presort_rows()
+        col
+        index
+        mode
+        reverse
+        key()
+            value
+    _read_dims_many()
+        height
+        image
+        mtime
+        orientation
+        path
+        size
+        width
+    _reapply_sort()
+        col
+        reverse
+        saved
+    _redraw_visible_thumbnails()
+        bottom_y
+        c
+        col
+        display_name
+        first_index
+        first_row
+        grid_width
+        index
+        jpg_count
+        last_index
+        last_row
+        message
+        outline
+        path
+        photo
+        png_count
+        rect
+        row
+        selected
+        state
+        top_y
+        total
+        width
+        x0
+        x1
+        x_offset
+        y0
+        y1
+    _reflow_thumbnail_grid()
+        rows
+        total_height
+        total_width
+        width
+    _remember_selected_tree_image()
+        focus
+        path
+        selection
+        total_files
+    _remove_brackets()
+        stem
+    _rename_current_star()
+        done
+        errors
+        new_stem
+        path
+        target
+    _render_browser_preview()
+        c
+        height
+        image
+        source
+        text
+        width
+    _replace_browser_rows()
+        focus
+        index
+        keep
+        new
+        old
+        old_iid
+        selected
+        tags
+        tree
+        values
+    _request_photo()
+        generation
+        min_bytes
+        state
+        work()
+            _hit
+            _small
+            display
+            stat
+    _resize_full_image()
+        height
+        image
+        scale
+        size
+        source
+        width
+    _restart_cache_if_running()
+        current
+    _restore_last_image()
+        path
+        raw
+    _restyle_treeviews()
+        colors
+        even
+        odd
+        tv
+    _rewrite_image_without_metadata()
+        clean
+        exif
+        img
+        pnginfo
+        save_args
+        source
+        suffix
+        temp
+    _run_name_cleanup()
+        base
+        done
+        errors
+        new_base
+        new_suffix
+        new_tail
+        plan
+        selected
+        source
+        sources
+        tail
+        taken
+        target
+        tree
+    _run_rename()
+        base
+        done
+        errors
+        ordered_sources
+        plan
+        sources
+    _safe_window_size_from_config()
+        default_h
+        default_w
+        h
+        height
+        raw
+        size
+        w
+        width
+    _say()
+        var
+    _scan_directory()
+        applied
+        dirs
+        entry
+        files
+        meta
+        mtime
+        path
+        rows
+        scan
+        size
+        stat
+        total
+    _scan_images()
+        _ns
+        mtime
+        path
+        paths
+        size
+    _scan_images_raw()
+        entry
+        found
+        scan
+        stat
+    _selected_tab_frame()
+        frame
+    _set_current_image()
+        path
+    _set_display_mode()
+        label
+    _set_list_display_mode()
+        keep
+        label
+    _set_title_status()
+        info
+        title
+    _settings_to_fields()
+        v
+    _show_browser_preview()
+        path
+        work()
+            img
+            source
+    _signature_of()
+        entries
+    _sort_paths()
+        paths
+    _source_is_small_for_cache()
+        limit
+    _split_stem()
+        index
+    _start_cache_directory()
+        directory
+        generation
+        min_bytes
+        worker()
+            cache_path
+            entry
+            hit
+            path
+            paths
+            scan
+            skipped_small
+    _start_dir_stats()
+        done
+        folder
+        remaining
+        tree
+        work
+        make()
+            done()
+                count
+                iid
+                modified
+                size
+    _thumbnail_cache_min_bytes()
+        kb
+    _thumbnail_cache_path()
+        cache_dir
+        digest
+        safe_stem
+        size
+        source_path
+    _thumbnail_canvas_click()
+        index
+        path
+    _thumbnail_canvas_double_click()
+        index
+        path
+    _thumbnail_index_from_event()
+        col
+        grid_width
+        index
+        row
+        x
+        x_offset
+        y
+    _thumbnail_open_full()
+        path
+    _thumbnail_toggle_selected()
+        path
+    _thumbs_check()
+        current
+        done()
+            top
+    _tree_select_all()
+        tv
+    _unique_target()
+        base
+        key
+        n
+        name
+        suffix
+        tail
+        taken
+        target
+    _update_full_image_info()
+        modified
+        path
+        selected_count
+        selected_text
+        size_text
+        stat
+    _update_last_selected_info()
+        extra
+        modified
+        path
+        selected_count
+        size_text
+        stat
+    _update_list_status()
+        selected
+        shown
+        tree
+    _update_sort_buttons()
+        button
+        text
+    _update_thumbnail_title()
+        cache_state
+        jpg_count
+        png_count
+        selected
+        shown_total
+        text
+        total
+    _validated_new_base()
+        base
+    browser_go_up()
+        current
+        parent
+    choose_browser_directory()
+        chosen
+        current
+    choose_full_image_file()
+        current
+        path
+    clean_selected_image_metadata()
+        action
+        cleaned
+        errors
+        label
+        notice
+        number
+        paths
+        selected
+        source
+        finish()
+            keep
+            tree
+    copy_browser_image_to_clipboard()
+        path
+        quoted
+        result
+        script
+        tmp
+    delete_current_image()
+        cache_path
+        next_paths
+        path
+    delete_selected_thumbnails()
+        cache_path
+        deleted
+        deleted_set
+        errors
+        path
+        paths
+    duplicate_current_image()
+        candidate
+        index
+        path
+    navigate_full_image()
+        current
+        index
+        new_path
+        paths
+    open_current_image_in_explorer()
+        path
+    refresh_all()
+        after_browser()
+            files
+    refresh_file_browser()
+        current
+        generation
+        path_text
+        saved_sort
+        sort_mode
+    refresh_list()
+        current
+        generation
+        keep
+        mode
+        saved
+        select
+        snapshot
+        sort_mode
+        terms
+        top_fraction
+        tree
+    refresh_thumbnails()
+        current
+        signature
+    rename_list_selected()
+        ordered
+        selected
+        tree
+    rename_list_stared()
+        order
+        stared
+    rename_stared()
+        stared
+    replace_in_selected()
+        find
+        pattern
+        replacement
+    save_config()
+        current_h
+        current_w
+        min_kb
+    save_settings()
+        error
+        settings
+        suffixes_changed
+        v
